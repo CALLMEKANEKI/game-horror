@@ -1,11 +1,13 @@
 shader_type spatial;
-render_mode vertex_lighting, specular_disabled, cull_back;
-// PS1-style surface: nearest-filtered texture, vertex lighting, vertex snapping (wobble).
-// TODO: affine texture warping.
+render_mode specular_disabled, cull_back;
+// PS1-style surface: nearest-filtered texture and vertex snapping (wobble).
+// Lighting is per-pixel on purpose: PS1 vertex lighting needs subdivided meshes, and our
+// big flat boxes would stay dark. TODO: affine texture warping.
 
 uniform sampler2D albedo_tex : source_color, filter_nearest, repeat_enable;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float snap_resolution = 160.0; // lower = stronger wobble
+uniform float emission_strength = 0.0; // > 0 for lamps / windows
 
 void vertex() {
 	vec4 clip = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
@@ -20,4 +22,5 @@ void vertex() {
 void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
 	ALBEDO = tex.rgb * tint.rgb;
+	EMISSION = tex.rgb * tint.rgb * emission_strength;
 }

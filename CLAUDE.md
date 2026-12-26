@@ -1,7 +1,8 @@
 # Game Horror (tên tạm) — ngữ cảnh dự án cho Claude Code
 
 Game horror tâm lý indie, làm solo, up lên Itch.io. Tác giả (K) là sinh viên IT, mới làm game dev, 4–7 tiếng/tuần.
-Cốt truyện đầy đủ: `docs/story-bible.md` (đọc trước khi viết nội dung hay hội thoại).
+Cốt truyện đầy đủ: `docs/story-bible.md` (đọc trước khi viết nội dung hay hội thoại). Timeline: `docs/timeline.md`. Danh sách bối cảnh: `docs/locations.md`.
+Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác gọi danh từ chung.
 
 ## Stack
 - Engine: Godot 4.8 (GDScript), renderer GL Compatibility (máy yếu, hợp phong cách retro)
@@ -34,7 +35,7 @@ Cốt truyện đầy đủ: `docs/story-bible.md` (đọc trước khi viết n
 - `assets/` — `models/` (.glb), `textures/`, `audio/{ambient,sfx,music}`, `fonts/`
 - `blender/` — `src/` (.blend nguồn), `scripts/` (script bpy sinh model)
 - `data/dialogue/` — hội thoại và lựa chọn dạng JSON
-- `docs/` — story bible, ghi chú thiết kế
+- `docs/` — story bible, timeline, danh sách bối cảnh, ghi chú thiết kế
 
 ## Quy ước
 - Input action đăng ký bằng code trong `scripts/core/input_setup.gd` (move_*, sprint, interact=E).
@@ -47,6 +48,15 @@ Cốt truyện đầy đủ: `docs/story-bible.md` (đọc trước khi viết n
 - Game có nội dung nặng (giết người, bạo hành, tự sát, tấn công tình dục, trầm cảm, sẩy thai). Trang Itch.io cần content warning.
 
 ## Cách làm việc
-- Làm theo vertical slice trước: Chương 1 ngày 1 của B (phòng, chọn trang phục, minigame văn phòng, cảnh trong xe, 1 flashback). Chưa mở rộng ra các chương khác khi slice chưa chạy.
+- Làm theo vertical slice trước: Chương 1 ngày 1 của Beatrice: phòng Beatrice (L02, chọn trang phục), nội thất xe (L04, ác mộng), văn phòng (L01, minigame), lề đường nơi Alice đứng chờ (L08). Flashback của Chương 1 nằm ở tối ngày 2 và 3 nên làm sau slice. Chưa mở rộng ra các chương khác khi slice chưa chạy.
 - Giải thích ngắn lý thuyết trước mỗi bước kỹ thuật mới, vì K mới với Godot/Blender.
 - Chạy kiểm tra headless sau mỗi thay đổi lớn và báo lỗi thật, không đoán.
+
+## Quy trình Blender sang Godot (đã chạy được với L02)
+- Mỗi bối cảnh một script bpy trong `blender/scripts/` (mẫu: `build_beatrice_room.py`). Script sinh texture 64x64 bằng numpy, dựng mesh bằng bmesh, xuất `assets/models/<ten>.glb`, lưu `blender/src/<ten>.blend`, render ảnh kiểm tra vào `blender/previews/` (không commit).
+- Chạy: `& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b -P blender\scripts\build_beatrice_room.py`
+- Sau khi xuất GLB mới: chạy `godot_console.exe --headless --path . --import` và kiểm tra có file `.glb.import`. Nếu thiếu thì Godot báo "no resource loaders", scene sẽ đen.
+- Tên object trong Blender kết thúc bằng `-col` thì Godot tự tạo StaticBody3D có va chạm. Empty tên `spawn_*`, `light_*`, `interact_*` là marker; code Godot thay bằng spawn, đèn, `Interactable` (xem `scripts/ch1_b/beatrice_room.gd`).
+- Vật liệu GLB được đổi sang shader PS1 bằng `Ps1Material.apply_to_tree(root)` (nearest filter, vertex snapping, emission). HUD và post-process nằm ở `Ps1Hud`.
+- Tọa độ: Blender (x, y, z) thành Godot (x, z, -y).
+- Chụp khung hình thật từ engine để kiểm tra: `godot_console.exe --path . res://scenes/ch1_b/beatrice_room.tscn --resolution 960x540 --write-movie blender\previews\ten.png --fixed-fps 30 --quit-after 15 -- --yaw=135` (cửa sổ hiện ngắn; cờ debug sau `--`: `--yaw=<độ>`, `--no-post`, `--no-ps1-mat`). Headless không render được nên không thay thế cách này.

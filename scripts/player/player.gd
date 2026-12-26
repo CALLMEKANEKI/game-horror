@@ -7,7 +7,7 @@ signal prompt_changed(text: String)
 @export var walk_speed: float = 3.0
 @export var sprint_speed: float = 5.0
 @export var mouse_sensitivity: float = 0.0025
-@export var interact_distance: float = 2.2
+@export var interact_distance: float = 1.3
 @export var gravity: float = 14.0
 
 var controls_enabled: bool = true

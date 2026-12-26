@@ -1,0 +1,28 @@
+class_name Ps1Material
+extends RefCounted
+## Converts the StandardMaterial3D materials of an imported GLB into PS1 ShaderMaterials
+## (nearest texture filter, vertex lighting, vertex snapping). Call once after instancing the scene.
+
+const SHADER: Shader = preload("res://shaders/ps1_spatial.gdshader")
+
+
+static func apply_to_tree(root: Node) -> void:
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(i)
+			if src is StandardMaterial3D:
+				mi.set_surface_override_material(i, _convert(src as StandardMaterial3D))
+
+
+static func _convert(src: StandardMaterial3D) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER
+	if src.albedo_texture != null:
+		mat.set_shader_parameter("albedo_tex", src.albedo_texture)
+	mat.set_shader_parameter("tint", src.albedo_color)
+	if src.emission_enabled:
+		mat.set_shader_parameter("emission_strength", 0.45)
+	return mat
