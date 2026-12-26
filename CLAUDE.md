@@ -60,3 +60,6 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác
 - Vật liệu GLB được đổi sang shader PS1 bằng `Ps1Material.apply_to_tree(root)` (nearest filter, vertex snapping, emission). HUD và post-process nằm ở `Ps1Hud`.
 - Tọa độ: Blender (x, y, z) thành Godot (x, z, -y).
 - Chụp khung hình thật từ engine để kiểm tra: `godot_console.exe --path . res://scenes/ch1_b/beatrice_room.tscn --resolution 960x540 --write-movie blender\previews\ten.png --fixed-fps 30 --quit-after 15 -- --yaw=135` (cửa sổ hiện ngắn; cờ debug sau `--`: `--yaw=<độ>`, `--no-post`, `--no-ps1-mat`). Headless không render được nên không thay thế cách này.
+
+- Script Blender mới dùng `blender/scripts/common.py` (texture, box/cyl/ellipsoid, marker, export GLB, render preview). Mẫu: `build_car_interior.py`. `build_beatrice_room.py` còn bản helper riêng, sẽ chuyển sang `common.py` sau.
+- Cảnh ngồi (xe, ghế) dùng `SeatedView` (`scripts/player/seated_view.gd`): chỉ xoay đầu trong giới hạn, marker `cam_*` đặt vị trí camera. Chạy riêng cảnh: mở `scenes/shared/car_interior.tscn` rồi bấm F6.
