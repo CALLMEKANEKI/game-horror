@@ -1,0 +1,32 @@
+{
+ "title": "L20 Phòng gặp đầu lĩnh",
+ "mode": "walk",
+ "prompts": {
+  "interact_phone": "[E] Điện thoại"
+ },
+ "lights": {
+  "light_19": {
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "energy": 1.4,
+   "range": 5.5
+  }
+ },
+ "spawn_yaw": -46.63657704161672,
+ "bg": [
+  0.02,
+  0.02,
+  0.03
+ ],
+ "ambient": [
+  0.16,
+  0.16,
+  0.2
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l20_meeting_room.glb"
+}

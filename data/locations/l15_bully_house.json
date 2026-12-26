@@ -1,0 +1,42 @@
+{
+ "title": "L15 Nhà kẻ từng bắt nạt Alice",
+ "mode": "walk",
+ "prompts": {
+  "interact_bodies": "[E] Nhìn",
+  "interact_exit": "[E] Rời khỏi nhà"
+ },
+ "lights": {
+  "light_34": {
+   "color": [
+    1.0,
+    0.6,
+    0.45
+   ],
+   "energy": 0.9,
+   "range": 8.0
+  },
+  "light_35": {
+   "color": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "energy": 0.5,
+   "range": 4.0
+  }
+ },
+ "spawn_yaw": -46.12330271407543,
+ "bg": [
+  0.03,
+  0.02,
+  0.03
+ ],
+ "ambient": [
+  0.26,
+  0.2,
+  0.2
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l15_bully_house.glb"
+}

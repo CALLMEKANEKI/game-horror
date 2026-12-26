@@ -1,0 +1,92 @@
+{
+ "title": "L03 Căn hộ Kaine",
+ "mode": "walk",
+ "prompts": {
+  "interact_photo": "[E] Tấm ảnh cũ",
+  "interact_ashtray": "[E] Gạt tàn thuốc",
+  "interact_newspaper": "[E] Bài báo vụ du thuyền",
+  "interact_books": "[E] Sách tâm lý học tội phạm",
+  "interact_bed": "[E] Nằm xuống",
+  "interact_sink": "[E] Rửa tay",
+  "interact_balcony": "[E] Ra ban công"
+ },
+ "lights": {
+  "light_21": {
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 0.5,
+   "range": 3.0
+  },
+  "light_31": {
+   "color": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "energy": 0.5,
+   "range": 4.0
+  },
+  "light_33": {
+   "color": [
+    1.0,
+    0.82,
+    0.58
+   ],
+   "energy": 0.7,
+   "range": 4.5
+  },
+  "light_49": {
+   "color": [
+    1.0,
+    0.85,
+    0.6
+   ],
+   "energy": 0.9,
+   "range": 5.0
+  },
+  "light_72": {
+   "color": [
+    0.6,
+    0.7,
+    1.0
+   ],
+   "energy": 0.5,
+   "range": 7.0
+  },
+  "light_74": {
+   "color": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "energy": 0.8,
+   "range": 7.0
+  },
+  "light_76": {
+   "color": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "energy": 0.8,
+   "range": 7.0
+  }
+ },
+ "spawn_yaw": -54.904183212973884,
+ "bg": [
+  0.03,
+  0.04,
+  0.08
+ ],
+ "ambient": [
+  0.34,
+  0.35,
+  0.4
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l03_kaine_apartment.glb"
+}

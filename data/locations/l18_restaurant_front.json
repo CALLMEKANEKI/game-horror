@@ -1,0 +1,67 @@
+{
+ "title": "L18 Trước quán (nơi chia tay)",
+ "mode": "walk",
+ "prompts": {
+  "interact_door": "[E] Cửa quán",
+  "interact_spot": "[E] Nơi hai người đứng nói chuyện"
+ },
+ "lights": {
+  "light_63": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_65": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_67": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_69": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  }
+ },
+ "spawn_yaw": 18.877378480961482,
+ "bg": [
+  0.03,
+  0.03,
+  0.06
+ ],
+ "ambient": [
+  0.32,
+  0.31,
+  0.38
+ ],
+ "fog": {
+  "color": [
+   0.05,
+   0.05,
+   0.09
+  ],
+  "density": 0.03
+ },
+ "rain": false,
+ "glb": "res://assets/models/l18_restaurant_front.glb"
+}

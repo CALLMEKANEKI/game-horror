@@ -1,0 +1,39 @@
+{
+ "title": "L21 Bãi cỏ xanh (ký ức)",
+ "mode": "walk",
+ "prompts": {
+  "interact_sky": "[E] Nằm xuống ngắm trời"
+ },
+ "lights": {
+  "light_170": {
+   "color": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "energy": 1.4,
+   "range": 120.0
+  }
+ },
+ "spawn_yaw": -0.0,
+ "bg": [
+  0.55,
+  0.76,
+  0.95
+ ],
+ "ambient": [
+  0.8,
+  0.82,
+  0.86
+ ],
+ "fog": {
+  "color": [
+   0.68,
+   0.82,
+   0.95
+  ],
+  "density": 0.008
+ },
+ "rain": false,
+ "glb": "res://assets/models/l21_meadow.glb"
+}

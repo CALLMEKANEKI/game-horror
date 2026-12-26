@@ -56,12 +56,17 @@ def grid():
 
 
 def smooth(r, scale, passes=8):
+    """Tileable value noise, smoothstep-interpolated (no visible blocks). `passes` is kept for compatibility."""
     cells = SIZE // scale
-    b = np.kron(r.random((cells, cells)), np.ones((scale, scale)))
-    for _ in range(passes):
-        b = (b + np.roll(b, 1, 0) + np.roll(b, -1, 0) + np.roll(b, 1, 1) + np.roll(b, -1, 1)) / 5.0
-    return b
-
+    g = r.random((cells, cells))
+    xs = (np.arange(SIZE) + 0.5) / scale - 0.5
+    i0 = np.floor(xs).astype(int)
+    f = xs - i0
+    f = f * f * (3 - 2 * f)
+    i1 = (i0 + 1) % cells
+    i0 = i0 % cells
+    a = g[i0, :] * (1 - f)[:, None] + g[i1, :] * f[:, None]
+    return a[:, i0] * (1 - f)[None, :] + a[:, i1] * f[None, :]
 
 def tex_paint(base, seed, stain=0.05, fine=0.01):
     r = np.random.default_rng(seed)
@@ -244,9 +249,12 @@ def setup_preview():
     ctx.scene.render.image_settings.file_format = "PNG"
 
 
-def render_view(name, cam_loc, target, lens=18.0, hide_prefix=()):
+def render_view(name, cam_loc, target, lens=18.0, hide_prefix=(), ortho=None):
     cam_data = bpy.data.cameras.new(name)
     cam_data.lens = lens
+    if ortho:
+        cam_data.type = 'ORTHO'
+        cam_data.ortho_scale = ortho
     cam = bpy.data.objects.new(name, cam_data)
     ctx.scene.collection.objects.link(cam)
     cam.location = cam_loc

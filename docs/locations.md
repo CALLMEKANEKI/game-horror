@@ -90,3 +90,41 @@ Cách giữ khối lượng thấp cho solo: dùng chung một bộ vật liệu
 3. **Alice nói chuyện với đầu lĩnh (đầu Chương 4):** gặp mặt ở đâu hay chỉ là cuộc gọi?
 4. **Địa điểm chia tay Alice và Kaine:** trước quán, hay nơi khác?
 5. **Cảnh tỏ tình dưới mưa (ending bắn):** dùng lại L13 hay dựng riêng?
+
+
+---
+
+## Trạng thái dựng (27/12/2026)
+Tất cả 25 bối cảnh đã có bản dựng đầu tiên (hình khối, ánh sáng, vật tương tác). Chưa có nhân vật có hoạt ảnh, âm thanh, hội thoại, minigame, biến thể ngày/đêm/mưa. F5 mở menu chọn cảnh, F1 trong game quay lại menu.
+
+| Mã | Scene | Ghi chú giả định |
+|---|---|---|
+| L01 | `locations/l01_office` | Một biến thể (ban ngày). Còn thiếu: ngày vắng, đêm |
+| L02 | `ch1_b/beatrice_room` | Đã dựng trước, phòng 9x7 m |
+| L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm) |
+| L04 | `shared/car_interior` | Chế độ ngồi, ngoài cửa kính chưa có cảnh |
+| L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm |
+| L06 | `locations/l06_restaurant` | Sảnh, bếp, nhà vệ sinh, cửa sau |
+| L07 | `locations/l07_mall` | Chưa có trạng thái sau vụ nổ |
+| L08 | `locations/l08_roadside_alice` | Alice là hình người tạm |
+| L09 | `locations/l09_bar` | Dùng luôn cho Ch3 ngày 5 (chưa chốt) |
+| L10 | `locations/l10_familiar_street` | Đường một chiều, hết đường là tường |
+| L11 | `locations/l11_chase_street` | Một chiều, xe Alice ở cuối |
+| L12 | `locations/l12_alley_behind_restaurant` | Tách riêng khỏi L06 |
+| L13 | `locations/l13_store_rain` | Có mưa. Dùng lại cho cảnh tỏ tình ending (giả định) |
+| L14 | `locations/l14_warehouse` | Có thi thể |
+| L15 | `locations/l15_bully_house` | Chỉ phòng khách, 3 thi thể (giả định) |
+| L16 | `locations/l16_disposal_lane` | Có mưa, thùng cháy |
+| L17 | `locations/l17_nightmare` | Cô bé đầu to, Alice cầm dao |
+| L18 | `locations/l18_restaurant_front` | Chọn trước quán làm nơi chia tay (giả định) |
+| L19 | `locations/l19_school_gate` | Đầu lĩnh là hình người tạm |
+| L20 | `locations/l20_meeting_room` | Dựng phòng nhỏ có điện thoại (giả định, có thể cắt thành cuộc gọi) |
+| L21 | `locations/l21_meadow` | Kaine và Alice nằm trên cỏ |
+| L22 | `locations/l22_visiting_booth` | |
+| L23 | `locations/l23_prison_yard` | Hành lang và sân nắng |
+| L24 | `locations/l24_hospital` | |
+| L25 | `locations/l25_snow_forest` | Chỉ trạng thái yên bình, chưa có bản méo mó |
+
+Dựng lại: `tools/build_locations.ps1 [mã_cảnh ...]` (không tham số = tất cả). Mã cảnh nằm trong `blender/scripts/locs_ch*.py`.
+
+- 27/12/2026 (sửa lần 2): L01 văn phòng open-plan hiện đại + nhà vệ sinh 3 bồn rửa/gương/4 buồng có cửa + phòng họp kính; L03 căn hộ hiện đại + ban công kính; L06 quán ăn đổi thành diner kiểu Mỹ (booth đỏ, quầy + ghế đẩu, jukebox, neon, bếp mở, nhà vệ sinh).

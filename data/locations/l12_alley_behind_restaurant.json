@@ -1,0 +1,49 @@
+{
+ "title": "L12 Ngõ sau quán",
+ "mode": "walk",
+ "prompts": {
+  "interact_phone": "[E] Gọi điện cho đầu lĩnh",
+  "interact_back_door": "[E] Cửa sau quán"
+ },
+ "lights": {
+  "light_25": {
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "energy": 1.4,
+   "range": 7.0
+  },
+  "light_27": {
+   "color": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 4.0
+  }
+ },
+ "spawn_yaw": -0.0,
+ "bg": [
+  0.02,
+  0.02,
+  0.04
+ ],
+ "ambient": [
+  0.26,
+  0.26,
+  0.32
+ ],
+ "fog": {
+  "color": [
+   0.04,
+   0.04,
+   0.07
+  ],
+  "density": 0.04
+ },
+ "rain": false,
+ "glb": "res://assets/models/l12_alley_behind_restaurant.glb"
+}

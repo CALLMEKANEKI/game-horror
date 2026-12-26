@@ -39,3 +39,8 @@ func _ready() -> void:
 func set_prompt(text: String) -> void:
 	if _prompt_label != null:
 		_prompt_label.text = text
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
+		get_tree().change_scene_to_file("res://scenes/location_menu.tscn")

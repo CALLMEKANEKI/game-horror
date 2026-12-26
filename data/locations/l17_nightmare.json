@@ -1,0 +1,49 @@
+{
+ "title": "L17 Không gian ác mộng",
+ "mode": "walk",
+ "prompts": {
+  "interact_girl": "[E] Cô bé",
+  "interact_alice": "[E] Alice"
+ },
+ "lights": {
+  "light_46": {
+   "color": [
+    1.0,
+    0.2,
+    0.2
+   ],
+   "energy": 1.4,
+   "range": 12.0
+  },
+  "light_47": {
+   "color": [
+    1.0,
+    0.3,
+    0.3
+   ],
+   "energy": 0.9,
+   "range": 7.0
+  }
+ },
+ "spawn_yaw": -0.0,
+ "bg": [
+  0.12,
+  0.02,
+  0.03
+ ],
+ "ambient": [
+  0.42,
+  0.15,
+  0.17
+ ],
+ "fog": {
+  "color": [
+   0.18,
+   0.03,
+   0.05
+  ],
+  "density": 0.07
+ },
+ "rain": false,
+ "glb": "res://assets/models/l17_nightmare.glb"
+}

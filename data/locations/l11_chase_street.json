@@ -1,0 +1,174 @@
+{
+ "title": "L11 Đường phố đuổi theo Alice",
+ "mode": "walk",
+ "prompts": {
+  "interact_car_far": "[E] Chạy theo xe"
+ },
+ "lights": {
+  "light_220": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_222": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_224": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_226": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_228": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_230": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_232": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_235": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_237": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_239": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_241": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_243": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_245": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_247": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_249": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_251": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  }
+ },
+ "spawn_yaw": -0.8746767711213187,
+ "bg": [
+  0.04,
+  0.04,
+  0.07
+ ],
+ "ambient": [
+  0.3,
+  0.31,
+  0.38
+ ],
+ "fog": {
+  "color": [
+   0.06,
+   0.06,
+   0.1
+  ],
+  "density": 0.02
+ },
+ "rain": false,
+ "glb": "res://assets/models/l11_chase_street.glb"
+}

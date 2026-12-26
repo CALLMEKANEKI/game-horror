@@ -1,0 +1,42 @@
+{
+ "title": "L22 Buồng thăm giam",
+ "mode": "walk",
+ "prompts": {
+  "interact_door": "[E] Cánh cửa sắt",
+  "interact_glass": "[E] Tấm kính ngăn"
+ },
+ "lights": {
+  "light_20": {
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 0.9,
+   "range": 6.0
+  },
+  "light_22": {
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 0.9,
+   "range": 6.0
+  }
+ },
+ "spawn_yaw": -71.56505117707799,
+ "bg": [
+  0.02,
+  0.02,
+  0.03
+ ],
+ "ambient": [
+  0.34,
+  0.36,
+  0.4
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l22_visiting_booth.glb"
+}

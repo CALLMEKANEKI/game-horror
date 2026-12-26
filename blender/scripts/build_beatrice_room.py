@@ -58,12 +58,17 @@ def grid():
 
 
 def smooth(r, scale, passes=8):
+    """Tileable value noise, smoothstep-interpolated (no visible blocks). `passes` is kept for compatibility."""
     cells = SIZE // scale
-    b = np.kron(r.random((cells, cells)), np.ones((scale, scale)))
-    for _ in range(passes):
-        b = (b + np.roll(b, 1, 0) + np.roll(b, -1, 0) + np.roll(b, 1, 1) + np.roll(b, -1, 1)) / 5.0
-    return b
-
+    g = r.random((cells, cells))
+    xs = (np.arange(SIZE) + 0.5) / scale - 0.5
+    i0 = np.floor(xs).astype(int)
+    f = xs - i0
+    f = f * f * (3 - 2 * f)
+    i1 = (i0 + 1) % cells
+    i0 = i0 % cells
+    a = g[i0, :] * (1 - f)[:, None] + g[i1, :] * f[:, None]
+    return a[:, i0] * (1 - f)[None, :] + a[:, i1] * f[None, :]
 
 def tex_paint(base, seed, stain=0.05, fine=0.01):
     r = rng(seed)

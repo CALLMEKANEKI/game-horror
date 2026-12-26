@@ -1,0 +1,92 @@
+{
+ "title": "L01 Văn phòng",
+ "mode": "walk",
+ "prompts": {
+  "interact_computer": "[E] Làm việc trên máy tính",
+  "interact_desk_beatrice": "[E] Bàn của Beatrice",
+  "interact_desk_kaine": "[E] Bàn của Kaine",
+  "interact_lunch": "[E] Ăn trưa",
+  "interact_restroom_door": "[E] Nhà vệ sinh",
+  "interact_sink": "[E] Rửa tay",
+  "interact_mirror": "[E] Soi gương"
+ },
+ "lights": {
+  "light_33": {
+   "color": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "energy": 0.6,
+   "range": 4.0
+  },
+  "light_120": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_122": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_124": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_126": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_128": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_130": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
+  }
+ },
+ "spawn_yaw": -156.80140948635182,
+ "bg": [
+  0.05,
+  0.06,
+  0.09
+ ],
+ "ambient": [
+  0.46,
+  0.47,
+  0.5
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l01_office.glb"
+}

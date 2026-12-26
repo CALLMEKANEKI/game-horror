@@ -1,0 +1,101 @@
+{
+ "title": "L06 Quán ăn nhà Alice (diner kiểu Mỹ)",
+ "mode": "walk",
+ "prompts": {
+  "interact_stove": "[E] Nấu ăn",
+  "interact_counter": "[E] Quầy phục vụ",
+  "interact_jukebox": "[E] Máy hát tự động",
+  "interact_restroom": "[E] Nhà vệ sinh",
+  "interact_back_door": "[E] Cửa sau quán",
+  "interact_front_door": "[E] Cửa trước",
+  "interact_booth": "[E] Ngồi vào bàn"
+ },
+ "lights": {
+  "light_51": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.7,
+   "range": 5.0
+  },
+  "light_96": {
+   "color": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 4.5
+  },
+  "light_115": {
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 0.9,
+   "range": 6.0
+  },
+  "light_117": {
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 0.9,
+   "range": 6.0
+  },
+  "light_119": {
+   "color": [
+    1.0,
+    0.85,
+    0.6
+   ],
+   "energy": 0.9,
+   "range": 6.5
+  },
+  "light_121": {
+   "color": [
+    1.0,
+    0.85,
+    0.6
+   ],
+   "energy": 0.9,
+   "range": 6.5
+  },
+  "light_123": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 6.5
+  },
+  "light_125": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 6.5
+  }
+ },
+ "spawn_yaw": 51.34019174590991,
+ "bg": [
+  0.03,
+  0.03,
+  0.06
+ ],
+ "ambient": [
+  0.38,
+  0.35,
+  0.36
+ ],
+ "fog": null,
+ "rain": false,
+ "glb": "res://assets/models/l06_restaurant.glb"
+}
