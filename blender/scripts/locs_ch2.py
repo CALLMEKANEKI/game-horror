@@ -259,7 +259,7 @@ def alley():
         P.pipe((-1.85, -15, 2.5 + i * 0.4), (-1.85, 15, 2.5 + i * 0.4))
     C.add_box(P.uid("LampBox"), (0.3, 0.2, 0.2), (0, 15.9, 2.5), P.M("lamp_glow"))
     P.light((0, 14.8, 2.4), (1.0, 0.8, 0.5), 1.4, 7.0)
-    C.add_box(P.uid("Phone"), (0.35, 0.1, 0.55), (1.95, -8.0, 1.4), P.M("screen_glow"))
+    C.add_box(P.uid("Phone"), (0.35, 0.1, 0.55), (1.825, -8.0, 1.4), P.M("screen_glow"))
     P.light((1.5, -8.0, 1.8), (0.6, 0.8, 1.0), 0.8, 4.0)
     P.interact("phone", (1.6, -8.0, 1.3), "[E] Gọi điện cho đầu lĩnh")
     P.interact("back_door", (0.0, 15.2, 1.1), "[E] Cửa sau quán")
