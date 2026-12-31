@@ -170,6 +170,7 @@ LIB = {
     "white": lambda: C.tex_flat((0.92, 0.92, 0.90), 159, 0.01),
     "glass_dark": lambda: C.tex_flat((0.10, 0.14, 0.20), 160, 0.01),
     "glass_light": lambda: C.tex_flat((0.55, 0.68, 0.74), 161, 0.02),
+    "paper_wet": lambda: C.tex_paint((0.50, 0.48, 0.42), 163, 0.14),
     "paper": lambda: C.tex_flat((0.90, 0.88, 0.80), 162, 0.02),
     "mirror": lambda: C.tex_mirror(),
     "blood": lambda: C.tex_flat((0.33, 0.03, 0.05), 163, 0.03),
@@ -508,31 +509,75 @@ def fence_bars(x0, y0, x1, y1, h=2.4, mat="metal_dark", gap=0.14, z=0.0):
         f.box("h%d" % int(z * 10), (length, 0.04, 0.05), (length / 2, 0, z), mat, collide=True)
 
 
-def road(x0, y0, x1, y1, width=7.0, sidewalk=3.0, dashed=True, lamp_every=0.0, curb=0.15):
-    """Straight road along X or Y with sidewalks both sides."""
+def road(x0, y0, x1, y1, width=7.0, sidewalk=3.0, dashed=True, lamp_every=0.0, curb=0.15, inlays=()):
+    """Straight road along X or Y with sidewalks both sides. The lane dashes and inlays (drain(), manhole(), puddle_shape(),
+    sheet()) lie flush in the asphalt."""
     along_y = abs(y1 - y0) >= abs(x1 - x0)
-    if along_y:
-        cx = (x0 + x1) / 2
-        ground(cx - width / 2, y0, cx + width / 2, y1, "asphalt", tile=4.0)
-        for s in (-1, 1):
-            a, b = (cx + width / 2, cx + width / 2 + sidewalk) if s > 0 else (cx - width / 2 - sidewalk, cx - width / 2)
-            slab(a, y0, b, y1, -0.2, curb, "sidewalk", tile=3.0, name="Walk")
-        if dashed:
-            yy = y0 + 1
-            while yy < y1 - 2:
-                C.add_box(uid("Dash"), (0.15, 2.0, 0.02), (cx, yy + 1.0, 0.01), M("plastic_white"))
-                yy += 5.0
-    else:
-        cy = (y0 + y1) / 2
-        ground(x0, cy - width / 2, x1, cy + width / 2, "asphalt", tile=4.0)
-        for s in (-1, 1):
-            a, b = (cy + width / 2, cy + width / 2 + sidewalk) if s > 0 else (cy - width / 2 - sidewalk, cy - width / 2)
-            slab(x0, a, x1, b, -0.2, curb, "sidewalk", tile=3.0, name="Walk")
-        if dashed:
-            xx = x0 + 1
-            while xx < x1 - 2:
-                C.add_box(uid("Dash"), (2.0, 0.15, 0.02), (xx + 1.0, cy, 0.01), M("plastic_white"))
-                xx += 5.0
+    c = (x0 + x1) / 2 if along_y else (y0 + y1) / 2
+    lo, hi = (y0, y1) if along_y else (x0, x1)
+    turn = (lambda u, v: (u, v)) if along_y else (lambda u, v: (v, u))
+    shapes = []
+    if dashed:
+        v = lo + 1
+        while v < hi - 2:
+            shapes.append((S.rect(*turn(c - 0.075, v), *turn(c + 0.075, v + 2.0)), "plastic_white"))
+            v += 5.0
+    shapes += [s for part in inlays for s in part]
+    n = int(math.ceil((hi - lo) / 3.0))
+    # extra points against wobbling long triangles, none on the two ends (street_extend() meets the road there)
+    pts = [turn(c + width / 2 * k, lo + (hi - lo) * i / n) for i in range(1, n) for k in (-1, -0.5, 0.5, 1)]
+    parts = S.inlay(S.rect(*turn(c - width / 2, lo), *turn(c + width / 2, hi)), "asphalt", shapes,
+                    lambda u, v: (u, v, 0.0), (0, 0, 1), pts)
+    axis = 1 if along_y else 0
+    for mat, bm in parts.items():
+        for va, vb in _splits(lo, hi):          # <=12 m chunks, see ground()
+            bm, piece = S.split_faces(bm, lambda f: f.calc_center_median()[axis] < vb)
+            if piece.faces:
+                C.add_bmesh("%s_%s" % (uid("Floor"), mat), piece, (0, 0, 0), M(mat), tile=4.0 if mat == "asphalt" else 1.0, smooth=0)["keep"] = True
+            else:
+                piece.free()
+        bm.free()
+    for va, vb in _splits(lo, hi):
+        size, mid = turn(width, vb - va), turn(c, (va + vb) / 2)
+        C.add_collider(uid("Road"), (size[0], size[1], 0.2), (mid[0], mid[1], -0.1))
+    for s in (-1, 1):
+        a, b = sorted((c + s * width / 2, c + s * (width / 2 + sidewalk)))
+        slab(*turn(a, lo), *turn(b, hi), -0.2, curb, "sidewalk", tile=3.0, name="Walk")
+
+
+def _turned(x, y, yaw, pts):
+    a = math.radians(yaw)
+    return [(x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)) for px, py in pts]
+
+
+def _oval(x, y, rx, ry, seg=12):
+    return [(x + rx * math.cos(2 * math.pi * (i + 0.5) / seg), y + ry * math.sin(2 * math.pi * (i + 0.5) / seg)) for i in range(seg)]
+
+
+def puddle_shape(x, y, rx, ry, seed=1):
+    """road(inlays=...): water with an uneven edge."""
+    rr = _rnd.Random(seed)
+    return [([(x + (px - x) * k, y + (py - y) * k) for (px, py), k in ((p, rr.uniform(0.80, 1.08)) for p in _oval(x, y, rx, ry))], "glass_dark")]
+
+
+def manhole_shape(x, y, r=0.45):
+    return [(_oval(x, y, r, r), "wall_concrete"), (_oval(x, y, r - 0.08, r - 0.08), "metal_dark")]
+
+
+def drain_shape(x, y):
+    return [(S.rect(x - 0.15, y - 0.30, x + 0.15, y + 0.30), "metal_dark")] + \
+           [(S.rect(x - 0.10, y + k - 0.03, x + 0.10, y + k + 0.03), "black") for k in (-0.19, -0.065, 0.06, 0.185)]
+
+
+def sheets(x0, y0, x1, y1, n=6, seed=1):
+    """road(inlays=...): flat pages of newspaper on the ground, one list per page."""
+    rr = _rnd.Random(seed)
+    page = ((-0.12, -0.17), (0.02, -0.15), (0.12, -0.17), (0.12, 0.09), (0.05, 0.17), (-0.12, 0.17))      # one corner torn off
+    out = []
+    for _ in range(n):
+        pts = [(px + rr.uniform(-0.02, 0.02), py + rr.uniform(-0.02, 0.02)) for px, py in page]
+        out.append([(_turned(rr.uniform(x0, x1), rr.uniform(y0, y1), rr.uniform(0, 360), pts), "paper_wet")])
+    return out
 
 
 def street_sides(y0, y1, step=9.0, half=6.5, mats=("wall_brick", "wall_dirty"), lit=0.35, shop_mod=3,
@@ -783,8 +828,8 @@ def manhole(x, y, r=0.45, z=0.0):
 
 def sign_post(x, y, yaw=0.0, z=0.0, mat="plastic_blue"):
     f = F((x, y, z), yaw, "sign")
-    f.cyl("pole", 0.03, 0.03, 2.4, (0, 0, 1.2), "metal_dark", seg=5)
-    f.box("plate", (0.5, 0.04, 0.5), (0, 0, 2.2), mat)
+    f.cyl("pole", 0.03, 0.03, 1.97, (0, 0, 0.985), "metal_dark", seg=5)       # ends inside the plate, never behind its face
+    f.box("plate", (0.5, 0.07, 0.5), (0, 0, 2.2), mat)
 
 
 # Furniture, people, vehicles, trees and buildings live in furniture.py; importing it adds them to this module.

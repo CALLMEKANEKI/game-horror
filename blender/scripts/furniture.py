@@ -958,8 +958,12 @@ def person(x, y, yaw=0.0, shirt="cloth_blue", pants="cloth_dark", lying=False, b
 def building(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.4, seed=1, shop=False, sign=None):
     """Front faces local -Y. Windows are recessed in frames with sills, a cornice closes the roof line."""
     f = F((x, y, 0), yaw, "bld")
-    f.box("body", (w, d, h), (0, 0, h / 2), mat, tile=3.0, collide=True, bevel=0, ao=False)
     fy = -d / 2
+    shell = S.box((w, d, h))                    # the front is a flush panel, see the end of this function
+    bmesh.ops.delete(shell, geom=[q for q in shell.faces if q.normal.y < -0.9], context="FACES")
+    f.add("body", shell, (0, 0, h / 2), mat, tile=3.0, smooth=0, ao=False)
+    f.hit("body", (w, d, h), (0, 0, h / 2))
+    front = []
     far = h > 25
     trim = "wall_concrete"
     if not far:
@@ -980,30 +984,32 @@ def building(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.4, seed=1, shop=Fal
                 continue
             tag = "w%d_%d" % (r, c)
             glass = "window_warm" if on else "glass_dark"
-            f.box(tag, (1.0, 0.04, 1.4), (wx, fy - 0.012, wz), glass, bevel=0, ao=False)
+            front.append((S.rect(wx - 0.5, wz - 0.7, wx + 0.5, wz + 0.7), glass))
             if far:
                 continue
             for sx in (-1, 1):
                 f.box(tag + "s%d" % sx, (0.09, 0.13, 1.5), (wx + sx * 0.53, fy - 0.045, wz), trim, bevel=0, ao=False)
             f.box(tag + "t", (1.26, 0.16, 0.13), (wx, fy - 0.06, wz + 0.77), trim, bevel=0, ao=False)
             f.add(tag + "b", S.box((1.30, 0.26, 0.09), 0.02), (wx, fy - 0.10, wz - 0.75), trim, ao=False)
-            f.box(tag + "m", (0.045, 0.06, 1.4), (wx, fy - 0.035, wz), "metal_dark", bevel=0, ao=False)
-            f.box(tag + "h", (1.0, 0.06, 0.045), (wx, fy - 0.035, wz + 0.18), "metal_dark", bevel=0, ao=False)
             if on and rnd.random() < 0.6:
                 side = rnd.choice((-1, 1))
-                f.box(tag + "c", (0.34, 0.012, 1.36), (wx + side * 0.32, fy - 0.036, wz), rnd.choice(("fabric_beige", "fabric_red", "cloth_white")), bevel=0, ao=False)
+                front.append((S.rect(wx + side * 0.15, wz - 0.7, wx + side * 0.5, wz + 0.7),
+                              rnd.choice(("fabric_beige", "fabric_red", "cloth_white"))))
+            front.append((S.rect(wx - 0.03, wz - 0.7, wx + 0.03, wz + 0.7), "metal_dark"))
+            front.append((S.rect(wx - 0.5, wz + 0.15, wx + 0.5, wz + 0.21), "metal_dark"))
     if shop:
         glass = "window_warm" if random.Random(seed * 31 + 7).random() < 0.8 or sign else "glass_dark"   # a shop with a sign is open
         sw = w - 0.9
-        f.box("sf", (sw, 0.05, 2.05), (0, fy - 0.03, 1.52), glass, bevel=0, ao=False)
+        front.append((S.rect(-sw / 2, 0.45, sw / 2, 2.60), glass))
         f.box("st", (sw + 0.1, 0.16, 0.50), (0, fy - 0.07, 0.25), "wood_dark", bevel=0.02, bsegs=1)
         n = max(3, int(sw / 1.4))
         for i in range(n + 1):
             f.box("mu%d" % i, (0.09, 0.13, 2.35), (-sw / 2 + sw * i / n, fy - 0.07, 1.42), "wood_dark", bevel=0)
         f.box("sh", (sw + 0.3, 0.20, 0.28), (0, fy - 0.08, 2.68), "wood_dark", bevel=0.02, bsegs=1)
         dc = -sw / 2 + sw / n * (n - 0.5)
-        f.box("dr", (sw / n - 0.12, 0.06, 2.1), (dc, fy - 0.10, 1.08), "wood_dark", bevel=0)
-        f.box("dg", (sw / n - 0.42, 0.03, 1.15), (dc, fy - 0.135, 1.40), glass, bevel=0, ao=False)
+        dw = sw / n / 2 - 0.02
+        front.append((S.rect(dc - dw, 0.45, dc + dw, 2.60), "wood_dark"))
+        front.append((S.rect(dc - dw + 0.16, 0.85, dc + dw - 0.16, 2.0), glass))
         am = rnd.choice(("fabric_red", "fabric_green", "fabric_blue"))
         aw, na = w - 0.5, 8
 
@@ -1011,15 +1017,15 @@ def building(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.4, seed=1, shop=Fal
             return ((u - 0.5) * aw, fy - 0.08 - 1.0 * v ** 0.9, 2.80 - 0.42 * v ** 1.3 - (0.16 + 0.05 * math.sin(u * na * 2 * PI) if v > 0.99 else 0))
         f.add("awn", S.sheet(awn, 24, 4, 0.02), (0, 0, 0), am, ao=False)
     else:
-        f.box("dr", (0.96, 0.06, 2.1), (dx, fy - 0.03, 1.23), "wood_dark", bevel=0)
+        front.append((S.rect(dx - 0.52, 0.10, dx + 0.52, 2.50), "wood_dark"))
         for i, zz in enumerate((0.72, 1.62)):
             for sx in (-1, 1):
-                f.add("dp%d%d" % (i, sx), S.cushion((0.34, 0.03, 0.70), 0.014, (0, 0, 0), (0, 0, 0)), (dx + sx * 0.21, fy - 0.065, zz), "wood_dark")
+                f.add("dp%d%d" % (i, sx), S.cushion((0.34, 0.03, 0.70), 0.014, (0, 0, 0), (0, 0, 0)), (dx + sx * 0.21, fy - 0.010, zz), "wood_dark")
         for sx in (-1, 1):
             f.box("dj%d" % sx, (0.12, 0.18, 2.3), (dx + sx * 0.55, fy - 0.06, 1.25), trim, bevel=0)
         f.add("dc", S.prism([(fy - 0.62, 2.50), (fy + 0.02, 2.62), (fy + 0.02, 2.44), (fy - 0.62, 2.42)], 1.6), (dx, 0, 0), trim, ao=False)
         f.box("sp", (1.3, 0.50, 0.18), (dx, fy - 0.25, 0.09), trim, bevel=0.02, bsegs=1)
-        f.add("kn", S.lathe([(0.010, 0), (0.010, 0.03), (0.028, 0.045), (0.018, 0.065)], 7), (dx + 0.38, fy - 0.06, 1.15), "metal", rot=(PI / 2, 0, 0))
+        f.add("kn", S.lathe([(0.010, 0), (0.010, 0.03), (0.028, 0.045), (0.018, 0.065)], 7), (dx + 0.38, fy, 1.15), "metal", rot=(PI / 2, 0, 0))
     if sign:
         sw = min(w - 0.5, 4.0)
         sz = 3.85
@@ -1031,6 +1037,9 @@ def building(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.4, seed=1, shop=Fal
             cx = -sw / 2 + sw * (i + 0.5) / n
             b = 0.10 if i % 2 else -0.10
             f.add("sgl%d" % i, S.tube(S.arc((cx - 0.12, fy - 0.21, sz - 0.16), (cx + 0.12, fy - 0.21, sz + 0.16), (b, 0, 0.05 if i % 3 else -0.08), 5), 0.022, 5), (0, 0, 0), sign, ao=False)
+    # glass, curtains, bars and doors are cut into the wall: as thin boxes on it they flickered under vertex snapping
+    for m, bm in S.inlay(S.rect(-w / 2, 0.0, w / 2, h), mat, front, lambda u, v: (u, fy, v), (0, -1, 0)).items():
+        f.add("fr_" + m, bm, (0, 0, 0), m, tile=3.0 if m == mat else 1.0, smooth=0, ao=False)
 
 
 def car_ext(x, y, yaw=0.0, body="car_red", lights=True):
@@ -1039,13 +1048,47 @@ def car_ext(x, y, yaw=0.0, body="car_red", lights=True):
 
     def ring(yy, hw, z0, zs, zt, crown):
         """Cross-section: sill, widest point at the shoulder line, slightly crowned top."""
-        r = [(-hw * 0.90, z0), (-hw * 0.985, z0 + 0.10), (-hw, zs - 0.14), (-hw * 0.985, zs), (-hw * 0.90, zt), (-hw * 0.45, zt + crown)]
+        lo = zs - 0.14
+        r = [(-hw * 0.90, z0), (-hw * 0.985, z0 + min(0.10, (lo - z0) / 2)), (-hw, lo), (-hw, zs - 0.085), (-hw * 0.985, zs), (-hw * 0.90, zt), (-hw * 0.45, zt + crown)]
         r += [(-a, b) for a, b in reversed(r)]
         return [(a, yy, b) for a, b in r]
 
     st = [(-2.13, 0.76, 0.40, 0.76, 0.80, 0.005), (-2.08, 0.83, 0.32, 0.82, 0.88, 0.012), (-1.75, 0.875, 0.25, 0.86, 0.925, 0.02), (-1.05, 0.89, 0.22, 0.88, 0.945, 0.02),
           (0.0, 0.895, 0.22, 0.87, 0.93, 0.015), (0.90, 0.89, 0.22, 0.85, 0.915, 0.025), (1.70, 0.87, 0.25, 0.80, 0.855, 0.03), (2.06, 0.83, 0.32, 0.74, 0.790, 0.02), (2.13, 0.77, 0.40, 0.68, 0.725, 0.005)]
-    f.add("body", S.loft([ring(*s) for s in st], uv_len=1.0), (0, 0, 0), body, smooth=32)
+    wheels, gaps = (-1.28, 1.32), (-0.22, 0.86)          # axles and door gaps along the car
+
+    def at(yy):
+        """Section at yy. The sill rises over the wheels, so the arches are real openings and not black discs on the paint."""
+        i = min(max(k for k in range(len(st)) if st[k][0] <= yy + 1e-6), len(st) - 2)
+        k = (yy - st[i][0]) / (st[i + 1][0] - st[i][0])
+        s = [p + (q - p) * k for p, q in zip(st[i], st[i + 1])]
+        for wy in wheels:
+            if abs(yy - wy) < 0.36:
+                s[2] = max(s[2], 0.325 + math.sqrt(0.36 ** 2 - (yy - wy) ** 2))
+        return s
+
+    ys = {round(s[0], 3) for s in st} | {round(g + e, 3) for g in gaps for e in (-0.0125, 0.0125)}
+    ys |= {round(wy + 0.36 * math.cos(PI * i / 8), 3) for wy in wheels for i in range(9)} | {round(wy + e, 3) for wy in wheels for e in (-0.37, 0.37)}
+    shell = S.loft([ring(*at(yy)) for yy in sorted(ys)], uv_len=1.0)
+
+    def black(q):
+        m = q.calc_center_median()
+        s = at(m.y)
+        side = abs(m.x) > s[1] * 0.93 and m.z < s[3]
+        return side and abs(m.y) < 2.08 and (abs(m.z - (s[3] - 0.1125)) < 0.02 or any(abs(m.y - g) < 0.01 for g in gaps))
+    shell, _ends = S.split_faces(shell, lambda q: len(q.verts) > 4)
+    _ends.free()
+    shell, trim = S.split_faces(shell, black)
+    f.add("body", shell, (0, 0, 0), body, smooth=32)
+    f.add("tr", trim, (0, 0, 0), "black", smooth=0)
+    # nose and tail: lamps, grille and rear plate are cut into the end faces
+    lamp, tail = ("lamp_glow", "neon_red") if lights else ("glass_light", "plastic_red")
+    nose = [(S.rect(sx * 0.42, 0.555, sx * 0.71, 0.680), lamp) for sx in (-1, 1)] + [(S.rect(-0.38, 0.55, 0.38, 0.685), "black")]
+    nose += [(S.rect(-0.38, z, 0.38, z + 0.027), "metal") for z in (0.577, 0.631)]
+    rear = [(S.rect(sx * 0.31, 0.60, sx * 0.72, 0.72), tail) for sx in (-1, 1)] + [(S.rect(-0.21, 0.60, 0.21, 0.72), "plastic_white")]
+    for n, yy, shapes in (("no", 2.13, nose), ("ta", -2.13, rear)):
+        for m, bm in S.inlay([(p[0], p[2]) for p in ring(*at(yy))], body, shapes, lambda u, v, yy=yy: (u, yy, v), (0, yy, 0)).items():
+            f.add(n + "_" + m, bm, (0, 0, 0), m, smooth=0, ao=False)
 
     def cab(yy, hb, ht, zb, zt):
         r = [(-hb, zb), (-(hb + ht) / 2 - 0.012, (zb + zt) / 2), (-ht, zt)]
@@ -1059,28 +1102,25 @@ def car_ext(x, y, yaw=0.0, body="car_red", lights=True):
     for sx in (-1, 1):
         for i, (a, b) in enumerate((((0.775, 1.00, 0.90), (0.615, 0.32, 1.345)), ((0.795, -0.20, 0.90), (0.650, -0.24, 1.345)), ((0.775, -1.44, 0.90), (0.615, -0.99, 1.345)))):
             f.add("pi%d%d" % (sx, i), S.tube([(sx * a[0], a[1], a[2]), (sx * (a[0] + b[0]) / 2 + sx * 0.010, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), (sx * b[0], b[1], b[2])], 0.030, 5), (0, 0, 0), body)
-        f.add("tr%d" % sx, S.box((0.016, 3.5, 0.050), 0.006), (sx * 0.893, -0.05, 0.60), "black")
         f.add("mr%d" % sx, S.cushion((0.15, 0.085, 0.105), 0.030, (0, 0, 0), (0, 0, 0)), (sx * 0.93, 0.80, 0.985), body)
         for yy in (-0.28, 0.72):
-            f.add("dh%d%d" % (sx, int(yy * 10)), S.box((0.020, 0.13, 0.026), 0.006), (sx * 0.893, yy - 0.30, 0.785), "metal")
-        f.box("dl%d" % sx, (0.008, 0.012, 0.52), (sx * 0.892, -0.22, 0.58), "black", bevel=0)
-        f.box("dk%d" % sx, (0.008, 0.012, 0.52), (sx * 0.892, 0.86, 0.58), "black", bevel=0)
+            f.add("dh%d%d" % (sx, int(yy * 10)), S.box((0.060, 0.15, 0.035), 0.008), (sx * 0.895, yy - 0.30, 0.815), "metal")
         for sy, wy in ((-1, -1.28), (1, 1.32)):
-            arch = [(math.cos(a) * 0.385, 0.33 + max(-0.10, math.sin(a) * 0.385)) for a in (PI * (-0.08 + 1.16 * i / 11) for i in range(12))]
-            f.add("wa%d%d" % (sx, sy), S.prism(arch, 0.05), (sx * 0.874, wy, 0), "black")
-            tyre = [(0.20, -0.095), (0.30, -0.098), (0.325, -0.070), (0.325, 0.070), (0.30, 0.098), (0.20, 0.095)]
-            f.add("wh%d%d" % (sx, sy), S.lathe(tyre, 14), (sx * 0.815, wy, 0.325), "rubber", rot=(0, PI / 2, 0))
-            hub = [(0.205, 0), (0.200, 0.012), (0.120, 0.004), (0.070, 0.022), (0.030, 0.026)]
-            f.add("hb%d%d" % (sx, sy), S.lathe(hub, 10), (sx * 0.908, wy, 0.325), "metal", rot=(0, sx * PI / 2, 0))
-    for sy, by in ((1, 2.10), (-1, -2.10)):
-        f.add("bp%d" % sy, S.cushion((1.74, 0.16, 0.16), 0.05, (0, 0.03, 0), (2, 0, 0)), (0, by + sy * 0.02, 0.44), "metal_dark")
-        f.box("pl%d" % sy, (0.40, 0.012, 0.115), (0, by + sy * (0.128 if sy > 0 else 0.128), 0.46), "plastic_white", bevel=0, ao=False)
-    f.box("gr", (0.78, 0.02, 0.135), (0, 2.125, 0.62), "black", bevel=0)
-    for i in range(3):
-        f.box("gs%d" % i, (0.76, 0.012, 0.012), (0, 2.138, 0.58 + i * 0.04), "metal", bevel=0)
-    for sx in (-1, 1):
-        f.add("hl%d" % sx, S.cushion((0.30, 0.06, 0.135), 0.022, (0, 0.006, 0), (1, 0, 0)), (sx * 0.565, 2.108, 0.62), "lamp_glow" if lights else "glass_light", ao=False)
-        f.add("tl%d" % sx, S.cushion((0.42, 0.05, 0.120), 0.020, (0, 0.006, 0), (1, 0, 0)), (sx * 0.520, -2.115, 0.66), "neon_red" if lights else "plastic_red", ao=False)
+            # tyre and hub cap share the ring at radius 0.20
+            tyre = S.lathe([(0.20, -0.095), (0.30, -0.098), (0.325, -0.070), (0.325, 0.070), (0.30, 0.098), (0.20, 0.095)], 14)
+            tyre, _cap = S.split_faces(tyre, lambda q: len(q.verts) > 4 and q.calc_center_median().z > 0)
+            _cap.free()
+            f.add("wh%d%d" % (sx, sy), tyre, (sx * 0.790, wy, 0.325), "rubber", rot=(0, sx * PI / 2, 0))
+            hub = S.lathe([(0.20, 0.0), (0.20, 0.095), (0.165, 0.055), (0.105, 0.055), (0.07, 0.090), (0.02, 0.096)], 14)
+            hub, slot = S.split_faces(hub, lambda q: 0.115 < q.calc_center_median().to_2d().length < 0.15)
+            f.add("hs%d%d" % (sx, sy), slot, (sx * 0.790, wy, 0.325), "black", rot=(0, sx * PI / 2, 0))
+            f.add("hb%d%d" % (sx, sy), hub, (sx * 0.790, wy, 0.325), "metal", rot=(0, sx * PI / 2, 0))
+    for sy, wy in enumerate(wheels):
+        f.box("well%d" % sy, (1.36, 0.80, 0.42), (0, wy, 0.47), "black", bevel=0, ao=False)
+    f.add("bp-1", S.cushion((1.74, 0.16, 0.16), 0.05, (0, 0.03, 0), (2, 0, 0)), (0, -2.12, 0.44), "metal_dark")
+    for sx in (-1, 1):          # the front bumper is in two halves with the plate between them
+        f.add("bp%d1" % sx, S.cushion((0.71, 0.16, 0.16), 0.05, (0, 0.03, 0), (2, 0, 0)), (sx * 0.515, 2.12, 0.44), "metal_dark")
+    f.box("pl1", (0.42, 0.20, 0.16), (0, 2.12, 0.44), "plastic_white", bevel=0, ao=False)
     f.hit("c", (1.8, 4.25, 0.95), (0, 0, 0.475))
     f.hit("r", (1.4, 1.9, 1.4), (0, -0.3, 0.7))
 

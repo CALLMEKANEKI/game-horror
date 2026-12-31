@@ -10,7 +10,10 @@ from props import loc
 @loc("l08_roadside_alice", "L08 Lề đường (Alice đứng chờ)")
 def roadside():
     P.env(bg=(0.03, 0.04, 0.08), ambient=(0.30, 0.32, 0.42), fog=((0.05, 0.06, 0.11), 0.03))
-    P.road(-3.5, -34, 3.5, 34, width=7, sidewalk=3)
+    wet = ((1.0, -12, 0.9, 0.6), (-1.6, 5.0, 1.1, 0.7), (2.2, 16, 0.8, 0.5), (-0.7, -21.5, 0.55, 0.6), (1.3, 26, 0.9, 0.6))
+    P.road(-3.5, -34, 3.5, 34, width=7, sidewalk=3,
+           inlays=[P.puddle_shape(*w, seed=i) for i, w in enumerate(wet)] + [P.manhole_shape(0.65, -14), P.manhole_shape(-0.9, 10)]
+           + [P.drain_shape(x, y) for x, y in ((3.3, -15), (-3.3, 3), (3.3, 18))] + P.sheets(-3.1, -30, 3.1, 30, 8, 51))
     P.ground(-40, -34, -6.5, 34, "dirt")
     P.ground(6.5, -34, 40, 34, "dirt")
     for i, yy in enumerate(range(-28, 32, 9)):
@@ -19,24 +22,16 @@ def roadside():
     for yy in (-22, -8, 6, 20):
         P.streetlamp(-4.0, yy, 0)
         P.streetlamp(4.0, yy + 7, 180)
-    P.tree_round(5.6, -14, 4.5)
+    P.tree_round(5.0, -20.9, 4.5)
     P.tree_round(-5.6, 12, 4.5)
-    P.bench(5.6, -1.0, 90)
     P.barrel(5.9, 9.0, 0.8, 0.25, "plastic_green")
     P.car_ext(1.9, -3.0, 0, "car_red")
     P.person(4.9, 4.5, 90, shirt="cloth_red", pants="cloth_dark")
     P.interact("alice", (4.9, 4.5, 1.0), "[E] Nói chuyện với Alice")
     P.interact("car", (2.7, -3.0, 1.0), "[E] Lên xe")
-    for bx, by in ((6.1, 14.0), (-6.0, -6.0), (-5.9, 21.0), (6.0, -20.5), (5.9, 24.0)):
+    for bx, by in ((6.1, 14.0), (-6.0, -6.0), (-5.9, 21.0), (6.3, -24.5), (5.9, 24.0)):
         P.trash_bag(bx, by, 0.3, 0.15)
-    P.dumpster(-7.7, -23.5, 90)
-    P.litter(-3.2, -30, 3.2, 30, 10, 51)
-    for px, py, prx, pry in ((1.0, -12, 0.9, 0.6), (-1.6, 5.0, 1.1, 0.7), (2.2, 16, 0.8, 0.5), (-0.6, -22, 1.0, 0.6), (1.3, 26, 0.9, 0.6)):
-        P.puddle(px, py, prx, pry)
-    P.manhole(0.0, -14)
-    P.manhole(-0.9, 10)
-    for gx, gy in ((3.3, -15), (-3.3, 3), (3.3, 18)):
-        C.add_box(P.uid("Drain"), (0.3, 0.6, 0.012), (gx, gy, 0.01), P.M("metal_dark"))
+    P.dumpster(-6.65, -23.5, 90)
     P.sign_post(5.9, -8, 90, 0.15)
     P.sign_post(-5.9, 16, -90, 0.15, "plastic_red")
     P.street_extend(-34, 34)
