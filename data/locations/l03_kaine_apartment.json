@@ -3,46 +3,45 @@
  "mode": "walk",
  "prompts": {
   "interact_photo": "[E] Tấm ảnh cũ",
+  "interact_board": "[E] Bảng ghim báo",
   "interact_ashtray": "[E] Gạt tàn thuốc",
-  "interact_newspaper": "[E] Bài báo vụ du thuyền",
   "interact_books": "[E] Sách tâm lý học tội phạm",
   "interact_bed": "[E] Nằm xuống",
   "interact_sink": "[E] Rửa tay",
   "interact_computer": "[E] Máy tính",
-  "interact_balcony": "[E] Ra ban công",
-  "interact_front_door": "[E] Cửa ra vào"
+  "interact_balcony": "[E] Ra ban công"
  },
  "doors": {
-  "door_bedroom": {
-   "locked": false,
-   "angle": 90,
+  "door_front": {
+   "locked": true,
+   "angle": 90.0,
    "to_scene": "",
    "prompt": "[E] Mở cửa",
    "hinge": -1,
    "width": 0.945,
    "height": 2.115
+  },
+  "door_bedroom": {
+   "locked": false,
+   "angle": -90,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": 1,
+   "width": 0.945,
+   "height": 2.115
   }
  },
  "lights": {
-  "light_21": {
-   "color": [
-    1.0,
-    0.8,
-    0.55
-   ],
-   "energy": 0.5,
-   "range": 3.0
-  },
   "light_24": {
    "color": [
     1.0,
     0.8,
     0.55
    ],
-   "energy": 0.5,
-   "range": 3.0
+   "energy": 0.8,
+   "range": 3.2
   },
-  "light_29": {
+  "light_34": {
    "color": [
     1.0,
     0.92,
@@ -51,16 +50,16 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_41": {
+  "light_50": {
    "color": [
     1.0,
-    0.85,
-    0.6
+    0.92,
+    0.8
    ],
-   "energy": 0.9,
-   "range": 5.5
+   "energy": 0.8,
+   "range": 6.0
   },
-  "light_43": {
+  "light_61": {
    "color": [
     1.0,
     0.92,
@@ -69,7 +68,7 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_52": {
+  "light_73": {
    "color": [
     0.5,
     0.7,
@@ -78,7 +77,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_54": {
+  "light_75": {
    "color": [
     1.0,
     0.82,
@@ -87,7 +86,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_63": {
+  "light_80": {
    "color": [
     1.0,
     0.92,
@@ -96,16 +95,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_65": {
-   "color": [
-    1.0,
-    0.92,
-    0.8
-   ],
-   "energy": 0.7,
-   "range": 7.0
-  },
-  "light_85": {
+  "light_100": {
    "color": [
     0.6,
     0.7,
@@ -115,7 +105,7 @@
    "range": 7.0
   }
  },
- "spawn_yaw": 143.42696902148066,
+ "spawn_yaw": 149.65675111576041,
  "bg": [
   0.03,
   0.04,

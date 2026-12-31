@@ -17,6 +17,7 @@ import random
 import bmesh
 import numpy as np
 import common as C
+import shapes as S
 from mathutils import Euler, Quaternion, Vector
 
 CFG = {}
@@ -411,7 +412,8 @@ def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ce
 def framed(f, n, w, h, bar, front, inner, back, frame_mat, mat, p=(0, 0, 0), rot=(0, 0, 0)):
     """Four mitred bars (outer size w x h, front = -Y) around a recessed picture, screen or mirror.
     front, inner, back: local y of the bar face, the picture and the wall side. The picture is one quad whose corners
-    are the inner corners of the bars, so vertex snapping moves both together, and nothing sits right behind it."""
+    are the inner corners of the bars, so vertex snapping moves both together, and nothing sits right behind it.
+    mat None: bars only, the caller fills the opening."""
     def rect(ww, hh, y):
         return [Vector((sx * ww / 2, y, sz * hh / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
 
@@ -433,7 +435,8 @@ def framed(f, n, w, h, bar, front, inner, back, frame_mat, mat, p=(0, 0, 0), rot
         quads += [((of[i], of[k], inf[k], inf[i]), (0, -1, 0)), ((of[i], of[k], ob[k], ob[i]), out),
                   ((inf[i], inf[k], inn[k], inn[i]), [-c for c in out])]
     f.add(n, mesh(quads), p, frame_mat, rot=rot, smooth=0, ao=False)
-    f.add(n + "in", mesh([(inn, (0, -1, 0))]), p, mat, rot=rot, smooth=0, ao=False)
+    if mat is not None:
+        f.add(n + "in", mesh([(inn, (0, -1, 0))]), p, mat, rot=rot, smooth=0, ao=False)
 
 
 def poster(x, y, z, yaw=0.0, w=0.6, h=0.8, mat="poster_a"):
@@ -656,10 +659,39 @@ import random as _rnd
 
 
 def paper(x, y, z, yaw=0.0, n=3, seed=1):
+    """Untidy stack of A4 sheets, one closed shape. Single sheets a few mm above a table flicker under vertex snapping,
+    so a stack is never thinner than 24 mm."""
     rr = _rnd.Random(seed)
-    for i in range(n):
-        f = F((x + rr.uniform(-0.12, 0.12), y + rr.uniform(-0.1, 0.1), z + 0.004 * i), yaw + rr.uniform(-30, 30), "paper")
-        f.box("p", (0.21, 0.297, 0.003), (0, 0, 0.0015), "paper")
+    layers = max(3, n)
+    t = 0.008 * layers
+    rings = []
+    for i in range(layers + 1):
+        a = math.radians(rr.uniform(-9, 9))
+        dx, dy = rr.uniform(-0.008, 0.008), rr.uniform(-0.008, 0.008)
+        rings.append([(dx + sx * 0.105 * math.cos(a) - sy * 0.148 * math.sin(a), dy + sx * 0.105 * math.sin(a) + sy * 0.148 * math.cos(a), t * i / layers)
+                      for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    F((x, y, z), yaw + rr.uniform(-12, 12), "paper").add("p", S.loft(rings), (0, 0, 0), "paper", smooth=0, ao=False)
+
+
+def crumpled(x, y, z=0.0, seed=1):
+    """Ball of waste paper."""
+    r = 0.035 + 0.004 * (seed % 5)
+    F((x, y, z), seed * 47 % 360, "waste").add("p", S.blob((r, r * 0.9, r * 0.8), seed, 0.35, 1), (0, 0, r * 0.7), "paper", smooth=0, ao=False)
+
+
+def run_box(points, w, z0, z1, mat, name="Rail", collide=False):
+    """Bar or panel of constant width along a polyline of (x, y) points, mitred at the corners: one closed piece per
+    segment, and neighbours share their corner points."""
+    pts = [Vector(p) for p in points]
+    dirs = [(b - a).normalized() for a, b in zip(pts, pts[1:])]
+    rings = []
+    for i, p in enumerate(pts):
+        d0, d1 = dirs[max(i - 1, 0)], dirs[min(i, len(dirs) - 1)]
+        n0, n1 = Vector((-d0.y, d0.x)), Vector((-d1.y, d1.x))
+        m = (n0 + n1) / (1 + n0.dot(n1)) * (w / 2)
+        rings.append([(p.x + s * m.x, p.y + s * m.y, z) for s, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))])
+    for pair in zip(rings, rings[1:]):
+        C.add_bmesh(uid(name), S.loft(pair), (0, 0, 0), M(mat), smooth=0, collide=collide)
 
 
 def cable(x0, y0, x1, y1, z=0.0, mat="black", w=0.02):
@@ -683,7 +715,7 @@ def grime(x0, y0, x1, y1, n=10, seed=1, mat="wall_dirty", rmin=0.25, rmax=0.8, z
 def litter(x0, y0, x1, y1, n=6, seed=1, z=0.0):
     rr = _rnd.Random(seed)
     for i in range(n):
-        paper(rr.uniform(x0, x1), rr.uniform(y0, y1), z, rr.uniform(0, 360), 1, seed * 50 + i)
+        crumpled(rr.uniform(x0, x1), rr.uniform(y0, y1), z, seed * 50 + i)
 
 
 def wall_stain(x, y, z, yaw=0.0, w=0.8, h=1.2, mat="wall_dirty"):

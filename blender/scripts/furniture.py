@@ -657,6 +657,66 @@ def cup(x, y, z, mat="plastic_white"):
     f.add("h", S.tube([(0.037, 0, 0.074), (0.062, 0, 0.070), (0.064, 0, 0.040), (0.038, 0, 0.026)], 0.0055, 4), (0, 0, 0), mat, ao=False)
 
 
+def bottle(x, y, z, mat="leather_brown", h=0.29, r=0.038):
+    """Liquor bottle with a paper label and a cap."""
+    f = F((x, y, z), (x * 97 + y * 53) % 360, "bottle")
+    f.add("b", S.lathe([(r * 0.92, 0), (r, 0.01), (r, h * 0.20)], 9), (0, 0, 0), mat, ao=False)
+    f.add("lb", S.lathe([(r, h * 0.20), (r, h * 0.48)], 9, cap=False), (0, 0, 0), "paper", ao=False)
+    f.add("n", S.lathe([(r, h * 0.48), (r, h * 0.58), (r * 0.42, h * 0.74), (r * 0.36, h * 0.92)], 9), (0, 0, 0), mat, ao=False)
+    f.add("cap", S.lathe([(r * 0.44, h * 0.90), (r * 0.44, h)], 9), (0, 0, 0), "black", ao=False)
+
+
+def can(x, y, z, mat="plastic_red", lying=False, yaw=0.0):
+    """Beer can, 0.33 l."""
+    f = F((x, y, z + (0.033 if lying else 0)), yaw, "can")
+    rot = (PI / 2, 0, 0) if lying else (0, 0, 0)
+    f.add("b", S.lathe([(0.033, 0.010), (0.033, 0.108)], 9, cap=False), (0, 0, 0), mat, rot=rot, ao=False)
+    f.add("t", S.lathe([(0.033, 0.108), (0.027, 0.120), (0.025, 0.117)], 9), (0, 0, 0), "metal", rot=rot, ao=False)
+    f.add("u", S.lathe([(0.025, 0.0), (0.033, 0.010)], 9), (0, 0, 0), "metal", rot=rot, ao=False)
+
+
+def tumbler(x, y, z):
+    """Small drinking glass, half full."""
+    f = F((x, y, z), 0, "glass")
+    f.add("g", S.lathe([(0.027, 0), (0.034, 0.078), (0.031, 0.078), (0.028, 0.035)], 9, cap=False), (0, 0, 0), "glass_light", ao=False)
+    f.add("w", S.lathe([(0.001, 0.034), (0.028, 0.035)], 9), (0, 0, 0), "leather_brown", ao=False)
+
+
+def wall_shelf(x, y, z, yaw=0.0, w=1.6, d=0.24, mat="wood_oak", seed=1):
+    """Hanging book shelf: board, two end boards, two brackets, uneven books. (x, y) lies on the wall face."""
+    f = F((x, y, z), yaw, "wshelf")
+    yc = -d / 2 - 0.002
+    f.add("b", S.box((w, d, 0.035), 0.007), (0, yc, 0), mat, ao=False)
+    for sx in (-1, 1):
+        f.add("e%d" % sx, S.box((0.028, d - 0.02, 0.22), 0.006), (sx * (w / 2 - 0.03), yc, 0.125), mat, ao=False)
+        f.add("br%d" % sx, S.prism([(-0.004, -0.018), (-d * 0.75, -0.018), (-d * 0.75, -0.040), (-0.030, -0.17), (-0.004, -0.17)], 0.03),
+              (sx * (w / 2 - 0.22), 0, 0), "metal_dark", smooth=0, ao=False)
+    rnd = random.Random(seed)
+    cols = ("fabric_red", "fabric_blue", "fabric_beige", "fabric_green", "leather_brown", "cloth_dark")
+    bx, end, i = -w / 2 + 0.05, w / 2 - 0.36, 0
+    while bx < end:
+        bw, bh = rnd.uniform(0.022, 0.055), rnd.uniform(0.19, 0.29)
+        dp = d * rnd.uniform(0.60, 0.80)
+        lean = -0.16 if bx + bw + 0.07 >= end else 0.0                 # the last one leans on the row
+        f.add("k%d" % i, S.box((bw, dp, bh)), (bx + bw / 2 + (0.024 if lean else 0), -0.02 - dp / 2, 0.018 + bh / 2), rnd.choice(cols), rot=(0, lean, 0), ao=False)
+        bx, i = bx + bw + 0.003 + (0.05 if lean else 0), i + 1
+    zz = 0.018
+    for k in range(3):                                                  # and a flat pile at the end
+        t = rnd.uniform(0.028, 0.045)
+        f.add("f%d" % k, S.box((0.20, 0.15, t)), (w / 2 - 0.18, yc, zz + t / 2), rnd.choice(cols), rot=(0, 0, rnd.uniform(-0.2, 0.2)), ao=False)
+        zz += t
+
+
+def shoe_rack(x, y, yaw=0.0, w=1.0, d=0.34, h=0.50, mat="wood_oak"):
+    f = F((x, y, 0), yaw, "srack")
+    for i, zz in enumerate((0.12, 0.31)):
+        f.add("b%d" % i, S.box((w - 0.04, d - 0.02, 0.025), 0.006), (0, 0, zz), mat)
+    f.add("top", S.box((w + 0.02, d + 0.01, 0.032), 0.010), (0, 0, h - 0.016), mat)
+    for sx in (-1, 1):
+        f.add("s%d" % sx, S.box((0.028, d, h - 0.03), 0.006), (sx * (w / 2 - 0.014), 0, (h - 0.03) / 2), mat)
+    f.hit("c", (w, d, h), (0, 0, h / 2))
+
+
 def trash_bin(x, y, h=0.5, r=0.17, mat="metal_dark", z=0.0):
     f = F((x, y, z), 0, "bin")
     f.add("b", S.lathe([(r * 0.78, 0), (r * 0.80, 0.015), (r * 0.98, h - 0.03), (r * 1.05, h - 0.025), (r * 1.05, h), (r * 0.95, h), (r * 0.90, h - 0.10)], 12), (0, 0, 0), mat)
