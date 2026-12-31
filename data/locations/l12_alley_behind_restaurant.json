@@ -5,8 +5,9 @@
   "interact_phone": "[E] Gọi điện cho đầu lĩnh",
   "interact_back_door": "[E] Cửa sau quán"
  },
+ "doors": {},
  "lights": {
-  "light_25": {
+  "light_21": {
    "color": [
     1.0,
     0.8,
@@ -15,7 +16,7 @@
    "energy": 1.4,
    "range": 7.0
   },
-  "light_27": {
+  "light_23": {
    "color": [
     0.6,
     0.8,

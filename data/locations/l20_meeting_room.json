@@ -4,8 +4,9 @@
  "prompts": {
   "interact_phone": "[E] Điện thoại"
  },
+ "doors": {},
  "lights": {
-  "light_19": {
+  "light_14": {
    "color": [
     1.0,
     0.8,
