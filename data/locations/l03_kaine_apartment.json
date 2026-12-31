@@ -12,6 +12,17 @@
   "interact_balcony": "[E] Ra ban công",
   "interact_front_door": "[E] Cửa ra vào"
  },
+ "doors": {
+  "door_bedroom": {
+   "locked": false,
+   "angle": 90,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.93,
+   "height": 2.08
+  }
+ },
  "lights": {
   "light_33": {
    "color": [

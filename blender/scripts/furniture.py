@@ -9,8 +9,9 @@ import math
 import random
 
 import bmesh
+import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
 import common as C
@@ -70,22 +71,49 @@ def _panel(f, n, w, h, p, mat, inner=None, t=0.022, rail=0.07):
 
 
 # ------------------------------------------------------------------ wall fittings
-def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light"):
+def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light",
+         ident=None, hinge=-1, angle=90.0, locked=False, to_scene="", prompt="[E] Mở cửa"):
+    """Without ident: a closed door that never moves. With ident it opens in the game (scripts/interaction/door.gd): the
+    leaf hangs on a marker door_<ident> placed on the hinge, and its settings go to "doors" in the location JSON.
+    hinge: -1 = left jamb seen from the front (-Y), 1 = right. angle: degrees when open, counter-clockwise from above."""
     f = F((x, y, z), yaw, "door")
+    leaf = []
     for sx in (-1, 1):
         f.add("j%d" % sx, S.box((0.08, 0.17, h + 0.08), 0.012), (sx * (w / 2 + 0.035), 0, (h + 0.08) / 2), trim)
         f.add("pl%d" % sx, S.box((0.10, 0.19, 0.16), 0.012), (sx * (w / 2 + 0.035), 0, 0.08), trim)
     f.add("hd", S.box((w + 0.20, 0.19, 0.09), 0.018), (0, 0, h + 0.05), trim)
-    f.add("slab", S.box((w - 0.02, 0.036, h - 0.02)), (0, 0, (h - 0.02) / 2), mat, collide=True)
+    leaf.append(f.add("slab", S.box((w - 0.02, 0.036, h - 0.02)), (0, 0, (h - 0.02) / 2), mat, collide=ident is None))
     hw = w - 0.02
     for sy in (-1, 1):
         for i, (z0, z1) in enumerate(((0.12, 0.88), (1.08, h - 0.14))):
             for sx in (-1, 1):
                 pw = hw / 2 - 0.14
-                f.add("p%d%d%d" % (sy, i, sx), S.cushion((pw, 0.03, z1 - z0), 0.014, (0, 0, 0), (0, 0, 0)),
-                      (sx * (pw / 2 + 0.035), sy * 0.02, (z0 + z1) / 2), mat)
+                leaf.append(f.add("p%d%d%d" % (sy, i, sx), S.cushion((pw, 0.03, z1 - z0), 0.014, (0, 0, 0), (0, 0, 0)),
+                                  (sx * (pw / 2 + 0.035), sy * 0.02, (z0 + z1) / 2), mat))
         knob = S.lathe([(0.032, 0), (0.032, 0.008), (0.012, 0.014), (0.012, 0.035), (0.028, 0.045), (0.030, 0.058), (0.016, 0.070)], 8)
-        f.add("knob%d" % sy, knob, (w / 2 - 0.09, sy * 0.018, 1.0), "metal", rot=(-sy * PI / 2, 0, 0))
+        leaf.append(f.add("knob%d" % sy, knob, (-hinge * (w / 2 - 0.09), sy * 0.018, 1.0), "metal", rot=(-sy * PI / 2, 0, 0)))
+    if ident is not None:
+        name = "door_" + ident
+        _hang(name, leaf, f.w((hinge * hw / 2, 0, 0)), math.radians(yaw))
+        P.CFG["doors"][name] = {"locked": locked, "angle": angle, "to_scene": to_scene, "prompt": prompt,
+                                "hinge": hinge, "width": round(hw, 3), "height": round(h - 0.02, 3)}
+
+
+def _hang(name, parts, loc, yaw):
+    """Join the parts of a door leaf per material and parent them to a marker on the hinge."""
+    marker = C.add_marker(name, loc)
+    marker.rotation_euler = (0, 0, yaw)
+    inverse = Matrix.LocRotScale(Vector(loc), marker.rotation_euler, None).inverted()
+    groups = {}
+    for o in parts:
+        groups.setdefault(o.data.materials[0].name, []).append(o)
+    for objs in groups.values():
+        if len(objs) > 1:
+            with bpy.context.temp_override(active_object=objs[0], object=objs[0], selected_objects=objs, selected_editable_objects=objs):
+                bpy.ops.object.join()
+        objs[0].parent = marker
+        objs[0].matrix_parent_inverse = inverse
+        objs[0]["keep"] = True
 
 
 def window(x, y, z, yaw=0.0, w=1.6, h=1.2, glow="sky_glow", trim="wood_light"):
@@ -898,7 +926,20 @@ def car_ext(x, y, yaw=0.0, body="car_red", lights=True):
     f.hit("r", (1.4, 1.9, 1.4), (0, -0.3, 0.7))
 
 
-def streetlamp(x, y, yaw=0.0, h=5.0, color=(1.0, 0.85, 0.55), energy=1.5, rng=9.0, lit=True):
+def building_far(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.35, seed=1):
+    """House for the part of a street nobody can reach: a body and window panes, no frames, no collision."""
+    f = F((x, y, 0), yaw, "far")
+    f.box("body", (w, d, h), (0, 0, h / 2), mat, tile=3.0, bevel=0, ao=False)
+    rnd = random.Random(seed)
+    cols = max(1, int(w // 2.4))
+    for r in range(max(1, int((h - 1.0) // 3.0))):
+        for c in range(cols):
+            f.box("w%d_%d" % (r, c), (1.0, 0.16, 1.4), (-w / 2 + (c + 0.5) * w / cols, -d / 2, 1.95 + r * 3.0),
+                  "window_warm" if rnd.random() < lit else "glass_dark", bevel=0, ao=False)
+
+
+def streetlamp(x, y, yaw=0.0, h=5.0, color=(1.0, 0.85, 0.55), energy=1.5, rng=9.0, lit=True, cast=True):
+    """cast=False: the lens glows but no light is created (lamps outside the walkable area)."""
     f = F((x, y, 0), yaw, "slamp")
     f.add("pole", S.lathe([(0.15, 0), (0.15, 0.10), (0.11, 0.16), (0.10, 0.55), (0.075, 0.62), (0.050, h - 0.55)], 9), (0, 0, 0), "metal_dark", ao=False)
     f.add("arm", S.tube([(0, 0, h - 0.60), (0.03, 0, h - 0.25), (0.20, 0, h - 0.03), (0.50, 0, h + 0.05), (0.82, 0, h + 0.03)], 0.045, 7, 0.030), (0, 0, 0), "metal_dark", ao=False)
@@ -906,7 +947,7 @@ def streetlamp(x, y, yaw=0.0, h=5.0, color=(1.0, 0.85, 0.55), energy=1.5, rng=9.
     f.add("head", S.loft(head, uv_len=0.6), (1.0, 0, h - 0.005), "metal_dark", ao=False)
     f.add("lens", S.loft([S.ring(0, 0, -0.095, 0.13, 0.055, 10), S.ring(0, 0, -0.050, 0.20, 0.090, 10)]), (1.0, 0, h - 0.005), "lamp_glow" if lit else "glass_dark", ao=False)
     f.hit("c", (0.24, 0.24, 2.5), (0, 0, 1.25))
-    if lit:
+    if lit and cast:
         light(f.w((1.0, 0, h - 0.4)), color, energy, rng)
 
 

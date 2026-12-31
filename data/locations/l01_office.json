@@ -6,9 +6,19 @@
   "interact_desk_beatrice": "[E] Bàn của Beatrice",
   "interact_desk_kaine": "[E] Bàn của Kaine",
   "interact_lunch": "[E] Ăn trưa",
-  "interact_restroom_door": "[E] Nhà vệ sinh",
   "interact_sink": "[E] Rửa tay",
   "interact_mirror": "[E] Soi gương"
+ },
+ "doors": {
+  "door_restroom": {
+   "locked": false,
+   "angle": -90,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.98,
+   "height": 2.18
+  }
  },
  "lights": {
   "light_115": {

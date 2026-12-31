@@ -39,6 +39,8 @@ def roadside():
         C.add_box(P.uid("Drain"), (0.3, 0.6, 0.012), (gx, gy, 0.01), P.M("metal_dark"))
     P.sign_post(5.9, -8, 90, 0.15)
     P.sign_post(-5.9, 16, -90, 0.15, "plastic_red")
+    P.street_extend(-34, 34)
+    P.boundary([(-7.2, -32), (7.2, -32), (7.2, 32), (-7.2, 32)])
     P.spawn(1.9, -9.0, look=(4.9, 4.5))
 
 
@@ -136,7 +138,7 @@ def office():
         P.office_chair(cx, 12.05, 0, "fabric_blue")
     P.tv(11.75, 12.94, 1.6, 0, 2.0, 1.1, True)
     # restroom (NE): 3 basins + mirror, stalls with doors
-    P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(7.9, 1.0, 0, 2.2, "door")])
+    P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(7.9, 1.0, 0, 2.2, "door", {"ident": "restroom", "angle": -90})])
     P.wall("x", 7.0, 16.5, 22.1, H, "wall_tile")
     P.counter(21.6, 9.9, -90, 4.0, 0.55, 0.9, "plastic_white", "metal", basins=(-1.1, 0.0, 1.1))
     P.mirror(21.97, 9.9, 1.6, -90, 3.8, 1.1)
@@ -167,7 +169,6 @@ def office():
     P.interact("desk_beatrice", (3.7, 2.6, 0.9), "[E] Bàn của Beatrice")
     P.interact("desk_kaine", (9.8, 7.7, 0.9), "[E] Bàn của Kaine")
     P.interact("lunch", (19.6, 3.4, 1.0), "[E] Ăn trưa")
-    P.interact("restroom_door", (16.5, 7.9, 1.1), "[E] Nhà vệ sinh")
     P.interact("sink", (21.0, 9.9, 1.0), "[E] Rửa tay")
     P.interact("mirror", (21.2, 9.0, 1.5), "[E] Soi gương")
     # lived-in details

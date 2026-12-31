@@ -1,11 +1,13 @@
 extends Node3D
 ## Generic walkable location driven by data/locations/<id>.json (written by blender/scripts/props.py).
-## The GLB provides geometry plus marker empties: spawn_player, light_*, interact_*.
+## The GLB provides geometry plus marker empties: spawn_player, light_*, interact_*, door_* (on the hinge).
 
 @export_file("*.json") var config_path: String = ""
 
 ## Ambient is scaled down so lamps and windows read as light sources (more contrast).
 const AMBIENT_SCALE := 0.7
+
+const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
 
 var _cfg: Dictionary = {}
 
@@ -25,7 +27,7 @@ func _ready() -> void:
 	var markers: Array[Node3D] = []
 	for node in model.find_children("*", "Node3D", true, false):
 		var n := String(node.name)
-		if n == "spawn_player" or n.begins_with("light_") or n.begins_with("interact_"):
+		if n == "spawn_player" or n.begins_with("light_") or n.begins_with("interact_") or n.begins_with("door_"):
 			markers.append(node as Node3D)
 	for marker in markers:
 		var n := String(marker.name)
@@ -34,6 +36,8 @@ func _ready() -> void:
 			spawn = Vector3(pos.x, 0.05, pos.z)
 		elif n.begins_with("light_"):
 			_add_light(n, pos)
+		elif n.begins_with("door_"):
+			_add_door(n, marker)
 		elif _cfg["prompts"].has(n):
 			_add_interactable(n, pos)
 
@@ -104,6 +108,21 @@ func _add_interactable(id: String, pos: Vector3) -> void:
 	item.position = pos
 	item.interacted.connect(_on_interacted.bind(id))
 	add_child(item)
+
+
+func _add_door(id: String, marker: Node3D) -> void:
+	var cfg: Variant = (_cfg.get("doors", {}) as Dictionary).get(id)
+	if typeof(cfg) != TYPE_DICTIONARY:
+		push_error("LocationScene: no config for %s" % id)
+		return
+	var door := DOOR_SCENE.instantiate() as Door
+	door.name = id
+	door.setup(cfg)
+	door.transform = marker.global_transform
+	add_child(door)
+	for part in marker.get_children():
+		part.reparent(door)
+	door.interacted.connect(_on_interacted.bind(id))
 
 
 func _on_interacted(_by: Node, id: String) -> void:

@@ -25,7 +25,7 @@ _n = [0]
 
 def reset():
     CFG.clear()
-    CFG.update({"title": "", "mode": "walk", "prompts": {}, "lights": {}, "spawn_yaw": 0.0,
+    CFG.update({"title": "", "mode": "walk", "prompts": {}, "doors": {}, "lights": {}, "spawn_yaw": 0.0,
                 "bg": [0.03, 0.03, 0.05], "ambient": [0.30, 0.30, 0.36], "fog": None, "rain": False})
     _n[0] = 0
 
@@ -286,7 +286,8 @@ def slab(x0, y0, x1, y1, z0, z1, mat, tile=3.0, collide=True, name="Slab"):
 
 def wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow"):
     """Straight wall along `axis` ('x' or 'y') at coordinate `fixed`, from a to b. ops: openings
-    (center, width, bottom, top, kind) with kind 'door' | 'window' | 'gap'."""
+    (center, width, bottom, top, kind) with kind 'door' | 'window' | 'gap'. A door takes a sixth item, a dict of
+    door() options such as {"ident": "bedroom"}, to make it open in the game."""
     cursor = a
 
     def seg(s0, s1, za, zb):
@@ -308,13 +309,13 @@ def wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow"):
         pos = (c, fixed) if axis == "x" else (fixed, c)
         yaw = 0 if axis == "x" else 90
         if kind == "door":
-            door(pos[0], pos[1], yaw, wd, top, z=z0)
+            door(pos[0], pos[1], yaw, wd, top, z=z0, **(op[5] if len(op) > 5 else {}))
         elif kind == "window":
             window(pos[0], pos[1], z0 + bot, yaw, wd, top - bot, glow=op[5] if len(op) > 5 else glow)
     seg(cursor, b, 0, h)
 
 
-def floor_patches(rects, z=0.0, cell=1.0):
+def floor_patches(rects, z=0.0, cell=1.0, collide=True):
     """One flat floor made of different materials: rects = [(x0, y0, x1, y1, mat, tile), ...], a later rect replaces the
     earlier ones where they overlap. All patches are cut on the same grid and share their corner points, so vertex
     snapping cannot push one through another, and small cells wobble less than one 25 m triangle."""
@@ -344,7 +345,8 @@ def floor_patches(rects, z=0.0, cell=1.0):
     for bm, (x0, y0, x1, y1, mat, tile) in zip(bms, rects):
         name = "%s_%s" % (uid("Floor"), mat)
         C.add_bmesh(name, bm, (0, 0, 0), M(mat), tile=tile, smooth=0)["keep"] = True
-        C.add_collider(name, (x1 - x0, y1 - y0, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z - 0.05))
+        if collide:
+            C.add_collider(name, (x1 - x0, y1 - y0, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z - 0.05))
 
 
 def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ceiling_white",
@@ -488,6 +490,49 @@ def street_sides(y0, y1, step=9.0, half=6.5, mats=("wall_brick", "wall_dirty"), 
         streetlamp(4.0, y + lamp_gap / 2, 180, lit=lamp_lit and (k % 5 != 3))
         y += lamp_gap
         k += 1
+
+
+def boundary(points, h=4.0, z=0.0, t=0.5):
+    """Invisible walls along a closed outline [(x, y), ...], so the player cannot leave the map. The inner face lies on
+    the outline when the points run counter-clockwise."""
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        ln = math.hypot(bx - ax, by - ay)
+        ang = math.atan2(by - ay, bx - ax)
+        out = (math.sin(ang) * t / 2, -math.cos(ang) * t / 2)
+        C.add_collider(uid("Boundary"), (ln + 2 * t, t, h + 0.5), ((ax + bx) / 2 + out[0], (ay + by) / 2 + out[1], z + h / 2 - 0.25),
+                       (0, 0, ang))
+
+
+def street_extend(y0, y1, length=80.0, width=7.0, sidewalk=3.0, curb=0.15, front=7.3, step=9.0, depth=5.0,
+                  mats=("wall_brick", "wall_dirty"), lit=0.35, lamp_gap=14.0, lamp_x=4.0, seed=0):
+    """Scenery only: carries a road along Y (centre x = 0) on past both ends. The two houses and the lamp next to the
+    boundary are the normal ones, further away the houses are plain and the lamps cast no light. Use it with fog and with boundary() at or before y0 and y1. length must be at least 60 m."""
+    w, side = width / 2, width / 2 + sidewalk
+    for s, end in ((-1, y0), (1, y1)):
+        a, b = (end, end + length) if s > 0 else (end - length, end)
+        dashes = []
+        d = 0.0 if s > 0 else 4.0
+        while d + 2.0 < length:
+            q = end + s * d
+            dashes.append((-0.075, q, 0.075, q + 2.0, "plastic_white", 1.0))
+            d += 5.0
+        floor_patches([(-w, a, w, b, "asphalt", 4.0)] + dashes, cell=12.0, collide=False)
+        for sx in (-1, 1):
+            x0, x1 = sorted((sx * w, sx * side))
+            slab(x0, a, x1, b, -0.2, curb, "sidewalk", collide=False, name="Walk")
+            x0, x1 = sorted((sx * side, sx * (front + 1.0)))
+            ground(x0, a, x1, b, "dirt", collide=False)
+            n = int(math.ceil(length / step))
+            for i in range(n):
+                k = i + (n if sx > 0 else 0)
+                house = building if i < 2 else building_far
+                house(sx * (front + depth / 2), end + s * (0.3 + (i + 0.5) * step), step - (0.5 if i < 2 else 0), depth, 6 + (k * 2 % 3) * 3,
+                      -90 * sx, mats[k % 2], lit, seed + 200 + k + (50 if s > 0 else 0))
+            y = lamp_gap / 2 if sx > 0 else lamp_gap
+            while y < length:
+                streetlamp(sx * lamp_x, end + s * y, 180 if sx > 0 else 0, cast=y <= lamp_gap)
+                y += lamp_gap
+
 
 # ------------------------------------------------------------------ finishing
 def _bounds():

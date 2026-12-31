@@ -16,7 +16,7 @@ def kaine_apartment():
     P.room(0, 0, 10, 7, H, "wall_white", "floor_oak", "ceiling_white", ops=ops,
            inlays=[(1.1, 0.7, 3.7, 3.3, "fabric_grey", 1.0), (6.2, 0.8, 9.8, 3.4, "fabric_grey", 1.0),
                    (4.2, -1.8, 10, -0.12, "floor_oak", 3.0)])      # two rugs, balcony
-    P.wall("y", 4.2, 0, 4.26, H, "wall_white", [(2.6, 0.95, 0, 2.1, "door")])
+    P.wall("y", 4.2, 0, 4.26, H, "wall_white", [(2.6, 0.95, 0, 2.1, "door", {"ident": "bedroom", "angle": 90})])
     P.wall("x", 4.2, 0, 4.2, H, "wall_white")
     C.add_box(P.uid("AccentBed"), (0.05, 3.2, H), (0.03, 2.1, H / 2), P.M("wall_accent_blue"))
     C.add_box(P.uid("AccentTV"), (0.05, 3.8, H), (9.97, 2.1, H / 2), P.M("wall_charcoal"))
