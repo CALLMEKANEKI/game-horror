@@ -49,3 +49,7 @@ desktop.ini
 # Character and scene reference photos (local only)
 /docs/ref/nhan-vat/
 /docs/ref/canh/
+
+# Style reference images (local only)
+/docs/ref/style/
+/docs/ref/styles/
