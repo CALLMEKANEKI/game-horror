@@ -1,6 +1,6 @@
 # Story Bible
 
-Tên nhân vật: Kaine (nhân vật chính), Alice, Beatrice; các nhân vật khác gọi danh từ chung. Timeline chi tiết: `docs/timeline.md`. Bối cảnh: `docs/locations.md`.
+Tên nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai; các nhân vật khác gọi danh từ chung. Timeline chi tiết: `docs/timeline.md`. Bối cảnh: `docs/locations.md`.
 
 Nguồn: kịch bản K viết và chỉnh sửa trong cuộc trò chuyện. Mục "Đã chốt" là quyết định của K. Mục "Gợi ý, chưa chốt" là ý của Claude, K chưa xác nhận.
 
@@ -15,10 +15,10 @@ Nguồn: kịch bản K viết và chỉnh sửa trong cuộc trò chuyện. M�
 - **Kaine** (nhân vật chính): nhân viên IT làm việc giỏi, kiệm lời. Mê tâm lý học và tâm lý học tội phạm từ nhỏ. Bố mẹ là thành viên một tổ chức tội phạm, chết khi làm nhiệm vụ. Hồi sinh viên nghèo, làm ở quán ăn nhà Alice. Muốn có con gái tên Sophie.
 - **Alice**: chị gái của Beatrice. Ước mơ làm giáo viên mầm non nhưng bị gia đình ép nghỉ học đi làm công nhân; hiện là y tá. Bị bố mẹ lừa lấy hết tiền để Beatrice đi du học, bị ép cưới gã chồng qua mai mối để lấy sính lễ trả nợ, từng bị bắt nạt hồi học sinh, sẩy thai sau khoảng 5–6 tháng cưới, trầm cảm khoảng 1 năm, nhà chồng đối xử tệ. Là kẻ giết người hàng loạt; Kaine dọn hiện trường.
 - **Beatrice**: em gái Alice. Hồi trẻ ích kỷ, tàn nhẫn với Alice. Đi du học, thay đổi, từng làm hại bản thân (chỉ gợi ý qua vật dụng trong nhà). Vào công ty Kaine, được anh training, rồi yêu nhau. Cố thay đổi cách ăn mặc và tính cách để hợp với anh.
-- **Người bạn sĩ quan cảnh sát hình sự**: nghiện rượu, hay kể án mạng khi nhậu, nằm trong đội điều tra các vụ án của Alice. Chưa từng gặp Alice. Là cầu nối cho người chơi hiểu thêm về Beatrice và quá khứ Kaine; đối đầu với Kaine ở chương 3.
+- **Kai**: bạn của Kaine, sĩ quan cảnh sát hình sự, nghiện rượu, hay kể án mạng khi nhậu, nằm trong đội điều tra các vụ án của Alice. Chưa từng gặp Alice. Là cầu nối cho người chơi hiểu thêm về Beatrice và quá khứ Kaine; đối đầu với Kaine ở chương 3.
 - **Đầu lĩnh nhóm tội phạm** (nhóm bố mẹ Kaine từng thuộc): muốn Kaine gia nhập; Kaine từ chối nhưng làm một giao dịch với hắn.
 - **Gã chủ nợ**: tấn công Alice trong flashback, sau đó trở lại và bị Alice giết.
-- **Gã chồng và nhà chồng của Alice**; **kẻ từng bắt nạt Alice** (cả gia đình 3 người bị Alice giết).
+- **Gã chồng và nhà chồng của Alice**; **kẻ từng bắt nạt Alice** (cả gia đình 3 người, tính cả kẻ bắt nạt, bị Alice giết).
 - **Bố mẹ Alice và Beatrice**: thiên vị Beatrice, lừa Alice, bạo hành Alice.
 
 ## Chương 1 — góc nhìn Beatrice (3 ngày)
@@ -27,7 +27,7 @@ Mốc thời gian: sau khi Kaine đã gặp lại Alice và quay lại với Ali
 - **Ngày 2 và 3**: mốc thời gian đã sau khi Alice giết người và Kaine là đồng phạm. Beatrice ăn mặc kín đáo theo mong muốn của anh. Ban ngày: công việc máy tính, minigame (nội dung chưa định).
 - **Flashback tối ngày 2**: Beatrice đêm khuya xuống bếp lấy nước, thấy bố mẹ dùng lời ngon ngọt lừa Alice để dồn tiền cho Beatrice du học. Beatrice không đồng cảm mà thóa mạ Alice ("mày hy sinh vì tao là đúng rồi...").
 - **Flashback tối ngày 3**: Alice đã biết tất cả, cãi nhau với Beatrice, tát Beatrice; Beatrice chửi rủa tàn nhẫn hơn. Bố mẹ về, bố đạp Alice, mẹ chửi Alice. Góc máy chuyển sang Alice nhìn thấy Beatrice cười đắc chí.
-- Cuối ngày 3: Kaine đi nhậu với bạn sĩ quan; anh ta nhận xét Beatrice khác hẳn lúc mới gặp, đang thay đổi thành mẫu vợ lý tưởng Kaine từng kể.
+- Cuối ngày 3: Kaine uống rượu với Kai ở nhà Kaine (L03); Kai nhận xét Beatrice khác hẳn lúc mới gặp, đang thay đổi thành mẫu vợ lý tưởng Kaine từng kể.
 - Gợi ý, chưa chốt: ngày 2 Beatrice thấy lịch sử tin nhắn bị xóa trên máy chung; ngày 3 Beatrice nấu cơm hàn gắn, anh về nhà với áo khoác có mùi nước hoa lạ.
 
 ## Chương 2 — góc nhìn Kaine (5–7 ngày, chưa ấn định)
@@ -51,7 +51,7 @@ Phần Kaine (5 ngày) và phần Beatrice (3 ngày). Gợi ý chưa chốt: xen
 - **Ngày 2**: Alice gọi chất vấn vì sao anh giấu chuyện đang yêu Beatrice. Tối anh chở Beatrice về, hoãn việc gặp gia đình và cưới hỏi; Beatrice nổi điên. Anh lẩm nhẩm "Làm ơn đừng để những chuyện về Alice là sự thật". Flashback: ngày chia tay năm xưa; Alice nói đã ngủ với gã kia và có thai, ngắt lời anh bằng "Không" khi anh hỏi có phải con anh; cô khóc từ xa; anh đổi số, chuyển đi.
 - **Ngày 3**: nhà kho bỏ hoang, mưa dông. Alice run rẩy; gã chủ nợ đã thấy Alice xuống xe anh, hẹn Alice ra tống tiền, Alice mất ý thức và hắn đã thành đống thịt bầy nhầy. Hai lựa chọn: báo cảnh sát hoặc không; dù chọn gì Alice đều níu "LÀM ƠN CỨU EM VỚI" và anh cất điện thoại, xắn tay áo dọn hiện trường. Anh nghĩ kiến thức tâm lý và điều tra của mình hóa ra dùng để làm việc này.
 - **Ngày 4**: ác mộng chìm trong thịt; cô bé dị dạng ("Sophie"), Alice cầm dao lao tới. Sau giờ làm, Alice gọi anh đến hiện trường kẻ từng bắt nạt cô; lần này cô giết cả gia đình 3 người. "Liệu anh sẽ bảo vệ em chứ?" Anh tiếp tục dọn.
-- **Ngày 5**: đi tiêu hủy, vứt xác; bạn sĩ quan (trong đội điều tra) trông thấy nhưng không nhận ra vì trời mưa và có men; rượt đuổi, anh để lại manh mối trên người bạn. Bạn báo đội nhưng bị khiển trách vì uống rượu. Anh mời bạn nhậu, hướng suy luận lên chính mình bằng chứng cứ giả (anh quyết hy sinh bản thân) và hủy bằng chứng liên quan đến Alice trên người bạn. Cách triển khai chưa chốt. Gợi ý của Claude: kể một "vụ án tưởng tượng" khi nhậu, mô tả xử lý hiện trường giống thật nhưng chứa lỗi để bạn bác bỏ, qua đó biết bạn đã giữ những gì.
+- **Ngày 5**: đi tiêu hủy, vứt xác; Kai (trong đội điều tra) trông thấy nhưng không nhận ra vì trời mưa và có men; rượt đuổi, anh để lại manh mối trên người Kai. Kai báo đội nhưng bị khiển trách vì uống rượu. Anh mời Kai về nhà uống rượu (L03), hướng suy luận lên chính mình bằng chứng cứ giả (anh quyết hy sinh bản thân) và hủy bằng chứng liên quan đến Alice trên người Kai. Cách triển khai chưa chốt. Gợi ý của Claude: kể một "vụ án tưởng tượng" khi nhậu, mô tả xử lý hiện trường giống thật nhưng chứa lỗi để Kai bác bỏ, qua đó biết Kai đã giữ những gì.
 **Beatrice**
 - Ngày 1: sau vụ án đầu tiên, Beatrice xin lỗi sau trận cãi; thấy anh rửa tay liên tục rất lâu.
 - Ngày 2: anh không mang cơm trưa, dễ giật mình.
@@ -66,8 +66,8 @@ Phần Kaine (5 ngày) và phần Beatrice (3 ngày). Gợi ý chưa chốt: xen
 - Gợi ý, chưa chốt: một khoảng lặng ngắn sau khi Alice bắn hai gã, để người chơi hấp thụ.
 
 ## Hai ending
-- **Bắn — "Cừu Đen Im Lặng" (đã chốt tên)**: Beatrice nói về ký ức và tội lỗi của mình rồi bắn chết Alice. Kaine ôm xác Alice, kể về Alice và Sophie (đứa trẻ trong tương lai của hai người). Nhạc tham chiếu: "Cries and Whispers". Ký ức: bãi cỏ, hỏi thích con trai hay con gái, anh muốn con gái tên Sophie; đêm tỏ tình dưới mưa. Anh tự sát bên xác Alice. Beatrice đầu thú nhận đã giết cả Alice và anh, im lặng, tù chung thân. Bạn sĩ quan thăm Beatrice, nghi ngờ nhưng không điều tra; câu cuối của anh về ánh nắng chói mắt. Cánh cửa sắt đóng lại. Gợi ý: thêm một beat anh nhìn lại cánh cửa trước khi bước ra.
-- **Không bắn — tên chưa chốt**: Beatrice hạ súng và bỏ đi. Kaine tỉnh trong bệnh viện; Alice và Beatrice biến mất; bạn sĩ quan trả lại vật chứng anh cố tình để lại và bỏ qua. Anh nghỉ việc, rời thành phố. Rừng thông tuyết: ảo giác Sophie, Alice và Beatrice cầm dao, núi xác; anh sụp đổ. Một người phụ nữ bí ẩn (góc nhìn của cô) quỳ sau lưng anh, đưa sợi dây chuyền anh từng tặng Beatrice, thôi miên: mọi chuyện chỉ là cơn ác mộng. Anh ôm cô, "Anh yêu em, Beatrice." Khuôn mặt hiện ra là Beatrice. Nhạc tham chiếu: "The Last Waltz". K muốn thêm câu "Merry Christmas" ở cuối, nói với giọng mỉa mai, không có không khí Giáng Sinh. Đề xuất tên: "Merry Christmas" (K chưa chốt). Cần foreshadow chi tiết thôi miên và sợi dây chuyền từ trước.
+- **Bắn — "Cừu Đen Im Lặng" (đã chốt tên)**: Beatrice nói về ký ức và tội lỗi của mình rồi bắn chết Alice. Kaine ôm xác Alice, kể về Alice và Sophie (đứa trẻ trong tương lai của hai người). Nhạc tham chiếu: "Cries and Whispers". Ký ức: bãi cỏ, hỏi thích con trai hay con gái, anh muốn con gái tên Sophie; đêm tỏ tình dưới mưa. Anh tự sát bên xác Alice. Beatrice đầu thú nhận đã giết cả Alice và anh, im lặng, tù chung thân. Kai thăm Beatrice ở đồn cảnh sát (L22), nghi ngờ nhưng không điều tra; ra khỏi phòng thăm là ra thẳng bên ngoài, câu cuối của Kai về ánh nắng chói mắt. Cánh cửa sắt đóng lại. Gợi ý: thêm một beat Kai nhìn lại cánh cửa trước khi bước ra.
+- **Không bắn — tên chưa chốt**: Beatrice hạ súng và bỏ đi. Kaine tỉnh trong bệnh viện; Alice và Beatrice biến mất; Kai trả lại vật chứng Kaine cố tình để lại và bỏ qua. Kaine nghỉ việc, rời thành phố. Rừng thông tuyết: ảo giác Sophie, Alice và Beatrice cầm dao, núi xác; anh sụp đổ. Một người phụ nữ bí ẩn (góc nhìn của cô) quỳ sau lưng anh, đưa sợi dây chuyền anh từng tặng Beatrice, thôi miên: mọi chuyện chỉ là cơn ác mộng. Anh ôm cô, "Anh yêu em, Beatrice." Khuôn mặt hiện ra là Beatrice. Nhạc tham chiếu: "The Last Waltz". K muốn thêm câu "Merry Christmas" ở cuối, nói với giọng mỉa mai, không có không khí Giáng Sinh. Đề xuất tên: "Merry Christmas" (K chưa chốt). Cần foreshadow chi tiết thôi miên và sợi dây chuyền từ trước.
 
 ## Quyết định thiết kế
 - Thu nhỏ nhóm khủng bố: không có cảnh đột nhập trường hay vụ khủng bố trực tiếp. Vụ khủng bố sinh học trên du thuyền (345 người chết) chỉ xuất hiện qua một bài báo dán trong phòng Kaine.
@@ -75,6 +75,7 @@ Phần Kaine (5 ngày) và phần Beatrice (3 ngày). Gợi ý chưa chốt: xen
 - Kẻ từng bắt nạt Alice: gợi ý qua vật dụng trong nhà (kể chuyện gián tiếp), có thể thêm flashback.
 - Chi tiết Alice từng bị người chú sàm sỡ đã bỏ; thay bằng flashback quan hệ Alice và Kaine, và vụ gã chủ nợ.
 - Thứ tự flashback chương 1 và 2 có thể đổi; flashback chương 3 và 4 đã ổn. Nguyên tắc gợi ý: flashback xuất hiện khi cảm xúc hiện tại cộng hưởng với ký ức (ví dụ flashback gặp Alice đặt vào ngày anh nhận ra con đường quen thuộc).
+- Đã chốt 31/12/2026: L09 đã bỏ, mọi cảnh uống rượu giữa Kaine và Kai ở nhà Kaine (L03). L23 đã gộp vào L22 "Đồn cảnh sát". Tên cửa hàng, trường, đồn trong game đều hư cấu.
 
 ## Việc còn mở
 - Nội dung ban ngày ngày 2–3 chương 1; số ngày chính xác chương 2.

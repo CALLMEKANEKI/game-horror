@@ -1,7 +1,7 @@
 """
 Runner for the data-driven locations (props.py based).
 
-    blender -b -P blender\\scripts\\build_location.py -- l08_roadside_alice l09_bar
+    blender -b -P blender\\scripts\\build_location.py -- l08_roadside_alice l10_familiar_street
 
 One location per call is the most reliable; tools\\build_locations.ps1 loops over all of them.
 """

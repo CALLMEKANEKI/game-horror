@@ -1,7 +1,7 @@
 # Game Horror (tên tạm) — ngữ cảnh dự án cho Claude Code
 
 Game horror tâm lý indie, làm solo, up lên Itch.io. Tác giả (K) là sinh viên IT, mới làm game dev, 4–7 tiếng/tuần.
-Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác gọi danh từ chung.
+Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine, sĩ quan cảnh sát hình sự). Các nhân vật khác gọi danh từ chung.
 
 ## Đọc trước khi làm
 
@@ -10,6 +10,8 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác
 - Viết nội dung hay hội thoại: `docs/story-bible.md` (cốt truyện đầy đủ)
 - Thứ tự sự kiện: `docs/timeline.md`
 - Danh sách bối cảnh: `docs/locations.md`
+- Sửa cảnh đợt 2 (việc của từng cảnh): `docs/CANH-DOT-2.md`
+- Ngoại hình nhân vật: `docs/NHAN-VAT.md`
 
 ## Stack
 - Engine: Godot 4.8 (GDScript), renderer GL Compatibility (máy yếu, hợp phong cách retro)

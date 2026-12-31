@@ -7,6 +7,7 @@ Quy ước hình ảnh của game. Claude đọc file này trước khi dựng m
 - Phong cách: PS1 low-poly mềm. Đồ vật bo cạnh, tường và sàn phẳng. Không làm kiểu hộp vuông Minecraft.
 - Tham chiếu: Fears to Fathom, lấy phong cách hình ảnh PS1 low-poly.
 - Không khí: horror tâm lý.
+- Hộp thoại: tên người nói có màu riêng. Kai phải khác màu với Kaine vì hai tên dễ đọc nhầm. [chưa chốt: mã màu]
 
 ## Độ phân giải và hậu kỳ
 

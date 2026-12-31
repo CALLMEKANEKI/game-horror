@@ -1,4 +1,4 @@
-"""Chapter 1 locations: L01 office, L05 parents' house, L08 roadside, L09 bar."""
+"""Chapter 1 locations: L01 office, L05 parents' house, L08 roadside."""
 import math
 
 import common as C
@@ -40,36 +40,6 @@ def roadside():
     P.sign_post(5.9, -8, 90, 0.15)
     P.sign_post(-5.9, 16, -90, 0.15, "plastic_red")
     P.spawn(1.9, -9.0, look=(4.9, 4.5))
-
-
-@loc("l09_bar", "L09 Quán nhậu")
-def bar():
-    P.env(bg=(0.03, 0.03, 0.06), ambient=(0.32, 0.30, 0.34), fog=((0.06, 0.05, 0.08), 0.02))
-    P.road(-22, -12, 22, -4, width=8, sidewalk=0.1, dashed=False) if False else None
-    P.ground(-24, -14, 24, -3, "asphalt")
-    P.slab(-8, -3, 8, 6, -0.05, 0.05, "floor_concrete", name="BarFloor")
-    # back wall + side walls
-    P.wall("x", 6.06, -8, 8, 4.2, "wall_brick_dark", [(-4.5, 1.2, 0, 2.1, "door")])
-    P.wall("y", -8.06, -3, 6, 4.2, "wall_brick_dark")
-    P.wall("y", 8.06, -3, 6, 4.2, "wall_brick_dark")
-    P.slab(-8.3, -3.3, 8.3, 6.3, 4.2, 4.35, "metal_rust", name="Roof")
-    for px in (-8, 0, 8):
-        P.pillar(px, -3.0, 4.2, 0.25, "metal_dark")
-    P.counter(4.5, 5.4, 0, 5.0, 0.7, 1.0, "wood_dark", "metal")
-    P.fridge(7.2, 5.4, 0, "plastic_blue", 2.0)
-    P.fridge(0.3, 5.4, 0, "plastic_white", 2.0)
-    P.barrel(-1.0, 5.2, 0.9, 0.3, "metal_rust", fire=True)
-    for i, (tx, ty) in enumerate(((-5.5, 0.5), (-2.0, 1.5), (2.5, 0.0), (6.0, 1.2), (-4.0, -1.8), (4.0, -1.8))):
-        P.table(tx, ty, 0, 0.8, 0.8, 0.6, "plastic_white", "metal")
-        for sx, sy in ((-0.6, 0), (0.6, 0), (0, -0.6), (0, 0.6)):
-            P.stool(tx + sx, ty + sy, ("plastic_blue", "plastic_red", "plastic_green")[(i + int(sx * 3)) % 3])
-        P.crate(tx + 0.9, ty + 0.9, 0, 0.4, "plastic_red")
-    for lx in (-6, -2, 2, 6):
-        P.ceil_light(lx, 0.5, 4.2, 0.5, 0.5, "lamp_glow", lit=(lx in (-6, 2)), color=(1.0, 0.8, 0.5), energy=1.0, rng=6.5)
-    P.poster(-7.9, 2.0, 1.8, 90, 1.0, 1.4, "poster_c")
-    P.interact("table", (-2.0, 1.5, 0.9), "[E] Ngồi nhậu cùng bạn")
-    P.interact("fridge", (7.2, 4.8, 1.2), "[E] Lấy bia")
-    P.spawn(-6.7, -2.1, look=(-1.0, 2.5))
 
 
 @loc("l05_parents_house", "L05 Nhà bố mẹ Alice và Beatrice")

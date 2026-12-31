@@ -1,6 +1,6 @@
 # Danh sách bối cảnh
 
-Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác gọi danh từ chung.
+Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine, sĩ quan cảnh sát hình sự). Các nhân vật khác gọi danh từ chung.
 Nguồn: kịch bản và timeline K đã chốt. Mục "Cần K chốt" ở cuối là chỗ kịch bản chưa nói rõ địa điểm.
 
 Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L = địa điểm lớn hoặc nhiều trạng thái.
@@ -14,7 +14,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 |---|---|---|---|---|---|---|
 | L01 | **Văn phòng** | Ch1 (Beatrice), Ch2 (Kaine, minigame khó hơn), Ch3, Ch4 (đêm vắng, Kaine thâm quầng), ending không bắn (Kaine xin nghỉ việc) | Ngày thường, ngày vắng, đêm | Máy tính (minigame), bàn Beatrice, bàn Kaine, nhà vệ sinh (Kaine rửa tay liên tục), chỗ ăn trưa (thịt xào ớt) | L | P0 |
 | L02 | **Phòng/căn hộ Beatrice** | Ch1 mỗi sáng (chọn trang phục), Ch2 ngày 4 (nấu ăn, tặng dây chuyền) | Ch2: nhiều màu, cá tính. Ch1: dần gọn và kín đáo | Tủ quần áo (chọn trang phục), gương, bếp, hộp đựng dây chuyền, vật dụng hint việc từng tự làm hại bản thân | M | P0 |
-| L03 | **Phòng/căn hộ Kaine** | Ch2 tối trước ngày 1, Ch3 (Alice uống rượu, ác mộng ngày 4), Ch4 (Beatrice ngủ lại) | Gọn, rồi bừa bộn, rồi tồi tàn | Tấm ảnh cũ, gạt tàn thuốc, bài báo vụ du thuyền, sách tâm lý học tội phạm, vật nhỏ ghi tên "Sophie" (foreshadow), bồn rửa, giường | M | P1 |
+| L03 | **Phòng/căn hộ Kaine** | Ch1 cuối ngày 3 (uống rượu với Kai, Kai nhận xét Beatrice đã thay đổi), Ch2 tối trước ngày 1, Ch3 (Alice uống rượu, ác mộng ngày 4, ngày 5 uống rượu với Kai), Ch4 (Beatrice ngủ lại) | Gọn, rồi bừa bộn, rồi tồi tàn | Tấm ảnh cũ, gạt tàn thuốc, bài báo vụ du thuyền, sách tâm lý học tội phạm, vật nhỏ ghi tên "Sophie" (foreshadow), bồn rửa, giường | M | P1 |
 | L04 | **Nội thất xe ô tô** | Ch1 ngày 1 (ác mộng khi Beatrice lái, Alice lên xe), Ch2 ngày 5, Ch4 sáng đón gia đình | Ngày, đêm, mưa | Vô lăng, ghế sau (Alice), cửa sổ | S | P0 |
 | L05 | **Nhà bố mẹ Alice và Beatrice** | Ch1 hai flashback, Ch2 ngày 5, Ch4 sáng | Flashback (đêm) và hiện tại (ngày) | Bếp, tủ lạnh/cốc nước (Beatrice nghe lén), phòng khách (cảnh đánh Alice), cửa trước, vật dụng gián tiếp kể chuyện (Alice bị bắt nạt, bố mẹ thiên vị) | L | P1 |
 | L06 | **Quán ăn nhà Alice** | Ch2 flashback 1, 2, 3, có thể cả flashback chia tay | Ban ngày đông khách, đêm đóng cửa | Bếp (minigame nấu ăn), sảnh phục vụ (minigame), nhà vệ sinh (Kaine khóc), sau quán (nghe lén bố mẹ Alice), cửa trước | L | P1 |
@@ -28,13 +28,13 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 | Mã | Bối cảnh | Ghi chú | Cỡ | Ưu tiên |
 |---|---|---|---|---|
 | L08 | **Lề đường nơi Alice đứng chờ** (đường phố, vỉa hè) | Beatrice và Kaine ghé đón Alice trước khi về nhà bố mẹ. Alice ở nhà khác, đứng sẵn dưới lề đường rồi lên xe nói chuyện. Không dựng nhà, chỉ một đoạn phố ngắn. | S | P0 |
-| L09 | **Quán nhậu** | Cuối ngày 3 Kaine nhậu với bạn sĩ quan, bạn nhận xét Beatrice đã thay đổi. Cũng có thể dùng cho Ch3 ngày 5. | S | P1 |
+| L09 | **Đã bỏ** | Hai cảnh uống rượu với Kai (Ch1 cuối ngày 3, Ch3 ngày 5) chuyển sang L03. | - | - |
 
 ### Chương 2
 | Mã | Bối cảnh | Ghi chú | Cỡ | Ưu tiên |
 |---|---|---|---|---|
-| L10 | **Con đường quen thuộc** (phố có hàng quán) | Ngày 5: Kaine lái xe, cảm giác déjà vu. Dựng dạng hành lang đường phố một chiều, người chơi không đi lại tự do. | M | P1 |
-| L11 | **Đường phố đuổi theo Alice** | Flashback 1: minigame chạy theo xe Alice (kiểm tra thể lực). Chạy một chiều. | M | P1 |
+| L10 | **Con đường quen thuộc** (phố có hàng quán) | Ngày 5: Kaine lái xe, cảm giác déjà vu. Cảnh lái xe, tuyến cố định, người chơi không đi lại tự do. | M | P1 |
+| L11 | **Đường phố đuổi theo Alice** | Flashback 1: minigame chạy theo xe Alice (kiểm tra thể lực). Chạy một chiều, đường sinh ngẫu nhiên (chỉ cảnh này). | M | P1 |
 | L12 | **Ngõ sau quán** | Flashback 3: sau khi gã chủ nợ lên xe cứu thương, Kaine đi gọi điện cho đầu lĩnh. Có thể gộp vào ngoại cảnh quán (L06). | S | P1 |
 
 ### Chương 3
@@ -42,8 +42,8 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 |---|---|---|---|---|
 | L13 | **Cửa hàng tiện lợi và vỉa hè trời mưa** | Flashback đêm mưa: má Alice đỏ, mua rượu, Kaine nói gã không xứng, đồng ý làm người trong bóng tối, rồi Beatrice quay lại. Cũng có thể dùng cho cảnh tỏ tình dưới mưa ở ending. | M | P2 |
 | L14 | **Nhà kho bỏ hoang** | Án mạng đầu tiên, mưa dông sấm chớp. Thi thể gã chủ nợ. Lựa chọn báo cảnh sát hoặc không. | M | P2 |
-| L15 | **Hiện trường nhà kẻ từng bắt nạt Alice** | Cả gia đình 3 người bị giết. Cần quyết định: nội thất nhà họ hay chỉ một phòng. | M | P2 |
-| L16 | **Điểm tiêu hủy và vứt xác, đêm mưa** | Ngày 5: Kaine tiêu hủy, bạn sĩ quan thấy, rượt đuổi trong mưa. Dựng dạng ngõ/đoạn đường một chiều. | M | P2 |
+| L15 | **Hiện trường nhà kẻ từng bắt nạt Alice** | Cả gia đình 3 người bị giết, tính cả kẻ bắt nạt. Cần quyết định: nội thất nhà họ hay chỉ một phòng. | M | P2 |
+| L16 | **Điểm tiêu hủy và vứt xác, đêm mưa** | Ngày 5: Kaine tiêu hủy, Kai thấy, rượt đuổi trong mưa. Dựng dạng ngõ/đoạn đường một chiều. | M | P2 |
 | L17 | **Không gian ác mộng** | Ngày 4: chìm trong thịt bầy nhầy, cô bé dị dạng, Alice cầm dao. Siêu thực, không cần địa hình thật. | S | P2 |
 | L18 | **Nơi chia tay Alice và Kaine** | Flashback chia tay, lần cuối hai người gặp nhau. Chưa rõ địa điểm. Gợi ý: trước quán (L06) hoặc một con phố. | S | P2 |
 
@@ -53,15 +53,15 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 | L19 | **Cổng trường, ban đêm** | Flashback cổng trường: Kaine đối thoại ngắn với đầu lĩnh, hỏi "các anh sẽ không làm hại ai trong đó chứ?", im lặng rồi gật đầu. Chỉ cổng và đường trước cổng. | S | P3 |
 | L20 | **Nơi Alice nói chuyện với đầu lĩnh** | Mở đầu Ch4. Xem mục "Cần K chốt" số 4. Có thể chỉ là cuộc gọi trên nền đen. | S | P3 |
 | L21 | **Bãi cỏ xanh** (ký ức) | Ending bắn: Kaine và Alice nằm ngắm trời, Alice hỏi thích con trai hay con gái, Sophie. Nhạc "Cries and Whispers". Phong cách dịu, tương phản với cả game. | S | P3 |
-| L22 | **Buồng thăm giam** | Ending bắn: Beatrice mặc áo tù, bạn sĩ quan đến thăm. Cánh cửa sắt đóng lại. | S | P3 |
-| L23 | **Hành lang và sân nắng bên ngoài trại giam** | Ending bắn: bạn sĩ quan bước ra, câu thoại về ánh nắng chói mắt. Gợi ý thêm một beat nhìn lại cửa trại. | S | P3 |
-| L24 | **Bệnh viện** | Ending không bắn: Kaine tỉnh dậy, Alice và Beatrice biến mất, bạn sĩ quan trả vật chứng. | S | P3 |
+| L22 | **Đồn cảnh sát** (phòng thăm và sân trước) | Ending bắn: Beatrice mặc áo tù, Kai đến thăm. Cánh cửa sắt đóng lại. Kai ra khỏi phòng thăm là ra thẳng bên ngoài, câu thoại về ánh nắng chói mắt. Gợi ý thêm một beat nhìn lại cánh cửa. | S | P3 |
+| L23 | **Đã gộp vào L22** | | - | - |
+| L24 | **Bệnh viện** | Ending không bắn: Kaine tỉnh dậy, Alice và Beatrice biến mất, Kai trả vật chứng. | S | P3 |
 | L25 | **Rừng thông phủ tuyết** | Ending không bắn: ảo giác (Sophie, Alice và Beatrice cầm dao, núi xác), người phụ nữ bí ẩn dùng dây chuyền thôi miên, "Merry Christmas" (nếu giữ). Cần nhiều trạng thái: yên bình và méo mó. | M | P3 |
 
 ---
 
 ## C. Có thể kể bằng thoại hoặc màn hình đen (không cần dựng)
-- Sở cảnh sát (bạn sĩ quan báo đội và bị khiển trách).
+- Sở cảnh sát (Kai báo đội và bị khiển trách).
 - Phòng xử án (tuyên án tù chung thân cho Beatrice).
 - Nhà chồng của Alice.
 - Trường đại học của Kaine (chỉ nhắc, ngoài cổng trường L19).
@@ -71,7 +71,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 
 ## D. Đề xuất thứ tự dựng
 1. **Vertical slice (P0):** L02 phòng Beatrice, L04 nội thất xe, L01 văn phòng, L08 lề đường. Ghép thành Chương 1 ngày 1.
-2. Mở rộng Chương 1 (P1): L05 nhà bố mẹ (bếp và phòng khách) cho hai flashback, L09 quán nhậu.
+2. Mở rộng Chương 1 (P1): L05 nhà bố mẹ (bếp và phòng khách) cho hai flashback.
 3. Chương 2 (P1): L03 phòng Kaine, L06 quán ăn, L10 và L11 hai cảnh đường phố, L12.
 4. Chương 3 (P2): L13 đến L18.
 5. Chương 4 và ending (P3): L07 trung tâm thương mại (dựng sau cùng vì lớn và cần hai trạng thái), L19 đến L25.
@@ -84,8 +84,14 @@ Cách giữ khối lượng thấp cho solo: dùng chung một bộ vật liệu
 - Alice ở nhà khác lúc Chương 1 ngày 1, đứng chờ sẵn ở lề đường. Không cần dựng nhà Alice.
 - Phòng/căn hộ Beatrice (L02) dùng chung cho Chương 1 và Chương 2.
 
+## Đã chốt (31/12/2026)
+- Bạn cảnh sát của Kaine tên là Kai.
+- L09 đã bỏ, L23 đã gộp vào L22 "Đồn cảnh sát". Các cảnh khác giữ nguyên số.
+- Tên cửa hàng, trường, đồn trong game đều hư cấu.
+- Việc sửa từng cảnh: `docs/CANH-DOT-2.md`.
+
 ## Cần K chốt (kịch bản chưa nói rõ địa điểm)
-1. **Nơi Kaine mời bạn sĩ quan uống rượu ở Chương 3 ngày 5:** quán nhậu (L09) hay phòng Kaine (L03)?
+1. **Nơi Kaine mời Kai uống rượu ở Chương 3 ngày 5:** đã chốt, nhà Kaine (L03).
 2. **Hiện trường kẻ từng bắt nạt Alice:** cần dựng nội thất nhà họ không, hay chỉ cảnh sau (Alice đứng giữa máu)?
 3. **Alice nói chuyện với đầu lĩnh (đầu Chương 4):** gặp mặt ở đâu hay chỉ là cuộc gọi?
 4. **Địa điểm chia tay Alice và Kaine:** trước quán, hay nơi khác?
@@ -95,7 +101,7 @@ Cách giữ khối lượng thấp cho solo: dùng chung một bộ vật liệu
 ---
 
 ## Trạng thái dựng (27/12/2026)
-Tất cả 25 bối cảnh đã có bản dựng đầu tiên (hình khối, ánh sáng, vật tương tác). Chưa có nhân vật có hoạt ảnh, âm thanh, hội thoại, minigame, biến thể ngày/đêm/mưa. F5 mở menu chọn cảnh, F1 trong game quay lại menu.
+Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, ánh sáng, vật tương tác). Chưa có nhân vật có hoạt ảnh, âm thanh, hội thoại, minigame, biến thể ngày/đêm/mưa. F5 mở menu chọn cảnh, F1 trong game quay lại menu.
 
 | Mã | Scene | Ghi chú giả định |
 |---|---|---|
@@ -107,7 +113,7 @@ Tất cả 25 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | L06 | `locations/l06_restaurant` | Sảnh, bếp, nhà vệ sinh, cửa sau |
 | L07 | `locations/l07_mall` | Chưa có trạng thái sau vụ nổ |
 | L08 | `locations/l08_roadside_alice` | Alice là hình người tạm |
-| L09 | `locations/l09_bar` | Dùng luôn cho Ch3 ngày 5 (chưa chốt) |
+| L09 | - | Đã bỏ |
 | L10 | `locations/l10_familiar_street` | Đường một chiều, hết đường là tường |
 | L11 | `locations/l11_chase_street` | Một chiều, xe Alice ở cuối |
 | L12 | `locations/l12_alley_behind_restaurant` | Tách riêng khỏi L06 |
@@ -120,8 +126,8 @@ Tất cả 25 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | L19 | `locations/l19_school_gate` | Đầu lĩnh là hình người tạm |
 | L20 | `locations/l20_meeting_room` | Dựng phòng nhỏ có điện thoại (giả định, có thể cắt thành cuộc gọi) |
 | L21 | `locations/l21_meadow` | Kaine và Alice nằm trên cỏ |
-| L22 | `locations/l22_visiting_booth` | |
-| L23 | `locations/l23_prison_yard` | Hành lang và sân nắng |
+| L22 | `locations/l22_visiting_booth` | Mới có phòng thăm, chưa có sân trước đồn |
+| L23 | - | Đã gộp vào L22 |
 | L24 | `locations/l24_hospital` | |
 | L25 | `locations/l25_snow_forest` | Chỉ trạng thái yên bình, chưa có bản méo mó |
 

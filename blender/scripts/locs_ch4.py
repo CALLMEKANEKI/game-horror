@@ -1,5 +1,5 @@
 """Chapter 4 and endings: L07 mall, L19 school gate, L20 meeting room, L21 meadow, L22 visiting booth,
-L23 prison yard, L24 hospital, L25 snow forest."""
+L24 hospital, L25 snow forest."""
 import math
 import random
 
@@ -131,29 +131,6 @@ def visiting_booth():
     P.interact("door", (1.0, 0.6, 1.1), "[E] Cánh cửa sắt")
     P.interact("glass", (2.6, 2.0, 1.4), "[E] Tấm kính ngăn")
     P.spawn(1.2, 1.0, look=(4.2, 2.0))
-
-
-@loc("l23_prison_yard", "L23 Hành lang và sân nắng trại giam")
-def prison_yard():
-    P.env(bg=(0.82, 0.88, 0.95), ambient=(0.72, 0.74, 0.78), fog=((0.85, 0.88, 0.92), 0.006))
-    P.room(0, 0, 14, 4, 3.8, "wall_grey", "floor_concrete", "ceiling_white",
-           ops={"e": [(2.0, 2.4, 0, 2.6, "gap")], "w": [(2.0, 1.2, 0, 2.2, "door")]})
-    P.ceil_light(3.0, 2.0, 3.8, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
-    P.ceil_light(9.0, 2.0, 3.8, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
-    P.ground(14, -10, 44, 14, "floor_concrete")
-    P.wall("y", 44.06, -10, 14, 8.0, "wall_concrete")
-    P.wall("x", 14.06, 14.0, 44.1, 8.0, "wall_concrete")
-    P.wall("x", -10.06, 14.0, 44.1, 8.0, "wall_concrete")
-    P.wall("y", 14.0, 4.0, 14.0, 8.0, "wall_concrete")
-    P.wall("y", 14.0, -10.0, 0.0, 8.0, "wall_concrete")
-    P.fence_bars(24, -10, 24, 14, 4.0, "metal", 0.3)
-    C.add_box(P.uid("Tower"), (3.0, 3.0, 9.0), (40, -7, 4.5), P.M("wall_concrete"), collide=True)
-    P.bench(26.0, 2.0, 90)
-    P.light((20, 2, 6), (1.0, 0.98, 0.92), 1.3, 40.0)
-    P.light((34, 2, 6), (1.0, 0.98, 0.92), 1.3, 40.0)
-    P.interact("prison_door", (0.8, 2.0, 1.2), "[E] Nhìn lại cửa trại giam")
-    P.interact("sun", (20.0, 2.0, 1.5), "[E] Ngước nhìn ánh nắng")
-    P.spawn(4.0, 2.0, look=(20, 2))
 
 
 @loc("l24_hospital", "L24 Bệnh viện")

@@ -22,9 +22,18 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 - Dựng các nơi chỉ kể bằng thoại hoặc màn hình đen (danh sách ở mục C của `docs/locations.md`).
 
 ## Hiện trạng
-- Cả 25 bối cảnh đã có bản dựng đầu tiên: hình khối, ánh sáng, điểm tương tác.
+- Cả 23 bối cảnh đã có bản dựng đầu tiên: hình khối, ánh sáng, điểm tương tác.
 - Chưa có: hoạt ảnh nhân vật, âm thanh, hội thoại, minigame, biến thể ngày/đêm/mưa.
 - Nhấn E hiện chỉ đặt cờ trong `GameState` và in log.
+
+## Quyết định đợt 2 (31/12/2026)
+Việc của từng cảnh: `docs/CANH-DOT-2.md`.
+- Bạn cảnh sát của Kaine tên là Kai.
+- L09 đã bỏ. Mọi cảnh uống rượu giữa Kaine và Kai diễn ra ở nhà Kaine (L03).
+- L23 đã gộp vào L22 "Đồn cảnh sát". Các cảnh khác giữ nguyên số.
+- Gia đình kẻ bắt nạt gồm 3 người, tính cả kẻ bắt nạt.
+- Sinh đường ngẫu nhiên chỉ dùng cho L11. L10 là cảnh lái xe, tuyến cố định.
+- Tên cửa hàng, trường, đồn trong game đều hư cấu.
 
 ## Task
 
@@ -72,6 +81,6 @@ Ghi nhận ngày 31/12/2026, chưa sửa code. Sửa cảnh xong phải chụp �
 - [ ] **Ambient:** hệ số 0,7 chỉ có trong `scripts/core/location_scene.gd`. L02 (`scripts/ch1_b/beatrice_room.gd`) và L04 (`scripts/shared/car_interior.gd`) tự đặt ambient, chưa nhân 0,7. Cần kiểm tra bằng ảnh khi áp dụng.
 - [x] **Bo cạnh:** đã thay bằng bộ đồ vật mới trong `furniture.py` (31/12/2026). Còn vài hộp viết thẳng trong cảnh: vách và cửa buồng vệ sinh L01, bếp nướng L06.
 - [ ] **Texture bẩn:** không cảnh nào gọi `grime`, `stain`, `wall_stain`, nhưng `wall_dirty` vẫn dùng cho tường ngoài trời ở 7 cảnh: L08, L10, L11, L12, L16, L18, L19. [chưa chốt: giữ hay thay]
-- [ ] **Hướng ghế:** sofa L15 quay lưng về bàn (`locs_ch3.py:70`); ghế L24 quay lưng về giường (`locs_ch4.py:178`).
+- [ ] **Hướng ghế:** sofa L15 quay lưng về bàn (`locs_ch3.py:70`); ghế L24 quay lưng về giường (`locs_ch4.py:154`).
 - [ ] **Import texture:** kit yêu cầu tắt mipmap và đặt `detect_3d/compress_to=0`. Trong 889 file `.png.import`, 427 file bật mipmap và 376 file nén VRAM.
-- [ ] **Chiều cao cửa:** kit ghi khoảng 2,0–2,1 m. Có 5 cửa 2,2 m (nhà vệ sinh L01, 3 cửa ở L06, L23) và 2 cửa 2,4 m (cửa chính L01, L16). [chưa chốt: giữ hay hạ]
+- [ ] **Chiều cao cửa:** kit ghi khoảng 2,0–2,1 m. Có 4 cửa 2,2 m (nhà vệ sinh L01, 3 cửa ở L06) và 2 cửa 2,4 m (cửa chính L01, L16). [chưa chốt: giữ hay hạ]

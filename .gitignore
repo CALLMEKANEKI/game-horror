@@ -45,3 +45,7 @@ blender/previews/
 .idea/
 *.code-workspace
 desktop.ini
+
+# Character and scene reference photos (local only)
+/docs/ref/nhan-vat/
+/docs/ref/canh/

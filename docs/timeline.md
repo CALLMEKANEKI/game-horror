@@ -2,7 +2,9 @@
 
 Soạn từ nội dung K đã viết và chỉnh trong cuộc trò chuyện này. Game kể phi tuyến tính, nên file có hai phần: (1) thứ tự thực sự xảy ra trong truyện, (2) thứ tự người chơi gặp theo chương.
 
-Cập nhật 27/12/2026: K đã xác nhận các mục [SUY RA] là đúng. Tên nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Alice ở nhà khác lúc Chương 1 ngày 1 và đứng chờ sẵn ở lề đường. Căn hộ Beatrice dùng chung cho Chương 1 và Chương 2.
+Cập nhật 27/12/2026: K đã xác nhận các mục [SUY RA] là đúng. Tên nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine, sĩ quan cảnh sát hình sự). Alice ở nhà khác lúc Chương 1 ngày 1 và đứng chờ sẵn ở lề đường. Căn hộ Beatrice dùng chung cho Chương 1 và Chương 2.
+
+Cập nhật 31/12/2026: L09 đã bỏ, hai cảnh uống rượu giữa Kaine và Kai diễn ra ở nhà Kaine (L03). L23 đã gộp vào L22 "Đồn cảnh sát". Gia đình kẻ bắt nạt gồm 3 người, tính cả kẻ bắt nạt.
 
 Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận để xếp thứ tự, K chưa nói thẳng. **[MỞ]** = K chưa quyết. Mốc thời gian cụ thể (năm, tháng) K chưa ấn định, chỉ có khoảng cách tương đối.
 
@@ -43,10 +45,10 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 22. Alice phát hiện Kaine đang quen Beatrice, gọi chất vấn. Kaine hoãn việc Beatrice gặp gia đình anh và chuyện cưới hỏi; Beatrice nổi điên. [CÓ] (Chương 3, Kaine ngày 2)
 23. Beatrice thấy Kaine nổi nóng khi nghe Alice kể về nhà chồng, có lời đòi giết cả nhà đó. Beatrice ghé nhà Alice trước khi về nhà bố mẹ, Kaine bảo Beatrice đừng mặc kiểu cũ nữa và đưa áo khoác. [CÓ] (Chương 1, ngày 1). Vị trí trong dòng thời gian: sau khi Alice đã biết chuyện Kaine và Beatrice, trước ngày Alice giết gã chủ nợ. [SUY RA]
 24. **Án mạng đầu tiên:** nhà kho bỏ hoang, Alice giết gã chủ nợ. Kaine có lựa chọn báo cảnh sát hoặc không, dù chọn gì cũng giúp Alice dọn hiện trường. [CÓ] (Chương 3, Kaine ngày 3)
-25. **Alice giết kẻ từng bắt nạt cô cùng gia đình ba người** (tổng cộng 4 người). Kaine tiếp tục dọn. [CÓ] (Chương 3, Kaine ngày 4)
-26. Kaine đi tiêu hủy, vứt xác; bạn sĩ quan (trong đội điều tra) thấy nhưng không nhận ra, rượt đuổi, Kaine để lại manh mối trên người bạn. Kaine mời bạn đi nhậu, dựng chứng cứ giả hướng suy luận lên mình và hủy bằng chứng liên quan đến Alice trên người bạn. [CÓ/MỞ] cách triển khai. (Chương 3, Kaine ngày 5)
+25. **Alice giết cả gia đình 3 người của kẻ từng bắt nạt cô**, tính cả kẻ đó (cộng gã chủ nợ là 4 người). Kaine tiếp tục dọn. [CÓ] (Chương 3, Kaine ngày 4)
+26. Kaine đi tiêu hủy, vứt xác; Kai (trong đội điều tra) thấy nhưng không nhận ra, rượt đuổi, Kaine để lại manh mối trên người Kai. Kaine mời Kai về nhà uống rượu (L03), dựng chứng cứ giả hướng suy luận lên mình và hủy bằng chứng liên quan đến Alice trên người Kai. [CÓ/MỞ] cách triển khai. (Chương 3, Kaine ngày 5)
 27. Kaine ở công ty: rửa tay liên tục (sau vụ án đầu tiên, Beatrice xin lỗi sau cãi vả); không mang cơm trưa, giật mình; Beatrice làm thịt xào ớt, Kaine nôn. [CÓ] (Chương 3, Beatrice ngày 1–3). Những ngày này nằm trong khoảng sau án mạng đầu tiên. [SUY RA]
-28. Chương 1, ngày 2–3 của Beatrice (Beatrice ăn mặc kín đáo, minigame văn phòng, flashback Beatrice bị Alice tát, bố mẹ đánh Alice) cũng diễn ra sau khi Alice bắt đầu giết người. Cuối ngày 3 Kaine nhậu với bạn sĩ quan, bạn nhận xét Beatrice khác hẳn lúc mới gặp. [CÓ] (Chương 1)
+28. Chương 1, ngày 2–3 của Beatrice (Beatrice ăn mặc kín đáo, minigame văn phòng, flashback Beatrice bị Alice tát, bố mẹ đánh Alice) cũng diễn ra sau khi Alice bắt đầu giết người. Cuối ngày 3 Kaine uống rượu với Kai ở nhà Kaine (L03), Kai nhận xét Beatrice khác hẳn lúc mới gặp. [CÓ] (Chương 1)
 
 ### Giai đoạn 5. Kết
 29. Alice gọi cho đầu lĩnh nhóm tội phạm, đề nghị thỏa thuận: cô giúp hắn một việc, hắn tha cho Kaine và Alice. [CÓ] (Chương 4, mở đầu)
@@ -57,10 +59,10 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 
 ### Hai kết thúc
 **Bắn, "Cừu Đen Im Lặng"** (tên đã chốt)
-34a. Beatrice bắn chết Alice. Kaine ôm xác Alice, hồi tưởng (bãi cỏ, đứa trẻ trong tương lai của hai người Sophie, đêm tỏ tình dưới mưa), tự sát bên cạnh Alice. Beatrice thú nhận đã giết cả Alice và Kaine. Bạn sĩ quan thăm Beatrice, nghi ngờ nhưng không điều tra. Beatrice bị tù chung thân, im lặng giữ bí mật. [CÓ]
+34a. Beatrice bắn chết Alice. Kaine ôm xác Alice, hồi tưởng (bãi cỏ, đứa trẻ trong tương lai của hai người Sophie, đêm tỏ tình dưới mưa), tự sát bên cạnh Alice. Beatrice thú nhận đã giết cả Alice và Kaine. Kai thăm Beatrice ở đồn cảnh sát (L22), nghi ngờ nhưng không điều tra. Beatrice bị tù chung thân, im lặng giữ bí mật. [CÓ]
 
 **Không bắn, tên chưa chốt** (đề xuất: "Merry Christmas")
-34b. Beatrice hạ súng, bỏ đi. Kaine tỉnh trong bệnh viện, Alice và Beatrice biến mất. Bạn sĩ quan trả vật chứng Kaine cố tình để lại và bỏ qua. Kaine nghỉ việc, rời thành phố. Trong rừng thông tuyết Kaine bị ảo giác (Sophie, Alice và Beatrice cầm dao, núi xác). Người phụ nữ bí ẩn đưa sợi dây chuyền, thôi miên: mọi chuyện chỉ là cơn ác mộng. Kaine ôm cô, "Anh yêu em, Beatrice." Khuôn mặt hiện ra là Beatrice. Câu cuối "Merry Christmas" (K muốn thêm, giọng mỉa mai). [CÓ/MỞ]
+34b. Beatrice hạ súng, bỏ đi. Kaine tỉnh trong bệnh viện, Alice và Beatrice biến mất. Kai trả vật chứng Kaine cố tình để lại và bỏ qua. Kaine nghỉ việc, rời thành phố. Trong rừng thông tuyết Kaine bị ảo giác (Sophie, Alice và Beatrice cầm dao, núi xác). Người phụ nữ bí ẩn đưa sợi dây chuyền, thôi miên: mọi chuyện chỉ là cơn ác mộng. Kaine ôm cô, "Anh yêu em, Beatrice." Khuôn mặt hiện ra là Beatrice. Câu cuối "Merry Christmas" (K muốn thêm, giọng mỉa mai). [CÓ/MỞ]
 
 ---
 
@@ -72,7 +74,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 | Chương 1, ngày 2 và 3 | Beatrice | Mục 28, sau án mạng |
 | Flashback tối ngày 2 | Beatrice | Mục 1 (thuở trước) |
 | Flashback tối ngày 3 | Beatrice | Cuộc cãi nhau Alice–Beatrice, trước khi Beatrice đi du học (mục 13) |
-| Cuối ngày 3 | Kaine | Nhậu với bạn sĩ quan (sau án mạng) |
+| Cuối ngày 3 | Kaine | Uống rượu với Kai ở nhà Kaine, L03 (sau án mạng) |
 | Chương 2, ngày 1–5 | Kaine | Mục 16 đến 20 |
 | Chương 2, 3 flashback | Kaine | Mục 4, 5, 6–7 |
 | Chương 3, Kaine ngày 1–5 | Kaine | Mục 21 đến 26 |
