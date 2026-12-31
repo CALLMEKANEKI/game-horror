@@ -29,6 +29,11 @@ func _run() -> void:
 		await _test_locked("door_bedroom")
 		await _open_scene("l01_office")
 		await _test_door("door_restroom")
+		await _test_door("door_meeting")
+		for i in range(1, 5):
+			await _test_door("door_stall%d" % i)
+		_check((current_scene.get_node("door_front") as Door).locked, "door_front L01: khoa san")
+		await _test_locked("door_front")
 		await _test_to_scene()
 	if only != "doors":
 		await _test_boundary()
@@ -110,11 +115,15 @@ func _test_door(id: String) -> void:
 	var middle := _flat(shape.global_position)              # centre of the doorway
 	var along := _flat(door.global_basis.x) * signf(shape.position.x)
 	var across := _flat(door.global_basis.z)
+	if _blocked(middle + across * 3.0):
+		across = -across                                    # work from the side with room to step back
+	var near := {1.0: _stand(middle, across), -1.0: _stand(middle, -across)}
+	var cubicle: bool = near[-1.0] < 0.7                    # a toilet right behind the door: fewer places to stand
 	var closed_yaw := door.rotation.y
 	var width := (shape.shape as BoxShape3D).size.x
 
 	for side: float in [1.0, -1.0]:
-		var end: Vector3 = await _walk(middle + across * side * 1.0, middle, 2.0, true)
+		var end: Vector3 = await _walk(middle + across * side * near[side], middle, 2.0, true)
 		_check((end - middle).dot(across) * side > 0.3, "%s dong: chan nguoi chay tu phia %+d" % [id, int(side)])
 
 	await _place(middle + across * 0.9, middle)
@@ -157,19 +166,13 @@ func _test_door(id: String) -> void:
 				await _swing(door)
 				await _ticks(20)
 				worst = maxf(worst, _flat(_player.global_position - from).length())
-				var free := false
-				for turn in 8:                                # some direction must lead 0.5 m away
-					var p := _player.global_position
-					_player.rotation.y = turn * PI / 4.0
-					Input.action_press("move_forward")
-					await _ticks(20)
-					_release()
-					free = free or _flat(_player.global_position - p).length() > 0.5
-					_player.global_position = p
-					_player.velocity = Vector3.ZERO
+				var free := await _can_leave()
+				if not free and cubicle and not door.is_open:   # shut in a cubicle: the door must let the player out again
+					await _swing(door)
+					free = await _can_leave()
 				if not free:
 					stuck += 1
-	_check(spots >= 30, "%s: thu %d cho dung sat cua" % [id, spots])
+	_check(spots >= (15 if cubicle else 30), "%s: thu %d cho dung sat cua" % [id, spots])
 	_check(worst < 0.005, "%s: nguoi dung yen bi day toi da %.4f m" % [id, worst])
 	_check(stuck == 0, "%s: %d cho bi ket" % [id, stuck])
 
@@ -178,7 +181,7 @@ func _test_door(id: String) -> void:
 	_check(door.is_solid(), "%s mo: canh cua van can nguoi" % id)
 	for sprint: bool in [false, true]:
 		for side: float in [1.0, -1.0]:
-			var end: Vector3 = await _walk(middle + across * side * 1.0, middle, 0.7 if not sprint else 0.45, sprint)
+			var end: Vector3 = await _walk(middle + across * side * near[side], middle, 0.7 if not sprint else 0.45, sprint)
 			_check((end - middle).dot(across) * side < -0.5, "%s mo: di qua tu phia %+d, %s" % [id, int(side), "chay" if sprint else "di bo"])
 
 	await _test_closing(door, id, middle, along, across, width)
@@ -238,12 +241,16 @@ func _test_closing(door: Door, id: String, middle: Vector3, along: Vector3, acro
 
 	worst = 1.0
 	var runs := 0
+	var inner := _stand(middle, -across)
 	for side: float in [1.0, -1.0]:
+		var start := inner if side < 0.0 and inner < 0.7 else 1.6      # cubicle: from the free spot in front of the toilet
 		for i: float in [-0.25, 0.0, 0.25]:
 			for wait in [0, 5, 10, 15, 20, 25]:
 				await _set_open(door, true, middle, across)
 				var lane := middle + along * i * width
-				await _place(lane + across * side * 1.6, lane)
+				if _blocked(lane + across * side * start):          # placed inside a prop, the player would be thrown out of the room
+					continue
+				await _place(lane + across * side * start, lane)
 				if _blocked(_player.global_position) or _gap(door) < 0.0:
 					continue
 				runs += 1
@@ -255,7 +262,30 @@ func _test_closing(door: Door, id: String, middle: Vector3, along: Vector3, acro
 					await _ticks(1)
 					worst = minf(worst, _gap(door))
 				_release()
-	_check(runs >= 18 and worst > -0.02, "%s: %d lan chay vao cua dang dong, canh lan vao nguoi %.3f m" % [id, runs, maxf(-worst, 0.0)])
+	_check(runs >= 15 and worst > -0.02, "%s: %d lan chay vao cua dang dong, canh lan vao nguoi %.3f m" % [id, runs, maxf(-worst, 0.0)])
+
+
+## Some direction must lead 0.5 m away from here.
+func _can_leave() -> bool:
+	var free := false
+	for turn in 8:
+		var p := _player.global_position
+		_player.rotation.y = turn * PI / 4.0
+		Input.action_press("move_forward")
+		await _ticks(20)
+		_release()
+		free = free or _flat(_player.global_position - p).length() > 0.5
+		_player.global_position = p
+		_player.velocity = Vector3.ZERO
+	return free
+
+
+## How far from the doorway there is room to stand on this side, 1 m at most.
+func _stand(middle: Vector3, dir: Vector3) -> float:
+	for d: float in [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]:
+		if not _blocked(middle + dir * d):
+			return d
+	return 0.4
 
 
 ## Steps out of the way and leaves the door fully open or fully closed.

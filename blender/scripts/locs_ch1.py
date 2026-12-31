@@ -117,60 +117,69 @@ def office():
     P.env(bg=(0.05, 0.06, 0.09), ambient=(0.46, 0.47, 0.50))
     H = 4.0
     ops = {"s": [(x, 3.0, 0.15, 3.4, "window", "sky_glow") for x in (2.5, 6.5, 10.5, 14.5, 18.5)],
-           "n": [(3.0, 1.2, 0, 2.4, "door")]}
+           "n": [(3.0, 1.2, 0, 2.1, "door", {"ident": "front", "locked": True}), (11.75, 9.44, 0, H, "gap")]}
     P.room(0, 0, 22, 13, H, "wall_white", "floor_polished", "ceiling_white", ops=ops, floor_tile=3.0,
-           inlays=[(2.5, 1.55, 15.5, 7.85, "fabric_grey", 1.0), (16.5, 7.0, 22.1, 13.0, "floor_tile", 1.5)])
-    C.add_box(P.uid("Accent"), (10.0, 0.05, H), (11.5, 12.97, H / 2), P.M("wall_accent_blue"))
-    # reception
-    P.plant(0.6, 12.3, 1.6, "plastic_white", spread=0.55)
+           inlays=[(2.5, 1.55, 15.5, 7.85, "fabric_grey", 1.0), (16.5, 7.0, 22.1, 13.0, "floor_tile", 1.5), (2.2, 12.0, 3.8, 12.85, "door_mat", 0.8)])
+    # entrance
+    P.shoe_rack(5.1, 12.81, 0, 1.8, 0.34, 0.50)
+    for sx, sz, mat in ((4.45, 0.134, "leather_black"), (4.95, 0.134, "leather_brown"), (5.70, 0.134, "leather_black"), (4.70, 0.324, "cloth_red"), (5.45, 0.324, "leather_brown")):
+        for d in (-0.06, 0.06):
+            P.shoes(sx + d, 12.80, 0, mat, sz)
+    P.picture(4.55, 13.0, 1.65, 0, 0.80, 0.60, "art_0")
+    P.picture(5.65, 13.0, 1.65, 0, 0.80, 0.60, "art_1")
+    P.picture(0.0, 10.9, 1.65, 90, 0.90, 0.90, "art_2")
+    P.plant(0.62, 12.38, 1.6, "plastic_white", spread=0.50)
+    P.plant(6.46, 12.50, 1.4, "plastic_white", spread=0.38)
     # open-plan benches
     k = 0
     for by in (2.3, 6.5):
         for bx in (4.5, 9.0, 13.5):
             _bench(bx, by, 0, on=(k % 3 != 0, True, k % 4 != 1, True))
             k += 1
-    # glass meeting room (north middle)
-    P.wall("x", 9.0, 7.0, 16.56, H, "glass_light", [(8.4, 1.1, 0, 2.2, "gap")])
-    P.wall("y", 7.0, 9.0, 13.0, H, "glass_light")
-    P.table(11.75, 11.0, 0, 4.4, 1.3, 0.75, "wood_oak", "metal_dark")
+    # glass meeting room (north middle). The walls stop inside the walls they meet, never on their far face.
+    P.wall("x", 9.0, 6.94, 16.47, H, "glass_wall", [(8.4, 1.0, 0, 2.1, "door", {"ident": "meeting", "mat": "metal_dark", "trim": "metal_dark", "glass": "glass_light"})])
+    P.wall("y", 7.0, 9.06, 13.03, H, "glass_wall", heights=(2.13,))
+    P.wall("x", 13.06, 7.03, 16.47, H, "wall_accent_blue")      # fills the gap in the north wall: a panel on top of a wall flickers
+    P.table(11.75, 11.2, 0, 4.4, 1.0, 0.75, "wood_oak", "metal_dark")
     for cx in (9.95, 10.85, 11.75, 12.65, 13.55):
-        P.office_chair(cx, 9.95, 180, "fabric_blue")
-        P.office_chair(cx, 12.05, 0, "fabric_blue")
-    P.tv(11.75, 12.94, 1.6, 0, 2.0, 1.1, True)
-    # restroom (NE): 3 basins + mirror, stalls with doors
-    P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(7.9, 1.0, 0, 2.2, "door", {"ident": "restroom", "angle": -90})])
-    P.wall("x", 7.0, 16.5, 22.1, H, "wall_tile")
-    P.counter(21.6, 9.9, -90, 4.0, 0.55, 0.9, "plastic_white", "metal", basins=(-1.1, 0.0, 1.1))
-    P.mirror(21.97, 9.9, 1.6, -90, 3.8, 1.1)
-    for by in (8.8, 9.9, 11.0):
-        f = P.F((21.6, by, 0.9), 0, "basin")
+        P.office_chair(cx, 10.42, 180, "fabric_blue")
+        P.office_chair(cx, 11.98, 0, "fabric_blue")
+    P.tv(11.75, 12.985, 1.6, 0, 2.0, 1.1, True)
+    # restroom (NE): 3 basins + mirror, 4 cubicles
+    P.wall("x", 7.0, 16.44, 22.03, H, "wall_tile", heights=(2.13,))
+    P.wall("y", 16.5, 7.06, 13.03, H, "wall_tile", [(7.9, 1.0, 0, 2.1, "door", {"ident": "restroom", "angle": -90})])
+    P.counter(21.68, 9.35, -90, 3.4, 0.55, 0.9, "plastic_white", "metal", basins=(-1.1, 0.0, 1.1))
+    P.mirror(21.97, 9.35, 1.6, -90, 3.3, 1.1)
+    for by in (8.25, 9.35, 10.45):
+        f = P.F((21.68, by, 0.9), 0, "basin")
         f.add("tap", S.tube([(0.2, 0, -0.01), (0.2, 0, 0.18), (0.17, 0, 0.21), (0.10, 0, 0.20), (0.08, 0, 0.17)], 0.014, 5), (0, 0, 0), "metal")
         f.box("soap", (0.06, 0.06, 0.12), (0.18, 0.28, 0.06), "plastic_teal")
-    for i, sx in enumerate((17.0, 18.0, 19.0, 20.0, 21.0)):
-        C.add_box(P.uid("StallWall"), (0.04, 1.6, 1.9), (sx, 12.2, 1.1), P.M("plastic_teal"), collide=True)
-    for i, cx in enumerate((17.5, 18.5, 19.5, 20.5)):
-        C.add_box(P.uid("StallDoor"), (0.92, 0.04, 1.8), (cx, 11.4, 1.05), P.M("plastic_teal"), collide=True)
-        P.toilet(cx, 12.75, 0)
-    C.add_box(P.uid("Dryer"), (0.3, 0.12, 0.3), (17.2, 7.14, 1.3), P.M("metal"))
-    P.barrel(21.4, 7.5, 0.5, 0.2, "metal")
-    # break area (SE)
-    P.counter(19.6, 3.4, 0, 3.0, 0.8, 1.0, "wood_oak", "white")
-    for sx in (18.7, 19.6, 20.5):
-        P.stool(sx, 2.7, "plastic_teal", 0.68, 0.18)
-    P.coffee_machine(20.4, 3.45, 1.0, 0)
-    P.fridge(21.5, 0.9, -90, "metal", 1.9)
+    P.stalls(16.56, 22.0, 11.35, 13.0, 4, 1.1)
+    for i in range(4):
+        P.toilet(16.56 + 1.1 * (i + 0.5), 12.59, 0)
+    P.hand_dryer(18.4, 7.06, 1.3, 180)
+    P.barrel(21.6, 7.36, 0.5, 0.2, "metal")
+    # break area (SE): counter along the east wall between fridge and vending machine, two sofas face to face
+    P.counter(21.67, 3.1, -90, 3.0, 0.62, 0.92, "wood_oak", "white")
+    P.coffee_machine(21.72, 2.05, 0.92, -90)
+    for cy, mat in ((2.50, "plastic_white"), (2.62, "plastic_blue"), (4.15, "plastic_white")):
+        P.cup(21.70, cy, 0.92, mat)
+    for sy in (2.75, 3.75):
+        P.stool(20.98, sy, "plastic_teal", 0.68, 0.18)
+    P.fridge(21.655, 0.85, -90, "metal", 1.9)
+    P.vending(21.58, 5.25, -90)
     P.sofa(18.0, 0.95, 180, 2.0, "fabric_charcoal")
-    P.table(18.0, 2.0, 0, 0.9, 0.6, 0.4, "wood_oak", "metal_dark")
-    P.vending(21.45, 5.2, -90)
-    for lx, ly in ((4.5, 5.0), (9.0, 5.0), (13.5, 5.0), (9.5, 11.0), (14.0, 11.0), (19.0, 3.0), (19.2, 10.0)):
+    P.sofa(18.0, 4.15, 0, 2.0, "fabric_charcoal")
+    P.table(18.0, 2.55, 0, 0.9, 0.6, 0.4, "wood_oak", "metal_dark")
+    for lx, ly in ((3.6, 11.0), (4.5, 5.0), (9.0, 5.0), (13.5, 5.0), (9.5, 11.0), (14.0, 11.0), (19.0, 3.0), (19.2, 9.6)):
         P.ceil_light(lx, ly, H, 2.6, 0.22, "fluor", energy=0.9, rng=8.5)
     P.poster(0.04, 5.0, 1.7, 90, 1.4, 1.0, "poster_b")
     P.interact("computer", (3.7, 2.0, 1.0), "[E] Làm việc trên máy tính")
     P.interact("desk_beatrice", (3.7, 2.6, 0.9), "[E] Bàn của Beatrice")
     P.interact("desk_kaine", (9.8, 7.7, 0.9), "[E] Bàn của Kaine")
-    P.interact("lunch", (19.6, 3.4, 1.0), "[E] Ăn trưa")
-    P.interact("sink", (21.0, 9.9, 1.0), "[E] Rửa tay")
-    P.interact("mirror", (21.2, 9.0, 1.5), "[E] Soi gương")
+    P.interact("lunch", (21.4, 3.2, 1.0), "[E] Ăn trưa")
+    P.interact("sink", (21.3, 9.35, 1.0), "[E] Rửa tay")
+    P.interact("mirror", (21.4, 8.25, 1.5), "[E] Soi gương")
     # lived-in details
     k = 0
     for by in (2.3, 6.5):

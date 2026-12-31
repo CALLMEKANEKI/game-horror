@@ -8,6 +8,7 @@ uniform sampler2D albedo_tex : source_color, filter_nearest, repeat_enable;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float snap_resolution = 160.0; // lower = stronger wobble
 uniform float emission_strength = 0.0; // > 0 for lamps / windows
+uniform bool fine_lines = false; // average the texels under a pixel: thin painted lines do not break up far away
 uniform float blink_seconds = 0.0; // > 0: the emission goes on and off with this period
 
 void vertex() {
@@ -20,8 +21,21 @@ void vertex() {
 	POSITION = clip;
 }
 
+const int TAPS = 6;
+
+vec4 area_sample(vec2 uv, vec2 dx, vec2 dy) {
+	vec4 sum = vec4(0.0);
+	for (int i = 0; i < TAPS; i++) {
+		for (int j = 0; j < TAPS; j++) {
+			vec2 at = (vec2(float(i), float(j)) + 0.5) / float(TAPS) - 0.5;
+			sum += textureLod(albedo_tex, uv + dx * at.x + dy * at.y, 0.0);
+		}
+	}
+	return sum / float(TAPS * TAPS);
+}
+
 void fragment() {
-	vec4 tex = texture(albedo_tex, UV);
+	vec4 tex = fine_lines ? area_sample(UV, dFdx(UV), dFdy(UV)) : texture(albedo_tex, UV);
 	ALBEDO = tex.rgb * tint.rgb * COLOR.rgb; // COLOR: baked contact shading, white when a mesh has none
 	EMISSION = tex.rgb * tint.rgb * emission_strength;
 	if (blink_seconds > 0.0) {

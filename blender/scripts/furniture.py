@@ -72,10 +72,11 @@ def _panel(f, n, w, h, p, mat, inner=None, t=0.022, rail=0.07):
 
 # ------------------------------------------------------------------ wall fittings
 def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light",
-         ident=None, hinge=-1, angle=90.0, locked=False, to_scene="", prompt="[E] Mở cửa"):
+         ident=None, hinge=-1, angle=90.0, locked=False, to_scene="", prompt="[E] Mở cửa", glass=None):
     """Without ident: a closed door that never moves. With ident it opens in the game (scripts/interaction/door.gd): the
     leaf hangs on a marker door_<ident> placed on the hinge, and its settings go to "doors" in the location JSON.
-    hinge: -1 = left jamb seen from the front (-Y), 1 = right. angle: degrees when open, counter-clockwise from above."""
+    hinge: -1 = left jamb seen from the front (-Y), 1 = right. angle: degrees when open, counter-clockwise from above.
+    glass: material of a pane that fills the leaf; mat is then the slim frame around it, with a bar handle on each side."""
     f = F((x, y, z), yaw, "door")
     leaf = []
     for sx in (-1, 1):
@@ -83,9 +84,21 @@ def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light",
         f.add("pl%d" % sx, S.box((0.10, 0.19, 0.16), 0.012), (sx * (w / 2 + 0.035), 0, 0.08), trim)
     f.add("hd", S.box((w + 0.20, 0.19, 0.09), 0.018), (0, 0, h + 0.05), trim)
     # the leaf ends 1 cm inside the frame on three sides: no slit to see through
-    leaf.append(f.add("slab", S.box((w + 0.01, 0.036, h + 0.015)), (0, 0, (h + 0.015) / 2), mat, collide=ident is None))
     hw = w - 0.02
-    for sy in (-1, 1):
+    if glass:
+        ww, hh, b, foot = w + 0.01, h + 0.015, 0.075, 0.16
+        bars = [S.move(S.box((b, 0.044, hh)), (sx * (ww - b) / 2, 0, hh / 2)) for sx in (-1, 1)]
+        bars += [S.move(S.box((ww - 2 * b, 0.044, foot)), (0, 0, foot / 2)), S.move(S.box((ww - 2 * b, 0.044, b)), (0, 0, hh - b / 2))]
+        leaf.append(f.add("slab", S.join(*bars), (0, 0, 0), mat))
+        leaf.append(f.add("pane", S.box((ww - 2 * b + 0.01, 0.012, hh - foot - b + 0.01)), (0, 0, (hh + foot - b) / 2), glass, ao=False))
+        for sy in (-1, 1):
+            x = -hinge * (hw / 2 - 0.05)
+            leaf.append(f.add("knob%d" % sy, S.tube([(x, sy * 0.02, 0.85), (x, sy * 0.065, 0.87), (x, sy * 0.065, 1.23), (x, sy * 0.02, 1.25)], 0.013, 6), (0, 0, 0), "chrome"))
+        if ident is None:
+            f.hit("c", (ww, 0.05, hh), (0, 0, hh / 2))
+    else:
+        leaf.append(f.add("slab", S.box((w + 0.01, 0.036, h + 0.015)), (0, 0, (h + 0.015) / 2), mat, collide=ident is None))
+    for sy in (-1, 1) if not glass else ():
         for i, (z0, z1) in enumerate(((0.12, 0.88), (1.08, h - 0.14))):
             for sx in (-1, 1):
                 pw = hw / 2 - 0.14
@@ -633,6 +646,49 @@ def toilet(x, y, yaw=0.0):
     f.hit("c", (0.40, 0.66, 0.42), (0, 0.05, 0.21))
 
 
+def stalls(x0, x1, front, back, n=4, pitch=1.1, w=0.9, mat="plastic_teal", ident="stall"):
+    """Row of toilet cubicles between two walls, doors to -Y: partitions 15 cm off the floor, steel feet and a head rail.
+    The doors door_<ident>1..n open outwards, hinge on the left. What is left over up to x1 becomes a closed panel."""
+    f = F((0, 0, 0), 0, "stall")
+    z0, z1, t = 0.15, 2.0, 0.036
+    zc, hz = (z0 + z1) / 2, z1 - z0
+    edges = [x0 - 0.01]
+    for i in range(n):
+        c = x0 + pitch * (i + 0.5)
+        edges += [c - w / 2, c + w / 2]
+    edges.append(x1 + 0.01)
+    for i, (a, b) in enumerate(zip(edges[::2], edges[1::2])):          # front: the pieces between the doors
+        f.add("f%d" % i, S.box((b - a, t, hz), 0.006), ((a + b) / 2, front, zc), mat, tile=0.9)
+        f.hit("f%d" % i, (b - a, t, z1), ((a + b) / 2, front, z1 / 2))
+        f.add("ft%d" % i, S.lathe([(0.034, 0), (0.034, 0.012), (0.016, 0.022), (0.016, z0 + 0.01)], 7), (min(max((a + b) / 2, a + 0.05), a + 0.12), front, 0), "metal")
+    for i in range(1, n + 1):
+        x, d = x0 + pitch * i, back - front
+        f.add("s%d" % i, S.box((t, d, hz), 0.006), (x, front + d / 2 + 0.005, zc), mat, tile=0.9)
+        f.hit("s%d" % i, (t, d, z1), (x, front + d / 2, z1 / 2))
+    f.add("rail", S.box((x1 - x0 + 0.02, 0.05, 0.045), 0.006), ((x0 + x1) / 2, front, z1 + 0.018), "metal")
+    lw = w + 0.01                       # the leaf ends 5 mm inside the steel posts and the head rail: no slit to see through
+    for i in range(n):
+        c = x0 + pitch * (i + 0.5)
+        for sx in (-1, 1):
+            f.add("p%d%d" % (i, sx), S.box((0.04, 0.056, hz + 0.01), 0.006), (c + sx * (w / 2 + 0.02), front, zc), "metal")
+        d = F((c, front, 0), 0, "door")
+        leaf = [d.add("slab", S.box((lw, 0.030, hz)), (0, 0, zc), mat, tile=0.9)]
+        for sy in (-1, 1):
+            leaf.append(d.add("knob%d" % sy, S.lathe([(0.030, 0), (0.030, 0.008), (0.012, 0.012), (0.012, 0.028), (0.024, 0.036), (0.020, 0.050)], 8),
+                              (lw / 2 - 0.07, sy * 0.014, 1.0), "metal", rot=(-sy * PI / 2, 0, 0)))
+        name = "door_%s%d" % (ident, i + 1)
+        _hang(name, leaf, (c - lw / 2, front, 0), 0.0)
+        P.CFG["doors"][name] = {"locked": False, "angle": -90.0, "to_scene": "", "prompt": "[E] Mở cửa", "hinge": -1, "width": round(lw, 3), "height": z1}
+
+
+def hand_dryer(x, y, z, yaw=0.0):
+    """(x, y) on the wall, z = middle of the body, front = -Y."""
+    f = F((x, y, z), yaw, "dryer")
+    f.add("b", S.prism([(0.01, -0.13), (0.01, 0.15), (-0.12, 0.15), (-0.165, 0.10), (-0.165, -0.06), (-0.13, -0.13)], 0.27, 0.018), (0, 0, 0), "metal", ao=False)
+    f.add("n", S.lathe([(0.045, -0.05), (0.038, 0.02)], 9), (0, -0.085, -0.135), "metal_dark", ao=False)
+    f.box("p", (0.09, 0.016, 0.035), (0, -0.166, 0.04), "black", bevel=0, ao=False)
+
+
 def sink(x, y, yaw=0.0, mirror=True):
     f = F((x, y, 0), yaw, "sink")
     f.box("cab", (0.58, 0.42, 0.68), (0, 0.015, 0.41), "plastic_white", bevel=0.008, bsegs=1)
@@ -708,6 +764,45 @@ def wall_shelf(x, y, z, yaw=0.0, w=1.6, d=0.24, mat="wood_oak", seed=1):
         t = rnd.uniform(0.028, 0.045)
         f.add("f%d" % k, S.box((0.20, 0.15, t)), (w / 2 - 0.18, yc, zz + t / 2), rnd.choice(cols), rot=(0, 0, rnd.uniform(-0.2, 0.2)), ao=False)
         zz += t
+
+
+def _art(k):
+    """Three wall prints for an office: hills at dusk, a shore, coloured blocks."""
+    r = np.random.default_rng(500 + k)
+    xx, yy = C.grid()
+    u, v = xx / C.SIZE, yy / C.SIZE
+    if k == 0:
+        img = C.col((0.93, 0.62, 0.42))[None, None, :] * (1.05 - 0.35 * v)[:, :, None]
+        img[np.hypot(u - 0.68, v - 0.30) < 0.10] = (0.98, 0.88, 0.62)
+        for i, c in enumerate(((0.62, 0.42, 0.46), (0.38, 0.32, 0.44), (0.18, 0.20, 0.32))):
+            img[v > 0.46 + 0.15 * i + 0.07 * np.sin(u * (7 + 3 * i) + 1.7 * i)] = c
+    elif k == 1:
+        img = C.col((0.66, 0.80, 0.86))[None, None, :] * (0.85 + 0.25 * v)[:, :, None]
+        sea = v > 0.42
+        img[sea] = (np.array((0.16, 0.40, 0.50)) * (0.8 + 0.5 * v + 0.06 * np.sin(v * 130 + 3 * np.sin(u * 9)))[:, :, None])[sea]
+        img[v > 0.76 + 0.05 * np.sin(u * 5 + 1)] = (0.85, 0.76, 0.58)
+    else:
+        img = np.ones((C.SIZE, C.SIZE, 3)) * (0.90, 0.88, 0.82)
+        for a, b, c, d, col in ((.10, .48, .12, .55, (.72, .26, .20)), (.52, .90, .12, .34, (.20, .34, .50)), (.52, .72, .40, .88, (.88, .68, .28)), (.10, .48, .62, .88, (.24, .28, .30)), (.77, .90, .40, .88, (.44, .56, .48))):
+            img[(u > a) & (u < b) & (v > c) & (v < d)] = col
+    return img * (1 + (C.smooth(r, 8) - 0.5) * 0.12 + r.normal(0, 0.015, (C.SIZE, C.SIZE)))[:, :, None]
+
+
+for _k in range(3):
+    P.LIB["art_%d" % _k] = lambda k=_k: _art(k)
+
+
+def picture(x, y, z, yaw=0.0, w=0.8, h=0.6, mat="art_0", frame="wood_dark"):
+    """Framed print, drawn once over the whole opening. (x, y) on the wall, front = -Y."""
+    f = F((x, y, z), yaw, "poster")
+    P.framed(f, "art", w + 0.08, h + 0.08, 0.04, -0.034, -0.018, 0.010, frame, None)
+    bm = bmesh.new()
+    layer = bm.loops.layers.uv.new("UVMap")
+    fc = bm.faces.new([bm.verts.new((sx * w / 2, -0.018, sz * h / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for lp, uv in zip(fc.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lp[layer].uv = uv
+    S._mark_uv(bm)
+    f.add("artin", bm, (0, 0, 0), mat, smooth=0, ao=False)
 
 
 def shoe_rack(x, y, yaw=0.0, w=1.0, d=0.34, h=0.50, mat="wood_oak"):
@@ -1171,7 +1266,7 @@ def clothes(x, y, mat="fabric_blue", s=0.32, z=0.0):
 def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True):
     """Wall-mounted flat TV; (x, y, z) is the centre of the panel."""
     f = F((x, y, z), yaw, "tv")
-    P.framed(f, "s", w, h, 0.024, -0.070, -0.055, 0.010, "black", "screen_glow" if on else "glass_dark")
+    P.framed(f, "s", w, h, 0.040, -0.070, -0.055, 0.010, "black", "screen_glow" if on else "glass_dark")
 
 
 def wall_cabinet(x, y, z, yaw=0.0, w=1.2, h=0.7, d=0.35, mat="wood_light"):

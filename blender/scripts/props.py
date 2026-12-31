@@ -91,6 +91,29 @@ def _paving(base, seed):
     return np.where(line[:, :, None], img * 0.7, img)
 
 
+def _glazing(base, seed):
+    """2 x 2 m of frosted office glazing: a steel frame on the edge, faint slanted reflections, a pale band at eye level.
+    Painted, because thin bars in front of a pane flicker under vertex snapping."""
+    r = np.random.default_rng(seed)
+    xx, yy = C.grid()
+    k = 1 + (C.smooth(r, 32) - 0.5) * 0.14 + r.normal(0, 0.008, (C.SIZE, C.SIZE))
+    s = (xx + yy * 0.6) % 128
+    k = k + 0.09 * ((s > 30) & (s < 52)) + 0.05 * ((s > 58) & (s < 64))
+    img = C.col(base)[None, None, :] * k[:, :, None]
+    band = (yy > 26) & (yy < 48)                   # z 1.25 - 1.6 m
+    img[band] = img[band] * 0.7 + np.array((0.86, 0.90, 0.92)) * 0.3
+    img[(xx < 3) | (xx > 124) | (yy < 2) | (yy > 125)] = (0.23, 0.24, 0.27)
+    img[(xx == 3) | (yy == 2)] = (0.36, 0.38, 0.41)
+    return img
+
+
+def _ribs(base, seed):
+    r = np.random.default_rng(seed)
+    xx, yy = C.grid()
+    k = np.where(yy % 8 < 3, 0.62, 1.0) + (C.smooth(r, 16) - 0.5) * 0.35 + r.normal(0, 0.06, (C.SIZE, C.SIZE))
+    return C.col(base)[None, None, :] * k[:, :, None]
+
+
 LIB = {
     # walls
     "wall_cream": lambda: C.tex_paint((0.86, 0.78, 0.66), 101),
@@ -640,6 +663,8 @@ def loc(name, title):
 
 # ------------------------------------------------------------------ extra materials (modern / diner)
 LIB["wall_white"] = lambda: C.tex_paint((0.92, 0.92, 0.90), 210, 0.015)
+LIB["glass_wall"] = lambda: _glazing((0.55, 0.68, 0.74), 222)
+LIB["door_mat"] = lambda: _ribs((0.20, 0.19, 0.19), 223)
 LIB["wall_teal"] = lambda: C.tex_paint((0.28, 0.60, 0.58), 211, 0.03)
 LIB["wall_accent_blue"] = lambda: C.tex_paint((0.20, 0.33, 0.52), 212, 0.02)
 LIB["wall_charcoal"] = lambda: C.tex_paint((0.22, 0.23, 0.26), 213, 0.02)
