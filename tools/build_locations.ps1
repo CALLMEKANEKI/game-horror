@@ -15,3 +15,9 @@ foreach ($id in $ids) {
   if (-not $ok) { $out | Where-Object { $_ -match 'Error|Traceback|line \d+' } | Select-Object -First 6 }
 }
 & 'C:\Tools\Godot\godot_console.exe' --headless --path . --import 2>&1 | Where-Object { $_ -match 'ERROR' }
+# New textures get the Godot defaults (mipmaps, 3D detection): switch them off and import again.
+$fix = & "$PSScriptRoot\fix_texture_import.ps1"
+$fix
+if ($fix -notmatch 'files=0 ') {
+  & 'C:\Tools\Godot\godot_console.exe' --headless --path . --import 2>&1 | Where-Object { $_ -match 'ERROR' }
+}

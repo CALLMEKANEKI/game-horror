@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pp48wobotde8"
-path.s3tc="res://.godot/imported/l15_bully_house_wall_pink.png-f9c4a0bbc4f8169f19289c75d9740d5c.s3tc.ctex"
+path="res://.godot/imported/l15_bully_house_wall_pink.png-f9c4a0bbc4f8169f19289c75d9740d5c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "806e8a8adbd7dd0dfdb06be2f71da479"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l15_bully_house_wall_pink.png"
-dest_files=["res://.godot/imported/l15_bully_house_wall_pink.png-f9c4a0bbc4f8169f19289c75d9740d5c.s3tc.ctex"]
+dest_files=["res://.godot/imported/l15_bully_house_wall_pink.png-f9c4a0bbc4f8169f19289c75d9740d5c.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

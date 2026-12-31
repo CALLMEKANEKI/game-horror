@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://weu1ro4ugh14"
-path.s3tc="res://.godot/imported/l07_mall_floor_checker.png-0cc9f15a3d6363d3c2252473f1a408b6.s3tc.ctex"
+path="res://.godot/imported/l07_mall_floor_checker.png-0cc9f15a3d6363d3c2252473f1a408b6.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "0fab3daaac18be4f8244bf6654c5a552"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l07_mall_floor_checker.png"
-dest_files=["res://.godot/imported/l07_mall_floor_checker.png-0cc9f15a3d6363d3c2252473f1a408b6.s3tc.ctex"]
+dest_files=["res://.godot/imported/l07_mall_floor_checker.png-0cc9f15a3d6363d3c2252473f1a408b6.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

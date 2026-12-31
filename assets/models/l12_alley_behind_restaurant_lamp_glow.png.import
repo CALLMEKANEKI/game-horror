@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xoss1y0l3e2s"
-path.s3tc="res://.godot/imported/l12_alley_behind_restaurant_lamp_glow.png-0a00f48e6419055eda2f7cb73cd6b358.s3tc.ctex"
+path="res://.godot/imported/l12_alley_behind_restaurant_lamp_glow.png-0a00f48e6419055eda2f7cb73cd6b358.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "76f5c783c11ae6ff9686c1487d3b51f5"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l12_alley_behind_restaurant_lamp_glow.png"
-dest_files=["res://.godot/imported/l12_alley_behind_restaurant_lamp_glow.png-0a00f48e6419055eda2f7cb73cd6b358.s3tc.ctex"]
+dest_files=["res://.godot/imported/l12_alley_behind_restaurant_lamp_glow.png-0a00f48e6419055eda2f7cb73cd6b358.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

@@ -1,7 +1,7 @@
 class_name Ps1Material
 extends RefCounted
 ## Converts the StandardMaterial3D materials of an imported GLB into PS1 ShaderMaterials
-## (nearest texture filter, vertex lighting, vertex snapping). Call once after instancing the scene.
+## (nearest texture filter, per-pixel lighting, vertex snapping). Call once after instancing the scene.
 
 const SHADER: Shader = preload("res://shaders/ps1_spatial.gdshader")
 

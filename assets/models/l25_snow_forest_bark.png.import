@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ufs6ervbvkhl"
-path.s3tc="res://.godot/imported/l25_snow_forest_bark.png-1225284d2dd33e6e86ad3dfff6c76afc.s3tc.ctex"
+path="res://.godot/imported/l25_snow_forest_bark.png-1225284d2dd33e6e86ad3dfff6c76afc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "c93578605f9013c37c9baacfb7894f8c"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l25_snow_forest_bark.png"
-dest_files=["res://.godot/imported/l25_snow_forest_bark.png-1225284d2dd33e6e86ad3dfff6c76afc.s3tc.ctex"]
+dest_files=["res://.godot/imported/l25_snow_forest_bark.png-1225284d2dd33e6e86ad3dfff6c76afc.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

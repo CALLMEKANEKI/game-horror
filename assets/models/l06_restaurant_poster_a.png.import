@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ujeh3kruqoao"
-path.s3tc="res://.godot/imported/l06_restaurant_poster_a.png-ac90c14d450613145eb0a09e4cdc5517.s3tc.ctex"
+path="res://.godot/imported/l06_restaurant_poster_a.png-ac90c14d450613145eb0a09e4cdc5517.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "0377be911132b4198b3377fac767938c"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l06_restaurant_poster_a.png"
-dest_files=["res://.godot/imported/l06_restaurant_poster_a.png-ac90c14d450613145eb0a09e4cdc5517.s3tc.ctex"]
+dest_files=["res://.godot/imported/l06_restaurant_poster_a.png-ac90c14d450613145eb0a09e4cdc5517.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

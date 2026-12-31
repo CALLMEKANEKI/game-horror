@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cudeu2v78xjdu"
-path.s3tc="res://.godot/imported/l13_store_rain_plastic_white.png-48cf0ed97f1f65ad3d30a62a0e44f9bd.s3tc.ctex"
+path="res://.godot/imported/l13_store_rain_plastic_white.png-48cf0ed97f1f65ad3d30a62a0e44f9bd.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "f61c59c03f714d1f70304191c2ed88cc"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l13_store_rain_plastic_white.png"
-dest_files=["res://.godot/imported/l13_store_rain_plastic_white.png-48cf0ed97f1f65ad3d30a62a0e44f9bd.s3tc.ctex"]
+dest_files=["res://.godot/imported/l13_store_rain_plastic_white.png-48cf0ed97f1f65ad3d30a62a0e44f9bd.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

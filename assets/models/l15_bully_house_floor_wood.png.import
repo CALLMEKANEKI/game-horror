@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj16kduxk74x2"
-path.s3tc="res://.godot/imported/l15_bully_house_floor_wood.png-5b3dd57fea39d495913cb19f1185ff33.s3tc.ctex"
+path="res://.godot/imported/l15_bully_house_floor_wood.png-5b3dd57fea39d495913cb19f1185ff33.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "84adca2393c3ab65092e13715a684e94"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l15_bully_house_floor_wood.png"
-dest_files=["res://.godot/imported/l15_bully_house_floor_wood.png-5b3dd57fea39d495913cb19f1185ff33.s3tc.ctex"]
+dest_files=["res://.godot/imported/l15_bully_house_floor_wood.png-5b3dd57fea39d495913cb19f1185ff33.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

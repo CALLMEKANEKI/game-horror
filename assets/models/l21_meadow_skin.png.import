@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ewu7xjyif44x"
-path.s3tc="res://.godot/imported/l21_meadow_skin.png-bd51d1e3086969240dc425ff3a14a94c.s3tc.ctex"
+path="res://.godot/imported/l21_meadow_skin.png-bd51d1e3086969240dc425ff3a14a94c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "e1c0daece1368f135a41f40b18442613"
@@ -15,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/l21_meadow_skin.png"
-dest_files=["res://.godot/imported/l21_meadow_skin.png-bd51d1e3086969240dc425ff3a14a94c.s3tc.ctex"]
+dest_files=["res://.godot/imported/l21_meadow_skin.png-bd51d1e3086969240dc425ff3a14a94c.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
