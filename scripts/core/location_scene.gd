@@ -80,9 +80,34 @@ func _build_environment() -> void:
 		env.fog_enabled = true
 		env.fog_light_color = _color(fog["color"])
 		env.fog_density = float(fog["density"])
+		if fog.has("end"):  # night city: haze by distance, thicker towards the street
+			env.fog_mode = Environment.FOG_MODE_DEPTH
+			env.fog_depth_begin = float(fog["begin"])
+			env.fog_depth_end = float(fog["end"])
+			env.fog_depth_curve = float(fog["curve"])
+			env.fog_height = float(fog["height"])
+			env.fog_height_density = float(fog["height_density"])
+			env.fog_sky_affect = 0.0
+	var sky: Variant = _cfg.get("sky")
+	if typeof(sky) == TYPE_DICTIONARY:
+		_add_sky(env, sky)
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
+
+
+## Night sky with the glow of the city at the horizon. Only seen, it does not light the scene.
+func _add_sky(env: Environment, cfg: Dictionary) -> void:
+	var mat := ProceduralSkyMaterial.new()
+	mat.sky_top_color = _color(cfg["top"])
+	mat.sky_horizon_color = _color(cfg["horizon"])
+	mat.sky_curve = float(cfg["curve"])
+	mat.ground_bottom_color = _color(cfg["ground"])
+	mat.ground_horizon_color = _color(cfg["ground"])
+	env.sky = Sky.new()
+	env.sky.sky_material = mat
+	env.background_mode = Environment.BG_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 
 
 func _add_light(id: String, pos: Vector3) -> void:

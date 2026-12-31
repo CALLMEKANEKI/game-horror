@@ -51,7 +51,7 @@ NOTE = "CO-CHU-Y"
 RAILS, TREES, FLESH = "GlassRail|HandRail|Handrail|ChromeRail|Rail|fence", "pine|tree|Flower", "Mass|Blob"
 ON_PURPOSE = [(re.compile("^(%s)$" % a), re.compile("^(%s)$" % b)) for a, b in (
     (RAILS, RAILS), (RAILS, "Wall|pillar"), ("pillar", "Wall"), (TREES, TREES), (FLESH, FLESH),
-    ("GirlHead", "person"), ("basin", "counter"))]
+    ("GirlHead", "person"), ("basin", "counter"), ("Backdrop", "Wall"))]
 LEAF = re.compile(r"^door\d+_(slab|p-?\d|knob)")
 
 walls, openings, floors = {}, [], set()
@@ -139,6 +139,26 @@ class Part:
         self.glass = bool(o.data.materials) and o.data.materials[0].name.startswith("glass")
         self.thin = float(np.ptp(self.v @ self.frame.T, axis=0).min())
         self._bvh = self._convex = None
+
+    def sheets(self, parts):
+        """backdrop.py joins hundreds of open pieces in one mesh. It is scenery, so its pieces may touch each other; test
+        every face near the rest of the scene on its own, all under one tag."""
+        rest = [p for p in parts if not p.tag.startswith("Backdrop")]
+        lo, hi = np.min([p.lo for p in rest], 0) - 0.1, np.max([p.hi for p in rest], 0) + 0.1
+        out = []
+        for poly in self.polys:
+            v = self.v[list(poly)]
+            if (v.max(0) < lo).any() or (v.min(0) > hi).any():
+                continue
+            q = Part.__new__(Part)
+            q.__dict__.update(self.__dict__, tag="Backdrop", v=v, polys=[tuple(range(len(v)))], lo=v.min(0), hi=v.max(0), _bvh=None, _convex=True)
+            e = (v[1] - v[0]) / np.linalg.norm(v[1] - v[0])
+            n = np.cross(e, v[2] - v[1])
+            n = n / np.linalg.norm(n)
+            q.frame = q.axes = np.array([e, np.cross(n, e), n])
+            q.thin = 0.05
+            out.append(q)
+        return out
 
     def convex(self):
         if self._convex is None:
@@ -230,7 +250,7 @@ def check_solids(parts):
 
     worst = {}
     for p in solid:
-        for w in wall_parts:
+        for w in wall_parts if p.tag != "Backdrop" else ():       # the facade hides inside the flat's own walls
             if (np.minimum(p.hi, w.hi) - np.maximum(p.lo, w.lo)).min() <= DEPTH or depth(p, w) <= DEPTH or not crosses(p, w):
                 continue
             axis, fixed, t = w.wall
@@ -517,6 +537,7 @@ def scan(fn):
     fn()
     bpy.context.view_layer.update()
     parts = [Part(o) for o in bpy.data.objects if o.type == "MESH" and o.data.polygons]
+    parts = [q for p in parts for q in (p.sheets(parts) if p.tag.startswith("Backdrop") else [p])]
     tag_box.clear()
     for tag in {p.tag for p in parts}:
         mine = [p for p in parts if p.tag == tag]

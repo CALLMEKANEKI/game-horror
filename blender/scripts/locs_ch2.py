@@ -14,7 +14,7 @@ def kaine_apartment():
     South-east: living room and balcony."""
     P.env(bg=(0.03, 0.04, 0.08), ambient=(0.34, 0.35, 0.40))
     H = 3.4
-    ops = {"s": [(1.55, 1.8, 0.75, 2.5, "window", "glass_dark"), (8.5, 2.6, 0, 2.5, "gap")],
+    ops = {"s": [(1.55, 1.8, 0.75, 2.5, "window", None), (8.5, 2.6, 0, 2.5, "gap")],
            "n": [(10.6, 0.95, 0, 2.1, "door", {"ident": "front", "locked": True}), (2.75, 1.3, 1.15, 2.5, "window", "glass_dark")]}
     P.room(0, 0, 12, 8, H, "wall_white", "floor_oak", "ceiling_white", ops=ops,
            inlays=[(1.0, 0.7, 3.4, 3.1, "fabric_grey", 1.0), (6.9, 0.9, 10.6, 3.6, "fabric_grey", 1.0),      # rugs
@@ -85,17 +85,15 @@ def kaine_apartment():
     P.plant(5.55, 0.5, 1.3, "wood_red", spread=0.36)
     P.ceil_light(8.7, 2.4, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
     # ---- balcony (south of the living room): rail from wall to wall
-    rail = ((5.03, -0.12), (5.03, -1.77), (11.97, -1.77), (11.97, -0.12))
-    P.run_box(rail, 0.05, 0.05, 1.06, "glass_light", "GlassRail", collide=True)
-    P.run_box(rail, 0.08, 1.06, 1.11, "metal_dark", "HandRail")
+    P.bar_rail(((5.04, -0.14), (5.04, -1.76), (11.96, -1.76), (11.96, -0.14)))
+    P.F((8.5, -1.0, 3.54), 0, "clamp").box("b", (0.34, 0.20, 0.06), (0, 0, -0.03), "fluor", bevel=0, ao=False)    # under the balcony above
     P.table(10.85, -0.95, 0, 0.6, 0.6, 0.5, "metal_dark", "metal_dark", rnd=True)
     P.chair(10.15, -0.95, 90, "metal_dark", "fabric_charcoal")
     P.chair(11.55, -0.95, -90, "metal_dark", "fabric_charcoal")
     P.F((10.85, -0.95, 0.50), 0, "ash").add("tray", S.lathe([(0.055, 0), (0.075, 0.035), (0.066, 0.035), (0.050, 0.012)], 9), (0, 0, 0), "metal", ao=False)
     P.plant(5.55, -1.3, 1.2, "wood_red", spread=0.36)
     P.plant(6.5, -1.35, 1.0, "plastic_white", spread=0.32)
-    for i in range(7):
-        P.building(-22 + i * 9.5, -30 - (i % 3) * 9, 8, 7, 34 + (i * 7) % 20, 180, "wall_charcoal", 0.5, 40 + i)
+    P.backdrop_city(floor=9, distance=21.0, density=1.0, hour=22.0, flat=(0.0, 12.0), balcony=(5.0, 12.0, -1.8), storey=3.7)
     P.light((8.5, -1.0, 2.5), (0.6, 0.7, 1.0), 0.5, 7.0)
     # ---- lived-in details
     P.paper(1.68, 4.42, 0.76, 15, 3, 5)

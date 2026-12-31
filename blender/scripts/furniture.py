@@ -119,7 +119,10 @@ def _hang(name, parts, loc, yaw):
 
 def window(x, y, z, yaw=0.0, w=1.6, h=1.2, glow="sky_glow", trim="wood_light"):
     f = F((x, y, z), yaw, "win")
-    f.add("glass", S.box((w, 0.02, h)), (0, 0, h / 2), glow, ao=False)
+    if glow is None:            # clear pane: nothing drawn, the view behind it shows, but nobody climbs through
+        f.hit("glass", (w, 0.10, h), (0, 0, h / 2))
+    else:
+        f.add("glass", S.box((w, 0.02, h)), (0, 0, h / 2), glow, ao=False)
     for sx in (-1, 1):
         f.add("fr%d" % sx, S.box((0.08, 0.15, h + 0.1), 0.012), (sx * w / 2, 0, h / 2), trim)
     f.add("top", S.box((w + 0.20, 0.17, 0.09), 0.018), (0, 0, h + 0.03), trim)

@@ -700,6 +700,31 @@ def cable(x0, y0, x1, y1, z=0.0, mat="black", w=0.02):
     C.add_box(uid("Cable"), (ln, w, 0.012), ((x0 + x1) / 2, (y0 + y1) / 2, z + 0.008), M(mat), rot=(0, 0, ang))
 
 
+def bar_rail(points, h=1.06, gap=0.13, mat="metal_dark", collide=True):
+    """Balcony rail along (x, y) points: slim handrail (45 x 40 mm, top at h), foot rail, posts and upright bars."""
+    run_box(points, 0.045, h - 0.04, h, mat, "HandRail")
+    run_box(points, 0.030, 0.07, 0.10, mat, "Rail")
+    for a, b in zip(points, points[1:]):
+        a, b = Vector(a), Vector(b)
+        ln, d = (b - a).length, (b - a).normalized()
+        bays = max(1, round(ln / 1.2))
+        n = bays * max(1, round(ln / bays / gap))
+        bm = bmesh.new()
+        for i in range(n + 1):
+            post = i % (n // bays) == 0
+            if i == n and b != Vector(points[-1]):
+                continue                                         # the next side starts with this post
+            r, p = 0.020 if post else 0.009, a + d * (ln * i / n)
+            z0 = 0.0 if post else 0.09
+            ring = [[bm.verts.new((p.x + sx * r, p.y + sy * r, z)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (z0, h - 0.02)]
+            for k in range(4):
+                bm.faces.new((ring[0][k], ring[0][(k + 1) % 4], ring[1][(k + 1) % 4], ring[1][k]))
+        C.add_bmesh(uid("Rail"), bm, (0, 0, 0), M(mat), smooth=0)
+        if collide:
+            m = (a + b) / 2
+            C.add_collider(uid("Rail"), (abs(b.x - a.x) + 0.06, abs(b.y - a.y) + 0.06, h), (m.x, m.y, h / 2))
+
+
 def stain(x, y, r=0.6, z=0.0, mat="wall_dirty", seed=1, ry=None):
     rr = _rnd.Random(seed)
     C.add_ellipsoid(uid("Stain"), (r, ry if ry else r * rr.uniform(0.6, 1.0), 0.004), (x, y, z + 0.003), M(mat),
@@ -739,3 +764,4 @@ def sign_post(x, y, yaw=0.0, z=0.0, mat="plastic_blue"):
 
 # Furniture, people, vehicles, trees and buildings live in furniture.py; importing it adds them to this module.
 import furniture  # noqa: E402,F401
+from backdrop import backdrop_city  # noqa: E402,F401

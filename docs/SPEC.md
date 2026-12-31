@@ -38,6 +38,7 @@ Việc của từng cảnh: `docs/CANH-DOT-2.md`. Thứ tự làm: `docs/prompts
 - L01 nằm trong vertical slice.
 - Cảnh chính là menu chọn cảnh (`scenes/location_menu.tscn`).
 - L03 là cảnh chuẩn để so các cảnh khác.
+- Căn hộ Kaine (L03) ở tầng 9 (chọn ở prompt 03 phase 1b vì story bible và `docs/locations.md` không ghi). Mặt đường thấp hơn sàn căn hộ 29,6 m: 8 tầng × 3,7 m. Cảnh nền dựng bằng `P.backdrop_city(floor=9, ...)`.
 - Cảnh không có ngân sách tam giác, chỉ ghi số hiện có. Nhân vật theo `docs/NHAN-VAT.md`.
 
 ## Task
