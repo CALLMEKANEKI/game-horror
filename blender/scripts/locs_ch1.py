@@ -26,6 +26,18 @@ def roadside():
     P.person(4.9, 4.5, 90, shirt="cloth_red", pants="cloth_dark")
     P.interact("alice", (4.9, 4.5, 1.0), "[E] Nói chuyện với Alice")
     P.interact("car", (2.7, -3.0, 1.0), "[E] Lên xe")
+    for bx, by in ((6.1, 14.0), (-6.0, -6.0), (-5.9, 21.0), (6.0, -20.5), (5.9, 24.0)):
+        P.trash_bag(bx, by, 0.3, 0.15)
+    P.dumpster(-7.7, -23.5, 90)
+    P.litter(-3.2, -30, 3.2, 30, 10, 51)
+    for px, py, prx, pry in ((1.0, -12, 0.9, 0.6), (-1.6, 5.0, 1.1, 0.7), (2.2, 16, 0.8, 0.5), (-0.6, -22, 1.0, 0.6), (1.3, 26, 0.9, 0.6)):
+        P.puddle(px, py, prx, pry)
+    P.manhole(0.0, -14)
+    P.manhole(-0.9, 10)
+    for gx, gy in ((3.3, -15), (-3.3, 3), (3.3, 18)):
+        C.add_box(P.uid("Drain"), (0.3, 0.6, 0.012), (gx, gy, 0.01), P.M("metal_dark"))
+    P.sign_post(5.9, -8, 90, 0.15)
+    P.sign_post(-5.9, 16, -90, 0.15, "plastic_red")
     P.spawn(1.9, -9.0, look=(4.9, 4.5))
 
 
@@ -36,12 +48,12 @@ def bar():
     P.ground(-24, -14, 24, -3, "asphalt")
     P.slab(-8, -3, 8, 6, -0.05, 0.05, "floor_concrete", name="BarFloor")
     # back wall + side walls
-    P.wall("x", 6.06, -8, 8, 3.2, "wall_brick_dark", [(-4.5, 1.2, 0, 2.1, "door")])
-    P.wall("y", -8.06, -3, 6, 3.2, "wall_brick_dark")
-    P.wall("y", 8.06, -3, 6, 3.2, "wall_brick_dark")
-    P.slab(-8.3, -3.3, 8.3, 6.3, 3.2, 3.35, "metal_rust", name="Roof")
+    P.wall("x", 6.06, -8, 8, 4.2, "wall_brick_dark", [(-4.5, 1.2, 0, 2.1, "door")])
+    P.wall("y", -8.06, -3, 6, 4.2, "wall_brick_dark")
+    P.wall("y", 8.06, -3, 6, 4.2, "wall_brick_dark")
+    P.slab(-8.3, -3.3, 8.3, 6.3, 4.2, 4.35, "metal_rust", name="Roof")
     for px in (-8, 0, 8):
-        P.pillar(px, -3.0, 3.2, 0.25, "metal_dark")
+        P.pillar(px, -3.0, 4.2, 0.25, "metal_dark")
     P.counter(4.5, 5.4, 0, 5.0, 0.7, 1.0, "wood_dark", "metal")
     P.fridge(7.2, 5.4, 0, "plastic_blue", 2.0)
     P.fridge(0.3, 5.4, 0, "plastic_white", 2.0)
@@ -52,7 +64,7 @@ def bar():
             P.stool(tx + sx, ty + sy, ("plastic_blue", "plastic_red", "plastic_green")[(i + int(sx * 3)) % 3])
         P.crate(tx + 0.9, ty + 0.9, 0, 0.4, "plastic_red")
     for lx in (-6, -2, 2, 6):
-        P.ceil_light(lx, 0.5, 3.2, 0.5, 0.5, "lamp_glow", lit=(lx in (-6, 2)), color=(1.0, 0.8, 0.5), energy=1.0, rng=6.5)
+        P.ceil_light(lx, 0.5, 4.2, 0.5, 0.5, "lamp_glow", lit=(lx in (-6, 2)), color=(1.0, 0.8, 0.5), energy=1.0, rng=6.5)
     P.poster(-7.9, 2.0, 1.8, 90, 1.0, 1.4, "poster_c")
     P.interact("table", (-2.0, 1.5, 0.9), "[E] Ngồi nhậu cùng bạn")
     P.interact("fridge", (7.2, 4.8, 1.2), "[E] Lấy bia")
@@ -65,8 +77,8 @@ def parents_house():
     ops = {"s": [(2.0, 1.0, 0, 2.1, "door"), (5.5, 1.6, 0.9, 2.1, "window", "glass_dark"), (10.0, 1.6, 0.9, 2.1, "window", "glass_dark")],
            "e": [(3.0, 1.0, 0, 2.1, "door")],
            "n": [(3.5, 1.6, 0.9, 2.1, "window", "glass_dark")]}
-    P.room(0, 0, 12, 6, 2.9, "wall_stripes", "floor_wood", ops=ops)
-    P.wall("y", 7.0, 0, 6, 2.9, "wall_stripes", [(3.0, 1.4, 0, 2.2, "gap")])
+    P.room(0, 0, 12, 6, 3.5, "wall_stripes", "floor_wood", ops=ops)
+    P.wall("y", 7.0, 0, 6, 3.5, "wall_stripes", [(3.0, 1.4, 0, 2.2, "gap")])
     # living room
     P.sofa(3.0, 2.4, 180, 2.0, "fabric_green")
     P.table(3.0, 3.7, 0, 1.1, 0.6, 0.42, "wood_light")
@@ -88,21 +100,33 @@ def parents_house():
     P.chair(9.6, 1.65, 180, "wood_dark", "fabric_beige")
     P.chair(8.75, 2.5, 90, "wood_dark", "fabric_beige")
     P.chair(10.45, 2.5, -90, "wood_dark", "fabric_beige")
-    P.ceil_light(3.5, 3.0, 2.9, 1.0, 0.4, "lamp_glow", color=(1.0, 0.85, 0.6), energy=1.0, rng=7.5)
-    P.ceil_light(9.5, 3.0, 2.9, 1.0, 0.4, "fluor", color=(1.0, 0.95, 0.85), energy=1.0, rng=7.0)
+    P.ceil_light(3.5, 3.0, 3.5, 1.0, 0.4, "lamp_glow", color=(1.0, 0.85, 0.6), energy=1.0, rng=7.5)
+    P.ceil_light(9.5, 3.0, 3.5, 1.0, 0.4, "fluor", color=(1.0, 0.95, 0.85), energy=1.0, rng=7.0)
     P.interact("fridge", (11.5, 4.9, 1.2), "[E] Mở tủ lạnh")
     P.interact("cup", (9.2, 5.0, 1.0), "[E] Lấy cốc nước")
     P.interact("sofa", (3.0, 2.6, 0.6), "[E] Ngồi xuống sofa")
     P.interact("photos", (0.6, 2.2, 1.5), "[E] Xem ảnh gia đình")
     P.interact("front_door", (2.0, 0.5, 1.1), "[E] Cửa chính")
     P.interact("tv", (3.0, 5.0, 1.0), "[E] Tivi")
+    P.paper(3.0, 3.7, 0.43, 25, 4, 31)
+    P.cup(3.3, 3.5, 0.43)
+    P.cup(9.2, 5.6, 0.91)
+    P.cup(9.9, 5.7, 0.91, "plastic_blue")
+    P.paper(8.6, 5.6, 0.91, 10, 2, 32)
+    P.paper(9.6, 2.5, 0.76, 40, 3, 33)
+    P.cup(9.9, 2.7, 0.76)
+    for sx, sy, sa in ((1.4, 0.7, 20), (1.6, 0.95, -10)):
+        C.add_box(P.uid("Shoe"), (0.12, 0.3, 0.1), (sx, sy, 0.05), P.M("leather_black"), rot=(0, 0, math.radians(sa)), bevel=0.03, bsegs=2)
+    P.trash_bin(11.4, 4.2)
+    P.cable(3.6, 5.55, 5.0, 5.9)
+    P.litter(0.5, 0.5, 11.5, 5.5, 6, 42)
     P.spawn(2.0, 1.0, look=(4.0, 4.0))
 
 
 def _bench(x, y, yaw=0.0, on=(True, True, True, True)):
     """Modern benching desk: white top, glass divider, 2 seats per side."""
     f = P.F((x, y, 0), yaw, "bench")
-    f.box("top", (3.2, 1.5, 0.04), (0, 0, 0.74), "wall_white", bevel=0.01, bsegs=1, collide=True)
+    f.box("top", (3.2, 1.5, 0.04), (0, 0, 0.74), "wall_white", bevel=0.018, bsegs=2, collide=True)
     for sx in (-1.5, 1.5):
         f.box("leg%d" % int(sx * 10), (0.05, 1.3, 0.72), (sx, 0, 0.36), "metal_dark")
     f.box("div", (3.1, 0.02, 0.35), (0, 0, 0.94), "glass_light")
@@ -119,39 +143,31 @@ def _bench(x, y, yaw=0.0, on=(True, True, True, True)):
 @loc("l01_office", "L01 Văn phòng")
 def office():
     P.env(bg=(0.05, 0.06, 0.09), ambient=(0.46, 0.47, 0.50))
-    H = 3.2
-    ops = {"s": [(x, 3.0, 0.15, 2.9, "window", "sky_glow") for x in (2.5, 6.5, 10.5, 14.5, 18.5)],
+    H = 4.0
+    ops = {"s": [(x, 3.0, 0.15, 3.4, "window", "sky_glow") for x in (2.5, 6.5, 10.5, 14.5, 18.5)],
            "n": [(3.0, 1.2, 0, 2.4, "door")]}
     P.room(0, 0, 22, 13, H, "wall_white", "floor_polished", "ceiling_white", ops=ops, floor_tile=3.0)
-    C.add_box(P.uid("Accent"), (9.0, 0.05, H), (11.0, 12.97, H / 2), P.M("wall_accent_blue"))
+    C.add_box(P.uid("Accent"), (10.0, 0.05, H), (11.5, 12.97, H / 2), P.M("wall_accent_blue"))
     # reception
-    P.counter(5.8, 11.4, 0, 3.0, 0.7, 1.05, "wood_oak", "white")
-    C.add_box(P.uid("Logo"), (2.6, 0.05, 0.4), (5.8, 12.93, 2.3), P.M("neon_blue"))
-    P.light((5.8, 12.4, 2.4), (0.5, 0.7, 1.0), 0.6, 4.0)
-    P.sofa(1.4, 10.4, -90, 1.8, "fabric_charcoal")
     P.plant(0.6, 12.3, 1.6, "plastic_white")
     # open-plan benches
     k = 0
-    for by in (3.3, 6.5):
+    for by in (2.3, 6.5):
         for bx in (4.5, 9.0, 13.5):
             _bench(bx, by, 0, on=(k % 3 != 0, True, k % 4 != 1, True))
             k += 1
-    P.rug(9.0, 4.9, 13.0, 5.4, "fabric_grey")
-    for px in (1.0, 15.5):
-        P.plant(px, 0.8, 1.7, "plastic_white")
-    P.plant(15.5, 5.2, 1.7, "plastic_white")
+    P.rug(9.0, 4.7, 13.0, 6.3, "fabric_grey")
     # glass meeting room (north middle)
-    P.wall("x", 9.0, 7.0, 15.0, H, "glass_light", [(8.4, 1.1, 0, 2.2, "gap")])
+    P.wall("x", 9.0, 7.0, 16.56, H, "glass_light", [(8.4, 1.1, 0, 2.2, "gap")])
     P.wall("y", 7.0, 9.0, 13.0, H, "glass_light")
-    P.wall("y", 15.0, 9.0, 13.0, H, "glass_light")
-    P.table(11.0, 11.0, 0, 3.4, 1.2, 0.75, "wood_oak", "metal_dark")
-    for cx in (9.9, 11.0, 12.1):
-        P.office_chair(cx, 9.95, 0, "fabric_blue")
-        P.office_chair(cx, 12.05, 180, "fabric_blue")
-    C.add_box(P.uid("MeetTV"), (2.0, 0.06, 1.1), (11.0, 12.92, 1.6), P.M("black"))
-    C.add_box(P.uid("MeetScr"), (1.9, 0.02, 1.0), (11.0, 12.88, 1.6), P.M("screen_glow"))
+    P.table(11.75, 11.0, 0, 4.4, 1.3, 0.75, "wood_oak", "metal_dark")
+    for cx in (9.95, 10.85, 11.75, 12.65, 13.55):
+        P.office_chair(cx, 9.95, 180, "fabric_blue")
+        P.office_chair(cx, 12.05, 0, "fabric_blue")
+    C.add_box(P.uid("MeetTV"), (2.0, 0.06, 1.1), (11.75, 12.92, 1.6), P.M("black"))
+    C.add_box(P.uid("MeetScr"), (1.9, 0.02, 1.0), (11.75, 12.88, 1.6), P.M("screen_glow"))
     # restroom (NE): 3 basins + mirror, stalls with doors
-    P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(8.6, 1.0, 0, 2.2, "door")])
+    P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(7.9, 1.0, 0, 2.2, "door")])
     P.wall("x", 7.0, 16.5, 22.1, H, "wall_tile")
     C.add_box(P.uid("RestFloor"), (5.6, 6.0, 0.02), (19.3, 10.0, 0.01), P.M("floor_tile"), tile=1.5, collide=True)
     P.counter(21.6, 9.9, -90, 4.0, 0.55, 0.9, "plastic_white", "metal")
@@ -177,14 +193,31 @@ def office():
     P.sofa(18.0, 0.95, 180, 2.0, "fabric_charcoal")
     P.table(18.0, 2.0, 0, 0.9, 0.6, 0.4, "wood_oak", "metal_dark")
     C.add_box(P.uid("Vending"), (0.9, 0.8, 1.8), (21.45, 5.2, 0.9), P.M("plastic_blue"), bevel=0.03, bsegs=1, collide=True)
-    for lx, ly in ((4.5, 5.0), (9.0, 5.0), (13.5, 5.0), (11.0, 11.0), (19.0, 3.0), (19.2, 10.0)):
+    for lx, ly in ((4.5, 5.0), (9.0, 5.0), (13.5, 5.0), (9.5, 11.0), (14.0, 11.0), (19.0, 3.0), (19.2, 10.0)):
         P.ceil_light(lx, ly, H, 2.6, 0.22, "fluor", energy=0.9, rng=8.5)
     P.poster(0.04, 5.0, 1.7, 90, 1.4, 1.0, "poster_b")
-    P.interact("computer", (3.7, 2.9, 1.0), "[E] Làm việc trên máy tính")
-    P.interact("desk_beatrice", (3.7, 3.3, 0.9), "[E] Bàn của Beatrice")
+    P.interact("computer", (3.7, 2.0, 1.0), "[E] Làm việc trên máy tính")
+    P.interact("desk_beatrice", (3.7, 2.6, 0.9), "[E] Bàn của Beatrice")
     P.interact("desk_kaine", (9.8, 7.7, 0.9), "[E] Bàn của Kaine")
     P.interact("lunch", (19.6, 3.4, 1.0), "[E] Ăn trưa")
-    P.interact("restroom_door", (16.5, 8.6, 1.1), "[E] Nhà vệ sinh")
+    P.interact("restroom_door", (16.5, 7.9, 1.1), "[E] Nhà vệ sinh")
     P.interact("sink", (21.0, 9.9, 1.0), "[E] Rửa tay")
     P.interact("mirror", (21.2, 9.0, 1.5), "[E] Soi gương")
+    # lived-in details
+    k = 0
+    for by in (2.3, 6.5):
+        for bx in (4.5, 9.0, 13.5):
+            k += 1
+            if k % 2:
+                P.cup(bx - 1.2, by + 0.15, 0.76)
+            if k % 3 != 0:
+                P.cup(bx + 1.25, by - 0.25, 0.76, "plastic_blue")
+            P.paper(bx + 0.35, by + 0.5, 0.76, 10 * k, 2, k)
+            P.paper(bx - 0.55, by - 0.5, 0.76, -15 * k, 3, 20 + k)
+            P.cable(bx - 0.9, by, bx - 0.9, 0.3 if by < 4 else 8.5)
+    for bx, by in ((2.7, 2.3), (15.4, 2.3), (2.7, 6.5), (15.4, 6.5)):
+        P.trash_bin(bx, by)
+    C.add_box(P.uid("Copier"), (0.8, 0.7, 1.0), (21.5, 6.4, 0.5), P.M("plastic_white"), bevel=0.03, bsegs=2, collide=True)
+    C.add_box(P.uid("CopierTop"), (0.8, 0.7, 0.08), (21.5, 6.4, 1.04), P.M("black"), bevel=0.02, bsegs=1)
+    P.litter(1.0, 1.0, 21.0, 12.0, 8, 4)
     P.spawn(3.0, 12.0, look=(6.0, 5.0))

@@ -12,7 +12,7 @@ def store_rain():
     P.env(bg=(0.03, 0.04, 0.07), ambient=(0.34, 0.36, 0.44), fog=((0.06, 0.07, 0.11), 0.03), rain=True)
     P.ground(-14, -12, 24, -3, "asphalt")
     P.slab(-14, -3, 24, 0, -0.2, 0.15, "sidewalk", name="Walk")
-    P.room(0, 0, 9, 6, 3.0, "wall_yellow", "floor_lino", ops={"s": [(4.5, 7.0, 0, 2.6, "gap")]})
+    P.room(0, 0, 9, 6, 3.8, "wall_yellow", "floor_lino", ops={"s": [(4.5, 7.0, 0, 2.6, "gap")]})
     for i, sx in enumerate((2.2, 4.4, 6.6)):
         P.shelf(sx, 3.0, 0, 1.6, 1.7, 0.45, "metal", True, 20 + i)
         P.shelf(sx, 3.45, 180, 1.6, 1.7, 0.45, "metal", True, 30 + i)
@@ -22,7 +22,7 @@ def store_rain():
     C.add_box(P.uid("Register"), (0.35, 0.3, 0.3), (7.6, 1.6, 1.15), P.M("black"), bevel=0.02, bsegs=1)
     P.poster(0.04, 3.0, 1.8, 90, 0.9, 1.2, "poster_c")
     for lx, ly in ((2.5, 2.0), (6.0, 2.0), (4.5, 4.5)):
-        P.ceil_light(lx, ly, 3.0, 1.4, 0.3, "fluor", energy=0.9, rng=7.0)
+        P.ceil_light(lx, ly, 3.8, 1.4, 0.3, "fluor", energy=0.9, rng=7.0)
     P.streetlamp(-4.0, -1.8, 0)
     P.streetlamp(11.0, -1.8, 180)
     # awning over the pavement
@@ -66,7 +66,7 @@ def bully_house():
     P.env(bg=(0.03, 0.02, 0.03), ambient=(0.26, 0.2, 0.2))
     ops = {"s": [(1.4, 1.0, 0, 2.1, "door"), (5.5, 1.6, 0.9, 2.1, "window", "glass_dark")],
            "e": [(3.0, 1.0, 0, 2.1, "door")]}
-    P.room(0, 0, 8, 6, 2.8, "wall_pink", "floor_wood", ops=ops)
+    P.room(0, 0, 8, 6, 3.5, "wall_pink", "floor_wood", ops=ops)
     P.sofa(2.0, 3.0, -90, 2.0, "fabric_beige")
     P.table(4.0, 3.0, 0, 1.3, 0.7, 0.42, "wood_light")
     P.rug(4.0, 3.0, 3.2, 2.4, "fabric_blue")
@@ -80,7 +80,7 @@ def bully_house():
     P.person(1.4, 4.7, 70, "cloth_white", "cloth_dark", lying=True, blood=True, scale=0.85)
     for i in range(5):
         C.add_box(P.uid("Splat"), (0.6 + 0.2 * i, 0.02, 0.5), (1.5 + i * 1.3, 5.93, 1.2 + (i % 2) * 0.4), P.M("blood"))
-    P.ceil_light(4.0, 3.0, 2.8, 0.6, 0.6, "lamp_glow", color=(1.0, 0.6, 0.45), energy=0.9, rng=8.0)
+    P.ceil_light(4.0, 3.0, 3.5, 0.6, 0.6, "lamp_glow", color=(1.0, 0.6, 0.45), energy=0.9, rng=8.0)
     P.light((6.5, 5.0, 1.3), (0.5, 0.8, 1.0), 0.5, 4.0)
     P.interact("bodies", (3.2, 1.8, 0.5), "[E] Nhìn")
     P.interact("exit", (1.4, 0.6, 1.1), "[E] Rời khỏi nhà")
@@ -115,7 +115,7 @@ def disposal_lane():
 @loc("l17_nightmare", "L17 Không gian ác mộng")
 def nightmare():
     P.env(bg=(0.12, 0.02, 0.03), ambient=(0.42, 0.15, 0.17), fog=((0.18, 0.03, 0.05), 0.07))
-    P.room(-8, -8, 8, 8, 4.0, "wall_flesh", "wall_flesh", "wall_flesh", floor_tile=1.5)
+    P.room(-8, -8, 8, 8, 5.0, "wall_flesh", "wall_flesh", "wall_flesh", floor_tile=1.5)
     rnd = random.Random(17)
     for i in range(16):
         x, y = rnd.uniform(-7, 7), rnd.uniform(-7, 7)

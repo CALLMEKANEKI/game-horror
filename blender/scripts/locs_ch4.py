@@ -81,13 +81,13 @@ def school_gate():
 @loc("l20_meeting_room", "L20 Phòng gặp đầu lĩnh")
 def meeting_room():
     P.env(bg=(0.02, 0.02, 0.03), ambient=(0.16, 0.16, 0.2))
-    P.room(0, 0, 6, 5, 2.8, "wall_dark", "floor_wood_dark", "ceiling_dark",
+    P.room(0, 0, 6, 5, 3.6, "wall_dark", "floor_wood_dark", "ceiling_dark",
            ops={"s": [(1.2, 0.95, 0, 2.1, "door")], "n": [(3.0, 1.6, 1.0, 2.2, "window", "glass_dark")]})
     P.table(3.0, 2.5, 0, 1.6, 0.9, 0.75, "wood_dark", "metal_dark")
-    P.chair(3.0, 3.3, 180, "wood_dark", "leather_black")
-    P.chair(3.0, 1.7, 0, "wood_dark", "leather_black")
+    P.chair(3.0, 3.3, 0, "wood_dark", "leather_black")
+    P.chair(3.0, 1.7, 180, "wood_dark", "leather_black")
     C.add_box(P.uid("Phone"), (0.08, 0.16, 0.015), (3.3, 2.5, 0.78), P.M("screen_glow"))
-    P.hang_lamp(3.0, 2.5, 2.8, 1.1, (1.0, 0.8, 0.5), 1.4, 5.5)
+    P.hang_lamp(3.0, 2.5, 3.6, 1.3, (1.0, 0.8, 0.5), 1.4, 5.5)
     P.shelf(5.8, 4.2, -90, 1.0, 1.9, 0.3, "metal_dark", False)
     P.interact("phone", (3.3, 2.5, 0.9), "[E] Điện thoại")
     P.spawn(1.2, 0.8, look=(3.0, 2.5))
@@ -118,16 +118,16 @@ def meadow():
 @loc("l22_visiting_booth", "L22 Buồng thăm giam")
 def visiting_booth():
     P.env(bg=(0.02, 0.02, 0.03), ambient=(0.34, 0.36, 0.40))
-    P.room(0, 0, 6, 4, 2.8, "wall_grey", "floor_tile", "ceiling_white",
+    P.room(0, 0, 6, 4, 3.4, "wall_grey", "floor_tile", "ceiling_white",
            ops={"s": [(1.0, 0.95, 0, 2.1, "door")]})
-    P.wall("y", 3.0, 0, 4, 2.8, "wall_grey", [(2.0, 2.6, 1.0, 2.2, "gap")])
+    P.wall("y", 3.0, 0, 4, 3.4, "wall_grey", [(2.0, 2.6, 1.0, 2.2, "gap")])
     C.add_box(P.uid("Glass"), (0.04, 2.6, 1.2), (3.0, 2.0, 1.6), P.M("glass_light"), collide=True)
     P.counter(2.55, 2.0, 90, 2.6, 0.4, 0.95, "metal", "metal")
     P.counter(3.45, 2.0, 90, 2.6, 0.4, 0.95, "metal", "metal")
     P.stool(1.8, 2.0, "metal_dark", 0.45)
     P.stool(4.2, 2.0, "metal_dark", 0.45)
-    P.ceil_light(1.5, 2.0, 2.8, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
-    P.ceil_light(4.5, 2.0, 2.8, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
+    P.ceil_light(1.5, 2.0, 3.4, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
+    P.ceil_light(4.5, 2.0, 3.4, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
     C.add_box(P.uid("Phone"), (0.12, 0.2, 0.1), (3.2, 1.2, 1.05), P.M("black"))
     P.interact("door", (1.0, 0.6, 1.1), "[E] Cánh cửa sắt")
     P.interact("glass", (2.6, 2.0, 1.4), "[E] Tấm kính ngăn")
@@ -137,10 +137,10 @@ def visiting_booth():
 @loc("l23_prison_yard", "L23 Hành lang và sân nắng trại giam")
 def prison_yard():
     P.env(bg=(0.82, 0.88, 0.95), ambient=(0.72, 0.74, 0.78), fog=((0.85, 0.88, 0.92), 0.006))
-    P.room(0, 0, 14, 4, 3.0, "wall_grey", "floor_concrete", "ceiling_white",
+    P.room(0, 0, 14, 4, 3.8, "wall_grey", "floor_concrete", "ceiling_white",
            ops={"e": [(2.0, 2.4, 0, 2.6, "gap")], "w": [(2.0, 1.2, 0, 2.2, "door")]})
-    P.ceil_light(3.0, 2.0, 3.0, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
-    P.ceil_light(9.0, 2.0, 3.0, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
+    P.ceil_light(3.0, 2.0, 3.8, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
+    P.ceil_light(9.0, 2.0, 3.8, 1.2, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.8, rng=6.0)
     P.ground(14, -10, 44, 14, "floor_concrete")
     P.wall("y", 44.06, -10, 14, 8.0, "wall_concrete")
     P.wall("x", 14.06, 14.0, 44.1, 8.0, "wall_concrete")
@@ -160,7 +160,7 @@ def prison_yard():
 @loc("l24_hospital", "L24 Bệnh viện")
 def hospital():
     P.env(bg=(0.04, 0.05, 0.07), ambient=(0.48, 0.52, 0.52))
-    P.room(0, 0, 5, 4.2, 2.8, "wall_hospital", "floor_lino", "ceiling_white",
+    P.room(0, 0, 5, 4.2, 3.5, "wall_hospital", "floor_lino", "ceiling_white",
            ops={"s": [(2.5, 1.8, 0.9, 2.2, "window", "sky_glow")], "n": [(4.0, 1.0, 0, 2.1, "door")]})
     P.bed(2.0, 2.6, 0, 1.0, 2.0, "cloth_white", "cloth_white", "metal", made=True)
     C.add_box(P.uid("Curtain"), (0.05, 3.0, 2.2), (4.9, 1.6, 1.2), P.M("fabric_green"))
@@ -176,7 +176,7 @@ def hospital():
     f2.box("mon", (0.5, 0.1, 0.35), (0, 0, 1.3), "black")
     f2.box("scr", (0.44, 0.02, 0.28), (0, -0.06, 1.3), "neon_green")
     P.chair(4.3, 1.6, 90, "metal", "fabric_blue")
-    P.ceil_light(2.5, 2.1, 2.8, 1.2, 0.3, "fluor", color=(0.9, 1.0, 0.95), energy=0.9, rng=6.5)
+    P.ceil_light(2.5, 2.1, 3.5, 1.2, 0.3, "fluor", color=(0.9, 1.0, 0.95), energy=0.9, rng=6.5)
     P.interact("evidence", (3.6, 3.6, 0.9), "[E] Vật chứng")
     P.interact("monitor", (0.9, 3.5, 1.3), "[E] Màn hình theo dõi")
     P.interact("window", (2.5, 0.5, 1.4), "[E] Nhìn ra cửa sổ")

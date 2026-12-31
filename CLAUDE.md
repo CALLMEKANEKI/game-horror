@@ -1,13 +1,20 @@
 # Game Horror (tên tạm) — ngữ cảnh dự án cho Claude Code
 
 Game horror tâm lý indie, làm solo, up lên Itch.io. Tác giả (K) là sinh viên IT, mới làm game dev, 4–7 tiếng/tuần.
-Cốt truyện đầy đủ: `docs/story-bible.md` (đọc trước khi viết nội dung hay hội thoại). Timeline: `docs/timeline.md`. Danh sách bối cảnh: `docs/locations.md`.
 Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác gọi danh từ chung.
+
+## Đọc trước khi làm
+
+- Nhận task: `docs/SPEC.md`
+- Làm model, cảnh, ánh sáng của game: `docs/ART-BIBLE.md`
+- Viết nội dung hay hội thoại: `docs/story-bible.md` (cốt truyện đầy đủ)
+- Thứ tự sự kiện: `docs/timeline.md`
+- Danh sách bối cảnh: `docs/locations.md`
 
 ## Stack
 - Engine: Godot 4.8 (GDScript), renderer GL Compatibility (máy yếu, hợp phong cách retro)
 - 3D: Blender 5.1.1, export GLB vào `assets/models/`
-- Phong cách: PS1 low-poly kiểu Fears to Fathom: model ít poly, texture 64x64–128x128, filter nearest, ánh sáng phẳng/vertex lighting, vertex snapping, dither + grain
+- Phong cách: PS1 low-poly kiểu Fears to Fathom: model ít poly, texture 128x128, filter nearest, ánh sáng tính theo pixel (không phải vertex lighting), vertex snapping, dither + grain
 - Viewport 640x360 stretch mode `viewport`
 
 ## Đường dẫn trên máy K (Windows)
@@ -53,7 +60,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác
 - Chạy kiểm tra headless sau mỗi thay đổi lớn và báo lỗi thật, không đoán.
 
 ## Quy trình Blender sang Godot (đã chạy được với L02)
-- Mỗi bối cảnh một script bpy trong `blender/scripts/` (mẫu: `build_beatrice_room.py`). Script sinh texture 64x64 bằng numpy, dựng mesh bằng bmesh, xuất `assets/models/<ten>.glb`, lưu `blender/src/<ten>.blend`, render ảnh kiểm tra vào `blender/previews/` (không commit).
+- Mỗi bối cảnh một script bpy trong `blender/scripts/` (mẫu: `build_beatrice_room.py`). Script sinh texture 128x128 bằng numpy, dựng mesh bằng bmesh, xuất `assets/models/<ten>.glb`, lưu `blender/src/<ten>.blend`, render ảnh kiểm tra vào `blender/previews/` (không commit).
 - Chạy: `& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b -P blender\scripts\build_beatrice_room.py`
 - Sau khi xuất GLB mới: chạy `godot_console.exe --headless --path . --import` và kiểm tra có file `.glb.import`. Nếu thiếu thì Godot báo "no resource loaders", scene sẽ đen.
 - Tên object trong Blender kết thúc bằng `-col` thì Godot tự tạo StaticBody3D có va chạm. Empty tên `spawn_*`, `light_*`, `interact_*` là marker; code Godot thay bằng spawn, đèn, `Interactable` (xem `scripts/ch1_b/beatrice_room.gd`).
@@ -66,4 +73,11 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác
 
 - Bối cảnh dạng dữ liệu: ``blender/scripts/props.py`` (thư viện đồ vật, tường, đường phố) + ``locs_ch1..4.py`` (mỗi cảnh một hàm ``@loc``). ``build_location.py`` xuất GLB, ``data/locations/<id>.json`` (lời nhắc E, đèn, hướng spawn, sương, mưa) và ``scenes/locations/<id>.tscn``. Godot chạy bằng ``scripts/core/location_scene.gd``. Muốn thêm cảnh: viết hàm mới, chạy ``tools/build_locations.ps1 <id>``.
 - Marker: ``interact_<tên>`` (lời nhắc lấy từ JSON), ``light_N`` (thông số đèn trong JSON), ``spawn_player``. Không cần sửa GDScript cho cảnh mới.
-- Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu.
+- Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu. Hiện `project.godot` vẫn chạy `scenes/ch1_b/beatrice_room.tscn`, K sẽ xử lý riêng.
+
+## Lỗi hay gặp
+
+- Ghế, sofa quay ngược khỏi bàn. Quy ước hướng: `docs/ART-BIBLE.md`.
+- Cửa bị vách che.
+- Đồ vật chắn lối đi (tối thiểu 1,0 m).
+- Spawn nằm trong bàn.

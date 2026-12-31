@@ -463,7 +463,7 @@ def add_marker(name, loc):
 # ----------------------------------------------------------------------------
 DX, DY = 1.0, 0.75            # extra half-width / half-depth versus the original 7 x 5.5 room
 OXL, OYB, OYF = -3.5, -2.75, 2.75   # old wall positions (furniture is authored in the old frame)
-W, D, H = 7.0 + 2 * DX, 5.5 + 2 * DY, 2.8
+W, D, H = 7.0 + 2 * DX, 5.5 + 2 * DY, 3.6
 XL, XR, YB, YF = -W / 2, W / 2, -D / 2, D / 2
 
 add_box("Floor", (W + 0.2, D + 0.2, 0.1), (0, 0, -0.05), "floor_wood", tile=2.0, collide=True)

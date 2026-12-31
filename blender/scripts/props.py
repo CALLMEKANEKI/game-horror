@@ -206,6 +206,9 @@ class F:
         return (self.q @ Euler(rot).to_quaternion()).to_euler()
 
     def box(self, n, size, p, mat, rot=(0, 0, 0), **kw):
+        if "bevel" not in kw and min(size) >= 0.05:
+            kw["bevel"] = min(0.045, 0.28 * min(size))
+            kw["bsegs"] = 2 if min(size) >= 0.15 else 1
         return C.add_box("%s_%s" % (self.tag, n), size, self.w(p), M(mat), rot=self.r(rot), **kw)
 
     def cyl(self, n, r1, r2, d, p, mat, seg=8, rot=(0, 0, 0), collide=False):
@@ -782,3 +785,73 @@ LIB["chrome"] = lambda: C.tex_flat((0.84, 0.86, 0.90), 219, 0.03)
 LIB["plastic_teal"] = lambda: C.tex_flat((0.20, 0.55, 0.55), 220, 0.02)
 LIB["neon_pink"] = lambda: C.tex_flat((1.0, 0.35, 0.75), 221, 0.01)
 EMIT["neon_pink"] = 2.0
+
+
+# ------------------------------------------------------------------ lived-in clutter / grime
+import random as _rnd
+
+
+def cup(x, y, z, mat="plastic_white"):
+    f = F((x, y, z), 0, "cup")
+    f.cyl("c", 0.04, 0.032, 0.09, (0, 0, 0.045), mat, seg=8)
+
+
+def paper(x, y, z, yaw=0.0, n=3, seed=1):
+    rr = _rnd.Random(seed)
+    for i in range(n):
+        f = F((x + rr.uniform(-0.12, 0.12), y + rr.uniform(-0.1, 0.1), z + 0.004 * i), yaw + rr.uniform(-30, 30), "paper")
+        f.box("p", (0.21, 0.297, 0.003), (0, 0, 0.0015), "paper")
+
+
+def trash_bin(x, y, h=0.5, r=0.17, mat="metal_dark", z=0.0):
+    f = F((x, y, z), 0, "bin")
+    f.cyl("b", r, r * 0.85, h, (0, 0, h / 2), mat, seg=8, collide=True)
+    f.cyl("rim", r * 1.04, r * 1.04, 0.02, (0, 0, h), "black", seg=8)
+    f.box("junk", (0.16, 0.12, 0.05), (0, 0, h + 0.01), "paper")
+
+
+def cable(x0, y0, x1, y1, z=0.0, mat="black", w=0.02):
+    ln = math.hypot(x1 - x0, y1 - y0)
+    ang = math.atan2(y1 - y0, x1 - x0)
+    C.add_box(uid("Cable"), (ln, w, 0.012), ((x0 + x1) / 2, (y0 + y1) / 2, z + 0.008), M(mat), rot=(0, 0, ang))
+
+
+def stain(x, y, r=0.6, z=0.0, mat="wall_dirty", seed=1, ry=None):
+    rr = _rnd.Random(seed)
+    C.add_ellipsoid(uid("Stain"), (r, ry if ry else r * rr.uniform(0.6, 1.0), 0.004), (x, y, z + 0.003), M(mat),
+                    segs=8, rings=3, rot=(0, 0, rr.uniform(0, 3.14)))
+
+
+def grime(x0, y0, x1, y1, n=10, seed=1, mat="wall_dirty", rmin=0.25, rmax=0.8, z=0.0):
+    rr = _rnd.Random(seed)
+    for i in range(n):
+        stain(rr.uniform(x0, x1), rr.uniform(y0, y1), rr.uniform(rmin, rmax), z, mat, seed * 100 + i)
+
+
+def litter(x0, y0, x1, y1, n=6, seed=1, z=0.0):
+    rr = _rnd.Random(seed)
+    for i in range(n):
+        paper(rr.uniform(x0, x1), rr.uniform(y0, y1), z, rr.uniform(0, 360), 1, seed * 50 + i)
+
+
+def wall_stain(x, y, z, yaw=0.0, w=0.8, h=1.2, mat="wall_dirty"):
+    f = F((x, y, z), yaw, "wstain")
+    f.box("s", (w, 0.01, h), (0, 0, 0), mat)
+
+
+def trash_bag(x, y, s=0.32, z=0.0):
+    C.add_ellipsoid(uid("Bag"), (s, s * 0.9, s * 0.75), (x, y, z + s * 0.65), M("black"), segs=7, rings=5)
+
+
+def puddle(x, y, rx, ry, z=0.0):
+    C.add_ellipsoid(uid("Puddle"), (rx, ry, 0.004), (x, y, z + 0.004), M("glass_dark"), segs=10, rings=3)
+
+
+def manhole(x, y, r=0.45, z=0.0):
+    C.add_cyl(uid("Manhole"), r, r, 0.02, (x, y, z + 0.012), M("metal_dark"), seg=10)
+
+
+def sign_post(x, y, yaw=0.0, z=0.0, mat="plastic_blue"):
+    f = F((x, y, z), yaw, "sign")
+    f.cyl("pole", 0.03, 0.03, 2.4, (0, 0, 1.2), "metal_dark", seg=5)
+    f.box("plate", (0.5, 0.04, 0.5), (0, 0, 2.2), mat)

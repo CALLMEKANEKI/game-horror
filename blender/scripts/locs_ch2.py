@@ -9,78 +9,101 @@ from props import loc
 @loc("l03_kaine_apartment", "L03 Căn hộ Kaine")
 def kaine_apartment():
     P.env(bg=(0.03, 0.04, 0.08), ambient=(0.34, 0.35, 0.40))
-    H = 2.8
-    ops = {"s": [(2.2, 2.2, 0.3, 2.5, "window", "glass_dark"), (6.4, 2.6, 0, 2.5, "gap")],
-           "e": [(0.9, 0.95, 0, 2.1, "door")]}
-    P.room(0, 0, 8, 6, H, "wall_white", "floor_oak", "ceiling_white", ops=ops)
-    C.add_box(P.uid("Accent"), (0.05, 3.6, H), (7.97, 3.6, H / 2), P.M("wall_charcoal"))
-    # sleeping zone (north)
-    P.wardrobe(1.2, 5.6, 0, 1.8, 2.4, "wood_oak")
-    P.bed(3.8, 4.95, 0, 1.6, 2.0, "fabric_grey", "fabric_charcoal", "wood_oak", made=True)
-    for nx in (2.55, 5.05):
-        C.add_box(P.uid("Nightstand"), (0.4, 0.4, 0.45), (nx, 5.75, 0.225), P.M("wood_oak"), bevel=0.02, bsegs=1, collide=True)
-    P.light((2.55, 5.7, 0.9), (1.0, 0.8, 0.55), 0.5, 3.0)
-    P.desk(6.9, 5.6, 0, 1.6, 0.7, "wood_oak", pc=True)
-    P.office_chair(6.9, 5.0, 180, "fabric_charcoal")
-    C.add_box(P.uid("Photo"), (0.18, 0.02, 0.24), (7.5, 5.85, 0.9), P.M("poster_b"), rot=(0.2, 0, 0))
-    # living zone (east)
-    P.sofa(5.4, 2.6, 90, 2.2, "fabric_charcoal")
-    P.table(6.6, 2.6, 90, 1.0, 0.6, 0.4, "wood_oak", "metal_dark")
-    P.rug(6.0, 2.6, 3.6, 2.6, "fabric_grey")
-    C.add_box(P.uid("TVunit"), (0.4, 2.4, 0.45), (7.75, 2.6, 0.25), P.M("wood_oak"), collide=True)
-    C.add_box(P.uid("TV"), (0.06, 1.5, 0.85), (7.93, 2.6, 1.35), P.M("black"))
-    C.add_box(P.uid("TVscr"), (0.02, 1.4, 0.75), (7.89, 2.6, 1.35), P.M("screen_glow"))
-    P.light((7.4, 2.6, 1.3), (0.5, 0.7, 1.0), 0.5, 4.0)
-    f = P.F((7.5, 1.0, 0), 0, "floorlamp")
+    H = 3.4
+    # one open living / kitchen / dining area + a closed bedroom in the south-west corner
+    ops = {"s": [(2.0, 1.8, 0.5, 2.5, "window", "glass_dark"), (7.2, 2.6, 0, 2.5, "gap")],
+           "n": [(8.8, 0.95, 0, 2.1, "door"), (2.85, 1.6, 1.1, 2.5, "window", "glass_dark")]}
+    P.room(0, 0, 10, 7, H, "wall_white", "floor_oak", "ceiling_white", ops=ops)
+    P.wall("y", 4.2, 0, 4.26, H, "wall_white", [(2.6, 0.95, 0, 2.1, "door")])
+    P.wall("x", 4.2, 0, 4.2, H, "wall_white")
+    C.add_box(P.uid("AccentBed"), (0.05, 3.2, H), (0.03, 2.1, H / 2), P.M("wall_accent_blue"))
+    C.add_box(P.uid("AccentTV"), (0.05, 3.8, H), (9.97, 2.1, H / 2), P.M("wall_charcoal"))
+    # ---- bedroom
+    P.bed(1.15, 2.0, 90, 1.6, 2.0, "fabric_grey", "fabric_charcoal", "wood_oak", made=False)
+    for ny in (0.8, 3.2):
+        C.add_box(P.uid("Nightstand"), (0.4, 0.4, 0.45), (0.3, ny, 0.225), P.M("wood_oak"), bevel=0.02, bsegs=2, collide=True)
+        P.light((0.4, ny, 0.9), (1.0, 0.8, 0.55), 0.5, 3.0)
+    C.add_box(P.uid("Photo"), (0.02, 0.18, 0.24), (0.3, 0.8, 0.57), P.M("poster_b"), rot=(0, 0, 0.2))
+    P.wardrobe(2.0, 3.8, 0, 1.8, 2.4, "wood_oak")
+    P.rug(2.4, 2.0, 2.6, 2.6, "fabric_grey")
+    P.plant(3.8, 0.5, 1.2, "plastic_white")
+    P.ceil_light(2.1, 2.1, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=6.0)
+    # ---- kitchen (north wall) + dining
+    P.fridge(0.45, 6.55, 0, "metal", 1.9)
+    P.counter(1.7, 6.65, 0, 1.4, 0.62, 0.92, "wall_charcoal", "chrome")
+    P.sink(2.85, 6.65, 0, mirror=False)
+    P.stove(3.6, 6.65, 0)
+    C.add_box(P.uid("UpperCab"), (2.9, 0.35, 0.7), (2.45, 6.8, 1.9), P.M("wall_white"), bevel=0.02, bsegs=2)
+    P.table(3.2, 5.1, 0, 1.4, 0.8, 0.75, "wood_oak", "metal_dark")
+    P.chair(3.2, 5.8, 0, "metal_dark", "fabric_charcoal")
+    P.chair(3.2, 4.4, 180, "metal_dark", "fabric_charcoal")
+    P.chair(2.3, 5.1, 90, "metal_dark", "fabric_charcoal")
+    P.chair(4.1, 5.1, -90, "metal_dark", "fabric_charcoal")
+    P.hang_lamp(3.2, 5.1, H, 1.0, (1.0, 0.85, 0.6), 0.9, 5.5)
+    P.ceil_light(2.0, 6.0, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.7, rng=6.0)
+    # ---- work corner (north, east of dining)
+    P.desk(6.3, 6.6, 0, 1.6, 0.7, "wood_oak", pc=True)
+    P.office_chair(6.3, 5.95, 180, "fabric_charcoal")
+    P.plant(5.2, 6.5, 1.3, "plastic_white")
+    P.poster(5.7, 6.94, 1.7, 180, 0.9, 0.6, "poster_c")
+    # ---- living (east)
+    P.sofa(7.0, 2.1, 90, 2.2, "fabric_charcoal")
+    P.table(8.3, 2.1, 90, 1.0, 0.6, 0.4, "wood_oak", "metal_dark")
+    P.rug(8.0, 2.1, 3.6, 2.6, "fabric_grey")
+    C.add_box(P.uid("TVunit"), (0.4, 2.4, 0.45), (9.75, 2.1, 0.25), P.M("wood_oak"), collide=True)
+    C.add_box(P.uid("TV"), (0.06, 1.5, 0.85), (9.93, 2.1, 1.35), P.M("black"))
+    C.add_box(P.uid("TVscr"), (0.02, 1.4, 0.75), (9.89, 2.1, 1.35), P.M("screen_glow"))
+    P.light((9.4, 2.1, 1.3), (0.5, 0.7, 1.0), 0.5, 4.0)
+    f = P.F((6.9, 3.8, 0), 0, "floorlamp")
     f.cyl("pole", 0.015, 0.015, 1.6, (0, 0, 0.8), "metal_dark", seg=5)
     f.cyl("shade", 0.2, 0.14, 0.3, (0, 0, 1.65), "lamp_glow", seg=8)
-    P.light((7.5, 1.0, 1.6), (1.0, 0.82, 0.58), 0.7, 4.5)
-    # floating shelf with books on the charcoal wall
-    C.add_box(P.uid("Shelf"), (0.25, 2.0, 0.05), (7.85, 4.6, 1.6), P.M("wood_oak"))
-    for i in range(7):
-        C.add_box(P.uid("Book"), (0.18, 0.04, 0.24), (7.85, 4.0 + i * 0.12, 1.77), P.M("fabric_beige" if i % 2 else "fabric_blue"))
-    # kitchen (west) with island
-    P.fridge(0.4, 0.6, 90, "metal", 1.9)
-    P.counter(0.35, 2.1, 90, 2.0, 0.62, 0.92, "wall_charcoal", "chrome")
-    P.sink(0.5, 3.3, 90, mirror=False)
-    P.counter(2.8, 2.4, 0, 2.0, 0.8, 0.98, "wall_charcoal", "white")
-    for sx in (2.2, 3.4):
-        P.stool(sx, 1.7, "plastic_teal", 0.68, 0.17)
-    P.hang_lamp(2.8, 2.4, H, 0.9, (1.0, 0.85, 0.6), 0.9, 5.0)
-    # dining nook
-    P.poster(3.9, 0.04, 1.7, 0, 1.2, 0.8, "poster_c")
-    # entry
-    P.plant(4.8, 0.7, 1.4, "plastic_white")
-    # balcony
-    P.slab(0, -1.8, 8, 0, -0.1, 0.0, "floor_oak", name="Balcony")
-    for x0, y0, x1, y1 in ((0, -1.8, 8, -1.8), (0, -1.8, 0, 0), (8, -1.8, 8, 0)):
+    P.light((6.9, 3.8, 1.6), (1.0, 0.82, 0.58), 0.7, 4.5)
+    C.add_box(P.uid("Shelf"), (0.25, 1.6, 0.05), (9.85, 3.7, 1.6), P.M("wood_oak"))
+    for i in range(6):
+        C.add_box(P.uid("Book"), (0.18, 0.04, 0.24), (9.85, 3.0 + i * 0.12 + 0.2, 1.77), P.M("fabric_beige" if i % 2 else "fabric_blue"))
+    P.ceil_light(7.5, 2.1, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
+    P.ceil_light(7.5, 5.5, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.7, rng=7.0)
+    # ---- balcony (south of the living area)
+    P.slab(4.2, -1.8, 10, 0, -0.1, 0.0, "floor_oak", name="Balcony")
+    for x0, y0, x1, y1 in ((4.2, -1.8, 10, -1.8), (4.2, -1.8, 4.2, 0), (10, -1.8, 10, 0)):
         ln = max(abs(x1 - x0), abs(y1 - y0))
         sx = ln if y0 == y1 else 0.05
         sy = ln if x0 == x1 else 0.05
         C.add_box(P.uid("GlassRail"), (sx, sy, 1.0), ((x0 + x1) / 2, (y0 + y1) / 2, 0.55), P.M("glass_light"), collide=True)
         C.add_box(P.uid("HandRail"), (sx + 0.06 if y0 == y1 else 0.08, sy + 0.06 if x0 == x1 else 0.08, 0.05),
                   ((x0 + x1) / 2, (y0 + y1) / 2, 1.08), P.M("metal_dark"))
-    P.table(5.8, -0.9, 0, 0.6, 0.6, 0.5, "metal_dark", "metal_dark", rnd=True)
-    P.chair(5.1, -0.9, -90, "metal_dark", "fabric_charcoal")
+    P.table(7.2, -0.9, 0, 0.6, 0.6, 0.5, "metal_dark", "metal_dark", rnd=True)
     P.chair(6.5, -0.9, 90, "metal_dark", "fabric_charcoal")
-    f2 = P.F((5.8, -0.9, 0.52), 0, "ash")
+    P.chair(7.9, -0.9, -90, "metal_dark", "fabric_charcoal")
+    f2 = P.F((7.2, -0.9, 0.52), 0, "ash")
     f2.cyl("tray", 0.08, 0.08, 0.03, (0, 0, 0), "metal", seg=8)
-    P.plant(1.0, -1.3, 1.2, "wood_red")
-    P.plant(7.3, -1.3, 1.2, "plastic_white")
-    # night city backdrop
+    P.plant(4.8, -1.4, 1.2, "wood_red")
+    P.plant(9.5, -1.4, 1.2, "plastic_white")
     for i in range(7):
-        P.building(-26 + i * 9.5, -30 - (i % 3) * 9, 8, 7, 34 + (i * 7) % 20, 180, "wall_charcoal", 0.5, 40 + i)
-    P.light((4, -1.0, 2.5), (0.6, 0.7, 1.0), 0.5, 7.0)
-    P.ceil_light(2.2, 4.5, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
-    P.ceil_light(5.5, 3.0, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
-    P.interact("photo", (7.5, 5.5, 1.0), "[E] Tấm ảnh cũ")
-    P.interact("ashtray", (5.8, -0.9, 0.7), "[E] Gạt tàn thuốc")
-    P.interact("newspaper", (6.6, 2.6, 0.6), "[E] Bài báo vụ du thuyền")
-    P.interact("books", (7.4, 4.6, 1.5), "[E] Sách tâm lý học tội phạm")
-    P.interact("bed", (3.8, 4.5, 0.6), "[E] Nằm xuống")
-    P.interact("sink", (0.9, 3.3, 1.0), "[E] Rửa tay")
-    P.interact("balcony", (6.4, 0.3, 1.1), "[E] Ra ban công")
-    P.spawn(1.8, 0.9, look=(5.5, 3.5))
+        P.building(-22 + i * 9.5, -30 - (i % 3) * 9, 8, 7, 34 + (i * 7) % 20, 180, "wall_charcoal", 0.5, 40 + i)
+    P.light((7.0, -1.0, 2.5), (0.6, 0.7, 1.0), 0.5, 7.0)
+    # ---- lived-in details
+    P.cup(3.2, 5.1, 0.76)
+    P.cup(3.5, 5.0, 0.76, "plastic_red")
+    P.paper(6.3, 6.55, 0.76, 15, 4, 5)
+    P.paper(8.3, 2.1, 0.41, 20, 3, 6)
+    P.cup(8.2, 2.4, 0.41)
+    for sx, sy, sa in ((9.2, 6.35, 30), (9.4, 6.55, -20)):
+        C.add_box(P.uid("Shoe"), (0.12, 0.3, 0.1), (sx, sy, 0.05), P.M("fabric_charcoal"), rot=(0, 0, math.radians(sa)), bevel=0.03, bsegs=2)
+    C.add_ellipsoid(P.uid("Clothes"), (0.35, 0.28, 0.12), (2.7, 0.9, 0.1), P.M("fabric_blue"), segs=7, rings=4)
+    P.cable(9.65, 1.0, 9.65, 0.3)
+    P.cable(6.9, 6.8, 6.9, 6.2)
+    P.litter(0.5, 0.5, 9.5, 6.5, 5, 12)
+    P.interact("photo", (0.4, 0.9, 0.7), "[E] Tấm ảnh cũ")
+    P.interact("ashtray", (7.2, -0.9, 0.7), "[E] Gạt tàn thuốc")
+    P.interact("newspaper", (8.3, 2.1, 0.6), "[E] Bài báo vụ du thuyền")
+    P.interact("books", (9.5, 3.7, 1.5), "[E] Sách tâm lý học tội phạm")
+    P.interact("bed", (1.2, 2.0, 0.6), "[E] Nằm xuống")
+    P.interact("sink", (2.85, 6.3, 1.0), "[E] Rửa tay")
+    P.interact("computer", (6.3, 6.3, 0.9), "[E] Máy tính")
+    P.interact("balcony", (7.2, 0.3, 1.1), "[E] Ra ban công")
+    P.interact("front_door", (8.8, 6.5, 1.1), "[E] Cửa ra vào")
+    P.spawn(8.8, 5.6, look=(6.5, 2.5))
 
 
 def _booth(x, y, yaw=0.0, seat="vinyl_red"):
@@ -120,7 +143,7 @@ def _jukebox(x, y, yaw):
 @loc("l06_restaurant", "L06 Quán ăn nhà Alice (diner kiểu Mỹ)")
 def restaurant():
     P.env(bg=(0.03, 0.03, 0.06), ambient=(0.38, 0.35, 0.36))
-    H = 3.2
+    H = 3.8
     ops = {"s": [(1.6, 2.2, 0.85, 2.5, "window", "glass_dark"), (4.4, 2.2, 0.85, 2.5, "window", "glass_dark"),
                  (7.2, 2.2, 0.85, 2.5, "window", "glass_dark"), (11.0, 1.2, 0, 2.2, "door"),
                  (13.0, 1.0, 0.85, 2.5, "window", "glass_dark")],
@@ -155,7 +178,7 @@ def restaurant():
     _booth(1.3, 3.6, 0)
     _booth(1.3, 6.3, 0)
     P.table(12.2, 3.8, 0, 0.9, 0.9, 0.75, "plastic_white", "chrome", rnd=True)
-    for cx, cy, cyaw in ((12.2, 3.1, 0), (12.2, 4.5, 180), (11.5, 3.8, 90), (12.9, 3.8, -90)):
+    for cx, cy, cyaw in ((12.2, 3.1, 180), (12.2, 4.5, 0), (11.5, 3.8, 90), (12.9, 3.8, -90)):
         P.chair(cx, cy, cyaw, "chrome", "vinyl_red")
     # counter with stools, back bar
     P.counter(7.5, 5.7, 0, 6.5, 0.85, 1.05, "vinyl_red", "chrome")
@@ -213,6 +236,18 @@ def restaurant():
     P.interact("back_door", (1.5, 11.4, 1.1), "[E] Cửa sau quán")
     P.interact("front_door", (11.0, 0.6, 1.1), "[E] Cửa trước")
     P.interact("booth", (4.4, 1.3, 0.9), "[E] Ngồi vào bàn")
+    for bx in (1.6, 4.4, 7.2):
+        P.paper(bx, 1.3, 0.78, 30 * bx, 1, int(bx * 10))
+        P.cup(bx + 0.2, 1.1, 0.78)
+    P.paper(1.3, 3.6, 0.78, 10, 1, 61)
+    P.cup(1.4, 6.3, 0.78, "plastic_red")
+    P.cup(5.5, 5.7, 1.08)
+    P.cup(7.0, 5.8, 1.08, "plastic_red")
+    P.cup(9.1, 5.6, 1.08)
+    P.paper(8.0, 5.7, 1.08, 20, 2, 62)
+    P.trash_bin(0.45, 7.5)
+    P.trash_bin(1.2, 10.8)
+    P.litter(0.8, 0.8, 13.2, 7.4, 8, 22)
     P.spawn(11.0, 1.4, look=(6.5, 5.0))
 
 

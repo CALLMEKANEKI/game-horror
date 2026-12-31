@@ -4,6 +4,9 @@ extends Node3D
 
 @export_file("*.json") var config_path: String = ""
 
+## Ambient is scaled down so lamps and windows read as light sources (more contrast).
+const AMBIENT_SCALE := 0.7
+
 var _cfg: Dictionary = {}
 
 
@@ -67,7 +70,7 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = _color(_cfg["bg"])
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = _color(_cfg["ambient"])
+	env.ambient_light_color = _color(_cfg["ambient"]) * Color(AMBIENT_SCALE, AMBIENT_SCALE, AMBIENT_SCALE, 1.0)
 	var fog: Variant = _cfg.get("fog")
 	if typeof(fog) == TYPE_DICTIONARY:
 		env.fog_enabled = true

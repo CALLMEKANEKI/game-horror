@@ -8,10 +8,12 @@
   "interact_books": "[E] Sách tâm lý học tội phạm",
   "interact_bed": "[E] Nằm xuống",
   "interact_sink": "[E] Rửa tay",
-  "interact_balcony": "[E] Ra ban công"
+  "interact_computer": "[E] Máy tính",
+  "interact_balcony": "[E] Ra ban công",
+  "interact_front_door": "[E] Cửa ra vào"
  },
  "lights": {
-  "light_21": {
+  "light_29": {
    "color": [
     1.0,
     0.8,
@@ -22,21 +24,21 @@
   },
   "light_31": {
    "color": [
-    0.5,
-    0.7,
-    1.0
+    1.0,
+    0.8,
+    0.55
    ],
    "energy": 0.5,
-   "range": 4.0
+   "range": 3.0
   },
-  "light_33": {
+  "light_37": {
    "color": [
     1.0,
-    0.82,
-    0.58
+    0.92,
+    0.8
    ],
-   "energy": 0.7,
-   "range": 4.5
+   "energy": 0.8,
+   "range": 6.0
   },
   "light_49": {
    "color": [
@@ -45,9 +47,54 @@
     0.6
    ],
    "energy": 0.9,
-   "range": 5.0
+   "range": 5.5
   },
-  "light_72": {
+  "light_51": {
+   "color": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "energy": 0.7,
+   "range": 6.0
+  },
+  "light_62": {
+   "color": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "energy": 0.5,
+   "range": 4.0
+  },
+  "light_64": {
+   "color": [
+    1.0,
+    0.82,
+    0.58
+   ],
+   "energy": 0.7,
+   "range": 4.5
+  },
+  "light_73": {
+   "color": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "energy": 0.8,
+   "range": 7.0
+  },
+  "light_75": {
+   "color": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "energy": 0.7,
+   "range": 7.0
+  },
+  "light_96": {
    "color": [
     0.6,
     0.7,
@@ -55,27 +102,9 @@
    ],
    "energy": 0.5,
    "range": 7.0
-  },
-  "light_74": {
-   "color": [
-    1.0,
-    0.92,
-    0.8
-   ],
-   "energy": 0.8,
-   "range": 7.0
-  },
-  "light_76": {
-   "color": [
-    1.0,
-    0.92,
-    0.8
-   ],
-   "energy": 0.8,
-   "range": 7.0
   }
  },
- "spawn_yaw": -54.904183212973884,
+ "spawn_yaw": 143.42696902148066,
  "bg": [
   0.03,
   0.04,

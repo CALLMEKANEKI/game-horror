@@ -21,3 +21,27 @@ Thumbs.db
 .DS_Store
 # Blender preview renders
 blender/previews/
+
+# Blender temp / autosave
+*.blend@
+*.blend[3-9]
+
+# Godot export and logs
+*.pck
+*.tmp
+*.log
+/exports/
+
+# Frames captured with --write-movie outside blender/previews
+/cap_*.png
+/cap_*.wav
+
+# Secrets
+.env
+.env.*
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+desktop.ini

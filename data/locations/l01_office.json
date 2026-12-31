@@ -11,14 +11,23 @@
   "interact_mirror": "[E] Soi gương"
  },
  "lights": {
-  "light_33": {
+  "light_116": {
    "color": [
-    0.5,
-    0.7,
-    1.0
+    1.0,
+    0.95,
+    0.85
    ],
-   "energy": 0.6,
-   "range": 4.0
+   "energy": 0.9,
+   "range": 8.5
+  },
+  "light_118": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.9,
+   "range": 8.5
   },
   "light_120": {
    "color": [
@@ -57,15 +66,6 @@
    "range": 8.5
   },
   "light_128": {
-   "color": [
-    1.0,
-    0.95,
-    0.85
-   ],
-   "energy": 0.9,
-   "range": 8.5
-  },
-  "light_130": {
    "color": [
     1.0,
     0.95,
