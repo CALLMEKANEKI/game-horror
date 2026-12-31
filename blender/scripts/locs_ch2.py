@@ -21,9 +21,10 @@ def kaine_apartment():
     # ---- bedroom
     P.bed(1.15, 2.0, 90, 1.6, 2.0, "fabric_grey", "fabric_charcoal", "wood_oak", made=False)
     for ny in (0.8, 3.2):
-        C.add_box(P.uid("Nightstand"), (0.4, 0.4, 0.45), (0.3, ny, 0.225), P.M("wood_oak"), bevel=0.02, bsegs=2, collide=True)
+        P.nightstand(0.3, ny, 90, 0.42, 0.42, 0.5, "wood_oak")
+        P.table_lamp(0.22, ny + 0.02, 0.5)
         P.light((0.4, ny, 0.9), (1.0, 0.8, 0.55), 0.5, 3.0)
-    C.add_box(P.uid("Photo"), (0.02, 0.18, 0.24), (0.3, 0.8, 0.57), P.M("poster_b"), rot=(0, 0, 0.2))
+    C.add_box(P.uid("Photo"), (0.02, 0.14, 0.19), (0.42, 0.68, 0.595), P.M("poster_b"), rot=(0, 0, 0.2))
     P.wardrobe(2.0, 3.8, 0, 1.8, 2.4, "wood_oak")
     P.rug(2.4, 2.0, 2.6, 2.6, "fabric_grey")
     P.plant(3.8, 0.5, 1.2, "plastic_white")
@@ -33,7 +34,7 @@ def kaine_apartment():
     P.counter(1.7, 6.65, 0, 1.4, 0.62, 0.92, "wall_charcoal", "chrome")
     P.sink(2.85, 6.65, 0, mirror=False)
     P.stove(3.6, 6.65, 0)
-    C.add_box(P.uid("UpperCab"), (2.9, 0.35, 0.7), (2.45, 6.8, 1.9), P.M("wall_white"), bevel=0.02, bsegs=2)
+    P.wall_cabinet(2.45, 6.8, 1.55, 0, 2.9, 0.7, 0.35, "wall_white")
     P.table(3.2, 5.1, 0, 1.4, 0.8, 0.75, "wood_oak", "metal_dark")
     P.chair(3.2, 5.8, 0, "metal_dark", "fabric_charcoal")
     P.chair(3.2, 4.4, 180, "metal_dark", "fabric_charcoal")
@@ -50,13 +51,10 @@ def kaine_apartment():
     P.sofa(7.0, 2.1, 90, 2.2, "fabric_charcoal")
     P.table(8.3, 2.1, 90, 1.0, 0.6, 0.4, "wood_oak", "metal_dark")
     P.rug(8.0, 2.1, 3.6, 2.6, "fabric_grey")
-    C.add_box(P.uid("TVunit"), (0.4, 2.4, 0.45), (9.75, 2.1, 0.25), P.M("wood_oak"), collide=True)
-    C.add_box(P.uid("TV"), (0.06, 1.5, 0.85), (9.93, 2.1, 1.35), P.M("black"))
-    C.add_box(P.uid("TVscr"), (0.02, 1.4, 0.75), (9.89, 2.1, 1.35), P.M("screen_glow"))
+    P.media_unit(9.73, 2.1, -90, 2.4, 0.42, 0.48, "wood_oak")
+    P.tv(9.95, 2.1, 1.35, -90, 1.5, 0.85, True)
     P.light((9.4, 2.1, 1.3), (0.5, 0.7, 1.0), 0.5, 4.0)
-    f = P.F((6.9, 3.8, 0), 0, "floorlamp")
-    f.cyl("pole", 0.015, 0.015, 1.6, (0, 0, 0.8), "metal_dark", seg=5)
-    f.cyl("shade", 0.2, 0.14, 0.3, (0, 0, 1.65), "lamp_glow", seg=8)
+    P.floor_lamp(6.9, 3.8)
     P.light((6.9, 3.8, 1.6), (1.0, 0.82, 0.58), 0.7, 4.5)
     C.add_box(P.uid("Shelf"), (0.25, 1.6, 0.05), (9.85, 3.7, 1.6), P.M("wood_oak"))
     for i in range(6):
@@ -89,8 +87,8 @@ def kaine_apartment():
     P.paper(8.3, 2.1, 0.41, 20, 3, 6)
     P.cup(8.2, 2.4, 0.41)
     for sx, sy, sa in ((9.2, 6.35, 30), (9.4, 6.55, -20)):
-        C.add_box(P.uid("Shoe"), (0.12, 0.3, 0.1), (sx, sy, 0.05), P.M("fabric_charcoal"), rot=(0, 0, math.radians(sa)), bevel=0.03, bsegs=2)
-    C.add_ellipsoid(P.uid("Clothes"), (0.35, 0.28, 0.12), (2.7, 0.9, 0.1), P.M("fabric_blue"), segs=7, rings=4)
+        P.shoes(sx, sy, sa, "fabric_charcoal")
+    P.clothes(2.7, 0.9, "fabric_blue")
     P.cable(9.65, 1.0, 9.65, 0.3)
     P.cable(6.9, 6.8, 6.9, 6.2)
     P.litter(0.5, 0.5, 9.5, 6.5, 5, 12)
@@ -104,40 +102,6 @@ def kaine_apartment():
     P.interact("balcony", (7.2, 0.3, 1.1), "[E] Ra ban công")
     P.interact("front_door", (8.8, 6.5, 1.1), "[E] Cửa ra vào")
     P.spawn(8.8, 5.6, look=(6.5, 2.5))
-
-
-def _booth(x, y, yaw=0.0, seat="vinyl_red"):
-    """US diner booth: two high-backed vinyl benches facing each other across a formica table."""
-    f = P.F((x, y, 0), yaw, "booth")
-    for sx in (-1, 1):
-        f.box("seat%d" % sx, (0.55, 1.3, 0.45), (sx * 0.95, 0, 0.225), seat, bevel=0.05, bsegs=2, collide=True)
-        f.box("back%d" % sx, (0.12, 1.3, 0.72), (sx * 1.19, 0, 0.8), seat, bevel=0.05, bsegs=2)
-        f.box("trim%d" % sx, (0.05, 1.34, 0.04), (sx * 1.19, 0, 1.17), "chrome")
-        f.box("band%d" % sx, (0.02, 1.2, 0.03), (sx * 0.67, 0, 0.45), "chrome")
-    f.box("top", (1.0, 0.9, 0.05), (0, 0, 0.75), "plastic_white", bevel=0.01, bsegs=1, collide=True)
-    f.box("edge", (1.04, 0.94, 0.02), (0, 0, 0.73), "chrome")
-    f.cyl("post", 0.05, 0.05, 0.72, (0, 0, 0.36), "chrome", seg=6)
-    f.box("ketchup", (0.06, 0.06, 0.16), (0.15, 0.1, 0.86), "plastic_red")
-    f.box("mustard", (0.06, 0.06, 0.16), (0.25, 0.1, 0.86), "wall_yellow")
-    f.box("napkin", (0.1, 0.1, 0.14), (0.0, -0.15, 0.85), "chrome")
-
-
-def _diner_stool(x, y):
-    f = P.F((x, y, 0), 0, "dstool")
-    f.cyl("seat", 0.21, 0.21, 0.09, (0, 0, 0.72), "vinyl_red", seg=10, collide=True)
-    f.cyl("pole", 0.04, 0.04, 0.68, (0, 0, 0.36), "chrome", seg=6)
-    f.cyl("foot", 0.2, 0.2, 0.03, (0, 0, 0.02), "chrome", seg=10)
-    f.cyl("ring", 0.17, 0.17, 0.02, (0, 0, 0.3), "chrome", seg=10)
-
-
-def _jukebox(x, y, yaw):
-    f = P.F((x, y, 0), yaw, "juke")
-    f.box("body", (0.9, 0.55, 1.35), (0, 0, 0.675), "vinyl_red", bevel=0.05, bsegs=2, collide=True)
-    f.ell("top", (0.45, 0.28, 0.35), (0, 0, 1.4), "vinyl_red", segs=10, rings=5)
-    f.box("glow", (0.7, 0.02, 0.8), (0, -0.28, 0.9), "neon_blue")
-    f.box("strip", (0.8, 0.02, 0.05), (0, -0.28, 1.35), "neon_pink")
-    f.box("speaker", (0.6, 0.02, 0.25), (0, -0.28, 0.3), "chrome")
-    P.light(f.w((0, -0.8, 1.0)), (0.5, 0.6, 1.0), 0.8, 4.5)
 
 
 @loc("l06_restaurant", "L06 Quán ăn nhà Alice (diner kiểu Mỹ)")
@@ -174,19 +138,18 @@ def restaurant():
         C.add_box(P.uid("ChromeRail"), (sx + 0.01, sy + 0.01, 0.04), (mid[0], mid[1], hh), P.M("chrome"))
     # booths: south window row and west wall
     for bx in (1.6, 4.4, 7.2):
-        _booth(bx, 1.3, 90)
-    _booth(1.3, 3.6, 0)
-    _booth(1.3, 6.3, 0)
+        P.booth(bx, 1.3, 90)
+    P.booth(1.3, 3.6, 0)
+    P.booth(1.3, 6.3, 0)
     P.table(12.2, 3.8, 0, 0.9, 0.9, 0.75, "plastic_white", "chrome", rnd=True)
     for cx, cy, cyaw in ((12.2, 3.1, 180), (12.2, 4.5, 0), (11.5, 3.8, 90), (12.9, 3.8, -90)):
         P.chair(cx, cy, cyaw, "chrome", "vinyl_red")
     # counter with stools, back bar
     P.counter(7.5, 5.7, 0, 6.5, 0.85, 1.05, "vinyl_red", "chrome")
     for sx in range(6):
-        _diner_stool(4.9 + sx * 1.04, 4.85)
+        P.diner_stool(4.9 + sx * 1.04, 4.85)
     P.counter(7.5, 7.5, 180, 6.5, 0.6, 0.95, "wall_teal", "chrome")
-    C.add_box(P.uid("Espresso"), (0.5, 0.4, 0.55), (5.0, 7.5, 1.22), P.M("black"), bevel=0.02, bsegs=1)
-    C.add_box(P.uid("EspressoTop"), (0.5, 0.4, 0.06), (5.0, 7.5, 1.52), P.M("chrome"))
+    P.coffee_machine(5.0, 7.5, 0.95, 180)
     for mx in (6.6, 7.1):
         f = P.F((mx, 7.5, 0.95), 0, "shake")
         f.cyl("base", 0.12, 0.12, 0.05, (0, 0, 0.02), "chrome", seg=8)
@@ -202,7 +165,7 @@ def restaurant():
         C.add_box(P.uid("MenuLine"), (3.4, 0.01, 0.04), (7.5, 7.92, 2.6 - i * 0.16), P.M("paper"))
     C.add_box(P.uid("Sill"), (5.0, 0.35, 0.05), (7.0, 7.8, 1.0), P.M("chrome"))
     # jukebox, neon, clock, posters
-    _jukebox(13.45, 6.2, -90)
+    P.jukebox(13.45, 6.2, -90)
     C.add_box(P.uid("NeonOpen"), (0.9, 0.04, 0.28), (7.2, 0.15, 2.7), P.M("neon_red"))
     C.add_box(P.uid("NeonBlue"), (13.0, 0.04, 0.06), (7.0, 7.94, 3.0), P.M("neon_blue"))
     C.add_box(P.uid("NeonPink"), (13.0, 0.04, 0.06), (7.0, 7.94, 2.9), P.M("neon_pink"))
@@ -215,7 +178,7 @@ def restaurant():
         P.stove(sx, 11.62, 0)
     C.add_box(P.uid("Grill"), (1.5, 0.75, 0.9), (5.4, 11.6, 0.45), P.M("metal"), collide=True)
     C.add_box(P.uid("GrillTop"), (1.4, 0.65, 0.03), (5.4, 11.6, 0.92), P.M("black"))
-    C.add_box(P.uid("Hood"), (4.4, 1.0, 0.55), (4.1, 11.5, 2.5), P.M("chrome"), bevel=0.03, bsegs=1)
+    P.hood(4.1, 11.5, 2.2, 0, 4.4, 1.0)
     C.add_box(P.uid("Vent"), (0.4, 0.4, 0.7), (4.1, 11.6, 3.0), P.M("chrome"))
     P.table(6.8, 9.6, 0, 2.6, 0.9, 0.9, "chrome", "metal_dark")
     P.fridge(12.6, 11.62, 0, "metal", 1.9)
@@ -294,7 +257,7 @@ def alley():
     P.crate(1.3, 11.0, 20, 0.7)
     P.crate(-1.4, 12.2, -10, 0.6, "wood_dark")
     for i in range(4):
-        C.add_box(P.uid("Pipe"), (0.12, 30, 0.12), (-1.85, 0, 2.5 + i * 0.4), P.M("metal_rust"))
+        P.pipe((-1.85, -15, 2.5 + i * 0.4), (-1.85, 15, 2.5 + i * 0.4))
     C.add_box(P.uid("LampBox"), (0.3, 0.2, 0.2), (0, 15.9, 2.5), P.M("lamp_glow"))
     P.light((0, 14.8, 2.4), (1.0, 0.8, 0.5), 1.4, 7.0)
     C.add_box(P.uid("Phone"), (0.35, 0.1, 0.55), (1.95, -8.0, 1.4), P.M("screen_glow"))

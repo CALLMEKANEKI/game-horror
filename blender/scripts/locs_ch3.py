@@ -19,7 +19,7 @@ def store_rain():
     for i, fx in enumerate((1.0, 1.7, 2.4, 3.1, 3.8)):
         P.fridge(fx, 5.65, 0, "plastic_blue" if i % 2 else "plastic_white", 2.0)
     P.counter(7.6, 1.6, 90, 2.0, 0.6, 1.0, "wood_light", "metal")
-    C.add_box(P.uid("Register"), (0.35, 0.3, 0.3), (7.6, 1.6, 1.15), P.M("black"), bevel=0.02, bsegs=1)
+    P.register(7.6, 1.6, 1.0)
     P.poster(0.04, 3.0, 1.8, 90, 0.9, 1.2, "poster_c")
     for lx, ly in ((2.5, 2.0), (6.0, 2.0), (4.5, 4.5)):
         P.ceil_light(lx, ly, 3.8, 1.4, 0.3, "fluor", energy=0.9, rng=7.0)
@@ -70,8 +70,7 @@ def bully_house():
     P.sofa(2.0, 3.0, -90, 2.0, "fabric_beige")
     P.table(4.0, 3.0, 0, 1.3, 0.7, 0.42, "wood_light")
     P.rug(4.0, 3.0, 3.2, 2.4, "fabric_blue")
-    C.add_box(P.uid("TV"), (1.2, 0.1, 0.7), (6.5, 5.7, 1.1), P.M("black"), bevel=0.02, bsegs=1)
-    C.add_box(P.uid("TVscr"), (1.1, 0.02, 0.6), (6.5, 5.64, 1.1), P.M("screen_glow"))
+    P.tv(6.5, 5.74, 1.1, 0, 1.2, 0.7, True)
     P.counter(6.5, 5.65, 0, 1.6, 0.5, 0.5, "wood_dark", "wood_dark")
     P.shelf(0.25, 4.8, 90, 1.2, 1.9, 0.35, "wood_dark", True, 4)
     P.plant(7.4, 0.8, 1.1)

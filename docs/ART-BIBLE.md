@@ -24,22 +24,24 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 
 ## Hình khối
 
-- Bevel: `F.box` trong `props.py` tự bo khi cạnh nhỏ nhất từ 5 cm. Độ bo là số nhỏ hơn giữa 4,5 cm và 28% cạnh nhỏ nhất; 2 segment khi cạnh đó từ 15 cm, còn lại 1 segment. Khối mỏng hơn 5 cm không bo.
-- `C.add_box` trong `common.py` không tự bo. Dùng nó cho đồ vật thì phải truyền `bevel`; tường, sàn, trần để phẳng.
-- Vật mềm (sofa, giường, ghế bành): silhouette cong, mặt đệm phồng, bo nhiều đoạn, theo skill `ps1-modeling`. `sofa` và `bed` trong `props.py` đang bo 3 segment ở đệm.
-- Ngân sách tam giác: không đặt, chỉ ghi số hiện có. Đo từ file GLB ngày 31/12/2026:
+- **Chọn cách dựng theo cách vật thật được làm ra**, không ghép hộp rồi bo cạnh. Công cụ ở `blender/scripts/shapes.py`, gọi qua `f.add(...)`:
 
-| Cảnh | Tam giác | Cảnh | Tam giác | Cảnh | Tam giác |
-|---|---|---|---|---|---|
-| L01 | 16.912 | L10 | 16.636 | L19 | 2.908 |
-| L02 | 7.628 | L11 | 18.836 | L20 | 1.216 |
-| L03 | 20.226 | L12 | 1.340 | L21 | 5.148 |
-| L04 | 4.356 | L13 | 13.728 | L22 | 708 |
-| L05 | 6.956 | L14 | 3.168 | L23 | 1.672 |
-| L06 | 10.364 | L15 | 4.980 | L24 | 1.856 |
-| L07 | 3.084 | L16 | 2.120 | L25 | 6.104 |
-| L08 | 10.568 | L17 | 2.388 | | |
-| L09 | 4.572 | L18 | 3.228 | | |
+| Hàm | Dùng cho |
+|---|---|
+| `lathe` | Đồ tròn xoay: cốc, đèn, chai, thùng phuy, chân đế |
+| `tube` | Chân ghế, tay nắm, cành cây, ống, dây |
+| `cushion`, `pillow` | Đồ mềm: đệm sofa, nệm, gối, mặt ghế |
+| `sheet` | Vải và tấm cong mỏng: chăn, rèm, lưng ghế, lá |
+| `prism` | Vật có dáng nhìn ngang đặc trưng: tay sofa, táp lô, thùng rác lớn |
+| `loft` | Thân có tiết diện thay đổi: người, xe, bồn cầu |
+| `box`, `f.box` | Chỉ cho thứ thật sự là hộp: tường, ván kệ, khung cửa |
+
+- Đồ vật dùng chung nằm ở `blender/scripts/furniture.py`, cảnh gọi qua `P.<tên>(...)`. Sửa một chỗ là mọi cảnh đổi theo sau khi dựng lại.
+- Va chạm của đồ vật: `f.hit(...)`, là hộp vô hình (`-colonly`). Không dùng chính lưới của đồ mềm hoặc đồ mảnh làm va chạm.
+- Bóng tiếp xúc: phần gần sàn và mặt úp xuống được tô tối bằng vertex color, shader PS1 nhân vào màu. Vật phát sáng, vật đặt trên bàn thì truyền `ao=False`.
+- Chi tiết mảnh hơn khoảng 1 cm (dây, thanh) dễ mất nét ở 640×360. Dây dùng bán kính từ 1,2 cm.
+- Khi xuất, các mảnh cùng vật liệu trong mỗi ô 6 m được gộp lại để giảm số lần vẽ.
+- Ngân sách tam giác: không đặt. Số hiện có in ở dòng `BUILD:` khi dựng. Đo ngày 31/12/2026: nặng nhất là L01 khoảng 72.000, phần lớn cảnh dưới 45.000.
 
 ## Texture
 

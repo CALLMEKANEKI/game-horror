@@ -70,7 +70,7 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1 (L02, L04
 Ghi nhận ngày 31/12/2026, chưa sửa code. Sửa cảnh xong phải chụp ảnh kiểm tra.
 
 - [ ] **Ambient:** hệ số 0,7 chỉ có trong `scripts/core/location_scene.gd`. L02 (`scripts/ch1_b/beatrice_room.gd`) và L04 (`scripts/shared/car_interior.gd`) tự đặt ambient, chưa nhân 0,7. Cần kiểm tra bằng ảnh khi áp dụng.
-- [ ] **Bo cạnh:** `C.add_box` không tự bo như `F.box`, nên một số đồ còn vuông. Ví dụ: kệ TV L03 (`locs_ch2.py:53`), cửa buồng vệ sinh L01 (`locs_ch1.py:183`).
+- [x] **Bo cạnh:** đã thay bằng bộ đồ vật mới trong `furniture.py` (31/12/2026). Còn vài hộp viết thẳng trong cảnh: vách và cửa buồng vệ sinh L01, bếp nướng L06.
 - [ ] **Texture bẩn:** không cảnh nào gọi `grime`, `stain`, `wall_stain`, nhưng `wall_dirty` vẫn dùng cho tường ngoài trời ở 7 cảnh: L08, L10, L11, L12, L16, L18, L19. [chưa chốt: giữ hay thay]
 - [ ] **Hướng ghế:** sofa L15 quay lưng về bàn (`locs_ch3.py:70`); ghế L24 quay lưng về giường (`locs_ch4.py:178`).
 - [ ] **Import texture:** kit yêu cầu tắt mipmap và đặt `detect_3d/compress_to=0`. Trong 889 file `.png.import`, 427 file bật mipmap và 376 file nén VRAM.

@@ -21,6 +21,6 @@ void vertex() {
 
 void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
-	ALBEDO = tex.rgb * tint.rgb;
+	ALBEDO = tex.rgb * tint.rgb * COLOR.rgb; // COLOR: baked contact shading, white when a mesh has none
 	EMISSION = tex.rgb * tint.rgb * emission_strength;
 }

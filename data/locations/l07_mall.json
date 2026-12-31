@@ -6,7 +6,7 @@
   "interact_exit": "[E] Lối ra"
  },
  "lights": {
-  "light_76": {
+  "light_66": {
    "color": [
     1.0,
     0.95,
@@ -15,7 +15,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_77": {
+  "light_67": {
    "color": [
     1.0,
     0.95,
@@ -24,7 +24,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_78": {
+  "light_68": {
    "color": [
     1.0,
     0.95,
@@ -33,7 +33,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_79": {
+  "light_69": {
    "color": [
     1.0,
     0.95,

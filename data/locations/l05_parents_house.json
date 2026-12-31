@@ -10,7 +10,7 @@
   "interact_tv": "[E] Tivi"
  },
  "lights": {
-  "light_49": {
+  "light_48": {
    "color": [
     1.0,
     0.85,
@@ -19,7 +19,7 @@
    "energy": 1.0,
    "range": 7.5
   },
-  "light_51": {
+  "light_50": {
    "color": [
     1.0,
     0.95,

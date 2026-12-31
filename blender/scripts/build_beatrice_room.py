@@ -20,6 +20,7 @@ Conventions:
 """
 import math
 import os
+import sys
 import zlib
 
 import bmesh
@@ -36,6 +37,11 @@ for d in (TEX_DIR, os.path.dirname(GLB_PATH), os.path.dirname(BLEND_PATH), PREVI
     os.makedirs(d, exist_ok=True)
 
 SIZE = 128  # texture resolution
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C  # noqa: E402
+import props as P  # noqa: E402
+import shapes as S  # noqa: E402
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -186,9 +192,9 @@ TEXTURES = {
     "wall_plaster": tex_paint((0.88, 0.76, 0.70), 1),
     "ceiling": tex_paint((0.90, 0.88, 0.84), 2, 0.03),
     "floor_wood": tex_planks((0.55, 0.38, 0.25), 3),
-    "wood_dark": tex_planks((0.34, 0.22, 0.15), 4, ph=32),
-    "wood_light": tex_planks((0.74, 0.58, 0.40), 5, ph=32),
-    "door": tex_planks((0.50, 0.34, 0.24), 23, ph=64),
+    "wood_dark": P.LIB["wood_dark"](),
+    "wood_light": P.LIB["wood_light"](),
+    "door": P.LIB["wood_red"](),
     "dado": tex_dado((0.46, 0.56, 0.50), 6),
     "trim": tex_paint((0.93, 0.91, 0.87), 25, 0.015),
     "sheets": tex_fabric((0.66, 0.52, 0.70), 7),
@@ -259,6 +265,12 @@ for _name in IMAGES:
 # Geometry helpers
 # ----------------------------------------------------------------------------
 OBJECTS = {}
+
+# Let props.py build into this scene: same materials, textures and object list.
+P.reset()
+C.ctx.root, C.ctx.name, C.ctx.scene = ROOT, "beatrice_room", scene
+C.ctx.tex_dir, C.ctx.glb, C.ctx.blend, C.ctx.preview_dir = TEX_DIR, GLB_PATH, BLEND_PATH, PREVIEW_DIR
+C.ctx.materials, C.ctx.images, C.ctx.objects = MATERIALS, IMAGES, OBJECTS
 
 # Furniture is authored in the old 7 x 5.5 frame. Each group moves with its wall: (sx, sy) in {-1, 0, 1}.
 GROUPS = [
@@ -500,194 +512,84 @@ add_box("Crown_Left", (0.07, D, 0.07), (XL + 0.035, 0, H - 0.035), "trim")
 add_box("Crown_Right", (0.07, D, 0.07), (XR - 0.035, 0, H - 0.035), "trim")
 add_box("Crown_Front", (W, 0.07, 0.07), (0, YF - 0.035, H - 0.035), "trim")
 
-# Door: frame + slab with raised panels + knob
-add_box("Door_Jamb_L", (0.06, 0.16, 2.17), (2.27, OYF - 0.02, 1.085), "trim", bevel=0.01, bsegs=1)
-add_box("Door_Jamb_R", (0.06, 0.16, 2.17), (3.23, OYF - 0.02, 1.085), "trim", bevel=0.01, bsegs=1)
-add_box("Door_Head", (1.02, 0.16, 0.07), (2.75, OYF - 0.02, 2.185), "trim", bevel=0.01, bsegs=1)
-add_box("Door", (0.9, 0.05, 2.1), (2.75, OYF + 0.05, 1.05), "door")
-add_box("Door_Panel_Top", (0.6, 0.02, 0.8), (2.75, OYF - 0.0, 1.55), "wood_light", bevel=0.015, bsegs=1)
-add_box("Door_Panel_Bot", (0.6, 0.02, 0.7), (2.75, OYF - 0.0, 0.6), "wood_light", bevel=0.015, bsegs=1)
-add_ellipsoid("Door_Knob", (0.04, 0.04, 0.04), (2.4, OYF - 0.06, 1.0), "metal", segs=6, rings=4)
+# Everything below uses the shared props (furniture.py). Coordinates are real room coordinates.
+P.door(3.75, YF + 0.05, 0, 0.9, 2.1, "door", trim="trim")
+P.window(XL - 0.03, 0, 0.9, 90, 1.8, 1.2, "window_glow", trim="trim")
+P.curtain(XL + 0.13, -1.25, 90, 0.85, 0.15, 2.25, "curtain")
+P.curtain(XL + 0.13, 1.25, 90, 0.85, 0.15, 2.25, "curtain")
 
-# Window: deeper frame, sill, mullions, glow, wavy curtains
-add_box("Window_Glow", (0.02, 1.8, 1.2), (XL - 0.08, 0, 1.5), "window_glow")
-add_box("Window_Frame_Top", (0.09, 1.96, 0.08), (XL + 0.03, 0, 2.12), "trim", bevel=0.01, bsegs=1)
-add_box("Window_Frame_Bottom", (0.09, 1.96, 0.06), (XL + 0.03, 0, 0.92), "trim", bevel=0.01, bsegs=1)
-add_box("Window_Frame_L", (0.09, 0.08, 1.2), (XL + 0.03, -0.94, 1.5), "trim", bevel=0.01, bsegs=1)
-add_box("Window_Frame_R", (0.09, 0.08, 1.2), (XL + 0.03, 0.94, 1.5), "trim", bevel=0.01, bsegs=1)
-add_box("Window_Mullion_V", (0.05, 0.04, 1.2), (XL + 0.03, 0, 1.5), "trim")
-add_box("Window_Mullion_H", (0.05, 1.8, 0.04), (XL + 0.03, 0, 1.5), "trim")
-add_box("Window_Sill", (0.2, 2.1, 0.04), (XL + 0.1, 0, 0.88), "trim", bevel=0.012, bsegs=1)
-add_box("Curtain_Rod", (0.04, 2.7, 0.04), (XL + 0.12, 0, 2.28), "wood_dark", bevel=0.01, bsegs=1)
-add_curtain("Curtain_L", XL + 0.1, -1.2, 0.8, 0.15, 2.22, "curtain")
-add_curtain("Curtain_R", XL + 0.1, 1.2, 0.8, 0.15, 2.22, "curtain")
-
-# ----------------------------------------------------------------------------
-# Sleeping area (back wall)
-# ----------------------------------------------------------------------------
-BX = -2.0
-add_box("Bed_Frame", (1.7, 2.2, 0.32), (BX, -1.65, 0.16), "wood_dark", collide=True, bevel=0.03, jitter=0.008)
-add_box("Bed_Headboard", (1.8, 0.1, 0.95), (BX, -2.68, 0.7), "wood_dark", bevel=0.05, bsegs=3, jitter=0.01)
-add_box("Bed_Mattress", (1.6, 2.05, 0.2), (BX, -1.6, 0.42), "sheets", bevel=0.06, bsegs=3, jitter=0.01)
-add_box("Bed_Quilt", (1.64, 1.3, 0.09), (BX, -1.0, 0.54), "quilt", bevel=0.04, bsegs=3, jitter=0.012)
-add_ellipsoid("Pillow_L", (0.3, 0.19, 0.1), (BX - 0.4, -2.35, 0.6), "pillow", segs=8, rings=5)
-add_ellipsoid("Pillow_R", (0.3, 0.19, 0.1), (BX + 0.4, -2.35, 0.6), "pillow", segs=8, rings=5)
-add_ellipsoid("Cushion", (0.2, 0.2, 0.07), (BX + 0.05, -2.1, 0.66), "quilt", segs=8, rings=5, rot=(0.5, 0, 0.3))
-
-for tag, nx in (("L", -3.2), ("R", -0.8)):
-    add_box("Nightstand_%s" % tag, (0.5, 0.45, 0.55), (nx, -2.5, 0.275), "wood_light", collide=True, bevel=0.025, jitter=0.006)
-    add_box("Nightstand_%s_Drawer" % tag, (0.4, 0.02, 0.18), (nx, -2.265, 0.38), "wood_dark", bevel=0.01, bsegs=1)
-    add_ellipsoid("Nightstand_%s_Knob" % tag, (0.02, 0.02, 0.02), (nx, -2.25, 0.38), "metal", segs=5, rings=3)
-    add_cyl("Lamp_%s_Base" % tag, 0.07, 0.04, 0.2, (nx, -2.5, 0.65), "metal", seg=6)
-    add_cyl("Lamp_%s_Shade" % tag, 0.16, 0.1, 0.2, (nx, -2.5, 0.85), "lamp_glow", seg=8)
-
-# Wardrobe with cornice, feet, panelled doors, round handles
-add_box("Wardrobe", (1.7, 0.7, 2.3), (1.0, -2.4, 1.15), "wood_dark", tile=2.0, collide=True, bevel=0.03, jitter=0.008)
-add_box("Wardrobe_Cornice", (1.8, 0.78, 0.1), (1.0, -2.36, 2.33), "wood_dark", bevel=0.025, bsegs=1)
-add_box("Wardrobe_Door_L", (0.8, 0.04, 2.1), (0.57, -2.03, 1.1), "wood_light", tile=2.5, bevel=0.02, jitter=0.006)
-add_box("Wardrobe_Door_R", (0.8, 0.04, 2.1), (1.43, -2.03, 1.1), "wood_light", tile=2.5, bevel=0.02, jitter=0.006)
-add_cyl("Wardrobe_Handle_L", 0.015, 0.015, 0.22, (0.92, -2.0, 1.1), "metal", seg=6)
-add_cyl("Wardrobe_Handle_R", 0.015, 0.015, 0.22, (1.08, -2.0, 1.1), "metal", seg=6)
-
-# Full-length leaning mirror (right of wardrobe)
+# ---- sleeping area (back wall)
+BX, SFY = -2.0, 1.75
+P.bed(-3.0, -2.36, 180, 1.6, 2.0, "sheets", "quilt", "wood_dark", made=True)
+P.F((-2.95, -2.78, 0), 0, "deco").add("c", S.pillow(0.40, 0.40, 0.15), (0, 0, 0.66), "quilt", rot=(-0.55, 0, 0.12))
+for nx in (-4.2, -1.8):
+    P.nightstand(nx, -3.26, 180, 0.48, 0.42, 0.55, "wood_light")
+    P.table_lamp(nx, -3.28, 0.55)
+P.wardrobe(1.0, -3.18, 180, 1.7, 2.35, "wood_dark")
 add_box("Mirror_Floor_Frame", (0.72, 0.05, 1.8), (2.6, -2.66, 1.0), "wood_dark", rot=(-0.07, 0, 0), bevel=0.03, jitter=0.006)
 add_box("Mirror_Floor", (0.58, 0.02, 1.66), (2.6, -2.63, 1.0), "mirror", rot=(-0.07, 0, 0))
-
 add_box("Poster_Back_Frame", (0.78, 0.03, 0.98), (BX, OYB + 0.015, 1.85), "wood_dark", bevel=0.01, bsegs=1)
 add_box("Poster_Back", (0.7, 0.02, 0.9), (BX, OYB + 0.03, 1.85), "poster_a")
 add_box("Rug_Bed", (2.6, 1.5, 0.014), (BX, -0.1, 0.007), "rug", bevel=0.005, bsegs=1)
 
-# ----------------------------------------------------------------------------
-# Vanity / desk (right wall, back half)
-# ----------------------------------------------------------------------------
-add_box("Desk_Top", (0.75, 1.5, 0.045), (3.1, -0.9, 0.75), "wood_light", collide=True, bevel=0.015, jitter=0.004)
-add_box("Desk_Drawers", (0.7, 0.45, 0.72), (3.12, -1.42, 0.36), "wood_light", collide=True, bevel=0.015, jitter=0.004)
-add_box("Desk_Drawer_Front_A", (0.02, 0.38, 0.14), (2.77, -1.42, 0.58), "wood_dark", bevel=0.008, bsegs=1)
-add_box("Desk_Drawer_Front_B", (0.02, 0.38, 0.14), (2.77, -1.42, 0.38), "wood_dark", bevel=0.008, bsegs=1)
-for i, (lx, ly) in enumerate(((2.78, -0.2), (3.42, -0.2))):
-    add_cyl("Desk_Leg_%d" % i, 0.035, 0.025, 0.73, (lx, ly, 0.365), "wood_light", seg=6)
+# ---- vanity (right wall)
+P.desk(4.12, -0.9, -90, 1.5, 0.72, "wood_light", pc=False)
 add_cyl("Mirror_Oval_Frame", 0.34, 0.34, 0.035, (3.46, -0.9, 1.6), "wood_dark", seg=12,
         rot=(0, math.pi / 2, 0), scale=(1.45, 1.0, 1.0))
 add_cyl("Mirror_Oval", 0.3, 0.3, 0.03, (3.44, -0.9, 1.6), "mirror", seg=12,
         rot=(0, math.pi / 2, 0), scale=(1.45, 1.0, 1.0), planar=True)
-add_cyl("Stool_Seat", 0.2, 0.2, 0.08, (2.4, -0.9, 0.46), "couch", seg=10)
-for i, (dx, dy) in enumerate(((0.12, 0.12), (-0.12, 0.12), (0.12, -0.12), (-0.12, -0.12))):
-    add_cyl("Stool_Leg_%d" % i, 0.025, 0.018, 0.42, (2.4 + dx, -0.9 + dy, 0.21), "wood_dark", seg=5)
-add_box("Necklace_Box", (0.13, 0.1, 0.055), (3.0, -0.5, 0.8), "velvet", bevel=0.01, bsegs=1)
-add_cyl("Makeup_Bottle_A", 0.025, 0.02, 0.12, (3.2, -1.0, 0.83), "bottle", seg=6)
-add_cyl("Makeup_Bottle_B", 0.03, 0.03, 0.08, (3.05, -1.15, 0.81), "bottle", seg=6)
-add_cyl("Makeup_Bottle_C", 0.02, 0.02, 0.16, (3.25, -0.75, 0.85), "bottle", seg=6)
+P.stool(3.42, -0.9, "couch", 0.46, 0.20)
+P.F((4.0, -0.5, 0.76), -90, "jewel").add("b", S.cushion((0.14, 0.10, 0.06), 0.012, (0, 0, 0.004), (1, 0, 0)), (0, 0, 0.03), "velvet", ao=False)
+for i, (bx, by, bh) in enumerate(((4.2, -1.0, 0.12), (4.05, -1.15, 0.09), (4.25, -0.75, 0.16))):
+    P.F((bx, by, 0.76), 0, "bottle").add("b", S.lathe([(0.024, 0), (0.030, bh * 0.25), (0.024, bh * 0.60), (0.009, bh * 0.70), (0.009, bh * 0.85), (0.014, bh * 0.88), (0.012, bh)], 8), (0, 0, 0), "bottle", ao=False)
+P.shelf(4.32, 1.05, -90, 1.3, 1.9, 0.34, "wood_dark", True, 9)
 
-# ----------------------------------------------------------------------------
-# Bookshelf (right wall, front half) with merged book meshes
-# ----------------------------------------------------------------------------
-SX, SY0, SY1 = 3.32, 0.4, 1.7
-add_box("Shelf_Side_A", (0.34, 0.03, 1.9), (SX, SY0 - 0.015, 0.95), "wood_dark", collide=True)
-add_box("Shelf_Side_B", (0.34, 0.03, 1.9), (SX, SY1 + 0.015, 0.95), "wood_dark", collide=True)
-add_box("Shelf_Back", (0.02, 1.3, 1.9), (3.49, 1.05, 0.95), "wood_dark")
-add_box("Shelf_Top", (0.36, 1.36, 0.03), (SX, 1.05, 1.915), "wood_dark", bevel=0.008, bsegs=1)
-shelf_zs = (0.05, 0.5, 0.95, 1.4)
-for i, z in enumerate(shelf_zs):
-    add_box("Shelf_Board_%d" % i, (0.33, 1.3, 0.03), (SX, 1.05, z + 0.015), "wood_dark", collide=True)
-books = {"book_a": Merged("Books_A", "book_a"), "book_b": Merged("Books_B", "book_b"), "book_c": Merged("Books_C", "book_c")}
-br = np.random.default_rng(99)
-for z in shelf_zs:
-    y = SY0 + 0.04
-    while y < SY1 - 0.1:
-        bw = float(br.uniform(0.03, 0.06))
-        bh = float(br.uniform(0.22, 0.36))
-        mat = ("book_a", "book_b", "book_c")[int(br.integers(0, 3))]
-        if br.random() < 0.12:
-            y += 0.15  # gap
-            continue
-        books[mat].box((0.22, bw, bh), (3.36, y + bw / 2, z + 0.03 + bh / 2))
-        y += bw + 0.004
-for m in books.values():
-    m.finish()
-
-# ----------------------------------------------------------------------------
-# Living area: sofa, coffee table, rug (left wall, front half)
-# ----------------------------------------------------------------------------
-SFX, SFY = -3.0, 1.75
-add_box("Sofa_Base", (0.9, 1.8, 0.4), (SFX, SFY, 0.2), "couch", collide=True, bevel=0.05, bsegs=3, jitter=0.01)
-add_box("Sofa_Back", (0.22, 1.8, 0.55), (SFX - 0.34, SFY, 0.67), "couch", bevel=0.07, bsegs=3, jitter=0.012)
-add_box("Sofa_Arm_N", (0.9, 0.2, 0.34), (SFX, SFY - 0.9, 0.57), "couch", bevel=0.07, bsegs=3, jitter=0.01)
-add_box("Sofa_Arm_S", (0.9, 0.2, 0.34), (SFX, SFY + 0.9, 0.57), "couch", bevel=0.07, bsegs=3, jitter=0.01)
-add_box("Sofa_Seat_A", (0.65, 0.7, 0.14), (SFX + 0.05, SFY - 0.38, 0.47), "couch", bevel=0.05, bsegs=3, jitter=0.01)
-add_box("Sofa_Seat_B", (0.65, 0.7, 0.14), (SFX + 0.05, SFY + 0.38, 0.47), "couch", bevel=0.05, bsegs=3, jitter=0.01)
-add_ellipsoid("Sofa_Pillow", (0.2, 0.2, 0.08), (SFX - 0.1, SFY - 0.55, 0.7), "quilt", segs=8, rings=5, rot=(0.2, 0.6, 0.4))
+# ---- living area (left wall)
+P.sofa(-4.04, 2.5, 90, 1.95, "couch")
+P.F((-4.05, 1.92, 0), 90, "deco").add("c", S.pillow(0.42, 0.42, 0.16), (0, 0.10, 0.70), "quilt", rot=(1.25, 0, 0.15))
 add_box("Poster_Sofa_Frame", (0.03, 0.88, 0.68), (OXL + 0.015, SFY, 1.5), "wood_dark", bevel=0.01, bsegs=1)
 add_box("Poster_Sofa", (0.02, 0.8, 0.6), (OXL + 0.03, SFY, 1.5), "poster_b")
-
-add_cyl("Coffee_Table_Top", 0.45, 0.45, 0.045, (-1.65, 1.65, 0.4), "wood_light", seg=12, collide=True)
-add_cyl("Coffee_Table_Stem", 0.06, 0.06, 0.38, (-1.65, 1.65, 0.19), "wood_dark", seg=6)
-add_cyl("Coffee_Table_Base", 0.22, 0.22, 0.03, (-1.65, 1.65, 0.015), "wood_dark", seg=10)
 add_cyl("Rug_Round", 1.2, 1.2, 0.014, (-1.9, 1.65, 0.007), "rug_round", seg=16, scale=(1.15, 0.95, 1.0), planar=True)
+P.table(-2.65, 2.4, 0, 0.9, 0.9, 0.42, "wood_light", "wood_dark", rnd=True)
+P.cup(-2.75, 2.5, 0.42)
+P.plant(-4.12, -1.95, 1.05, "pot")
 
-# Plant by the window
-add_cyl("Plant_Pot", 0.17, 0.12, 0.3, (-3.15, -1.45, 0.15), "pot", seg=8)
-add_cyl("Plant_Soil", 0.15, 0.15, 0.02, (-3.15, -1.45, 0.3), "soil", seg=8)
-for i in range(7):
-    a = i * (2 * math.pi / 7) + 0.3
-    tilt = 0.45 + 0.12 * (i % 3)
-    depth = 0.55 + 0.1 * (i % 2)
-    q = Quaternion(Vector((-math.sin(a), math.cos(a), 0)), tilt)
-    base = Vector((-3.15, -1.45, 0.3))
-    center = base + q @ Vector((0, 0, depth / 2))
-    add_cyl("Plant_Leaf_%d" % i, 0.09, 0.0, depth, tuple(center), "leaf", seg=5, rot=q.to_euler())
-
-# ----------------------------------------------------------------------------
-# Kitchenette (front wall) and fridge
-# ----------------------------------------------------------------------------
-add_box("Kitchen_Base", (2.4, 0.62, 0.86), (0.1, 2.44, 0.43), "wood_light", collide=True, bevel=0.012, bsegs=1, jitter=0.004)
-add_box("Kitchen_Counter", (2.46, 0.66, 0.04), (0.1, 2.43, 0.88), "counter", bevel=0.012, bsegs=1)
-add_box("Kitchen_Doors", (2.3, 0.02, 0.6), (0.1, 2.12, 0.45), "wood_dark", bevel=0.01, bsegs=1)
-add_cyl("Kitchen_Sink", 0.22, 0.2, 0.025, (-0.6, 2.43, 0.9), "metal", seg=10)
-add_cyl("Kitchen_Tap_V", 0.015, 0.015, 0.22, (-0.6, 2.65, 1.0), "metal", seg=6)
-add_box("Kitchen_Tap_H", (0.03, 0.16, 0.03), (-0.6, 2.58, 1.11), "metal")
-add_cyl("Burner_A", 0.09, 0.09, 0.02, (0.55, 2.35, 0.91), "black", seg=10)
-add_cyl("Burner_B", 0.09, 0.09, 0.02, (0.85, 2.35, 0.91), "black", seg=10)
-add_cyl("Burner_C", 0.07, 0.07, 0.02, (0.55, 2.6, 0.91), "black", seg=10)
-add_cyl("Burner_D", 0.07, 0.07, 0.02, (0.85, 2.6, 0.91), "black", seg=10)
-add_box("Kitchen_Upper", (1.6, 0.36, 0.62), (-0.3, 2.57, 1.85), "wood_light", bevel=0.012, bsegs=1, jitter=0.004)
+# ---- kitchenette (front wall)
+P.counter(0.1, 3.18, 0, 2.4, 0.62, 0.9, "wood_light", "counter")
+f = P.F((-0.6, 3.18, 0.9), 0, "ksink")
+f.add("rim", S.loft([S.ring(0, 0, zz, rx, ry, 14, 5.0) for zz, rx, ry in ((0.0, 0.26, 0.20), (0.008, 0.26, 0.20), (0.008, 0.23, 0.17), (0.002, 0.21, 0.15))]), (0, 0, 0), "metal", ao=False)
+f.add("tap", S.tube([(0, 0.23, 0), (0, 0.23, 0.22), (0, 0.20, 0.27), (0, 0.13, 0.275), (0, 0.09, 0.23)], 0.014, 6), (0, 0, 0), "metal", ao=False)
+f = P.F((0.7, 3.18, 0.9), 0, "hob")
+f.add("plate", S.box((0.56, 0.48, 0.014), 0.005), (0, 0, 0.007), "black", ao=False)
+for i, (dx, dy, r) in enumerate(((-0.14, -0.11, 0.09), (0.14, -0.11, 0.075), (-0.14, 0.12, 0.075), (0.14, 0.12, 0.09))):
+    f.add("b%d" % i, S.lathe([(r, 0.014), (r, 0.022), (r * 0.8, 0.026), (r * 0.3, 0.020)], 10), (dx, dy, 0), "metal", ao=False)
+P.wall_cabinet(-0.3, 3.31, 1.54, 0, 1.6, 0.62, 0.36, "wood_light")
 add_box("Backsplash", (2.4, 0.02, 0.62), (0.1, 2.74, 1.2), "tiles")
-add_box("Fridge", (0.6, 0.65, 1.75), (1.6, 2.425, 0.875), "fridge", collide=True, bevel=0.04, bsegs=2, jitter=0.006)
-add_box("Fridge_Seam", (0.5, 0.02, 0.02), (1.6, 2.09, 1.25), "black")
-add_cyl("Fridge_Handle_Top", 0.012, 0.012, 0.4, (1.78, 2.07, 1.5), "metal", seg=5)
-add_cyl("Fridge_Handle_Bot", 0.012, 0.012, 0.25, (1.78, 2.07, 0.9), "metal", seg=5)
-
-# Coat hooks between fridge and door
+P.fridge(1.6, 3.16, 0, "fridge", 1.75)
 add_box("Hook_Board", (0.38, 0.03, 0.09), (2.1, OYF - 0.015, 1.75), "wood_dark", bevel=0.01, bsegs=1)
-for i, hx in enumerate((1.98, 2.1, 2.22)):
-    add_cyl("Hook_%d" % i, 0.012, 0.012, 0.07, (hx, OYF - 0.065, 1.75), "metal", seg=5, rot=(math.pi / 2, 0, 0))
-add_ellipsoid("Hanging_Bag", (0.12, 0.05, 0.16), (2.1, OYF - 0.08, 1.52), "quilt", segs=7, rings=5)
+for hx in (2.98, 3.10, 3.22):
+    P.F((hx, YF, 1.75), 0, "hook").add("h", S.tube([(0, -0.03, 0.02), (0, -0.075, 0.015), (0, -0.085, 0.045)], 0.010, 5), (0, 0, 0), "metal", ao=False)
+f = P.F((3.10, YF - 0.09, 1.50), 0, "bag")
+f.add("b", S.cushion((0.26, 0.09, 0.24), 0.035, (0, 0.02, 0), (1, 0, 1), (0.82, 0.7)), (0, 0, 0), "quilt", ao=False)
+f.add("s", S.tube([(-0.09, 0, 0.11), (-0.06, 0.02, 0.24), (0, 0.03, 0.27), (0.06, 0.02, 0.24), (0.09, 0, 0.11)], 0.009, 5), (0, 0, 0), "velvet", ao=False)
+f = P.F((4.32, 3.0, 0), -90, "rack")
+for zz in (0.10, 0.30):
+    f.add("b%d" % int(zz * 10), S.box((0.72, 0.29, 0.025), 0.006), (0, 0, zz), "wood_dark")
+for sx in (-1, 1):
+    f.add("s%d" % sx, S.box((0.025, 0.29, 0.34), 0.006), (sx * 0.36, 0, 0.17), "wood_dark")
+f.hit("c", (0.75, 0.3, 0.34), (0, 0, 0.17))
+for sy, sz in ((2.83, 0.3125), (2.95, 0.3125), (3.14, 0.1125), (3.26, 0.1125)):
+    P.shoes(4.32, sy, -90, "shoe" if sz > 0.2 else "velvet", sz)
 
-# Shoe rack by the door (right wall)
-add_box("Shoe_Rack", (0.3, 0.7, 0.3), (3.3, 2.25, 0.15), "wood_dark", collide=True, bevel=0.015, bsegs=1)
-add_ellipsoid("Shoe_A", (0.2, 0.07, 0.06), (3.3, 2.1, 0.33), "shoe", segs=7, rings=4, rot=(0, 0, 0.3))
-add_ellipsoid("Shoe_B", (0.2, 0.07, 0.06), (3.3, 2.35, 0.33), "shoe", segs=7, rings=4, rot=(0, 0, -0.2))
-
-# Dining table and chairs
-TX, TY = 0.6, 0.4
-add_cyl("Table_Top", 0.55, 0.55, 0.045, (TX, TY, 0.75), "wood_light", seg=12, collide=True)
-add_cyl("Table_Stem", 0.07, 0.09, 0.73, (TX, TY, 0.365), "wood_dark", seg=6)
-add_cyl("Table_Base", 0.3, 0.3, 0.035, (TX, TY, 0.0175), "wood_dark", seg=10)
-
-
-def chair(tag, cx, cy, facing):
-    add_cyl("Chair_%s_Seat" % tag, 0.22, 0.22, 0.055, (cx, cy, 0.45), "wood_dark", seg=8, collide=True)
-    add_box("Chair_%s_Back" % tag, (0.4, 0.045, 0.45), (cx, cy - facing * 0.2, 0.74), "wood_dark", bevel=0.02, bsegs=2, jitter=0.005)
-    for j, (dx, dy) in enumerate(((-0.15, -0.15), (0.15, -0.15), (-0.15, 0.15), (0.15, 0.15))):
-        add_cyl("Chair_%s_Leg_%d" % (tag, j), 0.022, 0.016, 0.43, (cx + dx, cy + dy, 0.215), "wood_dark", seg=5)
-
-
-chair("A", TX, -0.25, 1)
-chair("B", TX, 1.05, -1)
+# ---- dining table and chairs
+P.table(0.6, 0.4, 0, 1.1, 1.1, 0.75, "wood_light", "wood_dark", rnd=True)
+P.chair(0.6, -0.28, 180, "wood_dark", "quilt")
+P.chair(0.6, 1.08, 0, "wood_dark", "quilt")
 
 # Ceiling fixture
-add_cyl("Ceiling_Lamp", 0.2, 0.2, 0.06, (0, 0.2, H - 0.03), "lamp_glow", seg=10)
-add_cyl("Ceiling_Lamp_L", 0.2, 0.2, 0.06, (-2.8, 0.0, H - 0.03), "lamp_glow", seg=10)
-add_cyl("Ceiling_Lamp_R", 0.2, 0.2, 0.06, (2.8, 0.0, H - 0.03), "lamp_glow", seg=10)
+P.F((0, 0.2, H), 0, "clamp").add("g", S.lathe([(0.07, -0.115), (0.15, -0.095), (0.20, -0.055), (0.215, -0.02), (0.215, 0)], 12), (0, 0, 0), "lamp_glow", ao=False)
+P.F((-2.8, 0.0, H), 0, "clamp").add("g", S.lathe([(0.07, -0.115), (0.15, -0.095), (0.20, -0.055), (0.215, -0.02), (0.215, 0)], 12), (0, 0, 0), "lamp_glow", ao=False)
+P.F((2.8, 0.0, H), 0, "clamp").add("g", S.lathe([(0.07, -0.115), (0.15, -0.095), (0.20, -0.055), (0.215, -0.02), (0.215, 0)], 12), (0, 0, 0), "lamp_glow", ao=False)
 
 # ----------------------------------------------------------------------------
 # Markers (Godot replaces these)
@@ -710,8 +612,12 @@ add_marker("interact_sofa", (-2.7, SFY, 0.6))
 add_marker("interact_fridge", (1.6, 1.85, 1.1))
 add_marker("interact_bookshelf", (3.0, 1.05, 1.0))
 
+bpy.context.view_layer.update()
+C.merge_static()
+OBJECTS = C.ctx.objects
+
 tri_count = sum(
-    sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH"
+    sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH" and not o.name.endswith("-colonly")
 )
 print("BUILD: meshes=%d markers=%d triangles=%d" % (
     sum(1 for o in bpy.data.objects if o.type == "MESH"),
@@ -731,6 +637,7 @@ bpy.ops.export_scene.gltf(
     export_lights=False,
     export_materials="EXPORT",
     export_image_format="AUTO",
+    export_vertex_color="ACTIVE",
 )
 print("EXPORT:", GLB_PATH, os.path.getsize(GLB_PATH), "bytes")
 bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)

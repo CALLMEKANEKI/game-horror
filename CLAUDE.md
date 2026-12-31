@@ -68,10 +68,10 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice. Các nhân vật khác
 - Tọa độ: Blender (x, y, z) thành Godot (x, z, -y).
 - Chụp khung hình thật từ engine để kiểm tra: `godot_console.exe --path . res://scenes/ch1_b/beatrice_room.tscn --resolution 960x540 --write-movie blender\previews\ten.png --fixed-fps 30 --quit-after 15 -- --yaw=135` (cửa sổ hiện ngắn; cờ debug sau `--`: `--yaw=<độ>`, `--no-post`, `--no-ps1-mat`). Headless không render được nên không thay thế cách này.
 
-- Script Blender mới dùng `blender/scripts/common.py` (texture, box/cyl/ellipsoid, marker, export GLB, render preview). Mẫu: `build_car_interior.py`. `build_beatrice_room.py` còn bản helper riêng, sẽ chuyển sang `common.py` sau.
+- Script Blender mới dùng `blender/scripts/common.py` (texture, box/cyl/ellipsoid, marker, export GLB, render preview). Mẫu: `build_car_interior.py`. `build_beatrice_room.py` còn helper riêng cho tường và phào chỉ, đồ đạc thì dùng `furniture.py`.
 - Cảnh ngồi (xe, ghế) dùng `SeatedView` (`scripts/player/seated_view.gd`): chỉ xoay đầu trong giới hạn, marker `cam_*` đặt vị trí camera. Chạy riêng cảnh: mở `scenes/shared/car_interior.tscn` rồi bấm F6.
 
-- Bối cảnh dạng dữ liệu: ``blender/scripts/props.py`` (thư viện đồ vật, tường, đường phố) + ``locs_ch1..4.py`` (mỗi cảnh một hàm ``@loc``). ``build_location.py`` xuất GLB, ``data/locations/<id>.json`` (lời nhắc E, đèn, hướng spawn, sương, mưa) và ``scenes/locations/<id>.tscn``. Godot chạy bằng ``scripts/core/location_scene.gd``. Muốn thêm cảnh: viết hàm mới, chạy ``tools/build_locations.ps1 <id>``.
+- Bối cảnh dạng dữ liệu: ``blender/scripts/props.py`` (tường, đường phố, marker) + ``furniture.py`` (đồ vật, xe, người, cây, nhà) + ``shapes.py`` (công cụ hình khối) + ``locs_ch1..4.py`` (mỗi cảnh một hàm ``@loc``). ``build_location.py`` xuất GLB, ``data/locations/<id>.json`` (lời nhắc E, đèn, hướng spawn, sương, mưa) và ``scenes/locations/<id>.tscn``. Godot chạy bằng ``scripts/core/location_scene.gd``. Muốn thêm cảnh: viết hàm mới, chạy ``tools/build_locations.ps1 <id>``.
 - Marker: ``interact_<tên>`` (lời nhắc lấy từ JSON), ``light_N`` (thông số đèn trong JSON), ``spawn_player``. Không cần sửa GDScript cho cảnh mới.
 - Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu. Hiện `project.godot` vẫn chạy `scenes/ch1_b/beatrice_room.tscn`, K sẽ xử lý riêng.
 

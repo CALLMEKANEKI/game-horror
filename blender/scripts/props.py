@@ -209,7 +209,18 @@ class F:
         if "bevel" not in kw and min(size) >= 0.05:
             kw["bevel"] = min(0.045, 0.28 * min(size))
             kw["bsegs"] = 2 if min(size) >= 0.15 else 1
-        return C.add_box("%s_%s" % (self.tag, n), size, self.w(p), M(mat), rot=self.r(rot), **kw)
+        ao = kw.pop("ao", size[2] >= 0.03)   # rugs and paper lie flat, no contact shade
+        obj = C.add_box("%s_%s" % (self.tag, n), size, self.w(p), M(mat), rot=self.r(rot), **kw)
+        return C.shade(obj, self.o.z, ao)
+
+    def add(self, n, bm, p, mat, rot=(0, 0, 0), collide=False, tile=1.0, smooth=42.0, ao=True):
+        """Place a bmesh from shapes.py. smooth: edges flatter than this angle are shaded round."""
+        obj = C.add_bmesh("%s_%s" % (self.tag, n), bm, self.w(p), M(mat), tile=tile, rot=self.r(rot), collide=collide, smooth=smooth)
+        return C.shade(obj, self.o.z, ao)
+
+    def hit(self, n, size, p):
+        """Invisible box collider (Godot reads the -colonly suffix)."""
+        return C.add_collider("%s_%s" % (self.tag, n), size, self.w(p), self.r((0, 0, 0)))
 
     def cyl(self, n, r1, r2, d, p, mat, seg=8, rot=(0, 0, 0), collide=False):
         return C.add_cyl("%s_%s" % (self.tag, n), r1, r2, d, self.w(p), M(mat), seg=seg, rot=self.r(rot), collide=collide)
@@ -317,24 +328,6 @@ def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ce
 
 
 # ------------------------------------------------------------------ wall fittings
-def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0):
-    f = F((x, y, z), yaw, "door")
-    f.box("jl", (0.06, 0.16, h), (-w / 2 - 0.03, 0, h / 2), "wood_light")
-    f.box("jr", (0.06, 0.16, h), (w / 2 + 0.03, 0, h / 2), "wood_light")
-    f.box("hd", (w + 0.12, 0.16, 0.07), (0, 0, h + 0.035), "wood_light")
-    f.box("slab", (w - 0.02, 0.05, h - 0.03), (0, 0, (h - 0.03) / 2), mat)
-    f.ell("knob", (0.04, 0.04, 0.04), (w / 2 - 0.1, -0.05, 1.0), "metal", segs=6, rings=4)
-
-
-def window(x, y, z, yaw=0.0, w=1.6, h=1.2, glow="sky_glow"):
-    f = F((x, y, z), yaw, "win")
-    f.box("glass", (w, 0.03, h), (0, 0, h / 2), glow)
-    for n, size, p in (("t", (w + 0.12, 0.12, 0.06), (0, 0, h)), ("b", (w + 0.18, 0.2, 0.05), (0, 0, 0)),
-                       ("l", (0.06, 0.12, h), (-w / 2, 0, h / 2)), ("r", (0.06, 0.12, h), (w / 2, 0, h / 2)),
-                       ("mv", (0.04, 0.1, h), (0, 0, h / 2)), ("mh", (w, 0.1, 0.04), (0, 0, h / 2))):
-        f.box(n, size, p, "wood_light")
-
-
 def poster(x, y, z, yaw=0.0, w=0.6, h=0.8, mat="poster_a"):
     f = F((x, y, z), yaw, "poster")
     f.box("frame", (w + 0.06, 0.03, h + 0.06), (0, 0, 0), "wood_dark")
@@ -347,140 +340,7 @@ def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0
         light((x, y, z - 0.3), color, energy, rng)
 
 
-def hang_lamp(x, y, z_top, drop=1.0, color=(1.0, 0.8, 0.5), energy=1.2, rng=6.0):
-    f = F((x, y, 0), 0, "hang")
-    f.cyl("cord", 0.01, 0.01, drop, (0, 0, z_top - drop / 2), "black", seg=4)
-    f.cyl("shade", 0.25, 0.08, 0.2, (0, 0, z_top - drop - 0.05), "metal_dark", seg=8)
-    f.cyl("bulb", 0.07, 0.07, 0.08, (0, 0, z_top - drop - 0.12), "lamp_glow", seg=6)
-    light((x, y, z_top - drop - 0.3), color, energy, rng)
-
-
 # ------------------------------------------------------------------ furniture
-def table(x, y, yaw=0.0, w=1.2, d=0.7, h=0.75, mat="wood_light", leg="wood_dark", rnd=False):
-    f = F((x, y, 0), yaw, "table")
-    if rnd:
-        f.cyl("top", w / 2, w / 2, 0.05, (0, 0, h - 0.025), mat, seg=12, collide=True)
-        f.cyl("stem", 0.06, 0.08, h - 0.05, (0, 0, (h - 0.05) / 2), leg, seg=6)
-        f.cyl("base", w * 0.3, w * 0.3, 0.04, (0, 0, 0.02), leg, seg=10)
-    else:
-        f.box("top", (w, d, 0.05), (0, 0, h - 0.025), mat, bevel=0.01, bsegs=1, collide=True)
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                f.box("leg%d%d" % (sx, sy), (0.06, 0.06, h - 0.05), (sx * (w / 2 - 0.06), sy * (d / 2 - 0.06), (h - 0.05) / 2), leg)
-
-
-def chair(x, y, yaw=0.0, mat="wood_dark", seat="fabric_red", back_h=0.5):
-    f = F((x, y, 0), yaw, "chair")
-    f.box("seat", (0.42, 0.42, 0.06), (0, 0, 0.45), seat, bevel=0.02, bsegs=1, collide=True)
-    f.box("back", (0.42, 0.05, back_h), (0, 0.19, 0.45 + back_h / 2 + 0.02), mat, bevel=0.015, bsegs=1)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            f.box("leg%d%d" % (sx, sy), (0.04, 0.04, 0.43), (sx * 0.18, sy * 0.18, 0.215), mat)
-
-
-def office_chair(x, y, yaw=0.0, mat="fabric_grey"):
-    f = F((x, y, 0), yaw, "ochair")
-    f.cyl("post", 0.03, 0.03, 0.4, (0, 0, 0.25), "metal_dark", seg=5)
-    f.cyl("foot", 0.28, 0.28, 0.04, (0, 0, 0.04), "metal_dark", seg=5)
-    f.box("seat", (0.48, 0.48, 0.08), (0, 0, 0.5), mat, bevel=0.03, bsegs=2, collide=True)
-    f.box("back", (0.46, 0.08, 0.55), (0, 0.24, 0.82), mat, bevel=0.03, bsegs=2, rot=(0.12, 0, 0))
-
-
-def stool(x, y, mat="plastic_blue", h=0.42, r=0.17):
-    f = F((x, y, 0), 0, "stool")
-    f.cyl("seat", r, r, 0.04, (0, 0, h), mat, seg=8, collide=True)
-    for i in range(3):
-        a = i * 2 * math.pi / 3
-        f.box("leg%d" % i, (0.035, 0.035, h), (math.cos(a) * r * 0.7, math.sin(a) * r * 0.7, h / 2), mat)
-
-
-def bed(x, y, yaw=0.0, w=1.6, l=2.0, sheet="fabric_purple", quilt="fabric_red", frame="wood_dark", made=True):
-    f = F((x, y, 0), yaw, "bed")
-    f.box("frame", (w + 0.1, l + 0.1, 0.3), (0, 0, 0.15), frame, bevel=0.03, collide=True)
-    f.box("head", (w + 0.12, 0.08, 0.9), (0, l / 2 + 0.05, 0.55), frame, bevel=0.04, bsegs=2)
-    f.box("mat", (w, l, 0.2), (0, 0, 0.4), sheet, bevel=0.05, bsegs=3)
-    if made:
-        f.box("quilt", (w + 0.04, l * 0.6, 0.08), (0, -l * 0.18, 0.52), quilt, bevel=0.04, bsegs=3)
-    else:
-        f.box("quilt", (w * 0.8, l * 0.4, 0.14), (w * 0.1, -l * 0.1, 0.55), quilt, bevel=0.06, bsegs=3, rot=(0, 0.1, 0.2))
-    f.ell("pl", (0.28, 0.18, 0.09), (-w * 0.22, l / 2 - 0.3, 0.55), "cloth_white", segs=8, rings=5)
-    f.ell("pr", (0.28, 0.18, 0.09), (w * 0.22, l / 2 - 0.3, 0.55), "cloth_white", segs=8, rings=5)
-
-
-def sofa(x, y, yaw=0.0, w=1.9, mat="fabric_blue"):
-    f = F((x, y, 0), yaw, "sofa")
-    f.box("base", (w, 0.85, 0.4), (0, 0, 0.2), mat, bevel=0.05, bsegs=3, collide=True)
-    f.box("back", (w, 0.2, 0.55), (0, 0.33, 0.65), mat, bevel=0.07, bsegs=3)
-    for sx in (-1, 1):
-        f.box("arm%d" % sx, (0.2, 0.85, 0.32), (sx * (w / 2 - 0.1), 0, 0.55), mat, bevel=0.07, bsegs=3)
-    f.box("cushion", (w - 0.5, 0.6, 0.14), (0, -0.05, 0.47), mat, bevel=0.05, bsegs=3)
-
-
-def shelf(x, y, yaw=0.0, w=1.0, h=1.9, d=0.32, mat="wood_dark", books=True, seed=1):
-    f = F((x, y, 0), yaw, "shelf")
-    f.box("l", (0.03, d, h), (-w / 2, 0, h / 2), mat, collide=True)
-    f.box("r", (0.03, d, h), (w / 2, 0, h / 2), mat, collide=True)
-    f.box("back", (w, 0.02, h), (0, d / 2 - 0.01, h / 2), mat)
-    rnd = random.Random(seed)
-    levels = [0.05 + i * (h - 0.1) / 4 for i in range(5)]
-    for i, z in enumerate(levels):
-        f.box("b%d" % i, (w, d, 0.03), (0, 0, z), mat, collide=True)
-        if books and i < 4:
-            bx = -w / 2 + 0.06
-            while bx < w / 2 - 0.1:
-                bw = rnd.uniform(0.03, 0.06)
-                bh = rnd.uniform(0.2, 0.32)
-                if rnd.random() < 0.12:
-                    bx += 0.12
-                    continue
-                f.box("k%d_%d" % (i, int(bx * 100)), (bw, d * 0.7, bh), (bx + bw / 2, 0, z + 0.015 + bh / 2),
-                      rnd.choice(("fabric_red", "fabric_blue", "fabric_beige", "fabric_green", "leather_brown")))
-                bx += bw + 0.004
-
-
-def wardrobe(x, y, yaw=0.0, w=1.6, h=2.2, mat="wood_dark"):
-    f = F((x, y, 0), yaw, "ward")
-    f.box("body", (w, 0.6, h), (0, 0, h / 2), mat, bevel=0.03, collide=True)
-    f.box("dl", (w / 2 - 0.04, 0.03, h - 0.15), (-w / 4, -0.31, h / 2), "wood_light", bevel=0.015)
-    f.box("dr", (w / 2 - 0.04, 0.03, h - 0.15), (w / 4, -0.31, h / 2), "wood_light", bevel=0.015)
-    f.cyl("hl", 0.015, 0.015, 0.2, (-0.07, -0.34, h / 2), "metal", seg=5)
-    f.cyl("hr", 0.015, 0.015, 0.2, (0.07, -0.34, h / 2), "metal", seg=5)
-
-
-def counter(x, y, yaw=0.0, length=2.4, d=0.62, h=0.9, mat="wood_light", top="metal"):
-    f = F((x, y, 0), yaw, "counter")
-    f.box("base", (length, d, h - 0.04), (0, 0, (h - 0.04) / 2), mat, bevel=0.012, bsegs=1, collide=True)
-    f.box("top", (length + 0.04, d + 0.04, 0.04), (0, 0, h - 0.02), top, bevel=0.01, bsegs=1)
-
-
-def fridge(x, y, yaw=0.0, mat="plastic_white", h=1.8):
-    f = F((x, y, 0), yaw, "fridge")
-    f.box("body", (0.62, 0.65, h), (0, 0, h / 2), mat, bevel=0.04, collide=True)
-    f.box("seam", (0.5, 0.02, 0.02), (0, -0.33, h * 0.68), "black")
-    f.cyl("h1", 0.012, 0.012, 0.4, (0.22, -0.34, h * 0.82), "metal", seg=5)
-    f.cyl("h2", 0.012, 0.012, 0.25, (0.22, -0.34, h * 0.45), "metal", seg=5)
-
-
-def stove(x, y, yaw=0.0):
-    f = F((x, y, 0), yaw, "stove")
-    f.box("body", (0.8, 0.62, 0.88), (0, 0, 0.44), "metal", bevel=0.02, collide=True)
-    for i, (dx, dy) in enumerate(((-0.2, -0.12), (0.2, -0.12), (-0.2, 0.14), (0.2, 0.14))):
-        f.cyl("b%d" % i, 0.09, 0.09, 0.02, (dx, dy, 0.89), "black", seg=8)
-    f.box("door", (0.6, 0.02, 0.4), (0, -0.32, 0.4), "black")
-
-
-def desk(x, y, yaw=0.0, w=1.4, d=0.7, mat="wood_light", pc=True, screen_on=True):
-    f = F((x, y, 0), yaw, "desk")
-    f.box("top", (w, d, 0.04), (0, 0, 0.74), mat, bevel=0.01, bsegs=1, collide=True)
-    f.box("drawers", (0.4, d - 0.1, 0.7), (w / 2 - 0.25, 0, 0.35), "wood_dark", collide=True)
-    f.box("legs", (0.05, d - 0.1, 0.72), (-w / 2 + 0.05, 0, 0.36), "wood_dark")
-    if pc:
-        f.box("mon", (0.5, 0.05, 0.32), (0, 0.15, 1.05), "black", bevel=0.01, bsegs=1)
-        f.box("scr", (0.45, 0.01, 0.27), (0, 0.12, 1.05), "screen_glow" if screen_on else "glass_dark")
-        f.box("stand", (0.08, 0.08, 0.14), (0, 0.17, 0.83), "black")
-        f.box("kb", (0.4, 0.14, 0.02), (0, -0.12, 0.77), "metal_dark")
-
-
 def cubicle(x, y, yaw=0.0, w=1.7, d=1.6, panel="fabric_grey", screen_on=True, chair_=True):
     f = F((x, y, 0), yaw, "cube")
     f.box("pb", (w, 0.06, 1.35), (0, d / 2, 0.675), panel, bevel=0.01, bsegs=1, collide=True)
@@ -493,157 +353,12 @@ def cubicle(x, y, yaw=0.0, w=1.7, d=1.6, panel="fabric_grey", screen_on=True, ch
         office_chair(cp[0], cp[1], yaw + 180)
 
 
-def pillar(x, y, h=3.0, s=0.5, mat="wall_concrete", z=0.0):
-    C.add_box(uid("Pillar"), (s, s, h), (x, y, z + h / 2), M(mat), tile=1.5, collide=True)
-
-
-def crate(x, y, yaw=0.0, s=0.7, mat="wood_light", z=0.0):
-    f = F((x, y, z), yaw, "crate")
-    f.box("c", (s, s, s), (0, 0, s / 2), mat, bevel=0.02, bsegs=1, collide=True)
-    f.box("s1", (s + 0.02, 0.06, 0.06), (0, 0, s * 0.8), "wood_dark")
-    f.box("s2", (s + 0.02, 0.06, 0.06), (0, 0, s * 0.2), "wood_dark")
-
-
-def barrel(x, y, h=0.9, r=0.3, mat="metal_rust", fire=False):
-    f = F((x, y, 0), 0, "barrel")
-    f.cyl("b", r, r, h, (0, 0, h / 2), mat, seg=9, collide=True)
-    f.box("ring", (r * 2.1, r * 2.1, 0.04), (0, 0, h * 0.5), "metal_dark") if False else None
-    if fire:
-        f.cyl("fire", r * 0.8, r * 0.3, 0.3, (0, 0, h + 0.1), "fire_glow", seg=7)
-        light((x, y, h + 0.6), (1.0, 0.55, 0.2), 1.3, 6.0)
-
-
-def dumpster(x, y, yaw=0.0):
-    f = F((x, y, 0), yaw, "dump")
-    f.box("b", (1.8, 0.9, 1.1), (0, 0, 0.7), "plastic_green", bevel=0.03, collide=True)
-    f.box("lid", (1.85, 0.95, 0.06), (0, 0, 1.28), "metal_dark", rot=(0.05, 0, 0))
-    for sx in (-1, 1):
-        f.cyl("w%d" % sx, 0.1, 0.1, 0.06, (sx * 0.7, -0.5, 0.12), "rubber", seg=6, rot=(0, math.pi / 2, 0))
-
-
-def plant(x, y, h=0.9, pot="wood_red"):
-    f = F((x, y, 0), 0, "plant")
-    f.cyl("pot", 0.2, 0.14, 0.3, (0, 0, 0.15), pot, seg=8)
-    for i in range(6):
-        a = i * math.pi / 3
-        f.cyl("l%d" % i, 0.08, 0.0, h, (math.cos(a) * 0.1, math.sin(a) * 0.1, 0.3 + h / 2), "leaf_green", seg=5,
-              rot=(math.sin(a) * 0.35, -math.cos(a) * 0.35, 0))
-
-
 def rug(x, y, w, d, mat="fabric_red", yaw=0.0):
     f = F((x, y, 0), yaw, "rug")
     f.box("r", (w, d, 0.015), (0, 0, 0.008), mat, bevel=0.004, bsegs=1)
 
 
-def toilet(x, y, yaw=0.0):
-    f = F((x, y, 0), yaw, "toilet")
-    f.box("tank", (0.4, 0.18, 0.4), (0, 0.25, 0.55), "plastic_white", bevel=0.03)
-    f.cyl("bowl", 0.2, 0.17, 0.35, (0, 0, 0.2), "plastic_white", seg=8, collide=True)
-
-
-def sink(x, y, yaw=0.0, mirror=True):
-    f = F((x, y, 0), yaw, "sink")
-    f.box("cab", (0.6, 0.45, 0.8), (0, 0, 0.4), "plastic_white", bevel=0.02, collide=True)
-    f.cyl("tap", 0.015, 0.015, 0.2, (0, 0.15, 0.9), "metal", seg=5)
-    if mirror:
-        f.box("mir", (0.55, 0.02, 0.7), (0, 0.22, 1.5), "mirror")
-
-
-def person(x, y, yaw=0.0, shirt="cloth_blue", pants="cloth_dark", lying=False, blood=False, scale=1.0, z=0.0):
-    f = F((x, y, z), yaw, "person")
-
-    def part(n, size, p, mat, shape="box"):
-        if lying:
-            size = (size[0], size[2], size[1])
-            p = (p[0], p[2], p[1] + 0.12)
-        s = scale
-        size = tuple(v * s for v in size)
-        p = tuple(v * s for v in p)
-        if shape == "box":
-            f.box(n, size, p, mat, bevel=0.02, bsegs=1)
-        else:
-            f.ell(n, tuple(v / 2 for v in size), p, mat, segs=7, rings=5)
-
-    for sx in (-1, 1):
-        part("leg%d" % sx, (0.15, 0.17, 0.82), (sx * 0.1, 0, 0.41), pants)
-        part("arm%d" % sx, (0.1, 0.12, 0.62), (sx * 0.28, 0, 1.1), shirt)
-    part("torso", (0.42, 0.24, 0.62), (0, 0, 1.12), shirt)
-    part("head", (0.24, 0.26, 0.28), (0, 0, 1.58), "skin", shape="ell")
-    part("hair", (0.26, 0.28, 0.2), (0, 0.02, 1.66), "hair", shape="ell")
-    if blood:
-        f.box("pool", (1.1, 0.9, 0.012), (0, 0.3, 0.006), "blood")
-
-
 # ------------------------------------------------------------------ outdoor
-def building(x, y, w, d, h, yaw=0.0, mat="wall_brick", lit=0.4, seed=1, shop=False, sign=None):
-    """Front faces local -Y."""
-    f = F((x, y, 0), yaw, "bld")
-    f.box("body", (w, d, h), (0, 0, h / 2), mat, tile=3.0, collide=True)
-    rnd = random.Random(seed)
-    cols = max(1, int(w // 2.4))
-    rows = max(1, int((h - 1.0) // 3.0))
-    for r in range(rows):
-        for c in range(cols):
-            wx = -w / 2 + (c + 0.5) * w / cols
-            wz = 2.6 + r * 3.0 if not shop or r > 0 else 2.6
-            if wz + 0.7 > h:
-                continue
-            f.box("w%d_%d" % (r, c), (1.0, 0.06, 1.3), (wx, -d / 2 - 0.03, wz), "window_warm" if rnd.random() < lit else "glass_dark")
-    if shop:
-        f.box("shopfront", (w - 0.6, 0.08, 2.3), (0, -d / 2 - 0.04, 1.3), "window_warm" if rnd.random() < 0.8 else "glass_dark")
-        f.box("awn", (w - 0.2, 0.6, 0.08), (0, -d / 2 - 0.3, 2.6), rnd.choice(("fabric_red", "fabric_green", "fabric_blue")), rot=(0.25, 0, 0))
-    else:
-        f.box("door", (1.0, 0.1, 2.1), (rnd.uniform(-w / 4, w / 4), -d / 2 - 0.05, 1.05), "wood_dark")
-    if sign:
-        f.box("sign", (min(w - 0.5, 4.0), 0.1, 0.7), (0, -d / 2 - 0.1, 3.3 if shop else 2.5), sign)
-
-
-def car_ext(x, y, yaw=0.0, body="car_red", lights=True):
-    f = F((x, y, 0), yaw, "car")
-    f.box("body", (1.8, 4.2, 0.6), (0, 0, 0.6), body, bevel=0.12, bsegs=2, collide=True)
-    f.box("cab", (1.6, 2.1, 0.5), (0, -0.15, 1.12), "glass_dark", bevel=0.08, bsegs=2)
-    f.box("roof", (1.62, 2.0, 0.06), (0, -0.15, 1.4), body, bevel=0.02, bsegs=1)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            f.cyl("wh%d%d" % (sx, sy), 0.33, 0.33, 0.24, (sx * 0.9, sy * 1.3, 0.33), "rubber", seg=8, rot=(0, math.pi / 2, 0))
-    if lights:
-        for sx in (-1, 1):
-            f.box("hl%d" % sx, (0.34, 0.05, 0.14), (sx * 0.62, 2.11, 0.7), "lamp_glow")
-            f.box("tl%d" % sx, (0.34, 0.05, 0.14), (sx * 0.62, -2.11, 0.7), "neon_red")
-
-
-def streetlamp(x, y, yaw=0.0, h=5.0, color=(1.0, 0.85, 0.55), energy=1.5, rng=9.0, lit=True):
-    f = F((x, y, 0), yaw, "slamp")
-    f.cyl("pole", 0.07, 0.09, h, (0, 0, h / 2), "metal_dark", seg=6, collide=True)
-    f.box("arm", (1.0, 0.08, 0.08), (0.5, 0, h), "metal_dark")
-    f.box("head", (0.5, 0.25, 0.12), (1.0, 0, h - 0.04), "lamp_glow" if lit else "metal_dark")
-    if lit:
-        light(tuple(Vector((x, y, h - 0.4)) + Quaternion((0, 0, 1), math.radians(yaw)) @ Vector((1.0, 0, 0))), color, energy, rng)
-
-
-def tree_pine(x, y, h=6.0, snow=False):
-    f = F((x, y, 0), 0, "pine")
-    f.cyl("trunk", 0.16, 0.2, h * 0.3, (0, 0, h * 0.15), "bark", seg=5, collide=True)
-    leaf = "leaf_snow" if snow else "leaf_pine"
-    for i in range(4):
-        r = (1.5 - i * 0.28) * h / 6
-        z = h * 0.25 + i * h * 0.18
-        f.cyl("c%d" % i, r, 0.0, h * 0.32, (0, 0, z + h * 0.16), leaf, seg=7)
-
-
-def tree_round(x, y, h=4.5, mat="leaf_green"):
-    f = F((x, y, 0), 0, "tree")
-    f.cyl("trunk", 0.15, 0.22, h * 0.5, (0, 0, h * 0.25), "bark", seg=6, collide=True)
-    f.ell("crown", (h * 0.38, h * 0.38, h * 0.3), (0, 0, h * 0.7), mat, segs=7, rings=5)
-
-
-def tree_dead(x, y, h=4.0):
-    f = F((x, y, 0), 0, "dead")
-    f.cyl("trunk", 0.1, 0.2, h, (0, 0, h / 2), "bark", seg=5, collide=True)
-    for i, (a, z) in enumerate(((0.6, 0.55), (-0.7, 0.7), (0.3, 0.85))):
-        f.cyl("br%d" % i, 0.03, 0.07, 1.4, (math.sin(a) * 0.5, 0, h * z), "bark", seg=4, rot=(0, a, 0))
-
-
 def fence_bars(x0, y0, x1, y1, h=2.4, mat="metal_dark", gap=0.14, z=0.0):
     length = math.hypot(x1 - x0, y1 - y0)
     yaw = math.degrees(math.atan2(y1 - y0, x1 - x0))
@@ -653,14 +368,6 @@ def fence_bars(x0, y0, x1, y1, h=2.4, mat="metal_dark", gap=0.14, z=0.0):
         f.box("v%d" % i, (0.03, 0.03, h), (i * length / n, 0, h / 2), mat)
     for z in (0.3, h - 0.1):
         f.box("h%d" % int(z * 10), (length, 0.04, 0.05), (length / 2, 0, z), mat, collide=True)
-
-
-def bench(x, y, yaw=0.0):
-    f = F((x, y, 0), yaw, "bench")
-    f.box("seat", (1.5, 0.45, 0.06), (0, 0, 0.45), "wood_light", collide=True)
-    f.box("back", (1.5, 0.05, 0.4), (0, 0.22, 0.75), "wood_light")
-    for sx in (-1, 1):
-        f.box("leg%d" % sx, (0.06, 0.4, 0.45), (sx * 0.65, 0, 0.225), "metal_dark")
 
 
 def road(x0, y0, x1, y1, width=7.0, sidewalk=3.0, dashed=True, lamp_every=0.0, curb=0.15):
@@ -731,6 +438,8 @@ def finish(name, title):
     import bpy
     CFG["title"] = title
     CFG["glb"] = "res://assets/models/%s.glb" % name
+    bpy.context.view_layer.update()
+    C.merge_static()
     C.stats()
     C.export_glb()
     C.save_blend()
@@ -791,23 +500,11 @@ EMIT["neon_pink"] = 2.0
 import random as _rnd
 
 
-def cup(x, y, z, mat="plastic_white"):
-    f = F((x, y, z), 0, "cup")
-    f.cyl("c", 0.04, 0.032, 0.09, (0, 0, 0.045), mat, seg=8)
-
-
 def paper(x, y, z, yaw=0.0, n=3, seed=1):
     rr = _rnd.Random(seed)
     for i in range(n):
         f = F((x + rr.uniform(-0.12, 0.12), y + rr.uniform(-0.1, 0.1), z + 0.004 * i), yaw + rr.uniform(-30, 30), "paper")
         f.box("p", (0.21, 0.297, 0.003), (0, 0, 0.0015), "paper")
-
-
-def trash_bin(x, y, h=0.5, r=0.17, mat="metal_dark", z=0.0):
-    f = F((x, y, z), 0, "bin")
-    f.cyl("b", r, r * 0.85, h, (0, 0, h / 2), mat, seg=8, collide=True)
-    f.cyl("rim", r * 1.04, r * 1.04, 0.02, (0, 0, h), "black", seg=8)
-    f.box("junk", (0.16, 0.12, 0.05), (0, 0, h + 0.01), "paper")
 
 
 def cable(x0, y0, x1, y1, z=0.0, mat="black", w=0.02):
@@ -839,10 +536,6 @@ def wall_stain(x, y, z, yaw=0.0, w=0.8, h=1.2, mat="wall_dirty"):
     f.box("s", (w, 0.01, h), (0, 0, 0), mat)
 
 
-def trash_bag(x, y, s=0.32, z=0.0):
-    C.add_ellipsoid(uid("Bag"), (s, s * 0.9, s * 0.75), (x, y, z + s * 0.65), M("black"), segs=7, rings=5)
-
-
 def puddle(x, y, rx, ry, z=0.0):
     C.add_ellipsoid(uid("Puddle"), (rx, ry, 0.004), (x, y, z + 0.004), M("glass_dark"), segs=10, rings=3)
 
@@ -855,3 +548,7 @@ def sign_post(x, y, yaw=0.0, z=0.0, mat="plastic_blue"):
     f = F((x, y, z), yaw, "sign")
     f.cyl("pole", 0.03, 0.03, 2.4, (0, 0, 1.2), "metal_dark", seg=5)
     f.box("plate", (0.5, 0.04, 0.5), (0, 0, 2.2), mat)
+
+
+# Furniture, people, vehicles, trees and buildings live in furniture.py; importing it adds them to this module.
+import furniture  # noqa: E402,F401

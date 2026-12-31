@@ -40,13 +40,12 @@ def mall():
             if floor == 0 and i in (2, 3):
                 continue
             mat = rnd.choice(("window_warm", "screen_glow", "neon_blue", "neon_red", "lamp_glow"))
-            C.add_box(P.uid("Shop"), (3.6, 0.15, 2.6), (x, 27.8, z + 1.5), P.M(mat))
-            C.add_box(P.uid("ShopSign"), (3.8, 0.2, 0.5), (x, 27.7, z + 3.1), P.M("wood_dark"))
+            P.shopfront(x, 27.78, z, 0, 3.6, 2.6, mat, 10 * floor + i)
     for floor, z in ((0, 0.0), (1, 4.5)):
         for y in (6.0, 14.0, 22.0):
             if floor == 1 and 8 < y < 20:
                 pass
-            C.add_box(P.uid("ShopW"), (0.15, 3.6, 2.6), (0.2, y, z + 1.5), P.M(rnd.choice(("window_warm", "screen_glow", "neon_red"))))
+            P.shopfront(0.22, y, z, 90, 3.6, 2.6, rnd.choice(("window_warm", "screen_glow", "neon_red")), 40 + 10 * floor + int(y))
     P.bench(4.0, 4.0, 0)
     P.bench(24.0, 4.0, 0)
     P.plant(10.0, 3.0, 1.3)
@@ -163,8 +162,8 @@ def hospital():
     P.room(0, 0, 5, 4.2, 3.5, "wall_hospital", "floor_lino", "ceiling_white",
            ops={"s": [(2.5, 1.8, 0.9, 2.2, "window", "sky_glow")], "n": [(4.0, 1.0, 0, 2.1, "door")]})
     P.bed(2.0, 2.6, 0, 1.0, 2.0, "cloth_white", "cloth_white", "metal", made=True)
-    C.add_box(P.uid("Curtain"), (0.05, 3.0, 2.2), (4.9, 1.6, 1.2), P.M("fabric_green"))
-    C.add_box(P.uid("Curtain"), (2.2, 0.05, 2.2), (3.6, 1.3, 1.2), P.M("fabric_green"))
+    P.curtain(4.9, 1.6, 90, 3.0, 0.1, 2.3)
+    P.curtain(3.6, 1.3, 0, 2.2, 0.1, 2.3)
     P.table(3.6, 3.6, 0, 0.7, 0.5, 0.75, "metal", "metal")
     C.add_box(P.uid("Tray"), (0.35, 0.25, 0.03), (3.6, 3.6, 0.8), P.M("metal"))
     f = P.F((0.8, 2.6, 0), 0, "iv")

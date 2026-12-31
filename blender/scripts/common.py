@@ -207,6 +207,65 @@ def add_ellipsoid(name, radii, loc, mat, segs=8, rings=6, rot=(0, 0, 0), collide
     return _finish(name, bm, mat, loc, rot, collide)
 
 
+def add_bmesh(name, bm, loc, mat, tile=1.0, rot=(0, 0, 0), collide=False, smooth=42.0):
+    """Finish a bmesh from shapes.py: box-projected UVs where the shape has none, smooth shading by angle."""
+    uv = bm.loops.layers.uv.verify()
+    keep = bm.faces.layers.int.get("keep_uv")
+    bm.normal_update()
+    for f in bm.faces:
+        f.smooth = smooth > 0
+        if keep and f[keep]:
+            continue
+        ax = max(range(3), key=lambda i: abs(f.normal[i]))
+        for lp in f.loops:
+            co = lp.vert.co
+            u, v = ((co.y, co.z), (co.x, co.z), (co.x, co.y))[ax]
+            lp[uv].uv = (u / tile, v / tile)
+    if smooth > 0:
+        limit = math.radians(smooth)
+        for e in bm.edges:
+            e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(3.2) < limit
+    return _finish(name, bm, mat, loc, rot, collide)
+
+
+def shade(obj, floor_z=0.0, on=True):
+    """Fake contact shadow in vertex colours: darker near the floor and on faces that look down.
+    Read by ps1_spatial.gdshader through COLOR."""
+    mesh = obj.data
+    layer = mesh.color_attributes.new("Shade", "BYTE_COLOR", "CORNER")
+    mesh.color_attributes.active_color = layer
+    if not on:
+        layer.data.foreach_set("color", [1.0] * (4 * len(mesh.loops)))
+        return obj
+    rot = obj.rotation_euler.to_matrix()
+    for poly in mesh.polygons:
+        nz = (rot @ poly.normal).z
+        face = 1.0 if nz > -0.3 else 0.70
+        for li in poly.loop_indices:
+            z = (rot @ mesh.vertices[mesh.loops[li].vertex_index].co).z + obj.location.z - floor_z
+            t = max(0.0, min(1.0, z / 0.45))
+            k = face * (0.66 + 0.34 * t * t * (3 - 2 * t))
+            layer.data[li].color = (k, k, k, 1.0)
+    return obj
+
+
+def add_collider(name, size, loc, rot=(0, 0, 0)):
+    """Box that only exists as collision in Godot. Not counted, not rendered."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name + "-colonly", mesh)
+    obj.location = loc
+    obj.rotation_euler = rot if isinstance(rot, Euler) else Euler(rot)
+    obj.hide_render = True
+    ctx.scene.collection.objects.link(obj)
+    return obj
+
+
 def add_marker(name, loc):
     obj = bpy.data.objects.new(name, None)
     obj.empty_display_type = "PLAIN_AXES"
@@ -216,8 +275,28 @@ def add_marker(name, loc):
     return obj
 
 
+def merge_static(cell=6.0):
+    """Join meshes that share a material inside each cell, so one prop is a few draw calls instead of dozens.
+    Cells stay small because Godot's Compatibility renderer limits the lights per object. Collision meshes are kept."""
+    groups = {}
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        if o.name.split(".")[0].endswith(("-col", "-colonly")):
+            continue
+        if not o.data.color_attributes:
+            shade(o, 0.0, False)
+        c = sum((o.matrix_world @ Vector(b) for b in o.bound_box), Vector()) / 8
+        key = (o.data.materials[0].name, int(c.x // cell), int(c.y // cell))
+        groups.setdefault(key, []).append(o)
+    for (mat, cx, cy), objs in groups.items():
+        if len(objs) > 1:
+            with bpy.context.temp_override(active_object=objs[0], object=objs[0], selected_objects=objs, selected_editable_objects=objs):
+                bpy.ops.object.join()
+        objs[0].name = "Props_%s_%d_%d" % (mat, cx, cy)
+    ctx.objects = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
+
+
 def stats():
-    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.endswith("-colonly")]
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes)
     markers = sum(1 for o in bpy.data.objects if o.type == "EMPTY")
     print("BUILD: meshes=%d markers=%d triangles=%d" % (len(meshes), markers, tris))
@@ -227,7 +306,7 @@ def stats():
 def export_glb():
     bpy.ops.export_scene.gltf(filepath=ctx.glb, export_format="GLB", export_yup=True, export_apply=True,
                               export_cameras=False, export_lights=False, export_materials="EXPORT",
-                              export_image_format="AUTO")
+                              export_image_format="AUTO", export_vertex_color="ACTIVE")
     print("EXPORT:", ctx.glb, os.path.getsize(ctx.glb), "bytes")
 
 
