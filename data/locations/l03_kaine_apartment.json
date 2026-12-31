@@ -19,12 +19,12 @@
    "to_scene": "",
    "prompt": "[E] Mở cửa",
    "hinge": -1,
-   "width": 0.93,
-   "height": 2.08
+   "width": 0.945,
+   "height": 2.115
   }
  },
  "lights": {
-  "light_33": {
+  "light_21": {
    "color": [
     1.0,
     0.8,
@@ -33,7 +33,7 @@
    "energy": 0.5,
    "range": 3.0
   },
-  "light_36": {
+  "light_24": {
    "color": [
     1.0,
     0.8,
@@ -42,7 +42,7 @@
    "energy": 0.5,
    "range": 3.0
   },
-  "light_41": {
+  "light_29": {
    "color": [
     1.0,
     0.92,
@@ -51,7 +51,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_53": {
+  "light_41": {
    "color": [
     1.0,
     0.85,
@@ -60,7 +60,7 @@
    "energy": 0.9,
    "range": 5.5
   },
-  "light_55": {
+  "light_43": {
    "color": [
     1.0,
     0.92,
@@ -69,7 +69,7 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_64": {
+  "light_52": {
    "color": [
     0.5,
     0.7,
@@ -78,7 +78,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_66": {
+  "light_54": {
    "color": [
     1.0,
     0.82,
@@ -87,7 +87,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_75": {
+  "light_63": {
    "color": [
     1.0,
     0.92,
@@ -96,7 +96,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_77": {
+  "light_65": {
    "color": [
     1.0,
     0.92,
@@ -105,7 +105,7 @@
    "energy": 0.7,
    "range": 7.0
   },
-  "light_97": {
+  "light_85": {
    "color": [
     0.6,
     0.7,

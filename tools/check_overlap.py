@@ -78,12 +78,28 @@ def _names():
 _wall, _slab, _ground = P.wall, P.slab, P.ground
 
 
-def _rec_wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow"):
+def _rec_wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow", heights=()):
     before = _names()
     _wall(axis, fixed, a, b, h, mat, ops, t, z0, glow)
+    # The wall is one mesh with holes. The checks below want convex pieces, so test it as one box per run of solid cells.
     for n in _names() - before:
         if n.startswith("Wall"):
-            walls[n] = (axis, fixed, t)
+            bpy.data.objects.remove(bpy.data.objects[n])
+    xs, zs, solid = P.wall_grid(a, b, h, ops)
+    for i in range(len(xs) - 1):
+        j = 0
+        while j < len(zs) - 1:
+            k = j
+            while solid(i, k):
+                k += 1
+            if k > j:
+                mid, size = [(xs[i] + xs[i + 1]) / 2, fixed], [xs[i + 1] - xs[i], t]
+                if axis == "y":
+                    mid.reverse()
+                    size.reverse()
+                o = C.add_box(P.uid("Wall"), (*size, zs[k] - zs[j]), (*mid, z0 + (zs[j] + zs[k]) / 2), P.M(mat), collide=True)
+                walls[o.name] = (axis, fixed, t)
+            j = max(k, j + 1)
     for op in ops:
         if op[4] in ("door", "gap") and op[2] <= 0.3 and op[3] >= 1.8:
             openings.append((axis, fixed, t, z0, op[0], op[1], op[4]))

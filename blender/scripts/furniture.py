@@ -82,7 +82,8 @@ def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light",
         f.add("j%d" % sx, S.box((0.08, 0.17, h + 0.08), 0.012), (sx * (w / 2 + 0.035), 0, (h + 0.08) / 2), trim)
         f.add("pl%d" % sx, S.box((0.10, 0.19, 0.16), 0.012), (sx * (w / 2 + 0.035), 0, 0.08), trim)
     f.add("hd", S.box((w + 0.20, 0.19, 0.09), 0.018), (0, 0, h + 0.05), trim)
-    leaf.append(f.add("slab", S.box((w - 0.02, 0.036, h - 0.02)), (0, 0, (h - 0.02) / 2), mat, collide=ident is None))
+    # the leaf ends 1 cm inside the frame on three sides: no slit to see through
+    leaf.append(f.add("slab", S.box((w + 0.01, 0.036, h + 0.015)), (0, 0, (h + 0.015) / 2), mat, collide=ident is None))
     hw = w - 0.02
     for sy in (-1, 1):
         for i, (z0, z1) in enumerate(((0.12, 0.88), (1.08, h - 0.14))):
@@ -96,7 +97,7 @@ def door(x, y, yaw=0.0, w=0.9, h=2.1, mat="wood_dark", z=0.0, trim="wood_light",
         name = "door_" + ident
         _hang(name, leaf, f.w((hinge * hw / 2, 0, 0)), math.radians(yaw))
         P.CFG["doors"][name] = {"locked": locked, "angle": angle, "to_scene": to_scene, "prompt": prompt,
-                                "hinge": hinge, "width": round(hw, 3), "height": round(h - 0.02, 3)}
+                                "hinge": hinge, "width": round(w - 0.005, 3), "height": round(h + 0.015, 3)}
 
 
 def _hang(name, parts, loc, yaw):

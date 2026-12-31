@@ -284,35 +284,74 @@ def slab(x0, y0, x1, y1, z0, z1, mat, tile=3.0, collide=True, name="Slab"):
             C.add_box(uid(name), (xb - xa, yb - ya, z1 - z0), ((xa + xb) / 2, (ya + yb) / 2, (z0 + z1) / 2),
                       M(mat), tile=tile, collide=collide)
 
-def wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow"):
+def wall_grid(a, b, h, ops, heights=()):
+    """Cut lines of a wall with openings: (xs, zs, solid) where solid(i, j) tells if the cell between xs[i], xs[i+1] and
+    zs[j], zs[j+1] is wall. The hole for a door is a little bigger than the door, so that the frame overlaps the wall
+    edge by 2.5 cm (door() puts the inner face of the frame 5 mm inside the opening)."""
+    holes = []
+    for c, wd, bot, top, kind in (op[:5] for op in ops):
+        side, up = (0.02, 0.03) if kind == "door" else (0.0, 0.0)
+        holes.append((max(a, c - wd / 2 - side), min(b, c + wd / 2 + side), max(0.0, bot), min(h, top + up)))
+
+    def cuts(lo, hi, values):
+        out = [lo]
+        for v in sorted(values):
+            if v - out[-1] > 0.01 and hi - v > 0.01:
+                out.append(v)
+        return out + [hi]
+
+    xs = cuts(a, b, [v for o in holes for v in o[:2]])
+    zs = cuts(0.0, h, [v for o in holes for v in o[2:]] + list(heights))
+
+    def solid(i, j):
+        if not (0 <= i < len(xs) - 1 and 0 <= j < len(zs) - 1):
+            return False
+        x, z = (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
+        return not any(l < x < r and lo < z < hi for l, r, lo, hi in holes)
+    return xs, zs, solid
+
+
+def wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow", heights=()):
     """Straight wall along `axis` ('x' or 'y') at coordinate `fixed`, from a to b. ops: openings
     (center, width, bottom, top, kind) with kind 'door' | 'window' | 'gap'. A door takes a sixth item, a dict of
-    door() options such as {"ident": "bedroom"}, to make it open in the game."""
-    cursor = a
+    door() options such as {"ident": "bedroom"}, to make it open in the game.
+    The wall is one closed mesh with holes. All its faces share their corner points, so vertex snapping cannot open a
+    crack between them. heights: extra cut heights, for a wall that meets another one flush at a corner: give it the
+    heights of the openings in that wall (top + 0.03 for a door) and the corner closes too."""
+    xs, zs, solid = wall_grid(a, b, h, ops, heights)
+    bm = bmesh.new()
+    pts = {}
 
-    def seg(s0, s1, za, zb):
-        if s1 - s0 < 0.01 or zb - za < 0.01:
-            return
-        mid = (s0 + s1) / 2
-        if axis == "x":
-            C.add_box(uid("Wall"), (s1 - s0, t, zb - za), (mid, fixed, z0 + (za + zb) / 2), M(mat), tile=2.0, collide=True)
-        else:
-            C.add_box(uid("Wall"), (t, s1 - s0, zb - za), (fixed, mid, z0 + (za + zb) / 2), M(mat), tile=2.0, collide=True)
+    def face(*corners):
+        vs = []
+        for i, j, side in corners:
+            if (i, j, side) not in pts:
+                d = fixed + side * t / 2
+                pts[i, j, side] = bm.verts.new((xs[i], d, z0 + zs[j]) if axis == "x" else (d, xs[i], z0 + zs[j]))
+            vs.append(pts[i, j, side])
+        bm.faces.new(vs)
+
+    for i in range(len(xs) - 1):
+        for j in range(len(zs) - 1):
+            if not solid(i, j):
+                continue
+            for side in (-1, 1):
+                face((i, j, side), (i + 1, j, side), (i + 1, j + 1, side), (i, j + 1, side))
+            for ni, nj, p, q in ((i - 1, j, (i, j), (i, j + 1)), (i + 1, j, (i + 1, j), (i + 1, j + 1)),
+                                 (i, j - 1, (i, j), (i + 1, j)), (i, j + 1, (i, j + 1), (i + 1, j + 1))):
+                if not solid(ni, nj):
+                    face((*p, -1), (*q, -1), (*q, 1), (*p, 1))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    C.add_bmesh(uid("Wall"), bm, (0, 0, 0), M(mat), tile=2.0, collide=True, smooth=0)
 
     for op in sorted(ops, key=lambda o: o[0]):
         c, wd, bot, top, kind = op[:5]
-        l, r = c - wd / 2, c + wd / 2
-        seg(cursor, l, 0, h)
-        seg(l, r, 0, bot)
-        seg(l, r, top, h)
-        cursor = r
         pos = (c, fixed) if axis == "x" else (fixed, c)
         yaw = 0 if axis == "x" else 90
         if kind == "door":
             door(pos[0], pos[1], yaw, wd, top, z=z0, **(op[5] if len(op) > 5 else {}))
         elif kind == "window":
             window(pos[0], pos[1], z0 + bot, yaw, wd, top - bot, glow=op[5] if len(op) > 5 else glow)
-    seg(cursor, b, 0, h)
 
 
 def floor_patches(rects, z=0.0, cell=1.0, collide=True):
@@ -361,10 +400,11 @@ def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ce
     if ceiling:
         C.add_box(uid("Ceiling"), (x1 - x0 + 2 * t, y1 - y0 + 2 * t, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z0 + h + 0.05),
                   M(ceil), tile=floor_tile, collide=True)
-    wall("x", y1 + t / 2, x0 - t, x1 + t, h, wallm, ops.get("n", ()), t, z0, glow)
-    wall("x", y0 - t / 2, x0 - t, x1 + t, h, wallm, ops.get("s", ()), t, z0, glow)
-    wall("y", x1 + t / 2, y0, y1, h, wallm, ops.get("e", ()), t, z0, glow)
-    wall("y", x0 - t / 2, y0, y1, h, wallm, ops.get("w", ()), t, z0, glow)
+    cuts = [v for side in "nsew" for v in wall_grid(-1e3, 1e3, h, ops.get(side, ()))[1]]     # the corners share their points
+    wall("x", y1 + t / 2, x0 - t, x1 + t, h, wallm, ops.get("n", ()), t, z0, glow, cuts)
+    wall("x", y0 - t / 2, x0 - t, x1 + t, h, wallm, ops.get("s", ()), t, z0, glow, cuts)
+    wall("y", x1 + t / 2, y0, y1, h, wallm, ops.get("e", ()), t, z0, glow, cuts)
+    wall("y", x0 - t / 2, y0, y1, h, wallm, ops.get("w", ()), t, z0, glow, cuts)
 
 
 # ------------------------------------------------------------------ wall fittings
