@@ -277,10 +277,11 @@ def add_marker(name, loc):
 
 def merge_static(cell=6.0):
     """Join meshes that share a material inside each cell, so one prop is a few draw calls instead of dozens.
-    Cells stay small because Godot's Compatibility renderer limits the lights per object. Collision meshes are kept."""
+    Cells stay small because Godot's Compatibility renderer limits the lights per object. Collision meshes are kept,
+    and so is every object with o["keep"] set."""
     groups = {}
     for o in [o for o in bpy.data.objects if o.type == "MESH"]:
-        if o.name.split(".")[0].endswith(("-col", "-colonly")):
+        if o.name.split(".")[0].endswith(("-col", "-colonly")) or o.get("keep"):
             continue
         if not o.data.color_attributes:
             shade(o, 0.0, False)

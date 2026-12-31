@@ -8,7 +8,10 @@ Collision: soft or thin props use an invisible box (f.hit), not their own mesh.
 import math
 import random
 
+import bmesh
 import numpy as np
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
 
 import common as C
 import props as P
@@ -361,12 +364,103 @@ def wardrobe(x, y, yaw=0.0, w=1.6, h=2.2, mat="wood_dark"):
     f.hit("c", (w, 0.62, h), (0, 0, h / 2))
 
 
-def counter(x, y, yaw=0.0, length=2.4, d=0.62, h=0.9, mat="wood_light", top="metal"):
+def _worktop(w, d, z, t, holes):
+    """Slab with real holes. holes: rings of points (see S.ring); a basin that starts on the same points fits exactly."""
+    bm = bmesh.new()
+    c = 0.012
+
+    def rect(k, zz):
+        return [(sx * (w / 2 - k), sy * (d / 2 - k), zz) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+    def side(a, b):
+        for i in range(len(a)):
+            k = (i + 1) % len(a)
+            bm.faces.new((a[i], a[k], b[k], b[i]))
+
+    rims = []
+    for zz, k in ((z, c), (z - t, 0.0)):
+        loops = [[Vector(p) for p in rect(k, zz)]] + [[Vector((p[0], p[1], zz)) for p in hole] for hole in holes]
+        vs = [[bm.verts.new(p) for p in lp] for lp in loops]
+        flat = [v for lp in vs for v in lp]
+        for tri in tessellate_polygon(loops):
+            bm.faces.new([flat[i] for i in tri])
+        rims.append(vs)
+    mid = [bm.verts.new(p) for p in rect(0.0, z - c)]
+    side(rims[0][0], mid)
+    side(mid, rims[1][0])
+    for a, b in zip(rims[0][1:], rims[1][1:]):
+        side(a, b)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _inset(bm, *holes):
+    """Cut rectangles (x0, x1, z0, z1, depth) into the flat front (-Y) of a shape. Returns the shape and one panel per
+    hole, which sits at the bottom of the hole on the same corner points, so no face lies on top of another."""
+    front = max((fc for fc in bm.faces if fc.normal.y < -0.99), key=lambda fc: fc.calc_area())
+    y = front.verts[0].co.y
+    outer = list(front.verts)
+    rects = [[Vector((x, y, z)) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))] for x0, x1, z0, z1, _d in holes]
+    vs = [[bm.verts.new(p) for p in r] for r in rects]
+    flat = outer + [v for r in vs for v in r]
+    tris = tessellate_polygon([[v.co.copy() for v in outer]] + rects)
+    bm.faces.remove(front)
+
+    def face(verts, normal):
+        fc = bm.faces.new(verts)
+        fc.normal_update()
+        if fc.normal.dot(normal) < 0:
+            fc.normal_flip()
+
+    for tri in tris:
+        face([flat[i] for i in tri], Vector((0, -1, 0)))
+    panels = []
+    for r, hole in zip(vs, holes):
+        deep = [v.co + Vector((0, hole[4], 0)) for v in r]
+        inner = [bm.verts.new(p) for p in deep]
+        mid = sum(deep, Vector()) / 4
+        for i in range(4):
+            k = (i + 1) % 4
+            face((r[i], r[k], inner[k], inner[i]), mid - (deep[i] + deep[k]) / 2)
+        panel = bmesh.new()
+        panel.faces.new([panel.verts.new(p) for p in deep])      # wound to face -Y
+        panels.append(panel)
+    return [bm] + panels
+
+
+def _drained(rings):
+    """Bowl through the given rings. The last ring is left open and filled by a drain disc on the same points."""
+    bowl, disc = bmesh.new(), bmesh.new()
+    vr = [[bowl.verts.new(p) for p in r] for r in rings]
+    n = len(rings[0])
+    for a, b in zip(vr, vr[1:]):
+        for i in range(n):
+            bowl.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    disc.faces.new([disc.verts.new(p) for p in rings[-1]])
+    return bowl, disc
+
+
+def counter(x, y, yaw=0.0, length=2.4, d=0.62, h=0.9, mat="wood_light", top="metal", basins=()):
+    """basins: local x of the wash basins let into the top."""
     f = F((x, y, 0), yaw, "counter")
     kick = 0.08 if h > 0.6 else 0.05
-    f.box("base", (length - 0.02, d - 0.05, h - 0.04 - kick), (0, 0.02, kick + (h - 0.04 - kick) / 2), mat, bevel=0)
+    base = f.box("base", (length - 0.02, d - 0.05, h - 0.04 - kick), (0, 0.02, kick + (h - 0.04 - kick) / 2), mat, bevel=0)
     f.box("kick", (length - 0.06, d - 0.12, kick), (0, 0.04, kick / 2), "black", bevel=0)
-    f.add("top", S.cushion((length + 0.04, d + 0.03, 0.045), 0.016, (0, 0, 0), (0, 0, 0)), (0, 0, h - 0.022), top)
+    if basins:
+        bm = bmesh.new()                # open the cabinet under the holes
+        bm.from_mesh(base.data)
+        bmesh.ops.delete(bm, geom=[fc for fc in bm.faces if fc.normal.z > 0.9], context="FACES")
+        bm.to_mesh(base.data)
+        bm.free()
+        holes = [S.ring(cx, -0.03, h, 0.205, 0.145, 12, 3.0) for cx in basins]
+        f.add("top", _worktop(length + 0.04, d + 0.03, h, 0.045, holes), (0, 0, 0), top)
+        for i, (cx, hole) in enumerate(zip(basins, holes)):
+            bowl, disc = _drained([hole, S.ring(cx, -0.03, h - 0.09, 0.180, 0.122, 12, 3.0),
+                                   S.ring(cx, -0.03, h - 0.135, 0.120, 0.080, 12), S.ring(cx, -0.03, h - 0.142, 0.024, 0.024, 12)])
+            f.add("bowl%d" % i, bowl, (0, 0, 0), "ceramic", ao=False)
+            f.add("dr%d" % i, disc, (0, 0, 0), "metal_dark", ao=False)
+    else:
+        f.add("top", S.cushion((length + 0.04, d + 0.03, 0.045), 0.016, (0, 0, 0), (0, 0, 0)), (0, 0, h - 0.022), top)
     n = max(1, int(round(length / 0.62)))
     pw = (length - 0.03) / n
     face_h = h - 0.05 - kick
@@ -443,9 +537,10 @@ def monitor(f, x, y, z, w=0.55, h=0.33, on=True, tag="mon", face=1):
     """Slim screen on a neck and an oval foot. face = 1 looks toward local -Y, -1 toward +Y."""
     s = face
     zc = z + 0.15 + h / 2
-    f.add(tag, S.cushion((w, 0.035, h), 0.012, (0, 0.012 if s > 0 else 0.012, 0), (1, 0, 1)), (x, y, zc), "black")
-    f.box(tag + "s", (w - 0.030, 0.006, h - 0.034), (x, y - s * 0.028, zc), "screen_glow" if on else "glass_dark", bevel=0, ao=False)
-    f.add(tag + "n", S.tube([(x, y + s * 0.055, z + 0.01), (x, y + s * 0.050, z + 0.12), (x, y + s * 0.012, zc - 0.03)], 0.018, 5), (0, 0, 0), "black")
+    P.framed(f, tag, w, h, 0.016, -0.032, -0.023, 0.012, "black", "screen_glow" if on else "glass_dark", (x, y, zc),
+             (0, 0, 0 if s > 0 else PI))
+    # the neck ends inside the bottom bar: nothing behind the screen
+    f.add(tag + "n", S.tube([(x, y + s * 0.040, z + 0.005), (x, y + s * 0.030, z + 0.10), (x, y - s * 0.008, z + 0.158)], 0.015, 5), (0, 0, 0), "black")
     f.add(tag + "f", S.loft([S.ring(x, y + s * 0.03, z, 0.13, 0.085, 9), S.ring(x, y + s * 0.03, z + 0.010, 0.12, 0.076, 9)]), (0, 0, 0), "black")
 
 
@@ -463,7 +558,7 @@ def fridge(x, y, yaw=0.0, mat="plastic_white", h=1.8):
     split = h * 0.68
     f.add("dt", S.cushion((0.615, 0.070, h - split - 0.012), 0.030, (0, 0.010, 0), (1, 0, 1)), (0, -0.288, (h + split) / 2), mat)
     f.add("db", S.cushion((0.615, 0.070, split - 0.080), 0.030, (0, 0.010, 0), (1, 0, 1)), (0, -0.288, 0.068 + (split - 0.080) / 2), mat)
-    f.box("gap", (0.58, 0.05, h - 0.12), (0, -0.262, h / 2), "black", bevel=0)
+    f.box("gap", (0.58, 0.05, 0.08), (0, -0.262, split), "black", bevel=0)      # only where the two doors meet
     _handle(f, "h1", (-0.235, -0.325, split + 0.20), 0.28, 0.012, True)
     _handle(f, "h2", (-0.235, -0.325, split - 0.32), 0.44, 0.012, True)
     f.box("grille", (0.56, 0.02, 0.05), (0, -0.27, 0.03), "black", bevel=0)
@@ -484,8 +579,9 @@ def stove(x, y, yaw=0.0):
                                              (dx + math.cos(a) * r, dy + math.sin(a) * r, 0.926), (dx + math.cos(a) * r, dy + math.sin(a) * r, 0.900)], 0.007, 4), (0, 0, 0), "metal_dark")
     for i in range(5):
         f.add("kn%d" % i, S.lathe([(0.024, 0), (0.024, 0.012), (0.017, 0.030)], 8), (-0.26 + i * 0.13, -0.270, 0.80), "black", rot=(PI / 2, 0, 0))
-    f.add("dr", S.box((0.70, 0.035, 0.48), 0.012), (0, -0.282, 0.47), "metal")
-    f.add("wn", S.box((0.48, 0.012, 0.25), 0.010), (0, -0.300, 0.44), "glass_dark")
+    dr, wn = _inset(S.box((0.70, 0.035, 0.48), 0.012), (-0.24, 0.24, -0.155, 0.095, 0.012))
+    f.add("dr", dr, (0, -0.282, 0.47), "metal")
+    f.add("wn", wn, (0, -0.282, 0.47), "glass_dark", ao=False)
     _handle(f, "dh", (0, -0.298, 0.665), 0.56, 0.012)
     f.add("dw", S.box((0.70, 0.030, 0.13), 0.010), (0, -0.282, 0.145), "metal")
     f.hit("c", (0.78, 0.62, 0.9), (0, 0, 0.45))
@@ -512,15 +608,16 @@ def sink(x, y, yaw=0.0, mirror=True):
     for sx in (-1, 1):
         _panel(f, "d%d" % sx, 0.275, 0.60, (sx * 0.143, -0.202, 0.42), "plastic_white", "plastic_white", 0.02, 0.045)
         _handle(f, "h%d" % sx, (sx * 0.035, -0.212, 0.58), 0.10, 0.007, True)
-    f.add("top", S.cushion((0.64, 0.48, 0.045), 0.018, (0, 0, 0), (0, 0, 0)), (0, 0, 0.775), "ceramic")
-    f.add("bowl", S.loft([S.ring(0, -0.03, 0.790, 0.17, 0.125, 12), S.ring(0, -0.03, 0.860, 0.225, 0.165, 12), S.ring(0, -0.03, 0.872, 0.225, 0.165, 12),
-                          S.ring(0, -0.03, 0.868, 0.200, 0.142, 12), S.ring(0, -0.03, 0.815, 0.135, 0.095, 12)], uv_len=0.6), (0, 0, 0), "ceramic")
-    f.add("dr", S.lathe([(0.018, 0), (0.014, 0.004)], 7), (0, -0.03, 0.815), "metal_dark")
+    rim = S.ring(0, -0.03, 0.7975, 0.176, 0.130, 12)      # the bowl grows out of the hole in the top
+    f.add("top", _worktop(0.64, 0.48, 0.7975, 0.045, [rim]), (0, 0, 0), "ceramic")
+    bowl, disc = _drained([rim, S.ring(0, -0.03, 0.860, 0.225, 0.165, 12), S.ring(0, -0.03, 0.872, 0.225, 0.165, 12),
+                           S.ring(0, -0.03, 0.868, 0.200, 0.142, 12), S.ring(0, -0.03, 0.815, 0.135, 0.095, 12), S.ring(0, -0.03, 0.812, 0.018, 0.018, 12)])
+    f.add("bowl", bowl, (0, 0, 0), "ceramic")
+    f.add("dr", disc, (0, 0, 0), "metal_dark")
     f.add("tap", S.tube([(0, 0.17, 0.79), (0, 0.17, 0.98), (0, 0.145, 1.02), (0, 0.09, 1.025), (0, 0.055, 0.99)], 0.013, 6), (0, 0, 0), "metal")
     f.add("lv", S.tube([(0.02, 0.17, 0.90), (0.07, 0.165, 0.925)], 0.008, 5), (0, 0, 0), "metal")
     if mirror:
-        f.add("mf", S.box((0.60, 0.030, 0.76), 0.012), (0, 0.215, 1.52), "metal_dark")
-        f.box("mir", (0.54, 0.008, 0.70), (0, 0.196, 1.52), "mirror", bevel=0, ao=False)
+        P.framed(f, "mir", 0.60, 0.76, 0.03, -0.020, -0.006, 0.030, "metal_dark", "mirror", (0, 0.20, 1.52))
     f.hit("c", (0.62, 0.46, 0.8), (0, 0, 0.4))
 
 
@@ -609,18 +706,20 @@ def dumpster(x, y, yaw=0.0):
     f.hit("c", (1.8, 0.95, 1.2), (0, 0, 0.6))
 
 
-def plant(x, y, h=0.9, pot="wood_red"):
+def plant(x, y, h=0.9, pot="wood_red", spread=None):
+    """spread: radius of the crown in metres (default about h / 2). Keep walls and tables at least that far away."""
     f = F((x, y, 0), (x * 83 + y * 41) % 360, "plant")
     f.add("pot", S.lathe([(0.115, 0), (0.125, 0.01), (0.170, 0.25), (0.190, 0.255), (0.190, 0.300), (0.165, 0.300), (0.155, 0.265)], 12), (0, 0, 0), pot)
     f.add("soil", S.lathe([(0.155, 0.262), (0.06, 0.280)], 9), (0, 0, 0), "dirt")
     rnd = random.Random(int(abs(x * 100 + y * 10)))
     n = 11
+    slim = 1.0 if spread is None else max(0.55, min(1.0, spread / (h * 0.5)))    # narrow crown, narrow leaves
     for i in range(n):
         a = i * 2.399 + rnd.uniform(-0.2, 0.2)
         k = i / (n - 1)
         rise = h * (0.52 + 0.48 * (1 - k)) * rnd.uniform(0.9, 1.08)
-        reach = h * (0.16 + 0.34 * k)
-        wd = h * rnd.uniform(0.055, 0.075) + 0.022
+        reach = (h * 0.5 if spread is None else spread - 0.05) * (0.32 + 0.68 * k)
+        wd = (h * rnd.uniform(0.055, 0.075) + 0.022) * slim
         c, s = math.cos(a), math.sin(a)
 
         def leaf(u, v, c=c, s=s, rise=rise, reach=reach, wd=wd):
@@ -967,9 +1066,7 @@ def clothes(x, y, mat="fabric_blue", s=0.32, z=0.0):
 def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True):
     """Wall-mounted flat TV; (x, y, z) is the centre of the panel."""
     f = F((x, y, z), yaw, "tv")
-    f.add("b", S.cushion((w, 0.055, h), 0.016, (0, 0, 0), (0, 0, 0)), (0, 0, 0), "black", ao=False)
-    f.box("s", (w - 0.045, 0.008, h - 0.060), (0, -0.028, 0.006), "screen_glow" if on else "glass_dark", bevel=0, ao=False)
-    f.box("m", (0.30, 0.05, 0.22), (0, 0.04, 0), "metal_dark", bevel=0, ao=False)
+    P.framed(f, "s", w, h, 0.024, -0.070, -0.055, 0.010, "black", "screen_glow" if on else "glass_dark")
 
 
 def wall_cabinet(x, y, z, yaw=0.0, w=1.2, h=0.7, d=0.35, mat="wood_light"):
@@ -1005,15 +1102,17 @@ def coffee_machine(x, y, z, yaw=0.0):
 
 def vending(x, y, yaw=0.0, mat="plastic_blue"):
     f = F((x, y, 0), yaw, "vend")
-    f.add("b", S.cushion((0.90, 0.78, 1.80), 0.035, (0, 0, 0), (0, 0, 0)), (0, 0.01, 0.93), mat)
+    b, gl, pn = _inset(S.cushion((0.90, 0.78, 1.80), 0.035, (0, 0, 0), (0, 0, 0)), (-0.40, 0.16, -0.31, 0.81, 0.09),
+                       (0.22, 0.40, 0.17, 0.69, 0.012))
+    f.add("b", b, (0, 0.01, 0.93), mat)
+    f.add("gl", gl, (0, 0.01, 0.93), "glass_dark", ao=False)
+    f.add("pn", pn, (0, 0.01, 0.93), "metal_dark", ao=False)
     f.box("ft", (0.80, 0.68, 0.05), (0, 0.02, 0.025), "black", bevel=0)
-    f.box("gl", (0.56, 0.02, 1.12), (-0.12, -0.385, 1.18), "glass_dark", bevel=0, ao=False)
     for r in range(4):
-        f.box("s%d" % r, (0.54, 0.02, 0.018), (-0.12, -0.396, 0.70 + r * 0.27), "metal", bevel=0, ao=False)
+        f.box("s%d" % r, (0.55, 0.07, 0.018), (-0.12, -0.330, 0.70 + r * 0.27), "metal", bevel=0, ao=False)
         for c in range(6):
             m = ("plastic_red", "plastic_green", "flower_a", "plastic_teal", "wood_red")[(r * 2 + c) % 5]
-            f.add("c%d%d" % (r, c), S.lathe([(0.026, 0), (0.032, 0.012), (0.032, 0.115), (0.024, 0.128)], 6), (-0.345 + c * 0.09, -0.410, 0.710 + r * 0.27), m, ao=False)
-    f.box("pn", (0.18, 0.02, 0.52), (0.31, -0.385, 1.36), "metal_dark", bevel=0, ao=False)
+            f.add("c%d%d" % (r, c), S.lathe([(0.026, 0), (0.032, 0.012), (0.032, 0.115), (0.024, 0.128)], 6), (-0.345 + c * 0.09, -0.330, 0.710 + r * 0.27), m, ao=False)
     f.box("ds", (0.12, 0.012, 0.05), (0.31, -0.398, 1.54), "neon_green", bevel=0, ao=False)
     for i in range(9):
         f.box("k%d" % i, (0.028, 0.012, 0.028), (0.27 + (i % 3) * 0.040, -0.400, 1.44 - (i // 3) * 0.042), "plastic_white", bevel=0, ao=False)
@@ -1023,12 +1122,13 @@ def vending(x, y, yaw=0.0, mat="plastic_blue"):
 
 def copier(x, y, yaw=0.0):
     f = F((x, y, 0), yaw, "copier")
-    f.add("b", S.cushion((0.66, 0.62, 0.86), 0.025, (0, 0, 0), (0, 0, 0)), (0, 0, 0.49), "plastic_white")
+    b, slot = _inset(S.cushion((0.66, 0.62, 0.86), 0.025, (0, 0, 0), (0, 0, 0)), (-0.28, 0.28, 0.20, 0.29, 0.06))
+    f.add("b", b, (0, 0, 0.49), "plastic_white")
+    f.add("sl", slot, (0, 0, 0.49), "black", ao=False)
     f.box("ft", (0.58, 0.54, 0.06), (0, 0, 0.03), "black", bevel=0)
     for i in range(3):
         f.add("d%d" % i, S.box((0.60, 0.02, 0.165), 0.008), (0, -0.312, 0.17 + i * 0.185), "plastic_white")
         f.box("g%d" % i, (0.20, 0.012, 0.025), (0, -0.324, 0.215 + i * 0.185), "metal_dark", bevel=0)
-    f.box("sl", (0.56, 0.02, 0.09), (0, -0.310, 0.735), "black", bevel=0)
     f.add("lid", S.cushion((0.68, 0.60, 0.09), 0.025, (0, 0, 0.010), (1, 1, 0)), (0, 0.02, 0.985), "metal_dark")
     f.add("pn", S.prism([(-0.40, 0.90), (-0.29, 0.93), (-0.29, 0.97), (-0.40, 0.935)], 0.44, 0.01), (0.05, 0, 0), "metal_dark")
     f.box("ds", (0.13, 0.06, 0.008), (0.02, -0.345, 0.963), "screen_glow", bevel=0, rot=(0.30, 0, 0), ao=False)

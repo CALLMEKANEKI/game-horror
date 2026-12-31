@@ -14,6 +14,7 @@ import math
 import os
 import random
 
+import bmesh
 import numpy as np
 import common as C
 from mathutils import Euler, Quaternion, Vector
@@ -313,11 +314,48 @@ def wall(axis, fixed, a, b, h, mat, ops=(), t=0.12, z0=0.0, glow="sky_glow"):
     seg(cursor, b, 0, h)
 
 
+def floor_patches(rects, z=0.0, cell=1.0):
+    """One flat floor made of different materials: rects = [(x0, y0, x1, y1, mat, tile), ...], a later rect replaces the
+    earlier ones where they overlap. All patches are cut on the same grid and share their corner points, so vertex
+    snapping cannot push one through another, and small cells wobble less than one 25 m triangle."""
+    def cuts(lo, hi):
+        edges = sorted({round(r[k], 4) for r in rects for k in (lo, hi)})
+        out = [edges[0]]
+        for a, b in zip(edges, edges[1:]):
+            n = max(1, int(math.ceil((b - a) / cell - 1e-6)))
+            out += [a + (b - a) * i / n for i in range(1, n + 1)]
+        return out
+
+    xs, ys = cuts(0, 2), cuts(1, 3)
+    bms = [bmesh.new() for _ in rects]
+    pts = [{} for _ in rects]
+    for i, (xa, xb) in enumerate(zip(xs, xs[1:])):
+        for j, (ya, yb) in enumerate(zip(ys, ys[1:])):
+            mx, my = (xa + xb) / 2, (ya + yb) / 2
+            k = max((n for n, r in enumerate(rects) if r[0] < mx < r[2] and r[1] < my < r[3]), default=None)
+            if k is None:
+                continue
+            vs = []
+            for key, co in (((i, j), (xa, ya)), ((i + 1, j), (xb, ya)), ((i + 1, j + 1), (xb, yb)), ((i, j + 1), (xa, yb))):
+                if key not in pts[k]:
+                    pts[k][key] = bms[k].verts.new((co[0], co[1], z))
+                vs.append(pts[k][key])
+            bms[k].faces.new(vs)
+    for bm, (x0, y0, x1, y1, mat, tile) in zip(bms, rects):
+        name = "%s_%s" % (uid("Floor"), mat)
+        C.add_bmesh(name, bm, (0, 0, 0), M(mat), tile=tile, smooth=0)["keep"] = True
+        C.add_collider(name, (x1 - x0, y1 - y0, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z - 0.05))
+
+
 def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ceiling_white",
-         ops=None, t=0.12, ceiling=True, floor_tile=2.0, glow="sky_glow", z0=0.0):
+         ops=None, t=0.12, ceiling=True, floor_tile=2.0, glow="sky_glow", z0=0.0, inlays=None):
+    """inlays: rugs and other floors lying flush in this one, as floor_patches() rects. None = one plain slab."""
     ops = ops or {}
-    C.add_box(uid("Floor"), (x1 - x0 + 2 * t, y1 - y0 + 2 * t, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z0 - 0.05),
-              M(floor), tile=floor_tile, collide=True)
+    if inlays is None:
+        C.add_box(uid("Floor"), (x1 - x0 + 2 * t, y1 - y0 + 2 * t, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z0 - 0.05),
+                  M(floor), tile=floor_tile, collide=True)
+    else:
+        floor_patches([(x0 - t, y0 - t, x1 + t, y1 + t, floor, floor_tile)] + list(inlays), z0)
     if ceiling:
         C.add_box(uid("Ceiling"), (x1 - x0 + 2 * t, y1 - y0 + 2 * t, 0.1), ((x0 + x1) / 2, (y0 + y1) / 2, z0 + h + 0.05),
                   M(ceil), tile=floor_tile, collide=True)
@@ -328,10 +366,42 @@ def room(x0, y0, x1, y1, h=3.0, wallm="wall_cream", floor="floor_wood", ceil="ce
 
 
 # ------------------------------------------------------------------ wall fittings
+def framed(f, n, w, h, bar, front, inner, back, frame_mat, mat, p=(0, 0, 0), rot=(0, 0, 0)):
+    """Four mitred bars (outer size w x h, front = -Y) around a recessed picture, screen or mirror.
+    front, inner, back: local y of the bar face, the picture and the wall side. The picture is one quad whose corners
+    are the inner corners of the bars, so vertex snapping moves both together, and nothing sits right behind it."""
+    def rect(ww, hh, y):
+        return [Vector((sx * ww / 2, y, sz * hh / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+    def mesh(quads):
+        bm = bmesh.new()
+        for pts, normal in quads:
+            fc = bm.faces.new([bm.verts.new(q) for q in pts])
+            fc.normal_update()
+            if fc.normal.dot(Vector(normal)) < 0:
+                fc.normal_flip()
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        return bm
+
+    iw, ih = w - 2 * bar, h - 2 * bar
+    of, inf, inn, ob = rect(w, h, front), rect(iw, ih, front), rect(iw, ih, inner), rect(w, h, back)
+    quads = [(ob, (0, 1, 0))]           # back cover: faces away, never drawn from the front
+    for i, out in enumerate(((0, 0, -1), (1, 0, 0), (0, 0, 1), (-1, 0, 0))):
+        k = (i + 1) % 4
+        quads += [((of[i], of[k], inf[k], inf[i]), (0, -1, 0)), ((of[i], of[k], ob[k], ob[i]), out),
+                  ((inf[i], inf[k], inn[k], inn[i]), [-c for c in out])]
+    f.add(n, mesh(quads), p, frame_mat, rot=rot, smooth=0, ao=False)
+    f.add(n + "in", mesh([(inn, (0, -1, 0))]), p, mat, rot=rot, smooth=0, ao=False)
+
+
 def poster(x, y, z, yaw=0.0, w=0.6, h=0.8, mat="poster_a"):
     f = F((x, y, z), yaw, "poster")
-    f.box("frame", (w + 0.06, 0.03, h + 0.06), (0, 0, 0), "wood_dark")
-    f.box("art", (w, 0.02, h), (0, -0.01, 0), mat)
+    framed(f, "art", w + 0.06, h + 0.06, 0.035, -0.030, -0.014, 0.020, "wood_dark", mat)
+
+
+def mirror(x, y, z, yaw=0.0, w=0.6, h=0.8, frame="metal_dark"):
+    f = F((x, y, z), yaw, "mirror")
+    framed(f, "glass", w, h, 0.03, -0.034, -0.020, 0.020, frame, "mirror")
 
 
 def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0.85), energy=0.9, rng=7.0):

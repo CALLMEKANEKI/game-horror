@@ -13,7 +13,9 @@ def kaine_apartment():
     # one open living / kitchen / dining area + a closed bedroom in the south-west corner
     ops = {"s": [(2.0, 1.8, 0.5, 2.5, "window", "glass_dark"), (7.2, 2.6, 0, 2.5, "gap")],
            "n": [(8.8, 0.95, 0, 2.1, "door"), (2.85, 1.6, 1.1, 2.5, "window", "glass_dark")]}
-    P.room(0, 0, 10, 7, H, "wall_white", "floor_oak", "ceiling_white", ops=ops)
+    P.room(0, 0, 10, 7, H, "wall_white", "floor_oak", "ceiling_white", ops=ops,
+           inlays=[(1.1, 0.7, 3.7, 3.3, "fabric_grey", 1.0), (6.2, 0.8, 9.8, 3.4, "fabric_grey", 1.0),
+                   (4.2, -1.8, 10, -0.12, "floor_oak", 3.0)])      # two rugs, balcony
     P.wall("y", 4.2, 0, 4.26, H, "wall_white", [(2.6, 0.95, 0, 2.1, "door")])
     P.wall("x", 4.2, 0, 4.2, H, "wall_white")
     C.add_box(P.uid("AccentBed"), (0.05, 3.2, H), (0.03, 2.1, H / 2), P.M("wall_accent_blue"))
@@ -26,8 +28,7 @@ def kaine_apartment():
         P.light((0.4, ny, 0.9), (1.0, 0.8, 0.55), 0.5, 3.0)
     C.add_box(P.uid("Photo"), (0.02, 0.14, 0.19), (0.42, 0.68, 0.595), P.M("poster_b"), rot=(0, 0, 0.2))
     P.wardrobe(2.0, 3.8, 0, 1.8, 2.4, "wood_oak")
-    P.rug(2.4, 2.0, 2.6, 2.6, "fabric_grey")
-    P.plant(3.8, 0.5, 1.2, "plastic_white")
+    P.plant(3.8, 0.5, 1.2, "plastic_white", spread=0.32)
     P.ceil_light(2.1, 2.1, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=6.0)
     # ---- kitchen (north wall) + dining
     P.fridge(0.45, 6.55, 0, "metal", 1.9)
@@ -45,12 +46,11 @@ def kaine_apartment():
     # ---- work corner (north, east of dining)
     P.desk(6.3, 6.6, 0, 1.6, 0.7, "wood_oak", pc=True)
     P.office_chair(6.3, 5.95, 180, "fabric_charcoal")
-    P.plant(5.2, 6.5, 1.3, "plastic_white")
-    P.poster(5.7, 6.94, 1.7, 180, 0.9, 0.6, "poster_c")
+    P.plant(5.2, 6.5, 1.3, "plastic_white", spread=0.29)
+    P.poster(5.7, 6.94, 1.7, 0, 0.9, 0.6, "poster_c")
     # ---- living (east)
     P.sofa(7.0, 2.1, 90, 2.2, "fabric_charcoal")
     P.table(8.3, 2.1, 90, 1.0, 0.6, 0.4, "wood_oak", "metal_dark")
-    P.rug(8.0, 2.1, 3.6, 2.6, "fabric_grey")
     P.media_unit(9.73, 2.1, -90, 2.4, 0.42, 0.48, "wood_oak")
     P.tv(9.95, 2.1, 1.35, -90, 1.5, 0.85, True)
     P.light((9.4, 2.1, 1.3), (0.5, 0.7, 1.0), 0.5, 4.0)
@@ -62,7 +62,6 @@ def kaine_apartment():
     P.ceil_light(7.5, 2.1, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
     P.ceil_light(7.5, 5.5, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.7, rng=7.0)
     # ---- balcony (south of the living area)
-    P.slab(4.2, -1.8, 10, 0, -0.1, 0.0, "floor_oak", name="Balcony")
     for x0, y0, x1, y1 in ((4.2, -1.8, 10, -1.8), (4.2, -1.8, 4.2, 0), (10, -1.8, 10, 0)):
         ln = max(abs(x1 - x0), abs(y1 - y0))
         sx = ln if y0 == y1 else 0.05
@@ -75,8 +74,8 @@ def kaine_apartment():
     P.chair(7.9, -0.9, -90, "metal_dark", "fabric_charcoal")
     f2 = P.F((7.2, -0.9, 0.52), 0, "ash")
     f2.cyl("tray", 0.08, 0.08, 0.03, (0, 0, 0), "metal", seg=8)
-    P.plant(4.8, -1.4, 1.2, "wood_red")
-    P.plant(9.5, -1.4, 1.2, "plastic_white")
+    P.plant(4.8, -1.4, 1.2, "wood_red", spread=0.36)
+    P.plant(9.5, -1.4, 1.2, "plastic_white", spread=0.36)
     for i in range(7):
         P.building(-22 + i * 9.5, -30 - (i % 3) * 9, 8, 7, 34 + (i * 7) % 20, 180, "wall_charcoal", 0.5, 40 + i)
     P.light((7.0, -1.0, 2.5), (0.6, 0.7, 1.0), 0.5, 7.0)

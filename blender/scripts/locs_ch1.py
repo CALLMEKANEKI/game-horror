@@ -116,17 +116,17 @@ def office():
     H = 4.0
     ops = {"s": [(x, 3.0, 0.15, 3.4, "window", "sky_glow") for x in (2.5, 6.5, 10.5, 14.5, 18.5)],
            "n": [(3.0, 1.2, 0, 2.4, "door")]}
-    P.room(0, 0, 22, 13, H, "wall_white", "floor_polished", "ceiling_white", ops=ops, floor_tile=3.0)
+    P.room(0, 0, 22, 13, H, "wall_white", "floor_polished", "ceiling_white", ops=ops, floor_tile=3.0,
+           inlays=[(2.5, 1.55, 15.5, 7.85, "fabric_grey", 1.0), (16.5, 7.0, 22.1, 13.0, "floor_tile", 1.5)])
     C.add_box(P.uid("Accent"), (10.0, 0.05, H), (11.5, 12.97, H / 2), P.M("wall_accent_blue"))
     # reception
-    P.plant(0.6, 12.3, 1.6, "plastic_white")
+    P.plant(0.6, 12.3, 1.6, "plastic_white", spread=0.55)
     # open-plan benches
     k = 0
     for by in (2.3, 6.5):
         for bx in (4.5, 9.0, 13.5):
             _bench(bx, by, 0, on=(k % 3 != 0, True, k % 4 != 1, True))
             k += 1
-    P.rug(9.0, 4.7, 13.0, 6.3, "fabric_grey")
     # glass meeting room (north middle)
     P.wall("x", 9.0, 7.0, 16.56, H, "glass_light", [(8.4, 1.1, 0, 2.2, "gap")])
     P.wall("y", 7.0, 9.0, 13.0, H, "glass_light")
@@ -138,13 +138,11 @@ def office():
     # restroom (NE): 3 basins + mirror, stalls with doors
     P.wall("y", 16.5, 7.0, 13.0, H, "wall_tile", [(7.9, 1.0, 0, 2.2, "door")])
     P.wall("x", 7.0, 16.5, 22.1, H, "wall_tile")
-    C.add_box(P.uid("RestFloor"), (5.6, 6.0, 0.02), (19.3, 10.0, 0.01), P.M("floor_tile"), tile=1.5, collide=True)
-    P.counter(21.6, 9.9, -90, 4.0, 0.55, 0.9, "plastic_white", "metal")
-    C.add_box(P.uid("Mirror"), (0.03, 3.8, 1.1), (21.97, 9.9, 1.6), P.M("mirror"))
+    P.counter(21.6, 9.9, -90, 4.0, 0.55, 0.9, "plastic_white", "metal", basins=(-1.1, 0.0, 1.1))
+    P.mirror(21.97, 9.9, 1.6, -90, 3.8, 1.1)
     for by in (8.8, 9.9, 11.0):
         f = P.F((21.6, by, 0.9), 0, "basin")
-        f.cyl("bowl", 0.19, 0.15, 0.04, (-0.02, 0, 0.0), "metal", seg=8)
-        f.cyl("tap", 0.015, 0.015, 0.2, (0.2, 0, 0.12), "metal", seg=5)
+        f.add("tap", S.tube([(0.2, 0, -0.01), (0.2, 0, 0.18), (0.17, 0, 0.21), (0.10, 0, 0.20), (0.08, 0, 0.17)], 0.014, 5), (0, 0, 0), "metal")
         f.box("soap", (0.06, 0.06, 0.12), (0.18, 0.28, 0.06), "plastic_teal")
     for i, sx in enumerate((17.0, 18.0, 19.0, 20.0, 21.0)):
         C.add_box(P.uid("StallWall"), (0.04, 1.6, 1.9), (sx, 12.2, 1.1), P.M("plastic_teal"), collide=True)

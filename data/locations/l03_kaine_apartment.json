@@ -13,15 +13,6 @@
   "interact_front_door": "[E] Cửa ra vào"
  },
  "lights": {
-  "light_30": {
-   "color": [
-    1.0,
-    0.8,
-    0.55
-   ],
-   "energy": 0.5,
-   "range": 3.0
-  },
   "light_33": {
    "color": [
     1.0,
@@ -31,7 +22,16 @@
    "energy": 0.5,
    "range": 3.0
   },
-  "light_39": {
+  "light_36": {
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 0.5,
+   "range": 3.0
+  },
+  "light_41": {
    "color": [
     1.0,
     0.92,
@@ -40,7 +40,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_51": {
+  "light_53": {
    "color": [
     1.0,
     0.85,
@@ -49,7 +49,7 @@
    "energy": 0.9,
    "range": 5.5
   },
-  "light_53": {
+  "light_55": {
    "color": [
     1.0,
     0.92,
@@ -58,7 +58,7 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_63": {
+  "light_64": {
    "color": [
     0.5,
     0.7,
@@ -67,7 +67,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_65": {
+  "light_66": {
    "color": [
     1.0,
     0.82,
@@ -76,7 +76,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_74": {
+  "light_75": {
    "color": [
     1.0,
     0.92,
@@ -85,7 +85,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_76": {
+  "light_77": {
    "color": [
     1.0,
     0.92,
