@@ -42,7 +42,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 |---|---|---|---|---|
 | L13 | **Cửa hàng tiện lợi và vỉa hè trời mưa** | Flashback đêm mưa: má Alice đỏ, mua rượu, Kaine nói gã không xứng, đồng ý làm người trong bóng tối, rồi Beatrice quay lại. Cũng có thể dùng cho cảnh tỏ tình dưới mưa ở ending. | M | P2 |
 | L14 | **Nhà kho bỏ hoang** | Án mạng đầu tiên, mưa dông sấm chớp. Thi thể gã chủ nợ. Lựa chọn báo cảnh sát hoặc không. | M | P2 |
-| L15 | **Hiện trường nhà kẻ từng bắt nạt Alice** | Cả gia đình 3 người bị giết, tính cả kẻ bắt nạt. Cần quyết định: nội thất nhà họ hay chỉ một phòng. | M | P2 |
+| L15 | **Hiện trường nhà kẻ từng bắt nạt Alice** | Cả gia đình 3 người bị giết, tính cả kẻ bắt nạt. Căn hộ 2 phòng ngủ kiểu chung cư Mỹ giá rẻ, trần 2,5 m. 3 thi thể ở 3 phòng khác nhau. | M | P2 |
 | L16 | **Điểm tiêu hủy và vứt xác, đêm mưa** | Ngày 5: Kaine tiêu hủy, Kai thấy, rượt đuổi trong mưa. Dựng dạng ngõ/đoạn đường một chiều. | M | P2 |
 | L17 | **Không gian ác mộng** | Ngày 4: chìm trong thịt bầy nhầy, cô bé dị dạng, Alice cầm dao. Siêu thực, không cần địa hình thật. | S | P2 |
 | L18 | **Nơi chia tay Alice và Kaine** | Flashback chia tay, lần cuối hai người gặp nhau. Chưa rõ địa điểm. Gợi ý: trước quán (L06) hoặc một con phố. | S | P2 |
@@ -92,7 +92,7 @@ Cách giữ khối lượng thấp cho solo: dùng chung một bộ vật liệu
 
 ## Cần K chốt (kịch bản chưa nói rõ địa điểm)
 1. **Nơi Kaine mời Kai uống rượu ở Chương 3 ngày 5:** đã chốt, nhà Kaine (L03).
-2. **Hiện trường kẻ từng bắt nạt Alice:** cần dựng nội thất nhà họ không, hay chỉ cảnh sau (Alice đứng giữa máu)?
+2. **Hiện trường kẻ từng bắt nạt Alice:** đã chốt, dựng nội thất căn hộ 2 phòng ngủ (L15, xem `docs/CANH-DOT-2.md`).
 3. **Alice nói chuyện với đầu lĩnh (đầu Chương 4):** gặp mặt ở đâu hay chỉ là cuộc gọi?
 4. **Địa điểm chia tay Alice và Kaine:** trước quán, hay nơi khác?
 5. **Cảnh tỏ tình dưới mưa (ending bắn):** dùng lại L13 hay dựng riêng?
@@ -119,7 +119,7 @@ Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | L12 | `locations/l12_alley_behind_restaurant` | Tách riêng khỏi L06 |
 | L13 | `locations/l13_store_rain` | Có mưa. Dùng lại cho cảnh tỏ tình ending (giả định) |
 | L14 | `locations/l14_warehouse` | Có thi thể |
-| L15 | `locations/l15_bully_house` | Chỉ phòng khách, 3 thi thể (giả định) |
+| L15 | `locations/l15_bully_house` | Bản hiện tại chỉ có phòng khách, 3 thi thể. Làm lại ở prompt 08 |
 | L16 | `locations/l16_disposal_lane` | Có mưa, thùng cháy |
 | L17 | `locations/l17_nightmare` | Cô bé đầu to, Alice cầm dao |
 | L18 | `locations/l18_restaurant_front` | Chọn trước quán làm nơi chia tay (giả định) |

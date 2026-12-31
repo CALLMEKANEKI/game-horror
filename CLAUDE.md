@@ -12,6 +12,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 - Danh sách bối cảnh: `docs/locations.md`
 - Sửa cảnh đợt 2 (việc của từng cảnh): `docs/CANH-DOT-2.md`
 - Ngoại hình nhân vật: `docs/NHAN-VAT.md`
+- Chạy prompt trong `docs/prompts/`: đọc `docs/prompts/QUY-TAC.md`
 
 ## Stack
 - Engine: Godot 4.8 (GDScript), renderer GL Compatibility (máy yếu, hợp phong cách retro)
@@ -81,5 +82,5 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 
 - Ghế, sofa quay ngược khỏi bàn. Quy ước hướng: `docs/ART-BIBLE.md`.
 - Cửa bị vách che.
-- Đồ vật chắn lối đi (tối thiểu 1,0 m).
+- Đồ vật chắn lối đi (tối thiểu 1,0 m, riêng ô cửa 0,9 m).
 - Spawn nằm trong bàn.

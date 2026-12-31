@@ -4,7 +4,7 @@ Quy ước hình ảnh của game. Claude đọc file này trước khi dựng m
 
 ## Cảm giác chung
 
-- Phong cách: PS1 low-poly mềm. Đồ vật bo cạnh, tường và sàn phẳng. Không làm kiểu hộp vuông Minecraft.
+- Phong cách: PS1 low-poly mềm. Đồ vật bo cạnh. Tường và sàn: hình khối phẳng, không lồi lõm; texture có biến thiên nhẹ (vân gỗ, hạt sơn, đường ron), không một màu trơn, không vết bẩn. Không làm kiểu hộp vuông Minecraft.
 - Tham chiếu: Fears to Fathom, lấy phong cách hình ảnh PS1 low-poly.
 - Không khí: horror tâm lý.
 - Hộp thoại: tên người nói có màu riêng. Kai phải khác màu với Kaine vì hai tên dễ đọc nhầm. [chưa chốt: mã màu]
@@ -42,7 +42,21 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 - Bóng tiếp xúc: phần gần sàn và mặt úp xuống được tô tối bằng vertex color, shader PS1 nhân vào màu. Vật phát sáng, vật đặt trên bàn thì truyền `ao=False`.
 - Chi tiết mảnh hơn khoảng 1 cm (dây, thanh) dễ mất nét ở 640×360. Dây dùng bán kính từ 1,2 cm.
 - Khi xuất, các mảnh cùng vật liệu trong mỗi ô 6 m được gộp lại để giảm số lần vẽ.
-- Ngân sách tam giác: không đặt. Số hiện có in ở dòng `BUILD:` khi dựng. Đo ngày 31/12/2026: nặng nhất là L01 khoảng 72.000, phần lớn cảnh dưới 45.000.
+- Ngân sách tam giác của cảnh: không đặt. Cảnh nào vượt L01 (72.172) thì báo K. Nhân vật có ngân sách riêng trong `docs/NHAN-VAT.md`.
+- Số hiện có, đếm từ GLB ngày 31/12/2026, không tính hộp va chạm:
+
+| Cảnh | Tam giác | Cảnh | Tam giác | Cảnh | Tam giác |
+|---|---|---|---|---|---|
+| L01 | 72.172 | L10 | 48.204 | L18 | 8.240 |
+| L02 | 19.400 | L11 | 53.388 | L19 | 6.988 |
+| L03 | 34.244 | L12 | 8.684 | L20 | 3.600 |
+| L04 | 8.648 | L13 | 19.844 | L21 | 15.084 |
+| L05 | 17.300 | L14 | 17.640 | L22 | 5.808 |
+| L06 | 45.356 | L15 | 12.220 | L24 | 6.064 |
+| L07 | 25.330 | L16 | 14.788 | L25 | 44.568 |
+| L08 | 30.904 | L17 | 4.316 | | |
+
+L03: bản cũ 20.226, hiện có 34.244. Cần đo lại sau prompt 03.
 
 ## Texture
 
@@ -56,17 +70,17 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 | Thứ | Giá trị |
 |---|---|
 | Cửa | Mặc định 2,1 × 0,9 m (`door` trong `props.py`). Cửa cao hơn 2,1 m: xem `docs/SPEC.md` |
-| Trần, nhà ở | Căn hộ Kaine 3,4 m; phòng Beatrice 3,6 m; nhà bố mẹ 3,5 m; nhà kẻ bắt nạt 3,5 m |
-| Trần, nơi công cộng | Văn phòng 4,0 m; diner 3,8 m; quán nhậu 4,2 m; cửa hàng 3,8 m; bệnh viện 3,5 m; buồng thăm giam 3,4 m; hành lang trại giam 3,8 m |
-| Trần, nơi khác | Phòng gặp đầu lĩnh 3,6 m; ác mộng 5,0 m |
-| Lối đi tối thiểu | 1,0 m |
+| Trần, nhà ở | Căn hộ Kaine 3,4 m; phòng Beatrice 3,6 m; nhà bố mẹ (L05) 2 tầng, 3,5 m mỗi tầng; căn hộ kẻ bắt nạt (L15) 2,5 m, ngoại lệ có chủ ý: chung cư giá rẻ |
+| Trần, nơi công cộng | Văn phòng 4,0 m; diner 3,8 m; cửa hàng tiện lợi 3,8 m; bệnh viện 3,5 m; đồn cảnh sát (L22, phòng thăm hai nửa ngăn bằng kính trong suốt) 3,4 m; trung tâm thương mại (L07): tầng 2 cao 5 m, mái [chưa chốt] |
+| Trần, nơi khác | Phòng gặp đầu lĩnh 3,6 m; hành lang ác mộng (L17) [chưa chốt] |
+| Lối đi tối thiểu | 1,0 m, riêng ô cửa 0,9 m |
 | Mắt người chơi | 1,6 m |
 
-K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3,0 m.
+K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3,0 m, trừ L15. Nguồn: `docs/CANH-DOT-2.md` (L05, L15), `docs/prompts/09-trung-tam-thuong-mai.md` (L07), còn lại theo code. Code của L05, L07, L15 chưa theo bản mới, chờ prompt 08 và 09.
 
 ## Ánh sáng
 
-- Ánh sáng nền (ambient): nhân 0,7 ở mọi cảnh (`AMBIENT_SCALE` trong `scripts/core/location_scene.gd`).
+- Ánh sáng nền (ambient): nhân 0,7 ở mọi cảnh (`AMBIENT_SCALE` trong `scripts/core/location_scene.gd`). Ngoại lệ: L02 và L04 đang tự đặt ambient, chưa nhân 0,7.
 - Muốn tối hơn thì chỉnh đèn, không tăng ambient.
 - Nguồn sáng chính trong cảnh: đèn và cửa sổ phải đọc ra được là nguồn sáng.
 
@@ -98,26 +112,27 @@ K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3
 - L02 và L04 có script riêng: `build_beatrice_room.py`, `build_car_interior.py`. Dựng xong phải tự chạy lệnh import ở trên.
 - Lệnh chụp ảnh: `& "C:\Tools\Godot\godot_console.exe" --path . res://scenes/locations/<id>.tscn --resolution 960x540 --write-movie blender\previews\<ten>.png --fixed-fps 30 --quit-after 15 -- --yaw=<độ>`
 - Không thêm `--headless` khi chụp. Cờ so sánh sau `--`: `--no-post`, `--no-ps1-mat`.
-- Góc chụp tối thiểu: 3 góc (từ spawn hoặc cửa vào, góc đối diện, từ trên xuống), theo skill `ps1-scene-qa`. Ảnh từ trên xuống: `blender/previews/<id>_top.png`, có sẵn sau khi dựng.
+- Góc chụp tối thiểu: 4 góc (từ spawn hoặc cửa vào, góc đối diện, cận cảnh chỗ vừa sửa, từ trên xuống), theo `docs/prompts/QUY-TAC.md` và skill `ps1-scene-qa`. Ảnh từ trên xuống: `blender/previews/<id>_top.png`, có sẵn sau khi dựng.
 
 ## Được phép và cấm
 
 **Được:**
 - Đồ lặt vặt tự nhiên: cốc, giấy, thùng rác, dây cáp.
-- Máu và vũng nước.
+- Máu trên nhân vật và thi thể, vũng nước mưa. Đây là chi tiết kể chuyện, không tính là vết loang ở mục Cấm.
 
 **Cấm:**
-- Vết loang, vết bẩn trên sàn và tường: K đã từ chối. Không gọi `grime`, `wall_stain`, `stain` trong `props.py`.
+- Vết loang, vết bẩn trang trí trên sàn và tường: K đã từ chối. Không gọi `grime`, `wall_stain`, `stain` trong `props.py`.
+- Texture `wall_dirty` trong nhà. Ngoài trời tạm giữ, K quyết khi xem ảnh từng cảnh.
 - Đồ vật kiểu hộp vuông Minecraft.
 
 ## Cảnh chuẩn
 
-L03, căn hộ Kaine (`scenes/locations/l03_kaine_apartment.tscn`). Các cảnh khác so theo cảnh này, vì bố cục đã duyệt và cảnh dùng `props.py`.
+L03, căn hộ Kaine (`scenes/locations/l03_kaine_apartment.tscn`). Các cảnh khác so theo cảnh này, vì bố cục đã duyệt và cảnh dùng `props.py`. Bản đang dựng là 10 × 7 m; bố cục mới dưới đây làm ở prompt 03.
 
 Bố cục đã duyệt, không tự đổi:
-- **L03 căn hộ Kaine:** phòng khách chung bếp và bàn ăn, phòng ngủ có cửa riêng, ban công, không có quầy đảo.
-- **L01 văn phòng:** open-plan hiện đại; phòng họp kính sát vách nhà vệ sinh; nhà vệ sinh có 3 bồn rửa, gương và 4 buồng có cửa.
-- **L06 quán ăn:** diner kiểu Mỹ, booth đỏ, quầy và ghế đẩu chrome, jukebox, neon.
+- **L03 căn hộ Kaine:** 12 × 8 m, theo `docs/ref/mat-bang/L03_can-ho-Kaine.png`. Phòng khách thông bếp, không có bàn ăn, không có quầy đảo; phòng ngủ có cửa riêng; ban công. Bảng ghim báo ở tường tây phòng ngủ, marker `interact_board`. Hai chỗ ngồi quanh bàn thấp, marker `seat_kaine` và `seat_kai` (nguồn marker: `docs/prompts/03-canh-slice.md`).
+- **L01 văn phòng:** open-plan hiện đại; phòng họp kính sát vách nhà vệ sinh; nhà vệ sinh có 3 bồn rửa, gương và 4 buồng có cửa. Đợt 2 thêm khu nghỉ, cửa kính phòng họp và đồ ở lối vào.
+- **L06 quán ăn:** diner kiểu Mỹ, booth đỏ, quầy và ghế đẩu chrome, jukebox, neon. Đợt 2 thêm cửa nhà vệ sinh, cửa buồng; cửa sau dẫn sang L18.
 
 ## Lỗi đã mắc
 
@@ -129,4 +144,5 @@ Bố cục đã duyệt, không tự đổi:
 ## Câu hỏi mở
 
 - [chưa chốt: số màu palette của texture]
+- [chưa chốt: chiều cao mái L07 và trần hành lang L17]
 - L02 và L04 đang tự đặt ambient, chưa nhân 0,7. Cần chụp ảnh kiểm tra khi áp dụng.

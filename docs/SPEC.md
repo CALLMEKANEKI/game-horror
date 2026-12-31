@@ -27,13 +27,18 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 - Nhấn E hiện chỉ đặt cờ trong `GameState` và in log.
 
 ## Quyết định đợt 2 (31/12/2026)
-Việc của từng cảnh: `docs/CANH-DOT-2.md`.
+Việc của từng cảnh: `docs/CANH-DOT-2.md`. Thứ tự làm: `docs/prompts/01` đến `10`, quy tắc chung ở `docs/prompts/QUY-TAC.md`.
 - Bạn cảnh sát của Kaine tên là Kai.
 - L09 đã bỏ. Mọi cảnh uống rượu giữa Kaine và Kai diễn ra ở nhà Kaine (L03).
 - L23 đã gộp vào L22 "Đồn cảnh sát". Các cảnh khác giữ nguyên số.
 - Gia đình kẻ bắt nạt gồm 3 người, tính cả kẻ bắt nạt.
 - Sinh đường ngẫu nhiên chỉ dùng cho L11. L10 là cảnh lái xe, tuyến cố định.
 - Tên cửa hàng, trường, đồn trong game đều hư cấu.
+- Giữ độ phân giải nội bộ 640×360.
+- L01 nằm trong vertical slice.
+- Cảnh chính là menu chọn cảnh (`scenes/location_menu.tscn`).
+- L03 là cảnh chuẩn để so các cảnh khác.
+- Cảnh không có ngân sách tam giác, chỉ ghi số hiện có. Nhân vật theo `docs/NHAN-VAT.md`.
 
 ## Task
 
@@ -70,17 +75,21 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1 (L02, L04
 
 ### Task 6: Biến thể ngày/đêm
 - **Yêu cầu:** Thêm các trạng thái còn thiếu, theo cột ghi chú ở "Trạng thái dựng" trong `docs/locations.md`.
-- **Xong khi:** mỗi biến thể có ảnh chụp đủ 3 góc theo `docs/ART-BIBLE.md` và không có dòng `ERROR`.
+- **Xong khi:** mỗi biến thể có ảnh chụp đủ 4 góc theo `docs/ART-BIBLE.md` và không có dòng `ERROR`.
 - **Không làm:** dựng lại hình khối. Phân biệt bằng ánh sáng và màu.
 - **Còn thiếu:** [chưa chốt: thứ tự các biến thể]
 
 ## Việc cần sửa
 
-Ghi nhận ngày 31/12/2026, chưa sửa code. Sửa cảnh xong phải chụp ảnh kiểm tra.
+Đo ngày 31/12/2026, chưa sửa code. Sửa cảnh xong phải chụp ảnh kiểm tra.
 
-- [ ] **Ambient:** hệ số 0,7 chỉ có trong `scripts/core/location_scene.gd`. L02 (`scripts/ch1_b/beatrice_room.gd`) và L04 (`scripts/shared/car_interior.gd`) tự đặt ambient, chưa nhân 0,7. Cần kiểm tra bằng ảnh khi áp dụng.
-- [x] **Bo cạnh:** đã thay bằng bộ đồ vật mới trong `furniture.py` (31/12/2026). Còn vài hộp viết thẳng trong cảnh: vách và cửa buồng vệ sinh L01, bếp nướng L06.
-- [ ] **Texture bẩn:** không cảnh nào gọi `grime`, `stain`, `wall_stain`, nhưng `wall_dirty` vẫn dùng cho tường ngoài trời ở 7 cảnh: L08, L10, L11, L12, L16, L18, L19. [chưa chốt: giữ hay thay]
-- [ ] **Hướng ghế:** sofa L15 quay lưng về bàn (`locs_ch3.py:70`); ghế L24 quay lưng về giường (`locs_ch4.py:154`).
-- [ ] **Import texture:** kit yêu cầu tắt mipmap và đặt `detect_3d/compress_to=0`. Trong 889 file `.png.import`, 427 file bật mipmap và 376 file nén VRAM.
-- [ ] **Chiều cao cửa:** kit ghi khoảng 2,0–2,1 m. Có 4 cửa 2,2 m (nhà vệ sinh L01, 3 cửa ở L06) và 2 cửa 2,4 m (cửa chính L01, L16). [chưa chốt: giữ hay hạ]
+| Việc | Nơi xảy ra | Prompt đề xuất | Trạng thái |
+|---|---|---|---|
+| **Import texture:** kit yêu cầu tắt mipmap và đặt `detect_3d/compress_to=0`. Trong 987 file `.png.import`: 469 bật mipmap, 351 nén VRAM, 636 chưa đặt `compress_to=0` | `assets/models/`, `assets/textures/` | 02 | Chưa làm |
+| **Chú thích sai:** ghi "vertex lighting", shader tính theo pixel | `scripts/core/ps1_material.gd:4` | 02 | Chưa làm |
+| **Ambient riêng:** tự đặt, chưa nhân 0,7 | L02 (`scripts/ch1_b/beatrice_room.gd`), L04 (`scripts/shared/car_interior.gd`) | Không có. L04 giữ nguyên | Chỉ ghi nhận |
+| **Đồ vật còn dựng bằng `C.add_box`:** kệ TV L03 không còn, đã là `P.media_unit` | Kệ sách treo tường L03, vách và cửa buồng vệ sinh L01, bếp nướng L06 | 03 (L01, L03), 06 (L06) | Chỉ ghi nhận |
+| **Cảnh chính:** đang là `scenes/ch1_b/beatrice_room.tscn`, quyết định là menu | `project.godot` | Không có. K tự xử lý | Chỉ ghi nhận |
+| **Texture bẩn:** `wall_dirty` trên tường ngoài trời. Tạm giữ, K quyết khi xem ảnh từng cảnh | L08, L10, L11, L12, L16, L18, L19 | 03 (L08), 06 (L10, L18), 07 (L11), 08 (L16), 10 (L19); L12 không có | [chưa chốt] |
+| **Hướng ghế:** sofa quay lưng về bàn, ghế quay lưng về giường | Sofa L15 (`locs_ch3.py:70`), ghế L24 (`locs_ch4.py:154`) | 08, 10 | Chưa làm |
+| **Chiều cao cửa:** kit ghi khoảng 2,0–2,1 m. Có 4 cửa 2,2 m và 2 cửa 2,4 m | 2,2 m: nhà vệ sinh L01, 3 cửa L06. 2,4 m: cửa chính L01, L16 | 03, 06, 08 | [chưa chốt: giữ hay hạ] |
