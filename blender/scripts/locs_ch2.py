@@ -263,7 +263,7 @@ def alley():
     P.spawn(0.0, -13.0, look=(0, 8))
 
 
-@loc("l18_restaurant_front", "L18 Trước quán (nơi chia tay)")
+@loc("l18_restaurant_front", "L18 Trước quán (nơi chia tay)", v2=True)
 def restaurant_front():
     P.env(bg=(0.03, 0.03, 0.06), ambient=(0.32, 0.31, 0.38), fog=((0.05, 0.05, 0.09), 0.03))
     P.road(-3.5, -30, 3.5, 30, width=7, sidewalk=3)

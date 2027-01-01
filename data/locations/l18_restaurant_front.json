@@ -5,7 +5,17 @@
   "interact_door": "[E] Cửa quán",
   "interact_spot": "[E] Nơi hai người đứng nói chuyện"
  },
+ "doors": {},
  "lights": {
+  "light_61": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
   "light_63": {
    "color": [
     1.0,
@@ -25,15 +35,6 @@
    "range": 9.0
   },
   "light_67": {
-   "color": [
-    1.0,
-    0.85,
-    0.55
-   ],
-   "energy": 1.5,
-   "range": 9.0
-  },
-  "light_69": {
    "color": [
     1.0,
     0.85,
