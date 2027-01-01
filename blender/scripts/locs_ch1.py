@@ -6,7 +6,7 @@ import props as P
 from props import loc
 
 
-@loc("l08_roadside_alice", "L08 Lề đường (Alice đứng chờ)")
+@loc("l08_roadside_alice", "L08 Lề đường (Alice đứng chờ)", v2=True)
 def roadside():
     P.env(bg=(0.03, 0.04, 0.08), ambient=(0.30, 0.32, 0.42), fog=((0.05, 0.06, 0.11), 0.03))
     wet = ((1.0, -12, 0.9, 0.6), (-1.6, 5.0, 1.1, 0.7), (2.2, 16, 0.8, 0.5), (-0.7, -21.5, 0.55, 0.6), (1.3, 26, 0.9, 0.6))
