@@ -4,11 +4,10 @@ import math
 import clippings as K
 import common as C
 import props as P
-import shapes as S
 from props import loc
 
 
-@loc("l03_kaine_apartment", "L03 Căn hộ Kaine")
+@loc("l03_kaine_apartment", "L03 Căn hộ Kaine", v2=True)
 def kaine_apartment():
     """12 x 8 m, docs/ref/mat-bang/L03_can-ho-Kaine.png. South-west: bedroom. North-west: kitchen. North-east: entry.
     South-east: living room and balcony."""
@@ -31,7 +30,7 @@ def kaine_apartment():
     P.table_lamp(0.22, 2.70, 0.5)       # one lit lamp: the floor and ceiling meshes take 8 lights at most
     P.light((0.50, 2.80, 1.0), (1.0, 0.8, 0.55), 0.8, 3.2)
     P.cup(0.30, 0.55, 0.5)
-    P.framed(P.F((0.40, 2.52, 0.60), 120, "photo"), "p", 0.17, 0.22, 0.018, -0.012, -0.006, 0.010, "wood_dark", "poster_b", rot=(-0.12, 0, 0))
+    P.photo(0.40, 2.52, 0.5, 120)
     K.pinboard(0.05, 3.80, 1.62, 90)
     P.desk(2.2, 4.38, 0, 1.6, 0.7, "wood_oak", pc=True)
     P.office_chair(2.15, 3.80, 195, "fabric_charcoal")
@@ -42,8 +41,7 @@ def kaine_apartment():
     # ---- kitchen (north wall)
     P.fridge(0.56, 7.62, 0, "metal", 1.9)
     P.counter(2.25, 7.66, 0, 2.6, 0.62, 0.92, "wall_charcoal", "chrome", basins=(0.5,))
-    f = P.F((2.75, 7.66, 0.92), 0, "basin")
-    f.add("tap", S.tube([(0, 0.2, -0.01), (0, 0.2, 0.18), (0, 0.17, 0.21), (0, 0.10, 0.20), (0, 0.08, 0.17)], 0.014, 5), (0, 0, 0), "metal")
+    P.tap(2.75, 7.86, 0.92)
     P.stove(3.99, 7.66, 0)
     P.counter(5.02, 7.66, 0, 1.2, 0.62, 0.92, "wall_charcoal", "chrome")
     P.wall_cabinet(1.44, 7.81, 1.55, 0, 1.0, 0.7, 0.35, "wall_white")
@@ -86,11 +84,11 @@ def kaine_apartment():
     P.ceil_light(8.7, 2.4, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.8, rng=7.0)
     # ---- balcony (south of the living room): rail from wall to wall
     P.bar_rail(((5.04, -0.14), (5.04, -1.76), (11.96, -1.76), (11.96, -0.14)))
-    P.F((8.5, -1.0, 3.54), 0, "clamp").box("b", (0.34, 0.20, 0.06), (0, 0, -0.03), "fluor", bevel=0, ao=False)    # under the balcony above
+    P.ceil_light(8.5, -1.0, 3.54, 0.34, 0.20, energy=0)    # under the balcony above
     P.table(10.85, -0.95, 0, 0.6, 0.6, 0.5, "metal_dark", "metal_dark", rnd=True)
     P.chair(10.15, -0.95, 90, "metal_dark", "fabric_charcoal")
     P.chair(11.55, -0.95, -90, "metal_dark", "fabric_charcoal")
-    P.F((10.85, -0.95, 0.50), 0, "ash").add("tray", S.lathe([(0.055, 0), (0.075, 0.035), (0.066, 0.035), (0.050, 0.012)], 9), (0, 0, 0), "metal", ao=False)
+    P.ashtray(10.85, -0.95, 0.50)
     P.plant(5.55, -1.3, 1.2, "wood_red", spread=0.36)
     P.plant(6.5, -1.35, 1.0, "plastic_white", spread=0.32)
     P.backdrop_city(floor=9, distance=21.0, density=1.0, hour=22.0, flat=(0.0, 12.0), balcony=(5.0, 12.0, -1.8), storey=3.7)

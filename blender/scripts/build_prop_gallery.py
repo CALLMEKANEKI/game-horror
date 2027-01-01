@@ -17,6 +17,7 @@ import bpy
 import common as C
 import props as P
 import props_v2 as V
+import shapes as S
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -71,6 +72,27 @@ def _screens(m, x, y, h):
 def _stalls(m, x, y):
     P.wall("x", y + 0.85, x - 2.2, x + 2.2, 2.8, "wall_white")
     m.stalls(x - 1.1, x + 1.1, y - 0.85, y + 0.80, 2, 1.1, ident="stnew" if m is V else "stold")
+
+
+def _tap(m, x, y, h):
+    if m is V:
+        m.tap(x, y, h)
+    else:
+        P.F((x, y - 0.2, h), 0, "tap").add("t", S.tube([(0, 0.2, -0.01), (0, 0.2, 0.18), (0, 0.17, 0.21), (0, 0.10, 0.20), (0, 0.08, 0.17)], 0.014, 5), (0, 0, 0), "metal")
+
+
+def _ashtray(m, x, y, h):
+    if m is V:
+        m.ashtray(x, y, h)
+    else:
+        P.F((x, y, h), 0, "ash").add("tray", S.lathe([(0.055, 0), (0.075, 0.035), (0.066, 0.035), (0.050, 0.012)], 9), (0, 0, 0), "metal", ao=False)
+
+
+def _photo(m, x, y, h):
+    if m is V:
+        m.photo(x, y, h, 15)
+    else:
+        P.framed(P.F((x, y, h + 0.10), 15, "photo"), "p", 0.17, 0.22, 0.018, -0.012, -0.006, 0.010, "wood_dark", "poster_b", rot=(-0.12, 0, 0))
 
 
 # group: title, room in front of and behind a row, wall height, [(name, builder(module, x, y), half width)]
@@ -170,6 +192,9 @@ GROUPS = [
         ("apphich_b", on_wall(lambda m, x, y: m.poster(x, y, 1.65, 0, 1.4, 1.0, "poster_b")), 0.7),
         ("apphich_c", on_wall(lambda m, x, y: m.poster(x, y, 1.65, 0, 0.9, 0.6, "poster_c")), 0.5),
         ("day", lambda m, x, y: m.cable(x - 0.8, y, x + 0.8, y), 0.8),
+        ("voi", _stand(_tap, 0.92), 0.45),
+        ("gattan", _stand(_ashtray, 0.5), 0.45),
+        ("khunganh", _stand(_photo, 0.5), 0.45),
     ]),
 ]
 

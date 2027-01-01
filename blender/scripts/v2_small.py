@@ -11,7 +11,7 @@ import shapes as S
 from props import F
 from props_v2 import FACE, LOW, N, PI, TINT, Quads, _bend, _frame, _mix, _mul, _noise, _picture_uv, _plain, _planar, _px, _tube, _uvl, _wrap, _write, sheet, tint
 
-ITEMS = ("cup", "bottle", "can", "tumbler", "shoes", "clothes", "trash_bin", "trash_bag", "paper", "crumpled", "poster", "cable")
+ITEMS = ("cup", "bottle", "can", "tumbler", "shoes", "clothes", "trash_bin", "trash_bag", "paper", "crumpled", "poster", "cable", "ashtray", "photo")
 
 
 # ------------------------------------------------------------------ drawings
@@ -216,9 +216,42 @@ def _t_poster_c():
     return _frame_dirt(img, 1523)
 
 
+def _t_ash():
+    """Ashtray filling, top 96 rows: grey ash, burnt spots, old butts. Below: cigarette paper, then filter."""
+    r = np.random.default_rng(1530)
+    xx, yy = C.grid()
+    img = _mul(np.ones((N, N, 3)) * C.col((0.30, 0.29, 0.28)), 1 + 0.5 * _noise(r, 16, 8) + r.normal(0, 0.08, (N, N)))
+    for cx, cy, a in ((40, 30, 0.5), (84, 40, 2.2), (60, 68, 1.2)):
+        along = (xx - cx) * np.cos(a) + (yy - cy) * 1.33 * np.sin(a)
+        off = np.abs((yy - cy) * 1.33 * np.cos(a) - (xx - cx) * np.sin(a))
+        img[(np.abs(along) < 20) & (off < 7)] = (0.66, 0.64, 0.58)
+        img[(along > 2) & (along < 20) & (off < 7)] = (0.62, 0.38, 0.18)
+        img[(along < -15) & (along > -22) & (off < 7)] = (0.06, 0.06, 0.06)
+    img[96:112] = (0.72, 0.70, 0.64)
+    img[112:] = (0.62, 0.38, 0.18)
+    return img
+
+
+def _t_photo():
+    """Old photograph: two people side by side at the water, far enough away that no face can be read."""
+    xx, yy = C.grid()
+    k = np.clip(yy / 60, 0, 1)[:, :, None]
+    img = np.array((0.62, 0.54, 0.40)) * (1 - k) + np.array((0.78, 0.68, 0.48)) * k
+    img[yy > 58] = (0.42, 0.42, 0.36)
+    img[(yy > 58) & (yy % 7 < 2) & (yy < 88)] = (0.56, 0.53, 0.43)
+    img[yy > 88 + 2 * np.sin(xx / 12)] = (0.46, 0.38, 0.26)
+    for cx, top, coat, hair in ((48, 30, (0.12, 0.11, 0.11), (0.09, 0.07, 0.06)), (80, 38, (0.62, 0.56, 0.47), (0.19, 0.12, 0.08))):
+        img[(np.abs(xx - cx) < 7) & (yy > top + 50) & (yy < 112)] = (0.15, 0.14, 0.14)
+        img[(np.abs(xx - cx) < 10 + (yy - top - 18) * 0.10) & (yy > top + 18) & (yy < top + 56)] = coat
+        img[((xx - cx) / 9) ** 2 + ((yy - top - 9) / 10) ** 2 < 1] = hair
+        img[((xx - cx) / 6) ** 2 + ((yy - top - 12) / 7) ** 2 < 1] = (0.60, 0.45, 0.33)
+    return _frame_dirt(img, 1531)
+
+
 TINT.update({"mug": _t_mug, "bottle": _t_bottle, "can": _t_can, "shoe": _t_shoe, "rag": _t_rag, "bin": _t_bin})
 P.LIB.update({"v2_tumbler": _t_tumbler, "v2_laces": _t_laces, "v2_bag": _t_bag, "v2_paper": _t_paper, "v2_waste": _t_waste,
-              "v2_poster_a": _t_poster_a, "v2_poster_b": _t_poster_b, "v2_poster_c": _t_poster_c})
+              "v2_poster_a": _t_poster_a, "v2_poster_b": _t_poster_b, "v2_poster_c": _t_poster_c,
+              "v2_ash": _t_ash, "v2_photo": _t_photo})
 
 
 # ------------------------------------------------------------------ tableware
@@ -372,3 +405,21 @@ def poster(x, y, z, yaw=0.0, w=0.6, h=0.8, mat="poster_a"):
     f = F((x, y, z), yaw, "poster")
     art = "v2_" + mat if "v2_" + mat in P.LIB else mat
     _frame(f, "art", w + 0.06, h + 0.06, 0.035, -0.030, -0.014, -0.008, 0.016, sheet("wood_dark"), P.M(art), rot=(0, 0.008, 0))
+
+
+def ashtray(x, y, z):
+    """Steel ashtray full of ash, two butts left on the rim."""
+    f = F((x, y, z), 0, "ash")
+    f.add("tray", _wrap(S.lathe([(0.055, 0), (0.075, 0.035), (0.066, 0.035), (0.050, 0.012)], 8), (0, 0, 128, 64)), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    f.add("ash", _picture_uv(S.loft([S.ring(0, 0, zz, r, r, 8) for zz, r in ((0.013, 0.050), (0.019, 0.055))]), (0, 0, 128, 96), (0, 1)), (0, 0, 0), P.M("v2_ash"), smooth=0, ao=False)
+    for i, a in enumerate((0.6, 3.3)):
+        at = [(c * math.cos(a), c * math.sin(a), h) for c, h in ((0.030, 0.027), (0.052, 0.036), (0.082, 0.046))]
+        f.add("p%d" % i, _tube(at[:2], 0.005, 4, rows=(96, 112)), (0, 0, 0), P.M("v2_ash"), smooth=0, ao=False)
+        f.add("f%d" % i, _tube(at[1:], 0.005, 4, rows=(112, 128)), (0, 0, 0), P.M("v2_ash"), smooth=0, ao=False)
+
+
+def photo(x, y, z, yaw=0.0):
+    """Small framed photograph on a table, leaning on its strut. Front = -Y."""
+    f = F((x, y, z), yaw, "photo")
+    _frame(f, "p", 0.17, 0.22, 0.018, -0.012, -0.008, -0.004, 0.010, sheet("wood_dark"), P.M("v2_photo"), (0, 0, 0.111), (-0.12, 0, 0), cover=True)
+    f.add("strut", _tube([(0, 0.020, 0.135), (0, 0.072, 0.003)], 0.006, 4), (0, 0, 0), sheet("wood_dark"), smooth=0, ao=False)

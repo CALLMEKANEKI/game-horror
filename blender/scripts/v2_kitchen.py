@@ -12,7 +12,7 @@ from props import F
 from props_v2 import (DOOR_ZONE, DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _block, _board, _body, _darken, _frame, _front, _mix, _mul, _noise,
                       _picture_uv, _plain, _planar, _px, _tube, _uv_cells, _wrap, sheet, tint)
 
-ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine")
+ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -88,10 +88,10 @@ def _t_coffee():
     band = (yy > 8) & (yy < 44)
     img[band] = _plain((0.46, 0.46, 0.46), 1105, 0.12)[band]
     img[(yy > 14) & (yy < 24) & (xx > 12) & (xx < 62)] = (0.12, 0.11, 0.11)
-    img[(yy > 17) & (yy < 21) & (xx > 18) & (xx < 56) & (xx % 7 < 5)] = (0.66, 0.62, 0.52)
+    img[(yy > 17) & (yy < 21) & (xx > 18) & (xx < 56)] = (0.66, 0.62, 0.52)
     for k, c in enumerate(((0.14, 0.14, 0.15), (0.14, 0.14, 0.15), (0.62, 0.10, 0.07))):
         img[np.hypot(xx - 78 - k * 17, yy - 20) < 5.2] = c
-    img = _mix(img, (0.24, 0.16, 0.10), np.repeat(np.clip(r.normal(-0.3, 0.7, N // 4), 0, 1), 4)[None, :] * np.clip((yy - 60) / 50, 0, 1) * 0.8)
+    img = _mix(img, (0.24, 0.16, 0.10), np.repeat(np.clip(r.normal(-0.3, 0.7, N // 8), 0, 1), 8)[None, :] * np.clip((yy - 60) / 50, 0, 1) * 0.8)
     return _mix(img, (0.30, 0.20, 0.12), np.where(yy > 112, 0.5 * np.clip(_noise(r, 8, 4) + 0.5, 0, 1), 0))
 
 
@@ -174,6 +174,11 @@ def _tap(f, n, p, high=0.24, mat="chrome"):
     x, y, z = p
     f.add(n, _tube([(x, y, z), (x, y, z + high), (x, y - 0.085, z + high + 0.035), (x, y - 0.125, z + high - 0.015)], 0.015, 5), (0, 0, 0), sheet(mat), smooth=0, ao=False)
     f.add(n + "l", _tube([(x + 0.012, y, z + 0.11), (x + 0.075, y - 0.01, z + 0.14)], 0.010, 4), (0, 0, 0), sheet(mat), smooth=0, ao=False)
+
+
+def tap(x, y, z, yaw=0.0):
+    """Mixer tap of a kitchen basin. (x, y, z): foot on the worktop, the spout points to -Y."""
+    _tap(F((x, y, z), yaw, "tap"), "t", (0, 0, 0), 0.18)
 
 
 # ------------------------------------------------------------------ kitchen

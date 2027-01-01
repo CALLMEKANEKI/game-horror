@@ -181,9 +181,9 @@ def _t_fluor():
     """Two tubes behind a ribbed cover: the ends of one have gone brown, dead flies lie along the edge."""
     r = np.random.default_rng(1211)
     xx, yy = C.grid()
-    k = 0.50 + 0.52 * np.exp(-((yy - 38) / 11.0) ** 2) + 0.52 * np.exp(-((yy - 90) / 11.0) ** 2)
+    k = 0.80 + 0.30 * np.exp(-((yy - 38) / 11.0) ** 2) + 0.30 * np.exp(-((yy - 90) / 11.0) ** 2)
     img = np.ones((N, N, 3)) * C.col((0.93, 0.97, 1.0)) * np.clip(k, 0, 1.0)[:, :, None]
-    img = _mul(img, np.where(xx % 8 == 0, 0.90, 1.0))
+    img = _mul(img, np.where(xx % 8 == 0, 0.95, 1.0))
     img = _mix(img, (0.44, 0.32, 0.20), 0.8 * np.exp(-((yy - 90) / 12.0) ** 2) * (np.exp(-(xx / 9.0) ** 2) + np.exp(-((127 - xx) / 13.0) ** 2)))
     for _ in range(9):
         x, y = int(r.integers(8, 118)), int(r.choice((r.integers(6, 20), r.integers(108, 122))))
@@ -376,7 +376,7 @@ def register(x, y, z, yaw=0.0):
 
 
 def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0.85), energy=0.9, rng=7.0):
-    """Ceiling lamp, same outer box as before: steel tray with a drawn cover. mat "lamp_glow": warm shade."""
+    """Ceiling lamp, same outer box as before: steel tray with a drawn cover. mat "lamp_glow": warm shade. energy 0: glows, no light."""
     f = F((x, y, z), 0, "Lamp")
     q, a, b = Quads(), w / 2, d / 2
     lo = [(-a + 0.012, -b + 0.012, -0.060), (a - 0.012, -b + 0.012, -0.060), (a - 0.012, b - 0.012, -0.060), (-a + 0.012, b - 0.012, -0.060)]
@@ -386,11 +386,11 @@ def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0
     cover.add(lo, [_px(0.5, 127.5), _px(127.5, 127.5), _px(127.5, 0.5), _px(0.5, 0.5)] if w >= d else [_px(0.5, 0.5), _px(0.5, 127.5), _px(127.5, 127.5), _px(127.5, 0.5)], (0, 0, -1))
     for i, out in enumerate(((0, -1, 0), (1, 0, 0), (0, 1, 0), (-1, 0, 0))):
         k = (i + 1) % 4
-        q.rect([lo[i], lo[k], up[k], up[i]], (0, 65, 120, 79), out)
+        (cover if i % 2 == (w < d) else q).rect([lo[i], lo[k], up[k], up[i]], (20, 32, 108, 44) if i % 2 == (w < d) else (0, 65, 120, 79), out)     # the cover wraps round the long sides
     name = {"fluor": "v2_fluor", "lamp_glow": "v2_shade"}.get(mat, mat)
     f.add("c", cover.done(), (0, 0, 0), P.M(name if lit else "glass_light"), smooth=0, ao=False)
     f.add("t", q.done(), (0, 0, 0), sheet("plastic_white"), smooth=0, ao=False)
-    if lit:
+    if lit and energy:
         light((x, y, z - 0.3), color, energy, rng)
 
 

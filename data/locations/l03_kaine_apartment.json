@@ -41,7 +41,7 @@
    "energy": 0.8,
    "range": 3.2
   },
-  "light_34": {
+  "light_35": {
    "color": [
     1.0,
     0.92,
@@ -50,7 +50,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_50": {
+  "light_51": {
    "color": [
     1.0,
     0.92,
@@ -59,7 +59,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_61": {
+  "light_62": {
    "color": [
     1.0,
     0.92,
@@ -68,7 +68,7 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_73": {
+  "light_74": {
    "color": [
     0.5,
     0.7,
@@ -77,7 +77,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_75": {
+  "light_76": {
    "color": [
     1.0,
     0.82,
@@ -86,7 +86,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_80": {
+  "light_82": {
    "color": [
     1.0,
     0.92,
@@ -95,7 +95,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_111": {
+  "light_113": {
    "color": [
     1.0,
     0.78,
@@ -104,7 +104,7 @@
    "energy": 1.8,
    "range": 3.4
   },
-  "light_158": {
+  "light_160": {
    "color": [
     0.6,
     0.7,

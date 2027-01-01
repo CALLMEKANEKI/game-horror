@@ -78,10 +78,10 @@ def _write(img, text, x, y, k, colour):
 
 
 def _plain(base, seed, amp=0.05):
-    """Paint, plastic, enamel: nearly even, faint wiping marks along x."""
+    """Paint, plastic, enamel: nearly even, faint wiping marks along x. Soft and wide: lines of 1-2 px flicker from 3 m on."""
     r = np.random.default_rng(seed)
-    wipe = np.repeat(r.normal(0, 1, (N // 2, 1)), 2, 0) * 0.4
-    return _mul(np.ones((N, N, 3)) * C.col(base), 1 + amp * (_noise(r, 32, 16) + wipe) + r.normal(0, 0.018, (N, N)))
+    wipe = np.interp(np.arange(N), np.arange(0, N + 1, 8), r.normal(0, 1, N // 8 + 1))[:, None] * 0.4
+    return _mul(np.ones((N, N, 3)) * C.col(base), 1 + amp * (_noise(r, 32, 16) + wipe) + r.normal(0, 0.008, (N, N)))
 
 
 # zones of a wood sheet: rows
@@ -108,7 +108,7 @@ def _hard_sheet(base, seed, metal=False, rust=0.0):
     base = np.array(base)
     img = _plain(base, seed, 0.06 if metal else 0.05)
     xx, yy = C.grid()
-    chip = np.clip(_noise(r, 16, 8, 4) + 0.2, 0, 1)
+    chip = np.clip(_noise(r, 16, 8) + 0.2, 0, 1)
     d = np.minimum(yy, 63 - yy)
     bare = base * 1.25 + 0.06 if base.mean() < 0.5 else base * 0.72
     brown = np.array((0.36, 0.19, 0.10)) if metal else np.array((0.17, 0.15, 0.13))
@@ -292,7 +292,7 @@ def _t_front(base=(0.49, 0.365, 0.245), wood=True):
         d = np.minimum(np.minimum(xx - x0, x1 - xx) * cx, np.minimum(yy - y0, y1 - yy) * cy)
         on = (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1)
         img = _mul(img, np.where(on & (d < 0.7), 0.62, 1))
-        img = _mul(img, np.where(on & (np.abs(d - rail) < max(0.7, cx * 0.6)), 0.58, 1))
+        img = _mul(img, np.where(on & (np.abs(d - rail) < max(0.7, cx * 0.6)), 0.58 if wood else 0.74, 1))
         img = _mul(img, np.where(on & (d > rail + 0.7) & (d < rail + 2.0) & (yy > (y0 + y1) / 2), 1.22, 1))
         img = _mul(img, np.where(on & (d > rail), 0.92, 1))
         return _mix(img, base * 1.2 + 0.05, np.where(on & (d > 0.7) & (d < 1.8), 0.6 * np.clip(_noise(r, 16, 8) + 0.1, 0, 1), 0))
@@ -311,7 +311,7 @@ def _t_front(base=(0.49, 0.365, 0.245), wood=True):
     return img
 
 
-BOOK = [(0.36, 0.14, 0.12), (0.17, 0.21, 0.28), (0.36, 0.31, 0.23), (0.18, 0.24, 0.18), (0.24, 0.17, 0.12), (0.12, 0.12, 0.13), (0.33, 0.27, 0.19), (0.24, 0.22, 0.27)]
+BOOK = [(0.58, 0.20, 0.17), (0.23, 0.33, 0.48), (0.62, 0.54, 0.40), (0.24, 0.42, 0.29), (0.46, 0.29, 0.17), (0.20, 0.20, 0.22), (0.54, 0.43, 0.28), (0.40, 0.33, 0.47)]
 
 
 def _t_books():
