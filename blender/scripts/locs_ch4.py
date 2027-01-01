@@ -52,7 +52,7 @@ def mall():
     P.spawn(14.0, 3.0, look=(14, 14))
 
 
-@loc("l19_school_gate", "L19 Cổng trường ban đêm")
+@loc("l19_school_gate", "L19 Cổng trường ban đêm", v2=True)
 def school_gate():
     P.env(bg=(0.02, 0.02, 0.04), ambient=(0.27, 0.28, 0.34), fog=((0.04, 0.04, 0.07), 0.04))
     P.ground(-30, -20, 30, 6.5, "asphalt")
@@ -62,7 +62,7 @@ def school_gate():
     P.pillar(-2.8, 10.0, 3.6, 0.7, "wall_brick")
     P.pillar(2.8, 10.0, 3.6, 0.7, "wall_brick")
     P.fence_bars(-2.5, 10.0, 2.5, 10.0, 2.6, "metal_dark", 0.16)
-    C.add_box(P.uid("Sign"), (3.2, 0.1, 0.6), (0, 9.95, 3.3), P.M("wood_dark"))
+    P.gate_beam(0, 9.95, 3.3, span=4.85)
     P.building(0, 28, 26, 10, 12, 0, "wall_dirty", 0.05, 3)
     P.streetlamp(-8, 7.5, 0, lit=True)
     P.streetlamp(8, 7.5, 180, lit=False)

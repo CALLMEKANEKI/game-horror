@@ -5,8 +5,9 @@
   "interact_leader": "[E] Nói chuyện với đầu lĩnh",
   "interact_gate": "[E] Cổng trường"
  },
+ "doors": {},
  "lights": {
-  "light_44": {
+  "light_43": {
    "color": [
     1.0,
     0.85,
