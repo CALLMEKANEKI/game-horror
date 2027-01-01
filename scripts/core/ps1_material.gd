@@ -10,6 +10,9 @@ const BLINK_STRENGTH := 3.0
 ## Large walls with thin painted lines, seen from far away or at a flat angle.
 const FINE_LINES: Array[String] = ["wall_tile", "floor_tile", "glass_wall"]
 
+## Materials with this name ending have see-through pixels (leaves, wire mesh).
+const CUTOUT_SUFFIX := "_cut"
+
 
 static func apply_to_tree(root: Node) -> void:
 	for node in root.find_children("*", "MeshInstance3D", true, false):
@@ -31,6 +34,7 @@ static func _convert(src: StandardMaterial3D) -> ShaderMaterial:
 	if src.emission_enabled:
 		mat.set_shader_parameter("emission_strength", 0.45)
 	mat.set_shader_parameter("fine_lines", src.resource_name in FINE_LINES)
+	mat.set_shader_parameter("cutout", src.resource_name.ends_with(CUTOUT_SUFFIX))
 	if BLINK.has(src.resource_name):
 		mat.set_shader_parameter("emission_strength", BLINK_STRENGTH)
 		mat.set_shader_parameter("blink_seconds", BLINK[src.resource_name])

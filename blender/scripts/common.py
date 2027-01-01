@@ -150,8 +150,15 @@ def _jitter(bm, amount, name):
         v.co += Vector(r.uniform(-amount, amount, 3))
 
 
+def uv_layer(bm):
+    """The UV layer, named UVMap like the ones in shapes.py. verify() would call a new one "Float2", and join() in
+    merge_static matches layers by name: mixed names leave part of the merged mesh without UVs."""
+    layers = bm.loops.layers.uv
+    return layers.get("UVMap") or layers.active or layers.new("UVMap")
+
+
 def _uv_box(bm, loc, tile):
-    uv = bm.loops.layers.uv.verify()
+    uv = uv_layer(bm)
     bm.normal_update()
     for f in bm.faces:
         n = f.normal
@@ -163,7 +170,7 @@ def _uv_box(bm, loc, tile):
 
 
 def _uv_round(bm, height):
-    uv = bm.loops.layers.uv.verify()
+    uv = uv_layer(bm)
     for f in bm.faces:
         for lp in f.loops:
             c = lp.vert.co
@@ -209,7 +216,7 @@ def add_ellipsoid(name, radii, loc, mat, segs=8, rings=6, rot=(0, 0, 0), collide
 
 def add_bmesh(name, bm, loc, mat, tile=1.0, rot=(0, 0, 0), collide=False, smooth=42.0):
     """Finish a bmesh from shapes.py: box-projected UVs where the shape has none, smooth shading by angle."""
-    uv = bm.loops.layers.uv.verify()
+    uv = uv_layer(bm)
     keep = bm.faces.layers.int.get("keep_uv")
     bm.normal_update()
     for f in bm.faces:

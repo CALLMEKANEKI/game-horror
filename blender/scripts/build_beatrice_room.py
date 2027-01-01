@@ -330,7 +330,7 @@ def _jitter(bm, amount, name):
 
 
 def _uv_box(bm, loc, tile):
-    uv = bm.loops.layers.uv.verify()
+    uv = C.uv_layer(bm)
     bm.normal_update()
     for f in bm.faces:
         n = f.normal
@@ -347,7 +347,7 @@ def _uv_box(bm, loc, tile):
 
 
 def _uv_round(bm, height):
-    uv = bm.loops.layers.uv.verify()
+    uv = C.uv_layer(bm)
     for f in bm.faces:
         for lp in f.loops:
             c = lp.vert.co
@@ -355,7 +355,7 @@ def _uv_round(bm, height):
 
 
 def _uv_planar(bm, radius):
-    uv = bm.loops.layers.uv.verify()
+    uv = C.uv_layer(bm)
     for f in bm.faces:
         for lp in f.loops:
             c = lp.vert.co
@@ -421,7 +421,7 @@ def add_curtain(name, x, yc, width, z0, z1, mat, folds=4):
                 row.append(bm.verts.new((x + dx + off, y, z)))
             grid_v.append(row)
         layers.append(grid_v)
-    uv = bm.loops.layers.uv.verify()
+    uv = C.uv_layer(bm)
     for li, gv in enumerate(layers):
         for i in range(nu):
             for j in range(nv):
@@ -441,7 +441,7 @@ class Merged:
     def __init__(self, name, mat):
         self.name, self.mat = name, mat
         self.bm = bmesh.new()
-        self.uv = self.bm.loops.layers.uv.verify()
+        self.uv = C.uv_layer(self.bm)
 
     def box(self, size, loc):
         r = bmesh.ops.create_cube(self.bm, size=1.0)

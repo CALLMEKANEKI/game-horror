@@ -4,7 +4,7 @@ Quy ước hình ảnh của game. Claude đọc file này trước khi dựng m
 
 ## Cảm giác chung
 
-- Phong cách: PS1 low-poly mềm. Đồ vật bo cạnh. Tường và sàn: hình khối phẳng, không lồi lõm; texture có biến thiên nhẹ (vân gỗ, hạt sơn, đường ron), không một màu trơn, không vết bẩn. Không làm kiểu hộp vuông Minecraft.
+- Phong cách: PS1 low-poly. Đồ vật theo `docs/STYLE-OVERHAUL.md`: cạnh sắc, vát chọn lọc, mòn có chủ đích. Tường và sàn: hình khối phẳng, không lồi lõm; texture có biến thiên nhẹ (vân gỗ, hạt sơn, đường ron), không một màu trơn, không mảng loang ngẫu nhiên. Không làm kiểu hộp vuông Minecraft.
 - Tham chiếu: Fears to Fathom, lấy phong cách hình ảnh PS1 low-poly.
 - Không khí: horror tâm lý.
 - Hộp thoại: tên người nói có màu riêng. Kai phải khác màu với Kaine vì hai tên dễ đọc nhầm. [chưa chốt: mã màu]
@@ -116,13 +116,18 @@ K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3
 
 ## Được phép và cấm
 
+Quyết định mới của K: cho phép mòn có chủ đích, bỏ bevel toàn cục. Áp dụng cho đồ vật làm mới; cảnh cũ giữ nguyên tới khi được dựng lại. Câu nào khác trong file này trái với mục này thì theo mục này. Chi tiết: `docs/STYLE-OVERHAUL.md`.
+
 **Được:**
+- Mòn có chủ đích, tức là có nguyên nhân rõ: rỉ ở mép kim loại, vệt nước chảy dọc tường, sơn bong ở mép và quanh tay nắm, bụi ở chân tường, dấu tay ở chỗ hay chạm.
+- Vát chọn lọc ở cạnh nằm trên đường viền. Lệch, võng nhẹ, không đối xứng tuyệt đối.
 - Đồ lặt vặt tự nhiên: cốc, giấy, thùng rác, dây cáp.
-- Máu trên nhân vật và thi thể, vũng nước mưa. Đây là chi tiết kể chuyện, không tính là vết loang ở mục Cấm.
+- Máu trên nhân vật và thi thể, vũng nước mưa. Đây là chi tiết kể chuyện.
 
 **Cấm:**
-- Vết loang, vết bẩn trang trí trên sàn và tường: K đã từ chối. Không gọi `grime`, `wall_stain`, `stain` trong `props.py`.
-- Texture `wall_dirty` trong nhà. Ngoài trời tạm giữ, K quyết khi xem ảnh từng cảnh.
+- Mảng loang ngẫu nhiên làm vật trang trí, trên sàn, tường hay trong khung tranh. Không gọi `grime`, `wall_stain`, `stain` trong `props.py`.
+- Bevel toàn cục, tức là bo mọi cạnh cùng một kiểu.
+- Texture `wall_dirty` trong nhà. Ngoài trời: L08 đã chốt giữ; cảnh khác tạm giữ, K quyết khi xem ảnh từng cảnh.
 - Đồ vật kiểu hộp vuông Minecraft.
 
 ## Cảnh chuẩn

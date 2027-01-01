@@ -698,9 +698,25 @@ def finish(name, title):
 REG = {}
 
 
-def loc(name, title):
+def _with_v2(fn):
+    def run():
+        import props_v2 as V        # not at the top: props_v2 imports this module
+        g = globals()
+        old = {n: g[n] for n in V.EXPORTS if n in g}
+        g.update({n: getattr(V, n) for n in V.EXPORTS})
+        try:
+            fn()
+        finally:
+            for n in V.EXPORTS:
+                del g[n]
+            g.update(old)
+    return run
+
+
+def loc(name, title, v2=False):
+    """v2: while this location is built, P.sofa() and the others, and the doors and windows of wall(), come from props_v2."""
     def deco(fn):
-        REG[name] = (fn, title)
+        REG[name] = (_with_v2(fn) if v2 else fn, title)
         return fn
     return deco
 

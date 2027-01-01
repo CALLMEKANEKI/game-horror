@@ -9,6 +9,7 @@ uniform vec4 tint : source_color = vec4(1.0);
 uniform float snap_resolution = 160.0; // lower = stronger wobble
 uniform float emission_strength = 0.0; // > 0 for lamps / windows
 uniform bool fine_lines = false; // average the texels under a pixel: thin painted lines do not break up far away
+uniform bool cutout = false; // drop the empty pixels of a leaf or wire mesh texture
 uniform float blink_seconds = 0.0; // > 0: the emission goes on and off with this period
 
 void vertex() {
@@ -36,6 +37,9 @@ vec4 area_sample(vec2 uv, vec2 dx, vec2 dy) {
 
 void fragment() {
 	vec4 tex = fine_lines ? area_sample(UV, dFdx(UV), dFdy(UV)) : texture(albedo_tex, UV);
+	if (cutout && tex.a < 0.5) {
+		discard;
+	}
 	ALBEDO = tex.rgb * tint.rgb * COLOR.rgb; // COLOR: baked contact shading, white when a mesh has none
 	EMISSION = tex.rgb * tint.rgb * emission_strength;
 	if (blink_seconds > 0.0) {
