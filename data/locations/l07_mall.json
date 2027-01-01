@@ -5,8 +5,9 @@
   "interact_escalator": "[E] Thang cuốn",
   "interact_exit": "[E] Lối ra"
  },
+ "doors": {},
  "lights": {
-  "light_66": {
+  "light_49": {
    "color": [
     1.0,
     0.95,
@@ -15,7 +16,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_67": {
+  "light_50": {
    "color": [
     1.0,
     0.95,
@@ -24,7 +25,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_68": {
+  "light_51": {
    "color": [
     1.0,
     0.95,
@@ -33,7 +34,7 @@
    "energy": 0.9,
    "range": 10.0
   },
-  "light_69": {
+  "light_52": {
    "color": [
     1.0,
     0.95,

@@ -8,7 +8,7 @@ import props as P
 from props import loc
 
 
-@loc("l07_mall", "L07 Trung tâm thương mại")
+@loc("l07_mall", "L07 Trung tâm thương mại", v2=True)
 def mall():
     P.env(bg=(0.05, 0.05, 0.08), ambient=(0.50, 0.50, 0.55))
     P.room(0, 0, 28, 28, 9.0, "wall_cream", "floor_checker", "sky_glow",
@@ -19,16 +19,11 @@ def mall():
     # railings around the void
     for (x0, y0, x1, y1) in ((8, 8, 20, 8), (8, 20, 20, 20), (8, 8, 8, 20), (20, 8, 20, 20)):
         P.fence_bars(x0, y0, x1, y1, 1.1, "metal", 0.35, z=4.5)
-        C.add_box(P.uid("Rail"), (abs(x1 - x0) + 0.06 if y0 == y1 else 0.06, abs(y1 - y0) + 0.06 if x0 == x1 else 0.06, 0.05),
-                  ((x0 + x1) / 2, (y0 + y1) / 2, 4.5 + 1.1), P.M("metal"))
+        P.hand_rail((x0, y0, 5.60), (x1, y1, 5.60))
     # escalator: collidable ramp + step lines
     ang = math.atan2(4.5, 11.0)
-    C.add_box(P.uid("Escalator"), (12.0, 1.8, 0.25), (14.0, 14.0, 2.25), P.M("metal_dark"), rot=(0, -ang, 0), collide=True)
-    for i in range(14):
-        t = i / 13
-        C.add_box(P.uid("Step"), (0.05, 1.7, 0.03), (8.5 + t * 11.0, 14.0, 0.2 + t * 4.5 + 0.14), P.M("metal"), rot=(0, -ang, 0))
-    for sy in (-0.95, 0.95):
-        C.add_box(P.uid("Handrail"), (12.0, 0.08, 0.08), (14.0, 14.0 + sy, 2.25 + 0.95), P.M("rubber"), rot=(0, -ang, 0))
+    C.add_collider(P.uid("Escalator"), (12.0, 1.8, 0.25), (14.0, 14.0, 2.25), (0, -ang, 0))
+    P.escalator(8.5, 19.5, 14.0, 0.0, 4.5, 1.98, 22)
     # pillars
     for px in (6, 22):
         for py in (6, 22):
