@@ -224,7 +224,7 @@ def familiar_street():
     P.spawn(0.0, -56.0, look=(0, 0))
 
 
-@loc("l11_chase_street", "L11 Đường phố đuổi theo Alice")
+@loc("l11_chase_street", "L11 Đường phố đuổi theo Alice", v2=True)
 def chase_street():
     P.env(bg=(0.04, 0.04, 0.07), ambient=(0.30, 0.31, 0.38), fog=((0.06, 0.06, 0.1), 0.02))
     P.road(-4.5, -80, 4.5, 80, width=9, sidewalk=3)
