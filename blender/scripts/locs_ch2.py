@@ -238,7 +238,7 @@ def chase_street():
     P.spawn(0.0, -76.0, look=(2, 55))
 
 
-@loc("l12_alley_behind_restaurant", "L12 Ngõ sau quán")
+@loc("l12_alley_behind_restaurant", "L12 Ngõ sau quán", v2=True)
 def alley():
     P.env(bg=(0.02, 0.02, 0.04), ambient=(0.26, 0.26, 0.32), fog=((0.04, 0.04, 0.07), 0.04))
     P.ground(-2, -16, 2, 16, "gravel", tile=2.0)
@@ -254,9 +254,9 @@ def alley():
     P.crate(-1.4, 12.2, -10, 0.6, "wood_dark")
     for i in range(4):
         P.pipe((-1.85, -15, 2.5 + i * 0.4), (-1.85, 15, 2.5 + i * 0.4))
-    C.add_box(P.uid("LampBox"), (0.3, 0.2, 0.2), (0, 15.9, 2.5), P.M("lamp_glow"))
+    P.wall_lamp(0, 16.0, 2.5, 0)
     P.light((0, 14.8, 2.4), (1.0, 0.8, 0.5), 1.4, 7.0)
-    C.add_box(P.uid("Phone"), (0.35, 0.1, 0.55), (1.825, -8.0, 1.4), P.M("screen_glow"))
+    P.pay_phone(2.0, -8.0, 1.4, -90)
     P.light((1.5, -8.0, 1.8), (0.6, 0.8, 1.0), 0.8, 4.0)
     P.interact("phone", (1.6, -8.0, 1.3), "[E] Gọi điện cho đầu lĩnh")
     P.interact("back_door", (0.0, 15.2, 1.1), "[E] Cửa sau quán")
