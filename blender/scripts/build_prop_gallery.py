@@ -227,6 +227,9 @@ GROUPS = [
         ("xedo", lambda m, x, y: m.car_ext(x, y, 120, "car_red"), 2.2),
         ("xexanh", lambda m, x, y: m.car_ext(x, y, -60, "car_blue"), 2.2),
         ("xetrang", lambda m, x, y: m.car_ext(x, y, 90, "car_white", lights=False), 2.2),
+        ("ghexe", _new(lambda x, y: V.car_seat(x, y), (0.5, 0.52, 1.2), "fabric_blue"), 0.35),
+        ("bangxe", _new(lambda x, y: V.car_bench(x, y), (1.7, 0.56, 1.1), "fabric_blue"), 0.9),
+        ("taplo", _new(lambda x, y: [V.car_dash(x, y - 1.1), V.car_wheel(x + 0.45, y - 0.52, 0.95), V.car_console(x, y - 1.1)], (1.8, 0.6, 0.8), "black"), 1.0),
     ]),
     ("6. Đồ trang trí và đồ nhỏ", 4.0, 3.5, 3.0, [
         ("coc", _stand(lambda m, x, y, h: (m.cup(x - 0.12, y, h), m.cup(x + 0.10, y + 0.04, h, "plastic_blue"))), 0.45),

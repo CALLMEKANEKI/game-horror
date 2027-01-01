@@ -172,6 +172,17 @@ Cảnh: giữ quy tắc trong ART-BIBLE, vượt 72.172 thì báo K. Nhân vật
 
 Mã nằm ở `blender/scripts/props_v2.py` (công cụ, món mẫu) và 6 tệp nhóm nó nạp: `v2_home.py`, `v2_kitchen.py`, `v2_office.py`, `v2_outdoor.py`, `v2_cars.py`, `v2_small.py`. Gọi qua `props_v2`, cùng tên hàm và tham số với `props`/`furniture`.
 
+Món thêm khi dựng lại 21 cảnh (không có bản cũ tương ứng, tên chỉ có trong thư viện mới):
+
+| Tệp | Hàm |
+|---|---|
+| `v2_home.py` | `pillow`, `oval_mirror`, `coat_hooks`, `dome_light`, `round_rug`; `mirror(lean=)` cho gương đứng |
+| `v2_kitchen.py` | `hob`, `griddle`, `duct`, `shake_mixer`, `pie_case`, `ledge` |
+| `v2_office.py` | `menu_board`, `wall_clock`, `neon_sign`, `neon_strip`, `iv_stand`, `patient_monitor`, `tray`; `tv(stand=)` cho TV đặt trên tủ |
+| `v2_outdoor.py` | `awning`, `wall_lamp`, `gate_beam`, `hand_rail`, `escalator`, `flower`, `flesh` |
+| `v2_small.py` | `phone`, `desk_phone`, `pay_phone`, `knife`, `jewel_box`, `perfume`, `splat` |
+| `v2_cars.py` | `car_seat`, `car_bench`, `car_dash`, `car_wheel`, `car_console`, `car_roof_trim`, `car_door_trim` (trong xe L04) |
+
 Phòng mẫu `scenes/test/prop_gallery.tscn`: mỗi nhóm một hàng, bản cũ ở hàng ngay sau. Dựng riêng nhóm 2 và 3: `build_prop_gallery.py -- 2 3`.
 
 | Nhóm | Số ô mẫu | Tam giác cũ | Tam giác mới |
