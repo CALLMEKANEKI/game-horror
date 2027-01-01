@@ -1,10 +1,21 @@
 class_name CharacterViewer
 extends Node3D
-## Shows one character with its animations. Development scene: reads keys directly instead of the input map.
+## Shows the characters, one at a time, with their animations. Development scene: reads keys directly instead of the input map.
 ## The ground moves under the feet at the speed the walk was made for, so sliding feet are easy to see.
 
-## m/s at playback speed 1. Same number as WALK_SPEED in blender/scripts/characters.py.
+## m/s at playback speed 1 for a body of MODEL_HEIGHT; a smaller body takes smaller steps.
+## Same numbers as WALK_SPEED and HEIGHT in blender/scripts/characters.py.
 const WALK_SPEED := 1.15
+const MODEL_HEIGHT := 1.75
+## name, model, height in metres. alice_1, alice_2 ...: the same body with different heads, one file each in blender/scripts/heads/.
+const CHARACTERS: Array[Array] = [
+	["alice_1", "res://assets/models/alice_1.glb", 1.65],
+	["alice_2", "res://assets/models/alice_2.glb", 1.65],
+	["alice_3", "res://assets/models/alice_3.glb", 1.65],
+	["alice_4", "res://assets/models/alice_4.glb", 1.65],
+	["alice_5", "res://assets/models/alice_5.glb", 1.65],
+	["thân mẫu", "res://assets/models/body_sample.glb", 1.75],
+]
 const SPEED_STEP := 0.25
 const SPEED_MAX := 3.0
 const TURN_SPEED := 1.8
@@ -15,14 +26,15 @@ const FLOOR_TILE := 2.0
 const SHADER: Shader = preload("res://shaders/ps1_spatial.gdshader")
 const FLOOR_TEXTURE: Texture2D = preload("res://assets/textures/l03_kaine_apartment/floor_oak.png")
 
-@export var character: PackedScene = preload("res://assets/models/body_sample.glb")
-
 ## Playback speed, 0 = frozen.
 var speed: float = 1.0
 
 var player: AnimationPlayer
 var camera: Camera3D
 
+var _index: int = 0
+var _model: Node3D
+var _face_view: bool = false
 var _floor: MeshInstance3D
 var _label: Label
 var _names: PackedStringArray
@@ -32,19 +44,31 @@ var _distance: float = 1.9
 
 
 func _ready() -> void:
-	var model := character.instantiate() as Node3D
-	add_child(model)
-	Ps1Material.apply_to_tree(model)
-	player = model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-	_names = player.get_animation_list()
-
 	_build_room()
 	camera = Camera3D.new()
 	add_child(camera)
 	_place_camera()
 	add_child(Ps1Hud.new())
 	_build_label()
-	play(0)
+	show_character(0)
+
+
+func show_character(index: int) -> void:
+	var playing: String = player.current_animation if player != null else ""
+	if _model != null:
+		_model.queue_free()
+	_index = index
+	_model = (load(CHARACTERS[index][1]) as PackedScene).instantiate() as Node3D
+	Ps1Material.apply_to_tree(_model)
+	add_child(_model)
+	player = _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	_names = player.get_animation_list()
+	play(maxi(_names.find(playing), 0))
+	_place_camera()
+
+
+func walk_speed() -> float:
+	return WALK_SPEED * float(CHARACTERS[_index][2]) / MODEL_HEIGHT
 
 
 func play(index: int) -> void:
@@ -59,9 +83,9 @@ func _process(delta: float) -> void:
 		_yaw += turn * TURN_SPEED * delta
 		_place_camera()
 	if player.current_animation == "walk":
-		_floor.position.z = fposmod(_floor.position.z - WALK_SPEED * speed * delta, FLOOR_TILE)
-	_label.text = "%s   x%.2f\n%s\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
-		player.current_animation, speed, _key_list()]
+		_floor.position.z = fposmod(_floor.position.z - walk_speed() * speed * delta, FLOOR_TILE)
+	_label.text = "%s   %s   x%.2f\nC: đổi nhân vật   %s   F: cận mặt\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
+		CHARACTERS[_index][0], player.current_animation, speed, _key_list()]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -71,12 +95,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		_place_camera()
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			_distance = maxf(_distance * 0.9, 0.6)
+			_distance = maxf(_distance * 0.9, 0.35)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_distance = minf(_distance * 1.1, 7.0)
 		_place_camera()
 	elif event is InputEventKey and event.pressed:
 		match event.physical_keycode:
+			KEY_C:
+				show_character((_index + 1) % CHARACTERS.size())
+			KEY_F:
+				_face_view = not _face_view
+				_distance = 0.6 if _face_view else 1.9
+				_place_camera()
 			KEY_W:
 				speed = minf(speed + SPEED_STEP, SPEED_MAX)
 			KEY_S:
@@ -95,7 +125,8 @@ func _key_list() -> String:
 
 
 func _place_camera() -> void:
-	var middle := Vector3(0.0, 0.92, 0.0)
+	var height: float = CHARACTERS[_index][2]
+	var middle := Vector3(0.0, height * (0.93 if _face_view else 0.525), 0.0)
 	var offset := Vector3(sin(_yaw) * cos(_pitch), sin(_pitch), cos(_yaw) * cos(_pitch)) * _distance
 	camera.position = middle + offset
 	camera.look_at(middle)

@@ -65,7 +65,8 @@ def bones():
     return out
 
 
-def build_armature(name):
+def build_armature(name, scale=1.0):
+    """scale: body height / HEIGHT. Everything is modelled and posed at HEIGHT and scaled on the way out."""
     data = bpy.data.armatures.new(name)
     rig = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(rig)
@@ -73,7 +74,7 @@ def build_armature(name):
     bpy.ops.object.mode_set(mode="EDIT")
     for bone, (parent, head, tail) in bones().items():
         e = data.edit_bones.new(bone)
-        e.head, e.tail = head, tail
+        e.head, e.tail = head * scale, tail * scale
         e.align_roll(Vector((0, 0, 1)) if abs((tail - head).normalized().z) < 0.7 else Vector((0, -1, 0)))
         if parent:
             e.parent = data.edit_bones[parent]
@@ -107,6 +108,7 @@ class Body:
         self.bm = bmesh.new()
         self.uv = C.uv_layer(self.bm)
         self.weights, self.shade = [], []
+        self.mat = 0                            # material slot of the faces added next
 
     def vert(self, co, weights, shade=1.0):
         total = sum(weights.values())
@@ -118,6 +120,7 @@ class Body:
         if len({v for v in vs}) < 3:
             return
         f = self.bm.faces.new(vs)
+        f.material_index = self.mat
         for lp, uv in zip(f.loops, uvs):
             lp[self.uv].uv = uv
 
@@ -269,16 +272,43 @@ def build_body():
     return b
 
 
-def skin(body, rig, name, mat):
-    """Turns a Body into a mesh object that follows the skeleton."""
+def face_outwards(bm):
+    """Normals per piece. Open pieces (a face, a fringe of hair) have no inside, so they are turned away from their own middle."""
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    left = set(bm.faces)
+    while left:
+        piece, todo = [], [left.pop()]
+        while todo:
+            f = todo.pop()
+            piece.append(f)
+            for g in {g for e in f.edges for g in e.link_faces} & left:
+                left.discard(g)
+                todo.append(g)
+        mid = sum((f.calc_center_median() for f in piece), Vector()) / len(piece)
+        if sum((f.calc_center_median() - mid).dot(f.normal) * f.calc_area() for f in piece) < 0:
+            bmesh.ops.reverse_faces(bm, faces=piece)
+
+
+def skin(body, rig, name, mats, scale=1.0, sharp=None, soft=0):
+    """Turns a Body into a mesh object that follows the skeleton.
+    sharp: edges bent by more degrees than this stay hard. Between the first `soft` vertices (face, hair) only very sharp ones do."""
     body.bm.verts.ensure_lookup_table()
-    bmesh.ops.recalc_face_normals(body.bm, faces=body.bm.faces)
+    face_outwards(body.bm)
+    bmesh.ops.scale(body.bm, vec=(scale,) * 3, verts=body.bm.verts)
     mesh = bpy.data.meshes.new(name)
     body.bm.to_mesh(mesh)
     body.bm.free()
-    mesh.materials.append(mat)
+    for mat in mats:
+        mesh.materials.append(mat)
     for p in mesh.polygons:
         p.use_smooth = True
+    if sharp:
+        mesh.set_sharp_from_angle(angle=math.radians(80))
+        hard = [e.use_edge_sharp for e in mesh.edges]
+        mesh.set_sharp_from_angle(angle=math.radians(sharp))
+        for e in mesh.edges:
+            if max(e.vertices) < soft:
+                e.use_edge_sharp = hard[e.index]
     layer = mesh.color_attributes.new("Shade", "BYTE_COLOR", "CORNER")
     for lp in mesh.loops:
         k = body.shade[lp.vertex_index]
@@ -354,7 +384,7 @@ class Pose:
         self.aim("foot_" + s, foot)
         return miss
 
-    def key(self, rig, frame):
+    def key(self, rig, frame, scale=1.0):
         for name in self.bones:
             if name not in self.world:
                 self.bend(name)
@@ -369,7 +399,7 @@ class Pose:
             pb.rotation_quaternion = q
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if name == "hips":
-                pb.location = rest.inverted() @ self.shift
+                pb.location = rest.inverted() @ self.shift * scale
                 pb.keyframe_insert("location", frame=frame)
 
 
@@ -430,7 +460,7 @@ def walk_foot(t):
 HIP_DROP, HIP_BOB, HIP_LAG = -0.026, 0.018, -0.02
 
 
-def pose_walk(t):
+def pose_walk(t, arms_out=9.0):
     """t: 0..1 through the cycle. The left heel lands at 0, the right one at 0.5."""
     p = Pose()
     c, s2 = math.cos(2 * math.pi * t), math.sin(2 * math.pi * t)
@@ -448,14 +478,14 @@ def pose_walk(t):
         miss = max(miss, p.leg(s, Vector((sx * 0.075, at.y, at.z)), turn("x", pitch)))
         p.bend("toe_" + s, turn("x", -toe))
         swing = -math.cos(2 * math.pi * (phase - 0.03))         # the arm swings against the leg of its side
-        hang_arms(p, s, sx, 2.0 + 20.0 * swing, 16.0 + 10.0 * swing, 9.0)
+        hang_arms(p, s, sx, 2.0 + 20.0 * swing, 16.0 + 10.0 * swing, arms_out)
     return p, miss
 
 
 IDLE_FRAMES = 120
 
 
-def pose_idle(t):
+def pose_idle(t, arms_out=8.5):
     """Breathing (one breath per loop) and a slow shift of weight. The feet stay where they are."""
     p = Pose()
     breath = 0.5 - 0.5 * math.cos(2 * math.pi * t)
@@ -470,18 +500,18 @@ def pose_idle(t):
     for s, sx in (("l", 1), ("r", -1)):
         p.bend("shoulder_" + s, turn("y", -sx * 2.2 * breath))
         miss = max(miss, p.leg(s, Vector((sx * ANKLE.x, ANKLE.y, ANKLE.z)), Quaternion()))
-        hang_arms(p, s, sx, 1.0 + 1.0 * breath, 13.0 + 1.5 * breath, 8.5 + 1.0 * breath)
+        hang_arms(p, s, sx, 1.0 + 1.0 * breath, 13.0 + 1.5 * breath, arms_out + 1.0 * breath)
     return p, miss
 
 
-def add_action(rig, name, frames, pose):
+def add_action(rig, name, frames, pose, scale=1.0):
     """Keys every frame; the last frame repeats the first one exactly. Stored as an NLA strip, which the exporter reads."""
     data = rig.animation_data_create()
     data.action = bpy.data.actions.new(name)
     misses = []
     for i in range(frames + 1):
         p, miss = pose((i % frames) / frames)
-        p.key(rig, i)
+        p.key(rig, i, scale)
         misses.append(miss)
     action = data.action
     track = data.nla_tracks.new()
@@ -517,7 +547,7 @@ def build_sample():
     bpy.context.scene.render.fps = FPS
     C.make_textures({"body_sample": tex_sample()})
     rig = build_armature("Skeleton")
-    obj = skin(build_body(), rig, "Body", C.ctx.materials["body_sample"])
+    obj = skin(build_body(), rig, "Body", [C.ctx.materials["body_sample"]])
     top = max(v.co.z for v in obj.data.vertices)
     tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)
     print("BUILD: triangles=%d vertices=%d bones=%d height=%.3f" % (tris, len(obj.data.vertices), len(rig.data.bones), top))
