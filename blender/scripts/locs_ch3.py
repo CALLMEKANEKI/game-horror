@@ -61,7 +61,7 @@ def warehouse():
     P.spawn(11.0, 1.5, look=(13.5, 7.5))
 
 
-@loc("l15_bully_house", "L15 Nhà kẻ từng bắt nạt Alice")
+@loc("l15_bully_house", "L15 Nhà kẻ từng bắt nạt Alice", v2=True)
 def bully_house():
     P.env(bg=(0.03, 0.02, 0.03), ambient=(0.26, 0.2, 0.2))
     ops = {"s": [(1.4, 1.0, 0, 2.1, "door"), (5.5, 1.6, 0.9, 2.1, "window", "glass_dark")],
@@ -70,7 +70,7 @@ def bully_house():
     P.sofa(2.0, 3.0, -90, 2.0, "fabric_beige")
     P.table(4.0, 3.0, 0, 1.3, 0.7, 0.42, "wood_light")
     P.rug(4.0, 3.0, 3.2, 2.4, "fabric_blue")
-    P.tv(6.5, 5.74, 1.1, 0, 1.2, 0.7, True)
+    P.tv(6.5, 5.74, 1.1, 0, 1.2, 0.7, True, stand=0.25)
     P.counter(6.5, 5.65, 0, 1.6, 0.5, 0.5, "wood_dark", "wood_dark")
     P.shelf(0.25, 4.8, 90, 1.2, 1.9, 0.35, "wood_dark", True, 4)
     P.plant(7.4, 0.8, 1.1)
@@ -78,7 +78,7 @@ def bully_house():
     P.person(5.2, 4.3, 100, "cloth_orange", "cloth_dark", lying=True, blood=True)
     P.person(1.4, 4.7, 70, "cloth_white", "cloth_dark", lying=True, blood=True, scale=0.85)
     for i in range(5):
-        C.add_box(P.uid("Splat"), (0.6 + 0.2 * i, 0.02, 0.5), (1.5 + i * 1.3, 5.93, 1.2 + (i % 2) * 0.4), P.M("blood"))
+        P.splat(1.5 + i * 1.3, 5.94, 1.2 + (i % 2) * 0.4, 0, 0.6 + 0.2 * i, 0.5, i)
     P.ceil_light(4.0, 3.0, 3.5, 0.6, 0.6, "lamp_glow", color=(1.0, 0.6, 0.45), energy=0.9, rng=8.0)
     P.light((6.5, 5.0, 1.3), (0.5, 0.8, 1.0), 0.5, 4.0)
     P.interact("bodies", (3.2, 1.8, 0.5), "[E] Nhìn")

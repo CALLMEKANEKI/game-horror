@@ -5,8 +5,9 @@
   "interact_bodies": "[E] Nhìn",
   "interact_exit": "[E] Rời khỏi nhà"
  },
+ "doors": {},
  "lights": {
-  "light_33": {
+  "light_26": {
    "color": [
     1.0,
     0.6,
@@ -15,7 +16,7 @@
    "energy": 0.9,
    "range": 8.0
   },
-  "light_34": {
+  "light_27": {
    "color": [
     0.5,
     0.8,
