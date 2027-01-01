@@ -9,8 +9,9 @@
   "interact_front_door": "[E] Cửa chính",
   "interact_tv": "[E] Tivi"
  },
+ "doors": {},
  "lights": {
-  "light_48": {
+  "light_33": {
    "color": [
     1.0,
     0.85,
@@ -19,7 +20,7 @@
    "energy": 1.0,
    "range": 7.5
   },
-  "light_50": {
+  "light_35": {
    "color": [
     1.0,
     0.95,

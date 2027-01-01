@@ -38,7 +38,7 @@ def roadside():
     P.spawn(1.9, -9.0, look=(4.9, 4.5))
 
 
-@loc("l05_parents_house", "L05 Nhà bố mẹ Alice và Beatrice")
+@loc("l05_parents_house", "L05 Nhà bố mẹ Alice và Beatrice", v2=True)
 def parents_house():
     P.env(bg=(0.03, 0.03, 0.05), ambient=(0.34, 0.31, 0.32), title="")
     ops = {"s": [(2.0, 1.0, 0, 2.1, "door"), (5.5, 1.6, 0.9, 2.1, "window", "glass_dark"), (10.0, 1.6, 0.9, 2.1, "window", "glass_dark")],
@@ -51,7 +51,7 @@ def parents_house():
     P.table(3.0, 3.7, 0, 1.1, 0.6, 0.42, "wood_light")
     P.rug(3.0, 3.4, 3.0, 2.2, "fabric_red")
     P.counter(3.0, 5.65, 0, 1.6, 0.5, 0.5, "wood_dark", "wood_dark")
-    P.tv(3.0, 5.74, 1.1, 0, 1.1, 0.65, False)
+    P.tv(3.0, 5.74, 1.1, 0, 1.1, 0.65, False, stand=0.275)
     P.shelf(0.25, 4.2, 90, 1.6, 1.9, 0.35, "wood_dark", True, 5)
     for i, (py, pm) in enumerate(((1.4, "poster_a"), (2.4, "poster_b"), (3.0, "poster_c"))):
         P.poster(0.04, py, 1.6, 90, 0.4, 0.5, pm)

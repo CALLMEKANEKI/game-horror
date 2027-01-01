@@ -417,10 +417,14 @@ def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0
         light((x, y, z - 0.3), color, energy, rng)
 
 
-def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True, show="v2_news"):
-    """Wall-mounted flat TV; (x, y, z) is the centre of the panel. show: the late news, or "v2_standby" for an office."""
+def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True, show="v2_news", stand=0.0):
+    """Wall-mounted flat TV; (x, y, z) is the centre of the panel. show: the late news, or "v2_standby" for an office.
+    stand: distance from the panel down to the furniture it stands on (0 = hangs on the wall)."""
     f = F((x, y, z), yaw, "tv")
     _frame(f, "s", w, h, 0.040, -0.070, -0.062, -0.055, 0.010, sheet("black"), P.M(show if on else "v2_screen_off"), cover=True)
+    if stand:
+        f.add("n", _body(0.09, 0.05, -h / 2 - stand, -h / 2 + 0.10, 0.3), (0, 0.016, 0), sheet("black"), smooth=0, ao=False)
+        f.add("f", _block(0.46, 0.24, 0.022, 0.3, 0.01), (0, 0, -h / 2 - stand), sheet("black"), smooth=0, ao=False)
 
 
 # ------------------------------------------------------------------ diner
