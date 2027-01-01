@@ -3,7 +3,6 @@ import math
 
 import common as C
 import props as P
-import shapes as S
 from props import loc
 
 
@@ -91,13 +90,9 @@ def parents_house():
 
 
 def _bench(x, y, yaw=0.0, on=(True, True, True, True)):
-    """Modern benching desk: white top, glass divider, 2 seats per side."""
+    """Benching desk with 2 screens, keyboards and chairs per side."""
+    P.office_bench(x, y, yaw)
     f = P.F((x, y, 0), yaw, "bench")
-    f.add("top", S.cushion((3.2, 1.5, 0.04), 0.018, (0, 0, 0), (0, 0, 0)), (0, 0, 0.74), "wall_white")
-    f.hit("c", (3.2, 1.4, 0.76), (0, 0, 0.38))
-    for sx in (-1.5, 1.5):
-        f.add("leg%d" % int(sx * 10), S.tube([(sx, -0.62, 0), (sx, -0.52, 0.70), (sx, 0.52, 0.70), (sx, 0.62, 0)], 0.028, 6), (0, 0, 0), "metal_dark")
-    f.box("div", (3.1, 0.02, 0.35), (0, 0, 0.94), "glass_light")
     for i, sx in enumerate((-0.8, 0.8)):
         for j, sy in enumerate((-1, 1)):
             k = i * 2 + j
@@ -107,7 +102,7 @@ def _bench(x, y, yaw=0.0, on=(True, True, True, True)):
             P.office_chair(cx, cy, yaw + (180 if sy < 0 else 0), "fabric_charcoal")
 
 
-@loc("l01_office", "L01 Văn phòng")
+@loc("l01_office", "L01 Văn phòng", v2=True)
 def office():
     P.env(bg=(0.05, 0.06, 0.09), ambient=(0.46, 0.47, 0.50))
     H = 4.0
@@ -139,16 +134,15 @@ def office():
     for cx in (9.95, 10.85, 11.75, 12.65, 13.55):
         P.office_chair(cx, 10.42, 180, "fabric_blue")
         P.office_chair(cx, 11.98, 0, "fabric_blue")
-    P.tv(11.75, 12.985, 1.6, 0, 2.0, 1.1, True)
+    P.tv(11.75, 12.985, 1.6, 0, 2.0, 1.1, True, "v2_standby")
     # restroom (NE): 3 basins + mirror, 4 cubicles
     P.wall("x", 7.0, 16.44, 22.03, H, "wall_tile", heights=(2.13,))
     P.wall("y", 16.5, 7.06, 13.03, H, "wall_tile", [(7.9, 1.0, 0, 2.1, "door", {"ident": "restroom", "angle": -90})])
     P.counter(21.68, 9.35, -90, 3.4, 0.55, 0.9, "plastic_white", "metal", basins=(-1.1, 0.0, 1.1))
     P.mirror(21.97, 9.35, 1.6, -90, 3.3, 1.1)
     for by in (8.25, 9.35, 10.45):
-        f = P.F((21.68, by, 0.9), 0, "basin")
-        f.add("tap", S.tube([(0.2, 0, -0.01), (0.2, 0, 0.18), (0.17, 0, 0.21), (0.10, 0, 0.20), (0.08, 0, 0.17)], 0.014, 5), (0, 0, 0), "metal")
-        f.box("soap", (0.06, 0.06, 0.12), (0.18, 0.28, 0.06), "plastic_teal")
+        P.tap(21.88, by, 0.9, -90)
+        P.soap(21.86, by + 0.28, 0.9, -90)
     P.stalls(16.56, 22.0, 11.35, 13.0, 4, 1.1)
     for i in range(4):
         P.toilet(16.56 + 1.1 * (i + 0.5), 12.59, 0)
@@ -187,7 +181,7 @@ def office():
             P.paper(bx + 0.35, by + 0.5, 0.76, 10 * k, 2, k)
             P.paper(bx - 0.55, by - 0.5, 0.76, -15 * k, 3, 20 + k)
             P.cable(bx - 0.9, by, bx - 0.9, 0.3 if by < 4 else 8.5)
-    for bx, by in ((2.7, 2.3), (15.4, 2.3), (2.7, 6.5), (15.4, 6.5)):
+    for bx, by in ((2.7, 2.3), (15.4, 2.3), (2.7, 6.5), (15.36, 6.46)):      # the last one leaves 1.0 m to the restroom corner
         P.trash_bin(bx, by)
     P.copier(21.5, 6.4, -90)
     P.litter(1.0, 1.0, 21.0, 12.0, 8, 4)

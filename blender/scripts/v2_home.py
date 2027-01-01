@@ -67,11 +67,11 @@ def _t_mirror():
     """Dim reflection of a room: light from one side, floor darker. Silver gone black along the lower edge."""
     r = np.random.default_rng(1006)
     xx, yy = C.grid()
-    img = np.ones((N, N, 3)) * C.col((0.40, 0.46, 0.49))
+    img = np.ones((N, N, 3)) * C.col((0.56, 0.64, 0.68))
     img = _mul(img, 1.10 - 0.45 * (yy / N) ** 2 + 0.10 * np.sin((xx + yy * 0.5) / 26))
     img = _mul(img, 1 + 0.28 * np.exp(-(((xx - yy * 0.45) - 30) / 9.0) ** 2) + 0.16 * np.exp(-(((xx - yy * 0.45) - 50) / 4.0) ** 2))
     d = np.minimum(np.minimum(xx, 127 - xx) * 1.0, np.minimum(yy * 1.6, (127 - yy) * 0.7))
-    return _mix(img, (0.13, 0.12, 0.11), np.clip(0.75 - d / 11 + 0.55 * _noise(r, 16, 8, 4), 0, 0.85))
+    return _mix(img, (0.13, 0.12, 0.11), np.clip(0.6 - d / 6 + 0.45 * _noise(r, 16, 8, 4), 0, 0.85))
 
 
 TINT.update({"rug": _t_rug, "channel": _t_channel, "curtain": _t_curtain})

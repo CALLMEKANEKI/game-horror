@@ -81,6 +81,23 @@ def _tap(m, x, y, h):
         P.F((x, y - 0.2, h), 0, "tap").add("t", S.tube([(0, 0.2, -0.01), (0, 0.2, 0.18), (0, 0.17, 0.21), (0, 0.10, 0.20), (0, 0.08, 0.17)], 0.014, 5), (0, 0, 0), "metal")
 
 
+def _soap(m, x, y, h):
+    if m is V:
+        m.soap(x, y, h)
+    else:
+        P.F((x, y, h), 0, "soap").box("b", (0.06, 0.06, 0.12), (0, 0, 0.06), "plastic_teal")
+
+
+def _office_bench(m, x, y):
+    if m is V:
+        return m.office_bench(x, y)
+    f = P.F((x, y, 0), 0, "bench")
+    f.add("top", S.cushion((3.2, 1.5, 0.04), 0.018, (0, 0, 0), (0, 0, 0)), (0, 0, 0.74), "wall_white")
+    for sx in (-1.5, 1.5):
+        f.add("leg%d" % int(sx * 10), S.tube([(sx, -0.62, 0), (sx, -0.52, 0.70), (sx, 0.52, 0.70), (sx, 0.62, 0)], 0.028, 6), (0, 0, 0), "metal_dark")
+    f.box("div", (3.1, 0.02, 0.35), (0, 0, 0.94), "glass_light")
+
+
 def _ashtray(m, x, y, h):
     if m is V:
         m.ashtray(x, y, h)
@@ -142,6 +159,7 @@ GROUPS = [
     ("3. Văn phòng và cơ quan", 4.0, 3.5, 3.0, [
         ("ghexoay", lambda m, x, y: m.office_chair(x, y, 0, "fabric_charcoal"), 0.35),
         ("banlam", lambda m, x, y: m.desk(x, y, 0, 1.6, 0.7, "wood_oak", pc=True), 0.8),
+        ("bandai", _office_bench, 1.6),
         ("manhinh", _stand(_screens), 0.45),
         ("vachngan", lambda m, x, y: m.cubicle(x, y, 0), 0.9),
         ("photo", lambda m, x, y: m.copier(x, y, 0), 0.5),
@@ -193,6 +211,7 @@ GROUPS = [
         ("apphich_c", on_wall(lambda m, x, y: m.poster(x, y, 1.65, 0, 0.9, 0.6, "poster_c")), 0.5),
         ("day", lambda m, x, y: m.cable(x - 0.8, y, x + 0.8, y), 0.8),
         ("voi", _stand(_tap, 0.92), 0.45),
+        ("xaphong", _stand(_soap, 0.92), 0.45),
         ("gattan", _stand(_ashtray, 0.5), 0.45),
         ("khunganh", _stand(_photo, 0.5), 0.45),
     ]),

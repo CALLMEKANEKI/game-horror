@@ -178,11 +178,11 @@ Phòng mẫu `scenes/test/prop_gallery.tscn`: mỗi nhóm một hàng, bản cũ
 |---|---|---|---|
 | 1. Nội thất nhà ở | 26 | 18.114 | 7.850 |
 | 2. Bếp và vệ sinh | 12 | 8.750 | 2.578 |
-| 3. Văn phòng và cơ quan | 11 | 8.658 | 2.524 |
+| 3. Văn phòng và cơ quan | 12 | 8.866 | 2.660 |
 | 4. Ngoài trời và phố | 18 | 10.614 | 4.403 |
 | 5. Xe cộ | 3 | 10.764 | 4.140 |
-| 6. Đồ trang trí và đồ nhỏ | 17 | 1.864 | 1.530 |
-| Tổng | 87 | 58.764 | 23.025 |
+| 6. Đồ trang trí và đồ nhỏ | 18 | 1.908 | 1.594 |
+| Tổng | 89 | 59.016 | 23.225 |
 
 ## Cần K quyết
 

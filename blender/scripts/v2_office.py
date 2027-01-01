@@ -13,7 +13,7 @@ from props_v2 import (DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _ben
                       _picture_uv, _plain, _planar, _px, _top, _tube, _wrap, _write, sheet, tint)
 from v2_kitchen import _steel_bar
 
-ITEMS = ("office_chair", "desk", "monitor", "keyboard", "cubicle", "copier", "vending", "register", "ceil_light", "diner_stool", "jukebox", "tv")
+ITEMS = ("office_chair", "desk", "monitor", "keyboard", "cubicle", "copier", "vending", "register", "ceil_light", "diner_stool", "jukebox", "tv", "office_bench")
 
 
 # ------------------------------------------------------------------ drawings
@@ -70,6 +70,15 @@ def _t_news():
     return _mul(img, np.where(yy % 3 == 0, 0.88, 1.0))
 
 
+def _t_standby():
+    """Screen without a signal: plain blue and two lines of text."""
+    xx, yy = C.grid()
+    img = np.ones((N, N, 3)) * C.col((0.16, 0.34, 0.50)) * (1.08 - 0.22 * np.hypot(xx - 64, yy - 64) / 64)[:, :, None]
+    _write(img, "NO SIGNAL", 20, 54, 2, (0.74, 0.82, 0.86))
+    _write(img, "HDMI 1", 20, 70, 2, (0.50, 0.62, 0.70))
+    return _mul(img, np.where(yy % 32 < 2, 0.94, 1.0))
+
+
 def _t_screen_off():
     """Switched off: the window of the room mirrored in the glass, dust along the lower edge."""
     r = np.random.default_rng(1203)
@@ -114,14 +123,12 @@ def _t_vend():
             if (row, col) == (3, 3):
                 img[y1 - 11:y1, x0:x0 + 19] = c * 0.8
                 continue
-            for x in range(x0, x0 + 14):
-                k = 0.62 + 0.62 * math.sin(PI * (x - x0 + 1) / 15)
-                img[y1 - 23:y1, x] = c * k
-                img[y1 - 23:y1 - 20, x] = np.array((0.62, 0.64, 0.64)) * k
-                img[y1 - 15:y1 - 9, x] = (c * 0.3 + 0.52) * k
+            img[y1 - 23:y1, x0:x0 + 15] = c * 0.72          # wide flat bands: the window is 40 px across from 5 m
+            img[y1 - 23:y1, x0 + 4:x0 + 11] = c
+            img[y1 - 16:y1 - 8, x0:x0 + 15] = c * 0.6 + 0.22
         img[y1:y1 + 3] = (0.10, 0.10, 0.11)
         for col in range(6):
-            img[y1:y1 + 3, 7 + col * 21:13 + col * 21] = (0.80, 0.74, 0.50)
+            img[y1:y1 + 3, 7 + col * 21:13 + col * 21] = (0.42, 0.39, 0.27)
     return _mul(img, 1 + 0.16 * np.exp(-((xx - 92 - yy * 0.2) / 7.0) ** 2))
 
 
@@ -237,7 +244,8 @@ def _cub(base):
 
 P.LIB.update({"v2_screen": _t_screen, "v2_news": _t_news, "v2_screen_off": _t_screen_off, "v2_keys": _t_keys, "v2_vend": _t_vend, "v2_vendface": _t_vendface,
               "v2_copier": _t_copier, "v2_lid": _t_lid, "v2_fluor": _t_fluor, "v2_juke": _t_juke})
-P.EMIT.update({"v2_screen": 1.3, "v2_news": 1.3, "v2_vend": 1.2, "v2_fluor": 2.0, "v2_juke": 0.9})
+P.LIB["v2_standby"] = _t_standby
+P.EMIT.update({"v2_screen": 1.3, "v2_standby": 1.3, "v2_news": 1.3, "v2_vend": 1.2, "v2_fluor": 2.0, "v2_juke": 0.9})
 
 
 # ------------------------------------------------------------------ work places
@@ -307,6 +315,21 @@ def desk(x, y, yaw=0.0, w=1.4, d=0.7, mat="wood_light", pc=True, screen_on=True)
         monitor(f, 0, 0.17, 0.757, 0.54, 0.32, screen_on)
         keyboard(f, 0, -0.13, 0.757)
     f.hit("c", (w, d, 0.76), (0, 0, 0.38))
+
+
+def office_bench(x, y, yaw=0.0):
+    """Benching desk for four, 3.2 x 1.5 m: two white tops with a cable slot between them, splayed steel legs, a cable tray
+    and a glass screen on clamps."""
+    f = F((x, y, 0), yaw, "bench")
+    steel = sheet("metal_dark")
+    for sy in (-1, 1):
+        f.add("top%d" % sy, S.move(_board(3.2, 0.738, 0.030, 0.4 * sy, 0, 0.010), (0, -sy * 0.381, 0.745), (0, 0, 0 if sy > 0 else PI)), (0, 0, 0), sheet("plastic_white"), smooth=0)
+    f.add("beam", S.move(_block(2.94, 0.16, 0.05, 0.2), (0, 0, 0.675)), (0, 0, 0), steel, smooth=0)
+    for sx in (-1, 1):
+        f.add("leg%d" % sx, _tube([(sx * 1.5, -0.62, 0), (sx * 1.5, -0.52, 0.702), (sx * 1.5, 0.52, 0.702), (sx * 1.5, 0.62, 0)], 0.034, 4), (0, 0, 0), steel, smooth=0)
+        f.add("cl%d" % sx, S.move(S.box((0.06, 0.05, 0.05)), (sx * 1.1, 0, 0.782)), (0, 0, 0), steel, smooth=0, ao=False)
+    f.add("div", S.move(S.box((3.1, 0.02, 0.35)), (0, 0, 0.94)), (0, 0, 0), P.M("glass_light"), smooth=0, ao=False)
+    f.hit("c", (3.2, 1.4, 0.76), (0, 0, 0.38))
 
 
 def cubicle(x, y, yaw=0.0, w=1.7, d=1.6, panel="fabric_grey", screen_on=True, chair_=True):
@@ -394,10 +417,10 @@ def ceil_light(x, y, z, w=1.2, d=0.3, mat="fluor", lit=True, color=(1.0, 0.95, 0
         light((x, y, z - 0.3), color, energy, rng)
 
 
-def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True):
-    """Wall-mounted flat TV; (x, y, z) is the centre of the panel. On: the late news."""
+def tv(x, y, z, yaw=0.0, w=1.2, h=0.7, on=True, show="v2_news"):
+    """Wall-mounted flat TV; (x, y, z) is the centre of the panel. show: the late news, or "v2_standby" for an office."""
     f = F((x, y, z), yaw, "tv")
-    _frame(f, "s", w, h, 0.040, -0.070, -0.062, -0.055, 0.010, sheet("black"), P.M("v2_news" if on else "v2_screen_off"), cover=True)
+    _frame(f, "s", w, h, 0.040, -0.070, -0.062, -0.055, 0.010, sheet("black"), P.M(show if on else "v2_screen_off"), cover=True)
 
 
 # ------------------------------------------------------------------ diner

@@ -260,6 +260,8 @@ def _t_table(base=(0.51, 0.38, 0.25), wood=True):
     """Table top of three boards, seen from above: glass rings near the sitting side, knife marks, rubbed front edge."""
     base = np.array(base)
     img = _wood(base, 909, 0.20, 0) if wood else _plain(base, 909)
+    if wood:                    # one row is 5 mm on a low table: grain of single rows flickers, so blur it across
+        img = sum(np.roll(img, k, 0) for k in range(-3, 4)) / 7
     r = np.random.default_rng(910)
     xx, yy = C.grid()
     for i, k in enumerate((1.04, 0.90, 1.0) if wood else ()):
@@ -273,7 +275,7 @@ def _t_table(base=(0.51, 0.38, 0.25), wood=True):
     for _ in range(9):
         x, y = r.integers(10, 100), r.integers(50, 118)
         for t in range(int(r.integers(6, 18))):
-            img[int(y + t * 0.5) % N, (x + t) % N] *= 1.3
+            img[int(y + t * 0.5) % N, (x + t) % N] *= 1.15
     edge = np.minimum(np.minimum(xx, 127 - xx), np.minimum(yy, 127 - yy))
     return _mix(img, base * 1.2 + 0.07, np.clip(1 - edge / 5, 0, 1) * np.clip(_noise(r, 16, 8) + 0.5, 0, 1))
 
@@ -1165,7 +1167,7 @@ def nightstand(x, y, yaw=0.0, w=0.42, d=0.40, h=0.50, mat=None):
 def door(x, y, yaw=0.0, w=0.9, h=2.1, mat=None, z=0.0, trim=None, ident=None, hinge=-1, angle=90.0, locked=False, to_scene="", prompt="[E] Mở cửa", glass=None):
     """Same frame, leaf size, hinge marker and settings as furniture.door(), so door.gd and wall() see no difference."""
     f = F((x, y, z), yaw, "door")
-    tr, paint = P.M("v2_trim"), P.M("v2_door")
+    tr, paint = sheet(trim) if trim else P.M("v2_trim"), P.M("v2_door")
     for sx in (-1, 1):
         f.add("j%d" % sx, S.move(_board(h + 0.08, 0.17, 0.08, 0.31 * sx), (sx * (w / 2 + 0.035), 0, (h + 0.08) / 2), UP), (0, 0, 0), tr, smooth=0)
         f.add("pl%d" % sx, S.move(_board(0.10, 0.19, 0.15 + 0.01 * sx, 0.1 * sx, face=LOW), (sx * (w / 2 + 0.035), 0, 0.075 + 0.005 * sx)), (0, 0, 0), tr, smooth=0)

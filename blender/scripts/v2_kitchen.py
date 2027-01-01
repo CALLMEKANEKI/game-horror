@@ -12,7 +12,7 @@ from props import F
 from props_v2 import (DOOR_ZONE, DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _block, _board, _body, _darken, _frame, _front, _mix, _mul, _noise,
                       _picture_uv, _plain, _planar, _px, _tube, _uv_cells, _wrap, sheet, tint)
 
-ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap")
+ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap", "soap")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -96,13 +96,14 @@ def _t_coffee():
 
 
 def _t_stall(base, wood=False):
-    """Cubicle panel, 2 m across: laminate chipped along the edges, damp climbing from the floor, pen marks at hand height."""
+    """Cubicle panel, 2 m across: laminate chipped along the edges, damp climbing from the floor. Pen marks at hand height in
+    columns 20-60 only, so that doors cut from the other half stay clean."""
     r = np.random.default_rng(1106)
     xx, yy = C.grid()
     img = _plain(base, 1106, 0.05)
     img = _mix(img, base * 0.35 + 0.03, np.clip((yy - 104) / 24 + 0.35 * _noise(r, 16, 8), 0, 1) * 0.7 * (yy > 92))
     img = _mix(img, (0.60, 0.56, 0.48), np.where((yy < 3) | (yy > 125), np.clip(_noise(r, 8, 4) + 0.2, 0, 1), 0))
-    for x0, y0, n, a in ((22, 52, 16, 0.5), (27, 56, 11, -0.9), (70, 44, 13, 1.1), (74, 60, 18, 0.2), (100, 50, 12, -0.4)):
+    for x0, y0, n, a in ((22, 52, 16, 0.5), (27, 58, 11, -0.9), (40, 60, 18, 0.2)):
         for t in range(n):
             img[int(y0 + 3 * math.sin(t * 0.9 + a)), int(x0 + t * math.cos(a)) % N] *= 0.45
     return img
@@ -130,7 +131,16 @@ def _t_bowl():
     return img
 
 
-TINT.update({"fridge": _t_fridge, "stall": _t_stall})
+def _t_soap(base, wood=False):
+    """Soap bottle seen from the front: paper label with a drop, soap scum at the foot."""
+    xx, yy = C.grid()
+    img = _plain(base, 1109, 0.05)
+    img[(xx > 22) & (xx < 106) & (yy > 40) & (yy < 104)] = (0.72, 0.70, 0.62)
+    img[(np.hypot(xx - 64, yy - 78) < 14) | ((np.abs(xx - 64) < (yy - 48) * 0.5) & (yy > 48) & (yy < 76))] = base * 0.7
+    return _mix(img, (0.62, 0.60, 0.52), np.clip((yy - 114) / 14, 0, 1) * 0.6)
+
+
+TINT.update({"fridge": _t_fridge, "stall": _t_stall, "soap": _t_soap})
 P.LIB.update({"v2_stove": _t_stove, "v2_hob": _t_hob, "v2_coffee": _t_coffee, "v2_ceramic": _t_ceramic, "v2_bowl": _t_bowl})
 
 
@@ -179,6 +189,14 @@ def _tap(f, n, p, high=0.24, mat="chrome"):
 def tap(x, y, z, yaw=0.0):
     """Mixer tap of a kitchen basin. (x, y, z): foot on the worktop, the spout points to -Y."""
     _tap(F((x, y, z), yaw, "tap"), "t", (0, 0, 0), 0.18)
+
+
+def soap(x, y, z, yaw=0.0, mat="plastic_teal"):
+    """Pump bottle of hand soap; label and spout to -Y."""
+    f = F((x, y, z), yaw, "soap")
+    prof = [S.ring(0, 0, zz, r, r, 8, 4.0) for zz, r in ((0, 0.032), (0.078, 0.032), (0.092, 0.014))]
+    f.add("b", _picture_uv(S.loft(prof)), (0, 0, 0), tint("soap", mat), smooth=0, ao=False)
+    f.add("p", _tube([(0, 0, 0.088), (0, 0, 0.124), (0, -0.042, 0.118)], 0.007, 4), (0, 0, 0), sheet("plastic_white"), smooth=0, ao=False)
 
 
 # ------------------------------------------------------------------ kitchen
@@ -329,19 +347,19 @@ def toilet(x, y, yaw=0.0):
     f.hit("c", (0.40, 0.66, 0.42), (0, 0.05, 0.21))
 
 
-def _panel(w, h, t):
-    """Cubicle wall standing on z = 0: one drawing over the height, 2 m of it across."""
+def _panel(w, h, t, at=7.0):
+    """Cubicle wall standing on z = 0: one drawing over the height, 2 m of it across. at: where in the drawing, in metres."""
     bm = S.move(S.box((w, t, h)), (0, 0, h / 2))
     q = Quads()
     for fc in bm.faces:
         n = tuple(round(c) for c in fc.normal)
         pts = [v.co.copy() for v in fc.verts]
         if n[1]:
-            uv = [_px((p.x + 7) * 64, 127 - p.z / h * 126) for p in pts]
+            uv = [_px((p.x + at) * 64, 127 - p.z / h * 126) for p in pts]
         elif n[0]:
             uv = [_px(2 + (p.y / t + 0.5) * 3, 127 - p.z / h * 126) for p in pts]
         else:
-            uv = [_px((p.x + 7) * 64, 1 + (p.y / t + 0.5) * 1.5) for p in pts]
+            uv = [_px((p.x + at) * 64, 1 + (p.y / t + 0.5) * 1.5) for p in pts]
         q.add(pts, uv, n)
     bm.free()
     return q.done()
@@ -372,7 +390,7 @@ def stalls(x0, x1, front, back, n=4, pitch=1.1, w=0.9, mat="plastic_teal", ident
         for sx in (-1, 1):
             f.add("p%d%d" % (i, sx), S.move(_board(hz + 0.01, 0.056, 0.04, 0.2 * sx), (c + sx * (w / 2 + 0.02), front, (z0 + z1) / 2), UP), (0, 0, 0), steel, smooth=0)
         g = F((c, front, 0), 0, "door")
-        leaf = [g.add("slab", _panel(lw, hz, 0.030), (0, 0, z0), skin, smooth=0)]
+        leaf = [g.add("slab", _panel(lw, hz, 0.030, 6.55 if i % 4 == 1 else 7.5 + 0.05 * i), (0, 0, z0), skin, smooth=0)]
         for sy in (-1, 1):
             leaf.append(g.add("knob%d" % sy, S.move(S.box((0.050, 0.040, 0.075)), (lw / 2 - 0.07, sy * 0.034, 1.0)), (0, 0, 0), steel, smooth=0))
         name = "door_%s%d" % (ident, i + 1)
