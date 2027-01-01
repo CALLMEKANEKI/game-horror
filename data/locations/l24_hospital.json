@@ -6,8 +6,9 @@
   "interact_monitor": "[E] Màn hình theo dõi",
   "interact_window": "[E] Nhìn ra cửa sổ"
  },
+ "doors": {},
  "lights": {
-  "light_23": {
+  "light_18": {
    "color": [
     0.9,
     1.0,

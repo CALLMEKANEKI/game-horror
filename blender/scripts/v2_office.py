@@ -591,4 +591,4 @@ def tray(x, y, z, yaw=0.0, w=0.35, d=0.25):
     """Steel instrument tray with a raised rim, empty."""
     f = F((x, y, z), yaw, "Tray")
     rings = [S.ring(0, 0, zz, a, b, 12, 5.0) for zz, a, b in ((0, w / 2 - 0.02, d / 2 - 0.02), (0.030, w / 2, d / 2), (0.030, w / 2 - 0.010, d / 2 - 0.010), (0.006, w / 2 - 0.028, d / 2 - 0.028))]
-    f.add("t", _planar(S.loft(rings), FACE), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    f.add("t", _planar(S.loft(rings), FACE), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)

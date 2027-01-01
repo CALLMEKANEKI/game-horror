@@ -128,7 +128,7 @@ def visiting_booth():
     P.spawn(1.2, 1.0, look=(4.2, 2.0))
 
 
-@loc("l24_hospital", "L24 Bệnh viện")
+@loc("l24_hospital", "L24 Bệnh viện", v2=True)
 def hospital():
     P.env(bg=(0.04, 0.05, 0.07), ambient=(0.48, 0.52, 0.52))
     P.room(0, 0, 5, 4.2, 3.5, "wall_hospital", "floor_lino", "ceiling_white",
@@ -137,15 +137,9 @@ def hospital():
     P.curtain(4.9, 1.6, 90, 3.0, 0.1, 2.3)
     P.curtain(3.6, 1.3, 0, 2.2, 0.1, 2.3)
     P.table(3.6, 3.6, 0, 0.7, 0.5, 0.75, "metal", "metal")
-    C.add_box(P.uid("Tray"), (0.35, 0.25, 0.03), (3.6, 3.6, 0.8), P.M("metal"))
-    f = P.F((0.8, 2.6, 0), 0, "iv")
-    f.cyl("pole", 0.015, 0.015, 1.9, (0, 0, 0.95), "metal", seg=5)
-    f.cyl("foot", 0.25, 0.25, 0.03, (0, 0, 0.02), "metal_dark", seg=5)
-    f.box("bag", (0.12, 0.05, 0.22), (0, 0, 1.8), "glass_light")
-    f2 = P.F((0.9, 3.8, 0), 0, "mon")
-    f2.box("stand", (0.05, 0.05, 1.2), (0, 0, 0.6), "metal_dark")
-    f2.box("mon", (0.5, 0.1, 0.35), (0, 0, 1.3), "black")
-    f2.box("scr", (0.44, 0.02, 0.28), (0, -0.06, 1.3), "neon_green")
+    P.tray(3.6, 3.6, 0.75)
+    P.iv_stand(0.8, 2.6)
+    P.patient_monitor(0.9, 3.8)
     P.chair(4.3, 1.6, 90, "metal", "fabric_blue")
     P.ceil_light(2.5, 2.1, 3.5, 1.2, 0.3, "fluor", color=(0.9, 1.0, 0.95), energy=0.9, rng=6.5)
     P.interact("evidence", (3.6, 3.6, 0.9), "[E] Vật chứng")
