@@ -109,7 +109,7 @@ def meadow():
     P.spawn(0.0, -4.0, look=(0, 4))
 
 
-@loc("l22_visiting_booth", "L22 Buồng thăm giam")
+@loc("l22_visiting_booth", "L22 Buồng thăm giam", v2=True)
 def visiting_booth():
     P.env(bg=(0.02, 0.02, 0.03), ambient=(0.34, 0.36, 0.40))
     P.room(0, 0, 6, 4, 3.4, "wall_grey", "floor_tile", "ceiling_white",
@@ -122,7 +122,7 @@ def visiting_booth():
     P.stool(4.2, 2.0, "metal_dark", 0.45)
     P.ceil_light(1.5, 2.0, 3.4, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
     P.ceil_light(4.5, 2.0, 3.4, 1.4, 0.3, "fluor", color=(0.85, 0.95, 1.0), energy=0.9, rng=6.0)
-    C.add_box(P.uid("Phone"), (0.12, 0.2, 0.1), (3.2, 1.2, 1.05), P.M("black"))
+    P.desk_phone(3.38, 1.2, 0.95, 90)
     P.interact("door", (1.0, 0.6, 1.1), "[E] Cánh cửa sắt")
     P.interact("glass", (2.6, 2.0, 1.4), "[E] Tấm kính ngăn")
     P.spawn(1.2, 1.0, look=(4.2, 2.0))

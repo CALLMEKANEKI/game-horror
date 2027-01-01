@@ -5,8 +5,9 @@
   "interact_door": "[E] Cánh cửa sắt",
   "interact_glass": "[E] Tấm kính ngăn"
  },
+ "doors": {},
  "lights": {
-  "light_20": {
+  "light_15": {
    "color": [
     0.85,
     0.95,
@@ -15,7 +16,7 @@
    "energy": 0.9,
    "range": 6.0
   },
-  "light_22": {
+  "light_17": {
    "color": [
     0.85,
     0.95,
