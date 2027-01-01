@@ -1,6 +1,6 @@
 # Sửa cảnh, đợt 2
 
-Theo review của K ngày 31/12/2026. Art style đồ vật **đã duyệt**, không làm lại đồ vật trừ khi ghi ở đây. Mặt bằng: `docs/ref/mat-bang/`. Ảnh: `docs/ref/canh/`. Tọa độ mét, +Y là bắc. Mặt bằng là đích đến; lệch dưới 30 cm để thông lối đi thì được, lệch hơn thì hỏi.
+Theo review của K ngày 31/12/2026. Đồ vật ở mọi cảnh thay bằng `props_v2.py` theo `docs/STYLE-OVERHAUL.md`; "giữ nguyên" trong file này là giữ bố cục (vị trí, kích thước). Mặt bằng: `docs/ref/mat-bang/`. Ảnh: `docs/ref/canh/`. Tọa độ mét, +Y là bắc. Mặt bằng là đích đến; lệch dưới 30 cm để thông lối đi thì được, lệch hơn thì hỏi.
 
 ## Quyết định đã chốt
 - Bạn cảnh sát tên là **Kai**.
@@ -30,7 +30,7 @@ Theo review của K ngày 31/12/2026. Art style đồ vật **đã duyệt**, kh
 | **L01** | Khu nghỉ theo mặt bằng: quầy dài sát tường đông giữa tủ lạnh và máy bán nước, 2 sofa đối diện nhau. Thêm cửa kính phòng họp. Cửa nhà vệ sinh và buồng mở được. Lối vào: tủ giày, 2–3 tranh, thảm chùi chân, 2 cây |
 | **L02** | Chỉ sửa bồn rửa (E1). Bố cục giữ nguyên |
 | **L03** | Mở rộng thành 12 × 8 m. Bỏ bàn ghế ăn. Phòng ngủ: giường, tủ áo, bàn làm việc, **bảng ghim báo** trên tường tây: 8–10 mẩu báo, ảnh, dây chỉ đỏ, gợi ý các vụ khủng bố; mẩu to nhất là vụ du thuyền. Chữ báo phải là texture đọc được ở khoảng cách 1 m với tiêu đề lớn. Khách: sofa, bàn thấp đủ chỗ cho 2 người uống rượu, thêm vài lon bia và chai rượu |
-| **L04** | Giữ nguyên |
+| **L04** | Giữ nguyên bố cục, chỉ thay đồ vật. Làm sau cùng |
 | **L05** | Làm lại: nhà 2 tầng theo hai mặt bằng. Trần 3,5 m mỗi tầng. Cầu thang chữ U có **mặt dốc vô hình** để đi mượt. Bỏ ghế lẻ cạnh cửa sổ. Kể chuyện bằng đồ vật: phòng Beatrice to, đẹp, nhiều đồ; phòng Alice nhỏ, giường đơn, bàn học cũ, thùng đồ chưa dọn; ảnh gia đình phần lớn là Beatrice |
 | **L06** | Thêm cửa nhà vệ sinh, cửa buồng. Cửa sau dẫn sang L18 |
 | **L07** | Làm lại: 2 tầng, mặt bằng chữ H, hai khoảng thông tầng, cầu nối ở giữa, hai cặp thang cuốn đi lên cầu. Cửa hàng ở mép ngoài, sâu 3 m là đủ. Mái kính, cọ, đài phun nước, khu ăn uống, lan can kính, biển hiệu neon màu nhiệt đới thập niên 80. Thang cuốn là trung tâm cảnh: nhìn từ sảnh phải thấy rõ. Không chép cửa hàng hay biển hiệu của game khác |

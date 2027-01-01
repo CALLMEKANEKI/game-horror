@@ -7,6 +7,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 
 - Nhận task: `docs/SPEC.md`
 - Làm model, cảnh, ánh sáng của game: `docs/ART-BIBLE.md`
+- Làm đồ vật hoặc nhân vật: `docs/STYLE-OVERHAUL.md` (thư viện `blender/scripts/props_v2.py`)
 - Viết nội dung hay hội thoại: `docs/story-bible.md` (cốt truyện đầy đủ)
 - Thứ tự sự kiện: `docs/timeline.md`
 - Danh sách bối cảnh: `docs/locations.md`

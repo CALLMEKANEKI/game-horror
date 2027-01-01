@@ -5,8 +5,11 @@
 **Skill:** nạp `ps1-modeling`, `ps1-scene-qa`, `godot-3d-ps1`, `godot-patterns` (plugin kit-game) khi làm phần tương ứng. Không thấy skill thì báo, rồi làm tiếp theo ART-BIBLE.
 
 **Cách dựng:**
-- Dùng lại `shapes.py`, `furniture.py`, `props.py`, `common.py`. Hình mới viết thành hàm trong các file này, không chép vào từng cảnh.
-- Art style đồ vật đã duyệt. Không đổi hình đồ vật ngoài những gì spec ghi.
+- Đọc `docs/STYLE-OVERHAUL.md` trước khi dựng. Chỗ nào khác ART-BIBLE về hình khối và texture thì theo STYLE-OVERHAUL.
+- Đồ vật lấy từ `props_v2.py`, không dùng bản cũ trong `props.py` và `furniture.py`. Hai file cũ chỉ còn dùng cho phần nền: tường, sàn, đường, biên map, marker, hệ thống cửa.
+- Thiếu món thì viết hàm mới trong file `v2_*.py` đúng nhóm, theo mục (e) của STYLE-OVERHAUL, và thêm vào `prop_gallery`. Không dựng tạm trong file cảnh.
+- Cảnh đã duyệt: giữ nguyên vị trí và kích thước, chỉ thay đồ vật. Không đụng `wall()`, hệ thống cửa, biên map.
+- Nhân vật (prompt 04, 05) theo STYLE-OVERHAUL về texture, độ mòn, vertex color và cách kiểm tra. Ngoại hình và số tam giác theo `docs/NHAN-VAT.md`.
 - Không tải model, texture hay ảnh từ mạng vào repo.
 - Bề mặt lớn không được là một màu phẳng.
 
