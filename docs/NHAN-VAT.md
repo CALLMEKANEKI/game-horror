@@ -6,9 +6,14 @@ Nguồn duy nhất về ngoại hình nhân vật. Ảnh tham chiếu: `docs/ref
 - **Mặt tự thiết kế, một nhân vật một mặt.** Mọi trang phục của cùng nhân vật dùng chung đầu, tóc và texture mặt. Ảnh có người thật chỉ lấy **trang phục, dáng người, màu**, không chép khuôn mặt.
 - Không dùng tên, logo, chữ có thật trên trang phục.
 - Mọi nhân vật chính và Kai là người trưởng thành. Beatrice trong flashback: 19 tuổi.
-- Cùng art style với đồ vật: low-poly mềm, texture 128×128, lọc nearest, mặt vẽ bằng texture chứ không dựng mắt mũi bằng geometry (trừ khối mũi).
+- Cùng art style với đồ vật (`docs/STYLE-OVERHAUL.md`): low-poly, thân mềm vừa phải, nếp vải và giày cạnh gãy rõ, texture 128×128, lọc nearest, mặt vẽ bằng texture chứ không dựng mắt mũi bằng geometry (trừ khối mũi).
+- Texture tách riêng: một tờ 128×128 cho mặt, một tờ 128×128 cho trang phục. Đổi đồ thì chỉ đổi tờ trang phục.
+- Mòn phải có nguyên nhân: gấu quần, khuỷu, gối, miệng túi áo. Không loang ngẫu nhiên.
+- Tối ở nách, cổ và gấu váy bằng vertex color, không vẽ vào texture.
+- Lớp phủ bật/tắt được: máu, quầng thâm, má đỏ, ướt. Không dựng model mới cho từng trạng thái.
 - Nhân vật chính 1.200–2.000 tam giác, nhân vật phụ và NPC 800–1.400.
 - Cao: Kaine 1,78 m · Alice 1,65 m · Beatrice 1,67 m · Kai 1,80 m · Sophie 1,15 m.
+- Kiểm tra bắt buộc ngoài ảnh chụp: đo nháy khi nhân vật đang đi bộ, và xuất GLB có xương rồi mở lại trong Godot (đủ xương, đủ hoạt ảnh, lưới không vỡ).
 
 ## Nhân vật chính
 | ID | Dùng ở | Trang phục | Ảnh |

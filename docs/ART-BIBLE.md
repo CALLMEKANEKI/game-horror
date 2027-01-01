@@ -37,7 +37,7 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 | `loft` | Thân có tiết diện thay đổi: người, xe, bồn cầu |
 | `box`, `f.box` | Chỉ cho thứ thật sự là hộp: tường, ván kệ, khung cửa |
 
-- Đồ vật dùng chung nằm ở `blender/scripts/furniture.py`, cảnh gọi qua `P.<tên>(...)`. Sửa một chỗ là mọi cảnh đổi theo sau khi dựng lại.
+- Đồ vật dùng chung nằm ở `blender/scripts/props_v2.py` (các nhóm đồ tách ra file `v2_*.py`). Cảnh khai `v2=True` rồi gọi qua `P.<tên>(...)`. Sửa một chỗ là mọi cảnh đổi theo sau khi dựng lại. `furniture.py` là bản cũ, chỉ còn dùng cho phần nền và hình người tạm `person()`.
 - Va chạm của đồ vật: `f.hit(...)`, là hộp vô hình (`-colonly`). Không dùng chính lưới của đồ mềm hoặc đồ mảnh làm va chạm.
 - Bóng tiếp xúc: phần gần sàn và mặt úp xuống được tô tối bằng vertex color, shader PS1 nhân vào màu. Vật phát sáng, vật đặt trên bàn thì truyền `ao=False`.
 - Chi tiết mảnh hơn khoảng 1 cm (dây, thanh) dễ mất nét ở 640×360. Dây dùng bán kính từ 1,2 cm.

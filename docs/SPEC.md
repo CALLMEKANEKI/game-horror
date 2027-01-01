@@ -27,13 +27,15 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 - Nhấn E hiện chỉ đặt cờ trong `GameState` và in log.
 
 ## Quyết định đợt 2 (31/12/2026)
-Việc của từng cảnh: `docs/CANH-DOT-2.md`. Thứ tự làm: `docs/prompts/01` đến `10`, quy tắc chung ở `docs/prompts/QUY-TAC.md`.
+Việc của từng cảnh: `docs/CANH-DOT-2.md`. Prompt: `docs/prompts/01` đến `10`, làm theo mục "Thứ tự chạy" bên dưới. Quy tắc chung ở `docs/prompts/QUY-TAC.md`.
 - Bạn cảnh sát của Kaine tên là Kai.
 - L09 đã bỏ. Mọi cảnh uống rượu giữa Kaine và Kai diễn ra ở nhà Kaine (L03).
 - L23 đã gộp vào L22 "Đồn cảnh sát". Các cảnh khác giữ nguyên số.
 - Gia đình kẻ bắt nạt gồm 3 người, tính cả kẻ bắt nạt.
 - Sinh đường ngẫu nhiên chỉ dùng cho L11. L10 là cảnh lái xe, tuyến cố định.
 - Tên cửa hàng, trường, đồn trong game đều hư cấu.
+- L07: cửa hàng sâu 3 m, theo `docs/CANH-DOT-2.md`. Mặt bằng vẽ sâu 10 m thì không theo.
+- L16 là rừng đêm mưa, không phải ngõ.
 - Giữ độ phân giải nội bộ 640×360.
 - L01 nằm trong vertical slice.
 - Cảnh chính là menu chọn cảnh (`scenes/location_menu.tscn`).
@@ -80,53 +82,69 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1 (L02, L04
 - **Không làm:** dựng lại hình khối. Phân biệt bằng ánh sáng và màu.
 - **Còn thiếu:** [chưa chốt: thứ tự các biến thể]
 
+## Thứ tự chạy
+
+Chốt ngày 01/01/2027. Thay cho thứ tự theo số của prompt.
+
+| Bước | Việc | Ghi chú |
+|---|---|---|
+| 1 | Prompt 04: Alice, Kaine | Ba phần (a), (b), (c), dừng chờ K sau mỗi phần |
+| 2 | Prompt 05 đợt A: Beatrice | Dùng lại khung của 04 |
+| 3 | Task 1–4 ở trên | Vertical slice chạy được |
+| 4 | Prompt 06: L06, L18, L10, L13 | |
+| 5 | Prompt 08: L15, L17, L14, L16, rồi L05 | L05 làm cuối trong prompt này |
+| 6 | Kính trong suốt trong `ps1_spatial.gdshader` | Làm một lần, trước prompt 10. L22, L24 cần, L07 dùng cho lan can |
+| 7 | Prompt 10: L24, L25, L19, L21, L22 | |
+| 8 | Prompt 07: L11 | |
+| 9 | Prompt 09: L07 | |
+| 10 | Prompt 05 đợt B, C | |
+| 11 | Prompt 05 đợt D: NPC và đặt nhân vật vào cảnh | Cuối cùng, khi bố cục mọi cảnh đã ổn định |
+
+Prompt 03 đã xong, trừ khe tường và cửa L02 (bảng "Việc cần sửa").
+
 ## Việc cần sửa
 
-Đo ngày 31/12/2026, cập nhật sau prompt 02 (01/01/2027). Sửa cảnh xong phải chụp ảnh kiểm tra.
+Cập nhật ngày 01/01/2027, sau khi thay đồ vật bằng `props_v2` (commit `ffa6599`). Sửa cảnh xong phải chụp ảnh kiểm tra.
 
-| Việc | Nơi xảy ra | Prompt đề xuất | Trạng thái |
+| Việc | Nơi xảy ra | Prompt | Trạng thái |
 |---|---|---|---|
-| **Import texture:** kit yêu cầu tắt mipmap và đặt `detect_3d/compress_to=0`. Trong 987 file `.png.import`: 469 bật mipmap, 351 nén VRAM, 636 chưa đặt `compress_to=0`. Nay cả ba về 0. Import thêm asset thì chạy lại `tools/fix_texture_import.ps1` | `assets/models/`, `assets/textures/` | 02 | Xong |
-| **Chú thích sai:** ghi "vertex lighting", shader tính theo pixel | `scripts/core/ps1_material.gd:4` | 02 | Xong |
-| **Ambient riêng:** tự đặt, chưa nhân 0,7 | L02 (`scripts/ch1_b/beatrice_room.gd`), L04 (`scripts/shared/car_interior.gd`) | Không có. L04 giữ nguyên | Chỉ ghi nhận |
-| **Đồ vật còn dựng bằng `C.add_box`:** kệ TV L03 không còn, đã là `P.media_unit` | Kệ sách treo tường L03, vách và cửa buồng vệ sinh L01, bếp nướng L06 | 03 (L01, L03), 06 (L06) | Chỉ ghi nhận |
+| **Khe tường:** tường ghép từ nhiều hộp, chưa dùng `wall()` | L02 (`build_beatrice_room.py`) | 03 | Chưa làm |
+| **Cửa mở được** | L02, L05, L06, L13, L15, L22, L24. Đã có: L01, L03 | 03 (L02), 06, 08, 10 | Chưa làm |
+| **Chuyển cảnh bằng cửa:** `to_scene` có rồi, chưa có tên spawn | L06, L18 (`door.gd`, `location_scene.gd`) | 06 | Chưa làm |
+| **Biên map và đường kéo dài** | L10, L11, L14, L16, L18, L19, L21, L25 và sân L22. Đã có: L08 | 06, 07, 08, 10 | Chưa làm |
+| **Hướng ghế:** sofa quay lưng về bàn, ghế quay lưng về giường | Sofa L15 (`locs_ch3.py:70`), ghế L24 (`locs_ch4.py:143`) | 08, 10 | Chưa làm |
+| **Đồ còn dựng bằng `C.add_box`** | Ốp chân tường, nẹp chrome, sàn bếp L06; vũng nước L14, L16; kính L22 | 06, 08, 10 | Chưa làm |
+| **Chiều cao cửa** hơn 2,1 m | 2,2 m: 3 cửa và 1 ô trống L06. 2,4 m: L16, sẽ bỏ khi dựng lại | 06, 08 | [chưa chốt: giữ hay hạ ở L06] |
+| **Ambient riêng:** tự đặt, chưa nhân 0,7 | L02 (`scripts/ch1_b/beatrice_room.gd`), L04 (`scripts/shared/car_interior.gd`) | Không có | Chỉ ghi nhận |
 | **Cảnh chính:** đang là `scenes/ch1_b/beatrice_room.tscn`, quyết định là menu | `project.godot` | Không có. K tự xử lý | Chỉ ghi nhận |
-| **Texture bẩn:** `wall_dirty` trên tường ngoài trời. Tạm giữ, K quyết khi xem ảnh từng cảnh | L08, L10, L11, L12, L16, L18, L19 | 03 (L08), 06 (L10, L18), 07 (L11), 08 (L16), 10 (L19); L12 không có | [chưa chốt] |
-| **Hướng ghế:** sofa quay lưng về bàn, ghế quay lưng về giường | Sofa L15 (`locs_ch3.py:70`), ghế L24 (`locs_ch4.py:154`) | 08, 10 | Chưa làm |
-| **Chiều cao cửa:** kit ghi khoảng 2,0–2,1 m. Có 4 cửa 2,2 m và 2 cửa 2,4 m | 2,2 m: nhà vệ sinh L01, 3 cửa L06. 2,4 m: cửa chính L01, L16 | 03, 06, 08 | [chưa chốt: giữ hay hạ] |
+| **Texture bẩn:** `wall_dirty` ngoài trời giữ theo `docs/ART-BIBLE.md`: L08 đã chốt giữ, cảnh khác tạm giữ, K quyết khi xem ảnh | L10, L11, L12, L16, L18, L19 | 06, 07, 08, 10 | L08 xong |
 
-### Lỗi nháy (z-fighting) còn lại
+Đã xong: import texture (0 file bật mipmap, nén VRAM hoặc thiếu `compress_to=0`), bồn rửa và khung tranh L02, tường L01 dựng bằng `wall()`, đồ vật của 23 cảnh đổi sang `props_v2`.
 
-Hai mặt nằm quá sát nhau, vertex snap làm chúng xuyên nhau. Phase 3 của prompt 02 mới sửa ở L01 và L03.
+### Nháy
 
-| Món | Cảnh | Khe | Prompt đề xuất |
+Nguyên nhân chính đã sửa trong shader: độ sâu tính lại theo từng pixel, texture lấy mẫu 4×4. Số điểm nháy khi camera đi chậm, trung bình 24 cảnh: 2,7 xuống 1,1 trên 10.000 điểm ảnh. Camera đi nhanh: 51,1 xuống 25,5.
+
+Các góc còn cao nhất khi đi chậm:
+
+| Cảnh | Góc | Số đo (phần vạn) | Prompt |
 |---|---|---|---|
-| Thảm trên sàn: khai `inlays` cho `P.room` | L05, L15 | 15,5 mm | 08 |
-| Sàn bếp: khai `inlays` | L06 | 20 mm | 06 |
-| Sàn và trần nhà vệ sinh: sàn khai `inlays` | L06 | 0 mm | 06 |
-| Menu, dải neon, máy hát | L06 | 6–20 mm | 06 |
-| Mặt tiền cửa hàng | L07 | 0–10 mm | 09 |
-| Vạch kẻ đường (đoạn kéo dài của L08 không bị) | L08, L18 | 20 mm | 03 (L08), 06 (L18) |
-| Vũng nước | L08, L14, L16 | 0–12 mm | 03 (L08), 08 (L14, L16) |
-| Nắp cống rãnh, biển báo | L08 | 4–16 mm | 03 |
-| Lưới tản nhiệt, đèn, bánh xe ô tô | L08, L13 | 0,8–15 mm | 03 (L08), 06 (L13) |
-| Màn hình theo dõi | L24 | 20 mm | 10 |
-| Giấy trên sàn, trên bàn. Đã thử nâng 1 cm ở L03, không hết | L01, L03, L05, L06, L08 | 3 mm | 03 (L01, L03, L08), 06 (L06), 08 (L05) |
-| Poster, TV, bếp, tủ lạnh, chậu rửa, màn hình máy tính: hàm dùng chung đã sửa, chỉ cần dựng lại cảnh | L05, L06, L13, L15 | – | 06 (L06, L13), 08 (L05, L15) |
+| L04 | Cửa, radio, ghế phụ, gương | 5,9–8,2 | Không có |
+| L13 | Tranh, quầy, tủ lạnh | 4,7–5,1 | 06 |
+| L03 | Ảnh trên bảng ghim | 3,6 | Không có |
+| L06 | Góc nhìn ngược | 3,5 | 06 |
+| L24 | Rèm, góc nhìn ngược | 3,1–3,4 | 10 |
 
-### Lỗi khác đã biết
+### Chồng lấn và lối đi
 
-| Lỗi | Cảnh | Prompt đề xuất |
+`tools/check_overlap.py` ngày 01/01/2027: 37 lỗi trong 21 cảnh. L02 và L04 có script riêng nên không quét được.
+
+| Prompt | Cảnh | Số lỗi |
 |---|---|---|
-| Vách kính phòng họp lòi thành sọc xanh trong nhà vệ sinh | L01 | 03 |
-| Gạch tường lấn qua khung cửa nhà vệ sinh, bên bản lề. Kiểm lại sau khi dựng bằng `wall()` mới | L01 | 03 |
-| Ghế ăn đâm xuyên tường phòng ngủ | L03 | 03 |
-| Chưa quét lỗi nháy và chồng lấn, vì có script riêng, `check_overlap.py` không đọc được | L02, L04 | 03 (L02). L04 giữ nguyên |
-| `check_overlap.py` còn 56 lỗi (trước prompt 02: 62) | 03: 11 lỗi (L01, L03, L08). 06: 28 (L06, L10, L13). 07: 1 (L11). 08: 11 (L05, L14, L15, L16, L17). 10: 5 (L19, L21, L24) | Theo cột bên |
-
-### Dựng lại bằng `wall()` mới
-
-Cảnh nào dựng lại bằng `wall()` mới ở prompt nào: 02: L03, L12, L20 (xong); 03: L01; 06: L06, L13; 08: L05, L14, L15, L16, L17; 09: L07; 10: L19, L22, L24.
-
-- L08, L10, L11, L18, L21, L25 không dùng `wall()`, nên không có lỗi nứt tường.
-- L02 có script riêng, chạy prompt 03 không tự nhận `wall()` mới. L04 giữ nguyên.
+| 06 | L06 | 20, gồm cửa vách bếp bị ốp tường chặn, hai điểm bấm E ngoài tầm với |
+| 06 | L10, L13 | 1 và 3 |
+| 07 | L11 | 1 |
+| 08 | L05, L14, L15, L16 | 1 mỗi cảnh |
+| 08 | L17 | 3, trong đó dao trong tay là cố ý |
+| 10 | L19 | 1, cổng đóng, cố ý |
+| 10 | L21, L24 | 1 và 3 |

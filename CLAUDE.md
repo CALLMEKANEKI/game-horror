@@ -60,6 +60,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 
 ## Cách làm việc
 - Làm theo vertical slice trước: Chương 1 ngày 1 của Beatrice: phòng Beatrice (L02, chọn trang phục), nội thất xe (L04, ác mộng), văn phòng (L01, minigame), lề đường nơi Alice đứng chờ (L08). Flashback của Chương 1 nằm ở tối ngày 2 và 3 nên làm sau slice. Chưa mở rộng ra các chương khác khi slice chưa chạy.
+- Thứ tự làm việc (chốt 01/01/2027): prompt 04 (Alice, Kaine) → prompt 05 đợt A (Beatrice) → Task 1–4 trong `docs/SPEC.md` để slice chạy được → phần còn lại. Chi tiết: mục "Thứ tự chạy" trong `docs/SPEC.md`.
 - Giải thích ngắn lý thuyết trước mỗi bước kỹ thuật mới, vì K mới với Godot/Blender.
 - Chạy kiểm tra headless sau mỗi thay đổi lớn và báo lỗi thật, không đoán.
 

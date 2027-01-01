@@ -43,7 +43,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 | L13 | **Cửa hàng tiện lợi và vỉa hè trời mưa** | Flashback đêm mưa: má Alice đỏ, mua rượu, Kaine nói gã không xứng, đồng ý làm người trong bóng tối, rồi Beatrice quay lại. Cũng có thể dùng cho cảnh tỏ tình dưới mưa ở ending. | M | P2 |
 | L14 | **Nhà kho bỏ hoang** | Án mạng đầu tiên, mưa dông sấm chớp. Thi thể gã chủ nợ. Lựa chọn báo cảnh sát hoặc không. | M | P2 |
 | L15 | **Hiện trường nhà kẻ từng bắt nạt Alice** | Cả gia đình 3 người bị giết, tính cả kẻ bắt nạt. Căn hộ 2 phòng ngủ kiểu chung cư Mỹ giá rẻ, trần 2,5 m. 3 thi thể ở 3 phòng khác nhau. | M | P2 |
-| L16 | **Điểm tiêu hủy và vứt xác, đêm mưa** | Ngày 5: Kaine tiêu hủy, Kai thấy, rượt đuổi trong mưa. Dựng dạng ngõ/đoạn đường một chiều. | M | P2 |
+| L16 | **Điểm tiêu hủy và vứt xác, đêm mưa** | Ngày 5: Kaine tiêu hủy, Kai thấy, rượt đuổi trong mưa. Dựng dạng rừng đêm mưa: đường mòn khoảng 60 m tới khoảng trống có hố đất và thùng lửa (`docs/CANH-DOT-2.md`). | M | P2 |
 | L17 | **Không gian ác mộng** | Ngày 4: chìm trong thịt bầy nhầy, cô bé dị dạng, Alice cầm dao. Siêu thực, không cần địa hình thật. | S | P2 |
 | L18 | **Nơi chia tay Alice và Kaine** | Flashback chia tay, lần cuối hai người gặp nhau. Chưa rõ địa điểm. Gợi ý: trước quán (L06) hoặc một con phố. | S | P2 |
 
