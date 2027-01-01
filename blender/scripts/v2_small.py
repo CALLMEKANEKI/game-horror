@@ -167,7 +167,7 @@ def _t_poster_a():
     img[np.hypot(xx - 92, yy - 50) < 10] = (0.88, 0.74, 0.46)
     sea = yy > 74
     img[sea] = (np.array((0.14, 0.25, 0.30)) * (1.3 - 0.4 * yy / N)[:, :, None])[sea]
-    img[sea & (np.sin(yy * 1.3 + 2 * np.sin(xx / 9)) > 0.86) & (np.abs(xx - 92) < 6 + (yy - 74) * 0.4)] = (0.74, 0.58, 0.38)
+    img[sea & (np.sin(yy * 0.55 + 1.2 * np.sin(xx / 12)) > 0.45) & (np.abs(xx - 92) < 6 + (yy - 74) * 0.4)] = (0.74, 0.58, 0.38)
     img[(yy > 20) & (yy < 76) & (xx < 50) & (xx > 50 - (yy - 20) * 0.60)] = (0.80, 0.75, 0.64)
     img[(yy > 28) & (yy < 76) & (xx > 54) & (xx < 54 + (yy - 28) * 0.42)] = (0.62, 0.27, 0.20)
     img[(np.abs(xx - 52) < 1.5) & (yy > 16) & (yy < 80)] = (0.16, 0.11, 0.08)
@@ -183,16 +183,16 @@ def _t_poster_b():
     img[np.hypot(xx - 30, (yy - 28) * 1.4) < 13] = (0.80, 0.77, 0.64)
     x = 0
     while x < N:
-        w, h = int(r.integers(8, 17)), int(r.integers(24, 62))
+        w, h = int(r.integers(2, 4)) * 8 + 2, int(r.integers(24, 62))
         img[88 - h:88, x:x + w] = np.array((0.050, 0.055, 0.085)) * r.uniform(0.8, 1.6)
-        for a in range(x + 2, min(N, x + w) - 2, 4):
-            for b in range(92 - h, 85, 5):
+        for a in range(x + 3, min(N, x + w) - 4, 8):            # few big windows: small ones blink from 2 m on
+            for b in range(93 - h, 82, 9):
                 if r.random() < 0.45:
-                    img[b:b + 2, a:a + 2] = (0.86, 0.66, 0.30)
+                    img[b:b + 5, a:a + 4] = (0.66, 0.50, 0.25)
         x += w
     water = yy >= 88
     img[88:] = img[87:47:-1] * np.array((0.55, 0.60, 0.72))
-    img[water & (yy % 5 == 0)] *= 0.6
+    img[water & (yy % 12 < 4)] *= 0.72
     return _frame_dirt(img, 1522)
 
 

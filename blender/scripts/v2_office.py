@@ -498,13 +498,12 @@ def _t_ecg():
     """Bedside monitor: a flat green pulse line with two beats, numbers at the right."""
     xx, yy = C.grid()
     img = np.ones((N, N, 3)) * C.col((0.02, 0.05, 0.05))
-    img[(xx < 84) & ((yy % 24 < 1) | (xx % 21 < 1))] = (0.04, 0.10, 0.09)
     for y0, amp, c in ((34, 22, (0.30, 0.90, 0.45)), (80, 9, (0.85, 0.75, 0.25)), (106, 6, (0.35, 0.70, 0.90))):
         t = (xx[0] % 42) / 42
         line = y0 - amp * (np.exp(-((t - 0.45) / 0.035) ** 2) - 0.35 * np.exp(-((t - 0.54) / 0.03) ** 2) + 0.18 * np.exp(-((t - 0.78) / 0.07) ** 2))
         for x in range(84):
             a, b = sorted((line[x], line[min(x + 1, 127)]))
-            img[int(a) - 1:int(b) + 2, x] = c
+            img[int(a) - 2:int(b) + 3, x] = c
     _write(img, "58", 92, 20, 3, (0.30, 0.90, 0.45))
     _write(img, "91", 92, 68, 3, (0.35, 0.70, 0.90))
     img[100:104, 92:118] = img[110:114, 92:108] = (0.45, 0.45, 0.40)

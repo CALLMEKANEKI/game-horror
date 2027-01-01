@@ -304,7 +304,7 @@ def _t_vent():
     """Four slats, light from above; one hangs crooked."""
     xx, yy = C.grid()
     y = yy + np.where((yy > 64) & (yy < 96), (xx - 64) * 0.10, 0)
-    k = np.select([y % 32 < 5, y % 32 < 15], [0.34, 0.20], 0.035)
+    k = np.select([y % 32 < 5, y % 32 < 15], [0.25, 0.16], 0.050)
     img = np.ones((N, N, 3)) * np.array((1.0, 0.98, 1.02)) * k[:, :, None]
     img[:, 61:67] = 0.10
     return img

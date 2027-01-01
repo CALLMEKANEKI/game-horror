@@ -180,7 +180,7 @@ def tint(kind, mat=None):
 def _cloth(base, seed, depth=0.10):
     r = np.random.default_rng(seed)
     xx, yy = C.grid()
-    weave = 0.07 * (((xx // 2 + yy // 2) % 2) * 2 - 1) + r.normal(0, 0.05, (N, N))
+    weave = 0.03 * (((xx // 2 + yy // 2) % 2) * 2 - 1) + r.normal(0, 0.02, (N, N))        # stronger weave blinks when the camera moves
     return _mul(np.ones((N, N, 3)) * C.col(base), 1 + weave + depth * _noise(r, 32, 16, 8))
 
 
