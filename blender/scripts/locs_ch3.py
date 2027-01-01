@@ -86,7 +86,7 @@ def bully_house():
     P.spawn(1.4, 1.0, look=(4.0, 3.5))
 
 
-@loc("l16_disposal_lane", "L16 Ngõ tiêu hủy (mưa)")
+@loc("l16_disposal_lane", "L16 Ngõ tiêu hủy (mưa)", v2=True)
 def disposal_lane():
     P.env(bg=(0.02, 0.03, 0.05), ambient=(0.26, 0.28, 0.34), fog=((0.04, 0.05, 0.08), 0.04), rain=True)
     P.ground(-3, -26, 3, 26, "gravel", tile=2.0)
@@ -104,7 +104,7 @@ def disposal_lane():
     for i in range(5):
         C.add_box(P.uid("Puddle"), (rnd.uniform(1.5, 2.5), rnd.uniform(1.5, 3.0), 0.012), (rnd.uniform(-1.5, 1.5), -20 + i * 9, 0.006), P.M("glass_dark"))
     for y in (-14, 0, 14):
-        C.add_box(P.uid("Lamp"), (0.4, 0.25, 0.2), (2.9, y, 3.2), P.M("lamp_glow"))
+        P.wall_lamp(3.0, y, 3.2, -90)
         P.light((2.4, y, 3.0), (1.0, 0.78, 0.45), 1.2, 8.0)
     P.interact("barrel", (2.2, -8.0, 1.0), "[E] Tiêu hủy")
     P.interact("exit", (0.0, 25.0, 1.1), "[E] Chạy tiếp")
