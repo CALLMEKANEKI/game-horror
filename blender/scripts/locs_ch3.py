@@ -7,7 +7,7 @@ import props as P
 from props import loc
 
 
-@loc("l13_store_rain", "L13 Cửa hàng tiện lợi (trời mưa)")
+@loc("l13_store_rain", "L13 Cửa hàng tiện lợi (trời mưa)", v2=True)
 def store_rain():
     P.env(bg=(0.03, 0.04, 0.07), ambient=(0.34, 0.36, 0.44), fog=((0.06, 0.07, 0.11), 0.03), rain=True)
     P.ground(-14, -12, 24, -3, "asphalt")
@@ -26,7 +26,7 @@ def store_rain():
     P.streetlamp(-4.0, -1.8, 0)
     P.streetlamp(11.0, -1.8, 180)
     # awning over the pavement
-    C.add_box(P.uid("Awning"), (9.5, 1.8, 0.1), (4.5, -0.9, 3.0), P.M("fabric_red"), rot=(0.1, 0, 0))
+    P.awning(4.5, -0.125, 3.09, 0, 9.5, 1.74, 0.18, "fabric_red")
     P.car_ext(14.0, -7.5, 90, "car_white")
     P.interact("alcohol", (4.4, 3.2, 1.0), "[E] Lấy rượu")
     P.interact("counter", (7.1, 1.6, 1.0), "[E] Thanh toán")
