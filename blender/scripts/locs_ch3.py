@@ -34,7 +34,7 @@ def store_rain():
     P.spawn(4.5, -2.5, look=(4.5, 3.0))
 
 
-@loc("l14_warehouse", "L14 Nhà kho bỏ hoang")
+@loc("l14_warehouse", "L14 Nhà kho bỏ hoang", v2=True)
 def warehouse():
     P.env(bg=(0.02, 0.02, 0.04), ambient=(0.22, 0.24, 0.30), fog=((0.04, 0.05, 0.08), 0.035))
     ops = {"s": [(11.0, 4.0, 0, 3.6, "gap")],
