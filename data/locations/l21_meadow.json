@@ -4,6 +4,7 @@
  "prompts": {
   "interact_sky": "[E] Nằm xuống ngắm trời"
  },
+ "doors": {},
  "lights": {
   "light_170": {
    "color": [

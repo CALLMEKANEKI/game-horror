@@ -1082,7 +1082,7 @@ def _flower_material():
                 d, a = math.hypot(u, v), math.atan2(v, u)
                 if d < 6:
                     c = (0.42, 0.28, 0.10)
-                elif d < 13 + 6 * math.cos(5 * a + k):
+                elif d < 15.5 + 4.5 * math.cos(5 * a + k):
                     c = tuple(p * (0.80 + 0.02 * d / 2) for p in petal)
                 elif abs(u - 2.5 * math.sin(y / 22)) < 2.0 and y > cy:
                     c = (0.24, 0.38, 0.16)
@@ -1097,7 +1097,7 @@ def _flower_material():
 def flower(x, y, kind=0, h=0.26, z=0.0):
     """One field flower on two crossed cards, both sides drawn. kind: 0 yellow, 1 pink, 2 white."""
     f = F((x, y, z), (x * 97 + y * 53) % 180, "Flower")
-    q, w = Quads(), h * 0.20
+    q, w = Quads(), h * 0.34
     for c, s in ((1, 0), (0, 1)):
         for side in (1, -1):
             q.rect([(-w * c, -w * s, 0), (w * c, w * s, 0), (w * c, w * s, h), (-w * c, -w * s, h)], (kind * 42, 0, kind * 42 + 42, 128), (s * side, -c * side, 0))

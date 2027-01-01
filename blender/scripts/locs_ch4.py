@@ -87,7 +87,7 @@ def meeting_room():
     P.spawn(1.2, 0.8, look=(3.0, 2.5))
 
 
-@loc("l21_meadow", "L21 Bãi cỏ xanh (ký ức)")
+@loc("l21_meadow", "L21 Bãi cỏ xanh (ký ức)", v2=True)
 def meadow():
     P.env(bg=(0.55, 0.76, 0.95), ambient=(0.80, 0.82, 0.86), fog=((0.68, 0.82, 0.95), 0.008))
     P.ground(-45, -45, 45, 45, "grass", tile=4.0)
@@ -100,8 +100,8 @@ def meadow():
         x, y = rnd.uniform(-20, 20), rnd.uniform(-20, 20)
         if abs(x) < 3 and abs(y - 4) < 3:
             continue
-        C.add_ellipsoid(P.uid("Flower"), (0.07, 0.07, 0.07), (x, y, 0.12), P.M(rnd.choice(("flower_a", "flower_b", "white"))), segs=5, rings=4)
-    C.add_box(P.uid("Blanket"), (2.4, 1.8, 0.02), (0, 4, 0.01), P.M("cloth_red"))
+        P.flower(x, y, rnd.choice((0, 1, 2)))
+    P.rug(0, 4, 2.4, 1.8, "cloth_red")
     P.person(-0.5, 4.0, 90, "cloth_dark", "cloth_dark", lying=True)
     P.person(0.5, 4.0, 90, "cloth_red", "cloth_blue", lying=True)
     P.light((12, -8, 35), (1.0, 0.97, 0.9), 1.4, 120.0)
