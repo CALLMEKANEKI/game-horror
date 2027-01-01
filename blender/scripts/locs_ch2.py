@@ -210,7 +210,7 @@ def restaurant():
     P.spawn(11.0, 1.4, look=(6.5, 5.0))
 
 
-@loc("l10_familiar_street", "L10 Con đường quen thuộc")
+@loc("l10_familiar_street", "L10 Con đường quen thuộc", v2=True)
 def familiar_street():
     P.env(bg=(0.03, 0.04, 0.07), ambient=(0.30, 0.32, 0.40), fog=((0.05, 0.06, 0.10), 0.025))
     P.road(-3.5, -60, 3.5, 60, width=7, sidewalk=3)

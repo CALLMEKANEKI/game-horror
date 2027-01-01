@@ -4,7 +4,26 @@
  "prompts": {
   "interact_shop": "[E] Cửa hàng quen thuộc"
  },
+ "doors": {},
  "lights": {
+  "light_158": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_160": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
   "light_162": {
    "color": [
     1.0,
@@ -50,7 +69,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_172": {
+  "light_173": {
    "color": [
     1.0,
     0.85,
@@ -59,7 +78,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_174": {
+  "light_175": {
    "color": [
     1.0,
     0.85,
@@ -96,24 +115,6 @@
    "range": 9.0
   },
   "light_183": {
-   "color": [
-    1.0,
-    0.85,
-    0.55
-   ],
-   "energy": 1.5,
-   "range": 9.0
-  },
-  "light_185": {
-   "color": [
-    1.0,
-    0.85,
-    0.55
-   ],
-   "energy": 1.5,
-   "range": 9.0
-  },
-  "light_187": {
    "color": [
     1.0,
     0.85,
