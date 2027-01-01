@@ -72,7 +72,7 @@ def school_gate():
     P.spawn(-3.0, -2.0, look=(3.0, 3.0))
 
 
-@loc("l20_meeting_room", "L20 Phòng gặp đầu lĩnh")
+@loc("l20_meeting_room", "L20 Phòng gặp đầu lĩnh", v2=True)
 def meeting_room():
     P.env(bg=(0.02, 0.02, 0.03), ambient=(0.16, 0.16, 0.2))
     P.room(0, 0, 6, 5, 3.6, "wall_dark", "floor_wood_dark", "ceiling_dark",
@@ -80,7 +80,7 @@ def meeting_room():
     P.table(3.0, 2.5, 0, 1.6, 0.9, 0.75, "wood_dark", "metal_dark")
     P.chair(3.0, 3.3, 0, "wood_dark", "leather_black")
     P.chair(3.0, 1.7, 180, "wood_dark", "leather_black")
-    C.add_box(P.uid("Phone"), (0.08, 0.16, 0.015), (3.3, 2.5, 0.78), P.M("screen_glow"))
+    P.phone(3.3, 2.5, 0.75)
     P.hang_lamp(3.0, 2.5, 3.6, 1.3, (1.0, 0.8, 0.5), 1.4, 5.5)
     P.shelf(5.8, 4.2, -90, 1.0, 1.9, 0.3, "metal_dark", False)
     P.interact("phone", (3.3, 2.5, 0.9), "[E] Điện thoại")
