@@ -1117,7 +1117,7 @@ def _t_flesh(base, wood=False):
         for t in range(N):
             x, y, a = x + math.sin(a) * 1.0, y + 1.0, np.clip(a + r.normal(0, 0.12), -0.9, 0.9)
             for d in range(-1, 2):
-                img[int(y) % N, int(x + d) % N] = base * np.array((0.42, 0.30, 0.50))
+                img[int(y) % N, int(x + d) % N] = base * (np.array((0.62, 0.45, 0.66)) if d == 0 else np.array((0.80, 0.70, 0.82)))
     return _mix(img, (0.86, 0.58, 0.55), np.clip(_noise(r, 16, 8) - 0.35, 0, 1) * 0.7)
 
 
@@ -1127,5 +1127,9 @@ TINT["flesh"] = _t_flesh
 def flesh(x, y, rx, ry, rz, z=0.0, seed=1, mat="flesh", collide=False, tag="Mass"):
     """Lump of flesh growing out of the floor, same outer size as the ellipsoid it replaces, never round."""
     bm = S.blob((rx, ry, rz), seed, 0.10, 2 if rz > 0.5 else 1)
+    for axis, r in enumerate((rx * 0.97, ry * 0.97, rz)):        # the noise must not make it wider than asked
+        lo, hi = min(v.co[axis] for v in bm.verts), max(v.co[axis] for v in bm.verts)
+        for v in bm.verts:
+            v.co[axis] = (v.co[axis] - (lo + hi) / 2) * 2 * r / (hi - lo)
     f = F((x, y, z), 0, tag)
     f.add("m", _wrap(bm, (0, 0, 256 if rz > 0.5 else 64, 128)), (0, 0, 0), tint("flesh", mat), smooth=70, collide=collide, ao=False)

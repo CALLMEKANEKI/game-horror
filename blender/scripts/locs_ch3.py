@@ -111,7 +111,7 @@ def disposal_lane():
     P.spawn(0.0, -23.0, look=(0, 8))
 
 
-@loc("l17_nightmare", "L17 Không gian ác mộng")
+@loc("l17_nightmare", "L17 Không gian ác mộng", v2=True)
 def nightmare():
     P.env(bg=(0.12, 0.02, 0.03), ambient=(0.42, 0.15, 0.17), fog=((0.18, 0.03, 0.05), 0.07))
     P.room(-8, -8, 8, 8, 5.0, "wall_flesh", "wall_flesh", "wall_flesh", floor_tile=1.5)
@@ -121,15 +121,16 @@ def nightmare():
         if abs(x) < 2.0 and abs(y) < 2.0:
             continue
         r = rnd.uniform(0.3, 0.9)
-        C.add_ellipsoid(P.uid("Mass"), (r, r * rnd.uniform(0.7, 1.3), rnd.uniform(1.5, 4.0)), (x, y, 0.0), P.M("flesh" if i % 2 else "wall_flesh"), segs=7, rings=5, collide=(i % 3 == 0))
+        P.flesh(x, y, r, r * rnd.uniform(0.7, 1.3), rnd.uniform(1.5, 4.0), 0.0, i, "flesh" if i % 2 else "wall_flesh", i % 3 == 0)
     for i in range(20):
-        C.add_ellipsoid(P.uid("Blob"), (rnd.uniform(0.2, 0.6),) * 2 + (rnd.uniform(0.08, 0.2),), (rnd.uniform(-7, 7), rnd.uniform(-7, 7), 0.05), P.M("flesh"), segs=6, rings=4)
+        r, rz = rnd.uniform(0.2, 0.6), rnd.uniform(0.08, 0.2)
+        P.flesh(rnd.uniform(-7, 7), rnd.uniform(-7, 7), r, r, rz, 0.05, 40 + i, tag="Blob")
     # girl with a too-big head
     P.person(0.0, 4.0, 180, "cloth_white", "cloth_white", scale=0.55)
     C.add_ellipsoid(P.uid("GirlHead"), (0.26, 0.28, 0.3), (0.0, 4.0, 1.05), P.M("skin"), segs=8, rings=6)
     # Alice with a knife
     P.person(-3.5, -3.0, 45, "cloth_red", "cloth_dark")
-    C.add_box(P.uid("Knife"), (0.05, 0.5, 0.04), (-3.2, -2.7, 1.0), P.M("metal"), rot=(0, 0, 0.8))
+    P.knife(-3.31, -2.86, 0.80, 45)        # in her right hand
     P.light((0, 0, 3.2), (1.0, 0.2, 0.2), 1.4, 12.0)
     P.light((-4, -4, 1.5), (1.0, 0.3, 0.3), 0.9, 7.0)
     P.interact("girl", (0.0, 4.0, 0.8), "[E] Cô bé")
