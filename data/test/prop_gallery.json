@@ -1049,26 +1049,8 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_348": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
   "light_349": {
    "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_354": {
-   "color": [
     1.0,
     0.97,
     0.92
@@ -1076,7 +1058,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_355": {
+  "light_350": {
    "color": [
     0.92,
     0.95,
@@ -1085,7 +1067,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_360": {
+  "light_356": {
    "color": [
     1.0,
     0.97,
@@ -1094,7 +1076,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_361": {
+  "light_357": {
    "color": [
     0.92,
     0.95,
@@ -1103,7 +1085,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_366": {
+  "light_363": {
    "color": [
     1.0,
     0.97,
@@ -1112,7 +1094,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_367": {
+  "light_364": {
    "color": [
     0.92,
     0.95,
@@ -1121,7 +1103,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_372": {
+  "light_370": {
    "color": [
     1.0,
     0.97,
@@ -1130,7 +1112,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_373": {
+  "light_371": {
    "color": [
     0.92,
     0.95,
@@ -1139,7 +1121,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_378": {
+  "light_376": {
    "color": [
     1.0,
     0.97,
@@ -1148,7 +1130,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_379": {
+  "light_377": {
    "color": [
     0.92,
     0.95,
@@ -1157,7 +1139,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_384": {
+  "light_382": {
    "color": [
     1.0,
     0.97,
@@ -1166,7 +1148,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_385": {
+  "light_383": {
    "color": [
     0.92,
     0.95,
@@ -1175,7 +1157,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_390": {
+  "light_388": {
    "color": [
     1.0,
     0.97,
@@ -1184,7 +1166,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_391": {
+  "light_389": {
    "color": [
     0.92,
     0.95,
@@ -1193,7 +1175,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_397": {
+  "light_394": {
    "color": [
     1.0,
     0.97,
@@ -1202,7 +1184,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_398": {
+  "light_395": {
    "color": [
     0.92,
     0.95,
@@ -1211,7 +1193,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_404": {
+  "light_400": {
    "color": [
     1.0,
     0.97,
@@ -1220,7 +1202,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_405": {
+  "light_401": {
    "color": [
     0.92,
     0.95,
@@ -1229,7 +1211,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_411": {
+  "light_406": {
    "color": [
     1.0,
     0.97,
@@ -1237,8 +1219,26 @@
    ],
    "energy": 1.9,
    "range": 6.0
+  },
+  "light_407": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_412": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_413": {
    "color": [
     0.92,
     0.95,
@@ -1265,8 +1265,26 @@
    "energy": 1.0,
    "range": 5.0
   },
+  "light_424": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
   "light_425": {
    "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_430": {
+   "color": [
     1.0,
     0.97,
     0.92
@@ -1274,7 +1292,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_426": {
+  "light_431": {
    "color": [
     0.92,
     0.95,
@@ -1283,7 +1301,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_432": {
+  "light_436": {
    "color": [
     1.0,
     0.97,
@@ -1292,7 +1310,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_433": {
+  "light_437": {
    "color": [
     0.92,
     0.95,
@@ -1301,7 +1319,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_439": {
+  "light_442": {
    "color": [
     1.0,
     0.97,
@@ -1310,7 +1328,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_440": {
+  "light_443": {
    "color": [
     0.92,
     0.95,
@@ -1319,7 +1337,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_446": {
+  "light_448": {
    "color": [
     1.0,
     0.97,
@@ -1328,7 +1346,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_447": {
+  "light_449": {
    "color": [
     0.92,
     0.95,
@@ -1337,7 +1355,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_452": {
+  "light_454": {
    "color": [
     1.0,
     0.97,
@@ -1346,7 +1364,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_453": {
+  "light_455": {
    "color": [
     0.92,
     0.95,
@@ -1355,7 +1373,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_458": {
+  "light_461": {
    "color": [
     1.0,
     0.97,
@@ -1364,7 +1382,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_459": {
+  "light_462": {
    "color": [
     0.92,
     0.95,
@@ -1372,54 +1390,54 @@
    ],
    "energy": 1.0,
    "range": 5.0
-  },
-  "light_467": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
   },
   "light_468": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_469": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
    "energy": 1.0,
    "range": 5.0
+  },
+  "light_475": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_476": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_477": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
    "energy": 1.0,
    "range": 5.0
+  },
+  "light_482": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_483": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_484": {
-   "color": [
     0.92,
     0.95,
     1.0
@@ -1427,7 +1445,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_490": {
+  "light_489": {
    "color": [
     1.0,
     0.97,
@@ -1436,7 +1454,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_491": {
+  "light_490": {
    "color": [
     0.92,
     0.95,
@@ -1463,26 +1481,8 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_502": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
   "light_503": {
    "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_508": {
-   "color": [
     1.0,
     0.97,
     0.92
@@ -1490,7 +1490,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_509": {
+  "light_504": {
    "color": [
     0.92,
     0.95,
@@ -1499,7 +1499,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_514": {
+  "light_510": {
    "color": [
     1.0,
     0.97,
@@ -1508,7 +1508,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_515": {
+  "light_511": {
    "color": [
     0.92,
     0.95,
@@ -1517,7 +1517,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_520": {
+  "light_516": {
    "color": [
     1.0,
     0.97,
@@ -1526,7 +1526,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_521": {
+  "light_517": {
    "color": [
     0.92,
     0.95,
@@ -1535,7 +1535,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_526": {
+  "light_522": {
    "color": [
     1.0,
     0.97,
@@ -1544,7 +1544,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_527": {
+  "light_523": {
    "color": [
     0.92,
     0.95,
@@ -1553,7 +1553,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_533": {
+  "light_531": {
    "color": [
     1.0,
     0.97,
@@ -1562,7 +1562,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_534": {
+  "light_532": {
    "color": [
     0.92,
     0.95,
@@ -1589,17 +1589,17 @@
    "energy": 1.0,
    "range": 5.0
   },
+  "light_547": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
   "light_548": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_549": {
-   "color": [
     0.92,
     0.95,
     1.0
@@ -1607,7 +1607,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_556": {
+  "light_554": {
    "color": [
     1.0,
     0.97,
@@ -1616,7 +1616,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_557": {
+  "light_555": {
    "color": [
     0.92,
     0.95,
@@ -1624,17 +1624,17 @@
    ],
    "energy": 1.0,
    "range": 5.0
+  },
+  "light_561": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_562": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_563": {
    "color": [
     0.92,
     0.95,
@@ -1733,15 +1733,6 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_599": {
-   "color": [
-    1.0,
-    0.95,
-    0.85
-   ],
-   "energy": 0.8,
-   "range": 6.0
-  },
   "light_601": {
    "color": [
     1.0,
@@ -1759,15 +1750,6 @@
    ],
    "energy": 1.0,
    "range": 5.0
-  },
-  "light_606": {
-   "color": [
-    1.0,
-    0.95,
-    0.85
-   ],
-   "energy": 0.8,
-   "range": 6.0
   },
   "light_608": {
    "color": [
@@ -1823,26 +1805,8 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_628": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
   "light_629": {
    "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_634": {
-   "color": [
     1.0,
     0.97,
     0.92
@@ -1850,7 +1814,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_635": {
+  "light_630": {
    "color": [
     0.92,
     0.95,
@@ -1859,16 +1823,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_639": {
-   "color": [
-    0.5,
-    0.6,
-    1.0
-   ],
-   "energy": 0.8,
-   "range": 4.5
-  },
-  "light_641": {
+  "light_636": {
    "color": [
     1.0,
     0.97,
@@ -1876,24 +1831,33 @@
    ],
    "energy": 1.9,
    "range": 6.0
+  },
+  "light_637": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_642": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_643": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
    "energy": 1.0,
    "range": 5.0
-  },
-  "light_646": {
-   "color": [
-    0.5,
-    0.6,
-    1.0
-   ],
-   "energy": 0.8,
-   "range": 4.5
   },
   "light_648": {
    "color": [
@@ -1913,41 +1877,59 @@
    "energy": 1.0,
    "range": 5.0
   },
+  "light_654": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
   "light_655": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_656": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_662": {
+  "light_660": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_663": {
+  "light_661": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_666": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_667": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_672": {
    "color": [
@@ -1955,8 +1937,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_673": {
    "color": [
@@ -1964,134 +1946,134 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_682": {
+  "light_679": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_683": {
+  "light_680": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_689": {
+  "light_686": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_690": {
+  "light_687": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_696": {
+  "light_694": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_697": {
+  "light_695": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_702": {
    "color": [
     1.0,
-    0.85,
-    0.55
-   ],
-   "energy": 1.5,
-   "range": 9.0
-  },
-  "light_704": {
-   "color": [
-    1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_705": {
+  "light_703": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_710": {
-   "color": [
-    1.0,
-    0.85,
-    0.55
-   ],
-   "energy": 1.5,
-   "range": 9.0
-  },
-  "light_712": {
+  "light_708": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_713": {
+  "light_709": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_719": {
+  "light_714": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_715": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_720": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_721": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_726": {
    "color": [
@@ -2099,8 +2081,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_727": {
    "color": [
@@ -2108,8 +2090,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_733": {
    "color": [
@@ -2117,8 +2099,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_734": {
    "color": [
@@ -2126,8 +2108,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_740": {
    "color": [
@@ -2135,8 +2117,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_741": {
    "color": [
@@ -2144,8 +2126,17 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_745": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.8,
+   "range": 6.0
   },
   "light_747": {
    "color": [
@@ -2153,8 +2144,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_748": {
    "color": [
@@ -2162,8 +2153,17 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_752": {
+   "color": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "energy": 0.8,
+   "range": 6.0
   },
   "light_754": {
    "color": [
@@ -2171,8 +2171,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_755": {
    "color": [
@@ -2180,8 +2180,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_761": {
    "color": [
@@ -2189,8 +2189,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_762": {
    "color": [
@@ -2198,8 +2198,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_768": {
    "color": [
@@ -2207,8 +2207,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_769": {
    "color": [
@@ -2216,260 +2216,278 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_774": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_775": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_776": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_782": {
+  "light_780": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_783": {
+  "light_781": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_789": {
+  "light_785": {
+   "color": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 4.5
+  },
+  "light_787": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_790": {
+  "light_788": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_796": {
+  "light_792": {
+   "color": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 4.5
+  },
+  "light_794": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_797": {
+  "light_795": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_803": {
+  "light_801": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_804": {
+  "light_802": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_810": {
+  "light_808": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_811": {
+  "light_809": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_815": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_816": {
    "color": [
-    1.0,
-    0.55,
-    0.2
+    0.92,
+    0.95,
+    1.0
    ],
-   "energy": 1.3,
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_822": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
    "range": 6.0
   },
-  "light_818": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_819": {
+  "light_823": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_824": {
+  "light_829": {
    "color": [
     1.0,
-    0.55,
-    0.2
+    0.97,
+    0.92
    ],
-   "energy": 1.3,
+   "energy": 1.9,
    "range": 6.0
   },
-  "light_826": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_827": {
+  "light_830": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_833": {
+  "light_836": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_834": {
+  "light_837": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_840": {
+  "light_843": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_841": {
+  "light_844": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_847": {
+  "light_850": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_848": {
+  "light_851": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
-  "light_854": {
+  "light_856": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
-  "light_855": {
+  "light_857": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
-  },
-  "light_861": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_862": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_863": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
   },
   "light_868": {
    "color": [
@@ -2477,8 +2495,8 @@
     0.97,
     0.92
    ],
-   "energy": 3.4,
-   "range": 17.0
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_869": {
    "color": [
@@ -2486,65 +2504,83 @@
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_874": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_875": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_876": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_881": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_882": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_883": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.5,
-   "range": 12.0
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_888": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
   },
   "light_889": {
    "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_895": {
+   "color": [
     1.0,
     0.97,
     0.92
    ],
    "energy": 3.4,
    "range": 17.0
-  },
-  "light_890": {
-   "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.5,
-   "range": 12.0
   },
   "light_896": {
    "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_902": {
+   "color": [
     1.0,
     0.97,
     0.92
@@ -2552,7 +2588,7 @@
    "energy": 3.4,
    "range": 17.0
   },
-  "light_897": {
+  "light_903": {
    "color": [
     0.92,
     0.95,
@@ -2561,7 +2597,7 @@
    "energy": 1.5,
    "range": 12.0
   },
-  "light_906": {
+  "light_912": {
    "color": [
     1.0,
     0.97,
@@ -2570,25 +2606,7 @@
    "energy": 3.4,
    "range": 17.0
   },
-  "light_907": {
-   "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.5,
-   "range": 12.0
-  },
-  "light_916": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_917": {
+  "light_913": {
    "color": [
     0.92,
     0.95,
@@ -2615,17 +2633,17 @@
    "energy": 1.5,
    "range": 12.0
   },
-  "light_928": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
   "light_929": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_930": {
+   "color": [
     0.92,
     0.95,
     1.0
@@ -2633,7 +2651,7 @@
    "energy": 1.5,
    "range": 12.0
   },
-  "light_934": {
+  "light_936": {
    "color": [
     1.0,
     0.97,
@@ -2642,7 +2660,7 @@
    "energy": 3.4,
    "range": 17.0
   },
-  "light_935": {
+  "light_937": {
    "color": [
     0.92,
     0.95,
@@ -2651,7 +2669,16 @@
    "energy": 1.5,
    "range": 12.0
   },
-  "light_940": {
+  "light_942": {
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "energy": 1.5,
+   "range": 9.0
+  },
+  "light_944": {
    "color": [
     1.0,
     0.97,
@@ -2660,7 +2687,7 @@
    "energy": 3.4,
    "range": 17.0
   },
-  "light_941": {
+  "light_945": {
    "color": [
     0.92,
     0.95,
@@ -2669,23 +2696,14 @@
    "energy": 1.5,
    "range": 12.0
   },
-  "light_946": {
+  "light_950": {
    "color": [
     1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 3.4,
-   "range": 17.0
-  },
-  "light_947": {
-   "color": [
-    0.92,
-    0.95,
-    1.0
+    0.85,
+    0.55
    ],
    "energy": 1.5,
-   "range": 12.0
+   "range": 9.0
   },
   "light_952": {
    "color": [
@@ -2705,149 +2723,167 @@
    "energy": 1.5,
    "range": 12.0
   },
+  "light_959": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
   "light_960": {
    "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_966": {
+   "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_961": {
+  "light_967": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_968": {
+  "light_973": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_969": {
+  "light_974": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_975": {
+  "light_980": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_976": {
+  "light_981": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_982": {
+  "light_987": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_983": {
+  "light_988": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_991": {
+  "light_994": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_992": {
+  "light_995": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_1000": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1001": {
    "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_1007": {
-   "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1002": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1008": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1009": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1014": {
+  "light_1015": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1015": {
+  "light_1016": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1022": {
    "color": [
@@ -2855,8 +2891,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1023": {
    "color": [
@@ -2864,26 +2900,26 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1030": {
+  "light_1029": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1031": {
+  "light_1030": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1036": {
    "color": [
@@ -2891,8 +2927,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1037": {
    "color": [
@@ -2900,80 +2936,80 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_1042": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1043": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1044": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1048": {
+  "light_1050": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1049": {
+  "light_1051": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1054": {
+  "light_1056": {
+   "color": [
+    1.0,
+    0.55,
+    0.2
+   ],
+   "energy": 1.3,
+   "range": 6.0
+  },
+  "light_1058": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1055": {
+  "light_1059": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1060": {
+  "light_1064": {
    "color": [
     1.0,
-    0.97,
-    0.92
+    0.55,
+    0.2
    ],
-   "energy": 1.9,
+   "energy": 1.3,
    "range": 6.0
-  },
-  "light_1061": {
-   "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
   },
   "light_1066": {
    "color": [
@@ -2981,8 +3017,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1067": {
    "color": [
@@ -2990,8 +3026,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1073": {
    "color": [
@@ -2999,8 +3035,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1074": {
    "color": [
@@ -3008,8 +3044,8 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1080": {
    "color": [
@@ -3017,8 +3053,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1081": {
    "color": [
@@ -3026,206 +3062,188 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1087": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1088": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_1089": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1096": {
+  "light_1094": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1097": {
+  "light_1095": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1103": {
+  "light_1101": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1104": {
+  "light_1102": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1110": {
+  "light_1108": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1111": {
+  "light_1109": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1117": {
+  "light_1115": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1118": {
+  "light_1116": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1124": {
+  "light_1122": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1125": {
+  "light_1123": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1131": {
+  "light_1129": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1132": {
+  "light_1130": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1138": {
+  "light_1136": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1139": {
+  "light_1137": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1144": {
+  "light_1146": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
-  "light_1145": {
+  "light_1147": {
    "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1150": {
+  "light_1156": {
    "color": [
     1.0,
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_1151": {
-   "color": [
-    0.92,
-    0.95,
-    1.0
-   ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1157": {
    "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
-  },
-  "light_1158": {
-   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1164": {
    "color": [
@@ -3233,8 +3251,8 @@
     0.97,
     0.92
    ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 3.4,
+   "range": 17.0
   },
   "light_1165": {
    "color": [
@@ -3242,28 +3260,316 @@
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
-  },
-  "light_1171": {
-   "color": [
-    1.0,
-    0.97,
-    0.92
-   ],
-   "energy": 1.9,
-   "range": 6.0
+   "energy": 1.5,
+   "range": 12.0
   },
   "light_1172": {
    "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1173": {
+   "color": [
     0.92,
     0.95,
     1.0
    ],
-   "energy": 1.0,
-   "range": 5.0
+   "energy": 1.5,
+   "range": 12.0
   },
-  "light_1178": {
+  "light_1180": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1181": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1188": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1189": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1195": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1196": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1202": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1203": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1209": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1210": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1216": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1217": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1228": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1229": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1235": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1236": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1242": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1243": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1249": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1250": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1255": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1256": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1261": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1262": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1267": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1268": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1273": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1274": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1279": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1280": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1285": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 3.4,
+   "range": 17.0
+  },
+  "light_1286": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.5,
+   "range": 12.0
+  },
+  "light_1293": {
    "color": [
     1.0,
     0.97,
@@ -3272,7 +3578,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_1179": {
+  "light_1294": {
    "color": [
     0.92,
     0.95,
@@ -3281,7 +3587,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_1185": {
+  "light_1301": {
    "color": [
     1.0,
     0.97,
@@ -3290,7 +3596,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_1186": {
+  "light_1302": {
    "color": [
     0.92,
     0.95,
@@ -3299,7 +3605,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_1192": {
+  "light_1308": {
    "color": [
     1.0,
     0.97,
@@ -3308,7 +3614,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_1193": {
+  "light_1309": {
    "color": [
     0.92,
     0.95,
@@ -3317,7 +3623,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_1199": {
+  "light_1315": {
    "color": [
     1.0,
     0.97,
@@ -3326,7 +3632,7 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_1200": {
+  "light_1316": {
    "color": [
     0.92,
     0.95,
@@ -3335,7 +3641,7 @@
    "energy": 1.0,
    "range": 5.0
   },
-  "light_1206": {
+  "light_1324": {
    "color": [
     1.0,
     0.97,
@@ -3344,7 +3650,817 @@
    "energy": 1.9,
    "range": 6.0
   },
-  "light_1207": {
+  "light_1325": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1333": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1334": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1340": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1341": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1347": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1348": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1355": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1356": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1363": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1364": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1369": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1370": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1375": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1376": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1381": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1382": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1387": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1388": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1393": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1394": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1399": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1400": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1406": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1407": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1413": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1414": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1421": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1422": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1429": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1430": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1436": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1437": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1443": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1444": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1450": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1451": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1457": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1458": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1464": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1465": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1471": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1472": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1477": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1478": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1483": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1484": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1490": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1491": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1497": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1498": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1504": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1505": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1511": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1512": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1518": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1519": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1525": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1526": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1532": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1533": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1539": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1540": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1546": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1547": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1553": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1554": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1560": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1561": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1567": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1568": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1574": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1575": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1581": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1582": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1588": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1589": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1595": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1596": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1602": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1603": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1609": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1610": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1618": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1619": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1625": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1626": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1632": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1633": {
+   "color": [
+    0.92,
+    0.95,
+    1.0
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_1639": {
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "energy": 1.9,
+   "range": 6.0
+  },
+  "light_1640": {
    "color": [
     0.92,
     0.95,
@@ -3837,6 +4953,96 @@
    "size": 0.16
   },
   {
+   "text": "goi",
+   "pos": [
+    106.89999999999999,
+    0.3,
+    -7.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: goi",
+   "pos": [
+    106.89999999999999,
+    0.3,
+    -14.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "guongoval",
+   "pos": [
+    110.3,
+    0.3,
+    -7.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: guongoval",
+   "pos": [
+    110.3,
+    0.3,
+    -14.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "mocao",
+   "pos": [
+    113.7,
+    0.3,
+    -7.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: mocao",
+   "pos": [
+    113.7,
+    0.3,
+    -14.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "dentronnho",
+   "pos": [
+    117.10000000000001,
+    0.3,
+    -7.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: dentronnho",
+   "pos": [
+    117.10000000000001,
+    0.3,
+    -14.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "thamtron",
+   "pos": [
+    121.50000000000001,
+    0.3,
+    -7.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: thamtron",
+   "pos": [
+    121.50000000000001,
+    0.3,
+    -14.86
+   ],
+   "size": 0.16
+  },
+  {
    "text": "1. Nội thất nhà ở",
    "pos": [
     3.0,
@@ -3882,6 +5088,15 @@
    "size": 0.4
   },
   {
+   "text": "1. Nội thất nhà ở",
+   "pos": [
+    123.0,
+    2.55,
+    -7.36
+   ],
+   "size": 0.4
+  },
+  {
    "text": "1. Nội thất nhà ở (bản cũ)",
    "pos": [
     3.0,
@@ -3921,6 +5136,15 @@
    "text": "1. Nội thất nhà ở (bản cũ)",
    "pos": [
     99.0,
+    2.55,
+    -14.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "1. Nội thất nhà ở (bản cũ)",
+   "pos": [
+    123.0,
     2.55,
     -14.86
    ],
@@ -4143,6 +5367,114 @@
    "size": 0.16
   },
   {
+   "text": "bepam",
+   "pos": [
+    49.75000000000001,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: bepam",
+   "pos": [
+    49.75000000000001,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "vinuong",
+   "pos": [
+    53.550000000000004,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: vinuong",
+   "pos": [
+    53.550000000000004,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "onghut",
+   "pos": [
+    57.300000000000004,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: onghut",
+   "pos": [
+    57.300000000000004,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "maylac",
+   "pos": [
+    60.75000000000001,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: maylac",
+   "pos": [
+    60.75000000000001,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "tubanh",
+   "pos": [
+    64.35000000000001,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: tubanh",
+   "pos": [
+    64.35000000000001,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "bancua",
+   "pos": [
+    68.5,
+    0.3,
+    -22.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: bancua",
+   "pos": [
+    68.5,
+    0.3,
+    -29.86
+   ],
+   "size": 0.16
+  },
+  {
    "text": "2. Bếp và vệ sinh",
    "pos": [
     3.0,
@@ -4155,6 +5487,15 @@
    "text": "2. Bếp và vệ sinh",
    "pos": [
     27.0,
+    2.55,
+    -22.36
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "2. Bếp và vệ sinh",
+   "pos": [
+    51.0,
     2.55,
     -22.36
    ],
@@ -4173,6 +5514,15 @@
    "text": "2. Bếp và vệ sinh (bản cũ)",
    "pos": [
     27.0,
+    2.55,
+    -29.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "2. Bếp và vệ sinh (bản cũ)",
+   "pos": [
+    51.0,
     2.55,
     -29.86
    ],
@@ -4395,6 +5745,132 @@
    "size": 0.16
   },
   {
+   "text": "bangmon",
+   "pos": [
+    50.199999999999996,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: bangmon",
+   "pos": [
+    50.199999999999996,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "dongho",
+   "pos": [
+    55.199999999999996,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: dongho",
+   "pos": [
+    55.199999999999996,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "neon",
+   "pos": [
+    58.65,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: neon",
+   "pos": [
+    58.65,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "ongneon",
+   "pos": [
+    62.9,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: ongneon",
+   "pos": [
+    62.9,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "truyendich",
+   "pos": [
+    67.10000000000001,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: truyendich",
+   "pos": [
+    67.10000000000001,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "maytim",
+   "pos": [
+    70.50000000000001,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: maytim",
+   "pos": [
+    70.50000000000001,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "khay",
+   "pos": [
+    73.95000000000002,
+    0.3,
+    -37.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: khay",
+   "pos": [
+    73.95000000000002,
+    0.3,
+    -44.86
+   ],
+   "size": 0.16
+  },
+  {
    "text": "3. Văn phòng và cơ quan",
    "pos": [
     3.0,
@@ -4407,6 +5883,24 @@
    "text": "3. Văn phòng và cơ quan",
    "pos": [
     27.0,
+    2.55,
+    -37.36
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "3. Văn phòng và cơ quan",
+   "pos": [
+    51.0,
+    2.55,
+    -37.36
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "3. Văn phòng và cơ quan",
+   "pos": [
+    75.0,
     2.55,
     -37.36
    ],
@@ -4425,6 +5919,24 @@
    "text": "3. Văn phòng và cơ quan (bản cũ)",
    "pos": [
     27.0,
+    2.55,
+    -44.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "3. Văn phòng và cơ quan (bản cũ)",
+   "pos": [
+    51.0,
+    2.55,
+    -44.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "3. Văn phòng và cơ quan (bản cũ)",
+   "pos": [
+    75.0,
     2.55,
     -44.86
    ],
@@ -4755,6 +6267,114 @@
    "size": 0.3
   },
   {
+   "text": "maihien",
+   "pos": [
+    134.7000000000001,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: maihien",
+   "pos": [
+    134.7000000000001,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "dentuong",
+   "pos": [
+    141.1000000000001,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: dentuong",
+   "pos": [
+    141.1000000000001,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "dambien",
+   "pos": [
+    147.9500000000001,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: dambien",
+   "pos": [
+    147.9500000000001,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "thangcuon",
+   "pos": [
+    157.10000000000008,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: thangcuon",
+   "pos": [
+    157.10000000000008,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "hoa",
+   "pos": [
+    164.30000000000007,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: hoa",
+   "pos": [
+    164.30000000000007,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "thit",
+   "pos": [
+    169.40000000000006,
+    0.3,
+    -67.86
+   ],
+   "size": 0.3
+  },
+  {
+   "text": "cũ: thit",
+   "pos": [
+    169.40000000000006,
+    0.3,
+    -90.86
+   ],
+   "size": 0.3
+  },
+  {
    "text": "4. Ngoài trời và phố",
    "pos": [
     3.0,
@@ -4809,6 +6429,24 @@
    "size": 0.4
   },
   {
+   "text": "4. Ngoài trời và phố",
+   "pos": [
+    147.0,
+    8.55,
+    -67.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "4. Ngoài trời và phố",
+   "pos": [
+    171.0,
+    8.55,
+    -67.86
+   ],
+   "size": 0.4
+  },
+  {
    "text": "4. Ngoài trời và phố (bản cũ)",
    "pos": [
     3.0,
@@ -4857,6 +6495,24 @@
    "text": "4. Ngoài trời và phố (bản cũ)",
    "pos": [
     123.0,
+    8.55,
+    -90.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "4. Ngoài trời và phố (bản cũ)",
+   "pos": [
+    147.0,
+    8.55,
+    -90.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "4. Ngoài trời và phố (bản cũ)",
+   "pos": [
+    171.0,
     8.55,
     -90.86
    ],
@@ -5277,6 +6933,132 @@
    "size": 0.16
   },
   {
+   "text": "dienthoai",
+   "pos": [
+    65.85,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: dienthoai",
+   "pos": [
+    65.85,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "maybandt",
+   "pos": [
+    69.35,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: maybandt",
+   "pos": [
+    69.35,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "dtcongcong",
+   "pos": [
+    72.8,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: dtcongcong",
+   "pos": [
+    72.8,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "dao",
+   "pos": [
+    76.25,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: dao",
+   "pos": [
+    76.25,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "hoptrangsuc",
+   "pos": [
+    79.75,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: hoptrangsuc",
+   "pos": [
+    79.75,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "nuochoa",
+   "pos": [
+    83.25,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: nuochoa",
+   "pos": [
+    83.25,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "vetmau",
+   "pos": [
+    86.8,
+    0.3,
+    -122.36
+   ],
+   "size": 0.16
+  },
+  {
+   "text": "cũ: vetmau",
+   "pos": [
+    86.8,
+    0.3,
+    -129.86
+   ],
+   "size": 0.16
+  },
+  {
    "text": "6. Đồ trang trí và đồ nhỏ",
    "pos": [
     3.0,
@@ -5304,6 +7086,15 @@
    "size": 0.4
   },
   {
+   "text": "6. Đồ trang trí và đồ nhỏ",
+   "pos": [
+    75.0,
+    2.55,
+    -122.36
+   ],
+   "size": 0.4
+  },
+  {
    "text": "6. Đồ trang trí và đồ nhỏ (bản cũ)",
    "pos": [
     3.0,
@@ -5325,6 +7116,15 @@
    "text": "6. Đồ trang trí và đồ nhỏ (bản cũ)",
    "pos": [
     51.0,
+    2.55,
+    -129.86
+   ],
+   "size": 0.4
+  },
+  {
+   "text": "6. Đồ trang trí và đồ nhỏ (bản cũ)",
+   "pos": [
+    75.0,
     2.55,
     -129.86
    ],

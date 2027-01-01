@@ -14,7 +14,7 @@ from props_v2 import (EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _bend, _bl
                       _planar, _px, _tube, _uvl, _wrap, _write, sheet, tint)
 
 ITEMS = ("building", "building_far", "streetlamp", "tree_pine", "tree_round", "tree_dead", "dumpster", "crate", "barrel", "pillar", "pipe", "shopfront",
-         "sign_post", "fence_bars", "bar_rail")
+         "sign_post", "fence_bars", "bar_rail", "awning", "wall_lamp", "gate_beam", "escalator", "flower", "flesh")
 
 
 # ------------------------------------------------------------------ drawings: walls (3 m = 128 px, z = 0 on the last row)
@@ -987,3 +987,140 @@ def tree_dead(x, y, h=4.0):
         if not snapped:
             p3 = (p1[0] - s * ln * 0.30, p1[1] + c * ln * 0.30, p1[2] + ln * 0.22)
             f.add("tw%d" % i, _bark_uv(S.tube([p1, p3], 0.022, 3, 0.008)), (0, 0, 0), bark, smooth=0, ao=False)
+
+
+# ------------------------------------------------------------------ shop front, alley, mall, field
+def awning(x, y, z, yaw=0.0, w=4.0, d=1.8, drop=0.18, mat="fabric_red"):
+    """Cloth roof over a pavement. (x, y, z): middle of the upper edge on the wall, front = -Y. Same slope as the old board."""
+    f = F((x, y, z), yaw, "Awning")
+    n, q = max(6, int(w / 0.8)), Quads()
+    for side in (1, -1):
+        for i in range(n):
+            cols = []
+            for j in (i, i + 1):
+                u = (j / n - 0.5) * w
+                cols.append([(u, 0.0, 0.0, 0.0), (u, -d * 0.5, -drop * 0.5 - (0.030 if j % 2 else 0.0), 0.42), (u, -d, -drop, 0.80), (u, -d - 0.01, -drop - (0.14 if j % 2 else 0.21), 1.0)])
+            for k in range(3):
+                a, b = cols
+                quad = [a[k + 1], b[k + 1], b[k], a[k]]
+                q.add([p[:3] for p in quad], [_px((p[0] / w + 0.5) * n * 16, 1 + p[3] * 125) for p in quad], Vector((0, -0.2, 1) if k < 2 else (0, -1, 0)) * side)
+    bm = q.bm                                       # the two sides stay separate
+    bm.normal_update()
+    f.add("awn", bm, (0, 0, 0), tint("awning", mat), smooth=0, ao=False)
+    for i in range(max(2, int(w / 2.4)) + 1):
+        u = (i / max(2, int(w / 2.4)) - 0.5) * (w - 0.1)
+        f.add("r%d" % i, _tube([(u, -0.01, -0.42), (u, -d + 0.03, -drop - 0.035)], 0.018, 4), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+
+
+def wall_lamp(x, y, z, yaw=0.0):
+    """Alley lamp: plate, bent arm, enamel shade, bare bulb. (x, y) on the wall, front = -Y. No light of its own."""
+    f = F((x, y, z), yaw, "AlleyLamp")
+    f.add("p", S.box((0.12, 0.025, 0.18)), (0, -0.0125, 0), sheet("metal_dark"), smooth=0, ao=False)
+    f.add("a", _tube([(0, -0.02, 0.03), (0, -0.13, 0.13), (0, -0.25, 0.10)], 0.014, 5), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+    f.add("s", _wrap(S.lathe([(0.150, -0.020), (0.160, -0.014), (0.070, 0.070), (0.030, 0.110)], 9), (0, 16, 128, 110)), (0, -0.25, 0), P.M("v2_metal"), smooth=35, ao=False)
+    f.add("b", S.lathe([(0.018, -0.105), (0.046, -0.075), (0.040, -0.030), (0.020, 0.0)], 7), (0, -0.25, 0), P.M("lamp_glow"), ao=False)
+
+
+def gate_beam(x, y, z, yaw=0.0, span=4.9, w=3.2, h=0.6, mat="wood_dark"):
+    """Two steel tubes between the gate posts carry a weathered board without a name. z = middle of the board."""
+    f = F((x, y, z), yaw, "Sign")
+    for i, zz in enumerate((-h * 0.28, h * 0.28)):
+        f.add("t%d" % i, _tube([(-span / 2, 0.055, zz), (span / 2, 0.055, zz)], 0.032, 5), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+    for i in range(3):
+        f.add("b%d" % i, _board(w - 0.02 * (i == 1), h / 3 - 0.012, 0.040, 0.31 * i), (0.01 * (i - 1), 0, (1 - i) * h / 3), sheet(mat), rot=(PI / 2, 0.004 * (i == 2), 0), smooth=0, ao=False)
+
+
+def _t_steps():
+    """Escalator treads side by side: ribbed steel, a yellow edge on each step (32 rows per step)."""
+    xx, yy = C.grid()
+    img = _plain((0.34, 0.34, 0.35), 1420, 0.08)
+    img = _mul(img, np.where(xx % 16 < 7, 0.72, 1.0))
+    img[yy % 32 < 4] = (0.62, 0.50, 0.16)
+    img[yy % 32 > 28] *= 0.5
+    return img
+
+
+P.LIB["v2_steps"] = _t_steps
+
+
+def escalator(x0, x1, y, z0, z1, w=1.8, steps=20):
+    """Moving stair along X from (x0, z0) up to (x1, z1): real treads between two solid sides, rubber rails on top."""
+    f = F((0, y, 0), 0, "escalator")
+    dx, dz, q = (x1 - x0) / steps, (z1 - z0) / steps, Quads()
+    a = w / 2 - 0.12
+    for i in range(steps):
+        xa, za = x0 + i * dx, z0 + i * dz
+        v = (i % 4) * 32
+        q.add([(xa, -a, za), (xa, a, za), (xa, a, za + dz), (xa, -a, za + dz)], [_px(2, v + 31), _px(126, v + 31), _px(126, v + 24), _px(2, v + 24)], (-1, 0, 0))
+        q.add([(xa, -a, za + dz), (xa, a, za + dz), (xa + dx, a, za + dz), (xa + dx, -a, za + dz)], [_px(2, v + 1), _px(126, v + 1), _px(126, v + 23), _px(2, v + 23)], (0, 0, 1))
+    f.add("st", q.done(), (0, 0, 0), P.M("v2_steps"), smooth=0, ao=False)
+    ang = math.atan2(z1 - z0, x1 - x0)
+    ln, mid = math.hypot(x1 - x0, z1 - z0) + 0.5, ((x0 + x1) / 2, (z0 + z1) / 2)
+    for sy in (-1, 1):
+        yy = sy * (w / 2 - 0.06)
+        f.add("s%d" % sy, _planar(S.box((ln, 0.12, 0.62)), FACE), (mid[0], yy, mid[1] + 0.06), sheet("metal"), rot=(0, -ang, 0), smooth=0, ao=False)
+        f.add("p%d" % sy, S.box((ln - 0.3, 0.030, 0.56)), (mid[0] - 0.60 * math.sin(ang), yy, mid[1] + 0.06 + 0.60 * math.cos(ang)), P.M("glass_light"), rot=(0, -ang, 0), smooth=0, ao=False)
+        f.add("h%d" % sy, S.box((ln, 0.085, 0.060)), (mid[0] - 0.90 * math.sin(ang), yy, mid[1] + 0.06 + 0.90 * math.cos(ang)), sheet("rubber"), rot=(0, -ang, 0), smooth=0, ao=False)
+
+
+def _flower_material():
+    """Three flowers on a transparent sheet, 42 columns each: yellow, pink, white."""
+    name = "v2_flower_cut"
+    if name in C.ctx.materials:
+        return name
+    rgba = np.zeros((N, N, 4))
+    for k, petal in enumerate(((0.86, 0.72, 0.22), (0.80, 0.42, 0.56), (0.86, 0.85, 0.78))):
+        cx, cy = 21 + k * 42, 26
+        for y in range(N):
+            for x in range(k * 42, k * 42 + 42):
+                u, v = x - cx, y - cy
+                d, a = math.hypot(u, v), math.atan2(v, u)
+                if d < 6:
+                    c = (0.42, 0.28, 0.10)
+                elif d < 13 + 6 * math.cos(5 * a + k):
+                    c = tuple(p * (0.80 + 0.02 * d / 2) for p in petal)
+                elif abs(u - 2.5 * math.sin(y / 22)) < 2.0 and y > cy:
+                    c = (0.24, 0.38, 0.16)
+                elif y > 70 and abs(abs(u) - (y - 70) * 0.05 - (126 - y) * 0.24) < 3.2:
+                    c = (0.30, 0.45, 0.19)
+                else:
+                    continue
+                rgba[y, x] = (*c, 1)
+    return _cut_sheet(name, rgba, (0.40, 0.45, 0.25))
+
+
+def flower(x, y, kind=0, h=0.26, z=0.0):
+    """One field flower on two crossed cards, both sides drawn. kind: 0 yellow, 1 pink, 2 white."""
+    f = F((x, y, z), (x * 97 + y * 53) % 180, "Flower")
+    q, w = Quads(), h * 0.20
+    for c, s in ((1, 0), (0, 1)):
+        for side in (1, -1):
+            q.rect([(-w * c, -w * s, 0), (w * c, w * s, 0), (w * c, w * s, h), (-w * c, -w * s, h)], (kind * 42, 0, kind * 42 + 42, 128), (s * side, -c * side, 0))
+    bm = q.bm
+    bm.normal_update()
+    f.add("f", bm, (0, 0, 0), _flower_material(), smooth=0, ao=False)
+
+
+def _t_flesh(base, wood=False):
+    """Skin over muscle: broad folds, a few dark veins that fork, wet highlights."""
+    r = np.random.default_rng(1421)
+    xx, yy = C.grid()
+    w = xx * 0.35 + yy + 16 * np.sin(2 * PI * xx / N) + 9 * np.sin(4 * PI * yy / N)
+    img = _mul(np.ones((N, N, 3)) * base, 0.90 + 0.20 * np.sin(2 * PI * w / 42.0) + 0.14 * _noise(r, 32, 16))
+    for k in range(5):
+        x, y, a = r.uniform(0, N), 0.0, r.uniform(-0.3, 0.3)
+        for t in range(N):
+            x, y, a = x + math.sin(a) * 1.0, y + 1.0, np.clip(a + r.normal(0, 0.12), -0.9, 0.9)
+            for d in range(-1, 2):
+                img[int(y) % N, int(x + d) % N] = base * np.array((0.42, 0.30, 0.50))
+    return _mix(img, (0.86, 0.58, 0.55), np.clip(_noise(r, 16, 8) - 0.35, 0, 1) * 0.7)
+
+
+TINT["flesh"] = _t_flesh
+
+
+def flesh(x, y, rx, ry, rz, z=0.0, seed=1, mat="flesh", collide=False, tag="Mass"):
+    """Lump of flesh growing out of the floor, same outer size as the ellipsoid it replaces, never round."""
+    bm = S.blob((rx, ry, rz), seed, 0.10, 2 if rz > 0.5 else 1)
+    f = F((x, y, z), 0, tag)
+    f.add("m", _wrap(bm, (0, 0, 256 if rz > 0.5 else 64, 128)), (0, 0, 0), tint("flesh", mat), smooth=70, collide=collide, ao=False)

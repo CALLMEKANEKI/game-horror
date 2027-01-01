@@ -112,6 +112,15 @@ def _photo(m, x, y, h):
         P.framed(P.F((x, y, h + 0.10), 15, "photo"), "p", 0.17, 0.22, 0.018, -0.012, -0.006, 0.010, "wood_dark", "poster_b", rot=(-0.12, 0, 0))
 
 
+def _new(build, size, mat, dy=0.0, z=0.0):
+    """Item that used to be one plain box of this size (x, y, z), bottom at z above the given height."""
+    def run(m, x, y, h=0.0):
+        if m is V:
+            return build(x, y, h) if build.__code__.co_argcount == 3 else build(x, y)
+        C.add_box(P.uid("Old"), size, (x, y + dy, h + z + size[2] / 2), P.M(mat))
+    return run
+
+
 # group: title, room in front of and behind a row, wall height, [(name, builder(module, x, y), half width)]
 GROUPS = [
     ("1. Nội thất nhà ở", 4.0, 3.5, 3.0, [
@@ -141,6 +150,11 @@ GROUPS = [
         ("guong", on_wall(lambda m, x, y: m.mirror(x, y, 1.35, 0, 0.5, 1.3)), 0.4),
         ("tham", lambda m, x, y: m.rug(x, y, 3.0, 2.2, "fabric_red"), 1.5),
         ("tranh", on_wall(_picture), 0.55),
+        ("goi", _new(lambda x, y: V.pillow(x, y, 0.20, 0, "fabric_red"), (0.4, 0.15, 0.4), "fabric_red"), 0.2),
+        ("guongoval", on_wall(_new(lambda x, y: V.oval_mirror(x, y, 1.6), (0.64, 0.035, 0.92), "wood_dark", -0.02, 1.14)), 0.35),
+        ("mocao", on_wall(_new(lambda x, y: V.coat_hooks(x, y, 1.75), (0.38, 0.03, 0.09), "wood_dark", -0.015, 1.7)), 0.2),
+        ("dentronnho", _new(lambda x, y: V.dome_light(x, y, 2.9), (0.43, 0.43, 0.115), "lamp_glow", 0, 2.785), 0.22),
+        ("thamtron", _new(lambda x, y: V.round_rug(x, y, 1.38, 1.14, "fabric_red"), (2.76, 2.28, 0.014), "fabric_red"), 1.4),
     ]),
     ("2. Bếp và vệ sinh", 4.0, 3.5, 3.0, [
         ("quaybep", lambda m, x, y: m.counter(x, y, 0, 2.6, 0.62, 0.92, "wall_charcoal", "chrome", basins=(0.5,)), 1.3),
@@ -155,6 +169,12 @@ GROUPS = [
         ("boncau", lambda m, x, y: m.toilet(x, y, 0), 0.22),
         ("buongvs", _stalls, 2.2),
         ("saytay", on_wall(lambda m, x, y: m.hand_dryer(x, y, 1.3, 0)), 0.2),
+        ("bepam", _stand(_new(lambda x, y, h: V.hob(x, y, h), (0.56, 0.48, 0.014), "black"), 0.9), 0.45),
+        ("vinuong", _new(lambda x, y: V.griddle(x, y), (1.5, 0.75, 0.9), "metal"), 0.75),
+        ("onghut", on_wall(_new(lambda x, y: V.duct(x, y - 0.25, 1.6, 2.3), (0.4, 0.4, 0.7), "chrome", -0.25, 1.6)), 0.25),
+        ("maylac", _stand(_new(lambda x, y, h: V.shake_mixer(x, y, h), (0.24, 0.24, 0.57), "chrome"), 0.95), 0.45),
+        ("tubanh", _stand(_new(lambda x, y, h: V.pie_case(x, y, h, w=0.9), (1.1, 0.5, 0.5), "glass_light"), 0.95), 0.55),
+        ("bancua", on_wall(_new(lambda x, y: V.ledge(x, y - 0.18, 1.0), (2.0, 0.35, 0.05), "chrome", -0.18, 0.975)), 1.0),
     ]),
     ("3. Văn phòng và cơ quan", 4.0, 3.5, 3.0, [
         ("ghexoay", lambda m, x, y: m.office_chair(x, y, 0, "fabric_charcoal"), 0.35),
@@ -169,6 +189,13 @@ GROUPS = [
         ("tivi", on_wall(lambda m, x, y: m.tv(x, y, 1.35, 0, 1.5, 0.85, True)), 0.75),
         ("ghequan", lambda m, x, y: m.diner_stool(x, y), 0.2),
         ("mayhat", lambda m, x, y: m.jukebox(x, y, 0), 0.45),
+        ("bangmon", on_wall(_new(lambda x, y: V.menu_board(x, y, 2.0), (4.0, 0.04, 0.8), "black", -0.02, 1.6), 2.2), 2.0),
+        ("dongho", on_wall(_new(lambda x, y: V.wall_clock(x, y, 2.0), (0.56, 0.05, 0.56), "plastic_white", -0.025, 1.72)), 0.3),
+        ("neon", on_wall(_new(lambda x, y: V.neon_sign(x, y - 0.05, 2.0), (0.9, 0.04, 0.28), "neon_red", -0.05, 1.86)), 0.45),
+        ("ongneon", on_wall(_new(lambda x, y: V.neon_strip(x, y, 2.2, 0, 2.4, "neon_blue"), (2.4, 0.04, 0.06), "neon_blue", -0.02, 2.17)), 1.2),
+        ("truyendich", _new(lambda x, y: V.iv_stand(x, y), (0.12, 0.05, 1.9), "metal"), 0.25),
+        ("maytim", _new(lambda x, y: V.patient_monitor(x, y), (0.5, 0.1, 1.475), "black"), 0.25),
+        ("khay", _stand(_new(lambda x, y, h: V.tray(x, y, h), (0.35, 0.25, 0.03), "metal")), 0.45),
     ]),
     ("4. Ngoài trời và phố", 15.0, 8.0, 9.0, [
         ("nha", lambda m, x, y: m.building(x, y, 8.0, 7.0, 8.0, 0, "wall_brick", 0.4, 5), 4.0),
@@ -189,6 +216,12 @@ GROUPS = [
         ("bienbao", lambda m, x, y: m.sign_post(x, y, 0), 0.25),
         ("hangrao", lambda m, x, y: m.fence_bars(x - 1.5, y, x + 1.5, y, 2.6, "metal_dark", 0.16), 1.5),
         ("lancan", lambda m, x, y: m.bar_rail(((x - 1.5, y), (x + 1.5, y))), 1.5),
+        ("maihien", on_wall(_new(lambda x, y: V.awning(x, y, 3.0, 0, 4.0), (4.0, 1.8, 0.1), "fabric_red", -0.9, 2.9), 2.2), 2.0),
+        ("dentuong", on_wall(_new(lambda x, y: V.wall_lamp(x, y, 2.3), (0.3, 0.2, 0.2), "lamp_glow", -0.1, 2.2)), 0.2),
+        ("dambien", _new(lambda x, y: V.gate_beam(x, y, 3.3), (3.2, 0.1, 0.6), "wood_dark", 0, 3.0), 2.45),
+        ("thangcuon", _new(lambda x, y: V.escalator(x - 2.5, x + 2.5, y, 0, 2.0, steps=10), (5.4, 1.8, 0.25), "metal_dark", 0, 0.9), 2.7),
+        ("hoa", _new(lambda x, y: [V.flower(x + (i % 3 - 1) * 0.3, y + (i // 3) * 0.3, i % 3) for i in range(6)], (0.14, 0.14, 0.14), "flower_a"), 0.5),
+        ("thit", _new(lambda x, y: V.flesh(x, y, 0.6, 0.5, 2.2, seed=3), (1.2, 1.0, 2.2), "flesh"), 0.6),
     ]),
     ("5. Xe cộ", 7.0, 5.0, 4.0, [
         ("xedo", lambda m, x, y: m.car_ext(x, y, 120, "car_red"), 2.2),
@@ -214,6 +247,13 @@ GROUPS = [
         ("xaphong", _stand(_soap, 0.92), 0.45),
         ("gattan", _stand(_ashtray, 0.5), 0.45),
         ("khunganh", _stand(_photo, 0.5), 0.45),
+        ("dienthoai", _stand(_new(lambda x, y, h: V.phone(x, y, h, 20), (0.08, 0.16, 0.015), "screen_glow")), 0.45),
+        ("maybandt", _stand(_new(lambda x, y, h: V.desk_phone(x, y, h), (0.12, 0.2, 0.1), "black")), 0.45),
+        ("dtcongcong", on_wall(_new(lambda x, y: V.pay_phone(x, y, 1.4), (0.1, 0.35, 0.55), "screen_glow", -0.175, 1.125)), 0.2),
+        ("dao", _stand(_new(lambda x, y, h: V.knife(x, y + 0.1, h + 0.03), (0.05, 0.5, 0.04), "metal")), 0.45),
+        ("hoptrangsuc", _stand(_new(lambda x, y, h: V.jewel_box(x, y, h), (0.14, 0.10, 0.06), "fabric_red")), 0.45),
+        ("nuochoa", _stand(_new(lambda x, y, h: [V.perfume(x + dx, y, h, hh, m) for dx, hh, m in ((-0.12, 0.12, "plastic_red"), (0, 0.16, "plastic_blue"), (0.12, 0.10, "plastic_teal"))], (0.06, 0.06, 0.16), "plastic_red")), 0.45),
+        ("vetmau", on_wall(_new(lambda x, y: V.splat(x, y, 1.4, 0, 0.9, 0.5, 2), (0.8, 0.02, 0.5), "blood", -0.01, 1.15)), 0.5),
     ]),
 ]
 

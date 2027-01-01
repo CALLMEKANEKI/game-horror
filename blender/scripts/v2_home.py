@@ -12,7 +12,7 @@ from props import F, light
 from props_v2 import (EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _bar, _bar_handle, _bend, _block, _board, _body, _cloth, _darken, _fill_books, _frame,
                       _front, _leg, _mix, _mul, _noise, _pad, _picture_uv, _planar, _px, _seam, _top, _tube, _turned, _wrap, sheet, sofa, tint)
 
-ITEMS = ("armchair", "chair", "stool", "bench", "booth", "wardrobe", "shoe_rack", "wall_shelf", "table_lamp", "hang_lamp", "curtain", "window", "mirror", "rug")
+ITEMS = ("armchair", "chair", "stool", "bench", "booth", "wardrobe", "shoe_rack", "wall_shelf", "table_lamp", "hang_lamp", "curtain", "window", "mirror", "rug", "pillow", "oval_mirror", "coat_hooks", "dome_light", "round_rug")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -219,7 +219,7 @@ def shoe_rack(x, y, yaw=0.0, w=1.0, d=0.34, h=0.50, mat="wood_oak"):
     """Two boards bent by the weight, scuffed by soles."""
     f = F((x, y, 0), yaw, "srack")
     wood = sheet(mat)
-    for i, zz in enumerate((0.12, 0.31)):
+    for i, zz in enumerate((0.12, 0.31) if h > 0.45 else (0.10,)):
         f.add("b%d" % i, S.move(_board(w - 0.05, d - 0.02, 0.025, 0.3 * i, 0.006 * (i + 1) * w, face=LOW if i == 0 else FACE), (0, 0, zz)), (0, 0, 0), wood, smooth=0)
     f.add("top", S.move(_board(w + 0.02, d + 0.01, 0.032, 0.6, 0.003, 0.010), (0, 0, h - 0.016)), (0, 0, 0), wood, smooth=0)
     for sx in (-1, 1):
@@ -298,8 +298,9 @@ def window(x, y, z, yaw=0.0, w=1.6, h=1.2, glow="sky_glow", trim=None):
     f.add("mh", S.move(_board(w, 0.066, 0.045, 0.6), (0, 0, h * 0.55)), (0, 0, 0), tr, smooth=0, ao=False)
 
 
-def mirror(x, y, z, yaw=0.0, w=0.6, h=0.8, frame="metal_dark"):
-    _frame(F((x, y, z), yaw, "mirror"), "glass", w, h, 0.032, -0.034, -0.026, -0.018, 0.020, sheet(frame), P.M("v2_mirror"))
+def mirror(x, y, z, yaw=0.0, w=0.6, h=0.8, frame="metal_dark", lean=0.0):
+    """lean: a standing mirror, tipped back against the wall."""
+    _frame(F((x, y, z), yaw, "mirror"), "glass", w, h, 0.032, -0.034, -0.026, -0.018, 0.020, sheet(frame), P.M("v2_mirror"), rot=(-lean, 0, 0), cover=lean > 0)
 
 
 def rug(x, y, w, d, mat="fabric_red", yaw=0.0):
@@ -314,4 +315,57 @@ def rug(x, y, w, d, mat="fabric_red", yaw=0.0):
     for i, out in enumerate(((0, -1, 0), (1, 0, 0), (0, 1, 0), (-1, 0, 0))):
         k = (i + 1) % 4
         q.rect([(top[i][0], top[i][1], 0.0005), (top[k][0], top[k][1], 0.0005), top[k], top[i]], (8, 5, 120, 7), out)
+    f.add("r", q.done(), (0, 0, 0), tint("rug", mat), smooth=0, ao=False)
+
+
+# ------------------------------------------------------------------ bedroom and hall pieces
+def pillow(x, y, z, yaw=0.0, mat="fabric_red", w=0.40, d=0.40, t=0.15, lean=1.05):
+    """Loose cushion. (x, y, z) is its middle; lean: 0 lies flat, 1.57 stands upright, front = -Y."""
+    F((x, y, z), yaw, "deco").add("c", _picture_uv(S.pillow(w, d, t), (4, 4, 124, 92), (0, 1)), (0, 0, 0), tint("seat", mat), rot=(lean, 0, 0.12), ao=False)
+
+
+def oval_mirror(x, y, z, yaw=0.0, w=0.64, h=0.92, frame="wood_dark"):
+    """Oval wall mirror in a turned wooden ring. (x, y) on the wall."""
+    f = F((x, y, z), yaw, "mirror")
+    n, q = 14, Quads()
+    ring = [[(math.cos(2 * PI * i / n) * (w / 2 - k), yy, math.sin(2 * PI * i / n) * (h / 2 - k)) for i in range(n)] for k, yy in ((0, 0.0), (0, -0.026), (0.016, -0.038), (0.046, -0.022))]
+    for a, b, r0, r1, side in ((ring[0], ring[1], 78, 70, 1), (ring[1], ring[2], 66, 72, 1), (ring[2], ring[3], 72, 79, -0.4)):
+        for i in range(n):
+            k = (i + 1) % n
+            mid = Vector(a[i]) + Vector(a[k])
+            q.add([a[i], a[k], b[k], b[i]], [_px(i * 18, r0), _px(i * 18 + 18, r0), _px(i * 18 + 18, r1), _px(i * 18, r1)], (mid.x * side, -0.3 if side > 0 else -1, mid.z * side))
+    f.add("fr", q.done(), (0, 0, 0), sheet(frame), smooth=0, ao=False)
+    q = Quads()
+    q.add(ring[3], [_px(64 + 126 * p[0] / w, 64 - 126 * p[2] / h) for p in ring[3]], (0, -1, 0))
+    f.add("gl", q.done(), (0, 0, 0), P.M("v2_mirror"), smooth=0, ao=False)
+
+
+def coat_hooks(x, y, z, yaw=0.0, mat="wood_dark", bag="fabric_red"):
+    """Board with three hooks, one bag on the middle one. (x, y) on the wall, front = -Y."""
+    f = F((x, y, z), yaw, "hook")
+    f.add("b", _board(0.38, 0.09, 0.03, 0.2), (0, -0.016, 0), sheet(mat), rot=(PI / 2, 0.01, 0), smooth=0, ao=False)
+    for i, sx in enumerate((-0.12, 0.0, 0.12)):
+        f.add("h%d" % i, _tube([(sx, -0.030, 0.015), (sx, -0.082, 0.005), (sx, -0.092, 0.042)], 0.010, 4), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    if bag:
+        body = S.loft([S.ring(0, 0, zz, a, b, 8, 3.0) for zz, a, b in ((0, 0.115, 0.030), (0.03, 0.135, 0.046), (0.15, 0.120, 0.044), (0.24, 0.100, 0.022))])
+        f.add("bag", _picture_uv(body, (4, 4, 124, 92)), (0, -0.085, -0.37), tint("seat", bag), rot=(0, 0.05, 0), smooth=40, ao=False)
+        f.add("s", _tube([(-0.085, -0.085, -0.14), (-0.01, -0.088, 0.018), (0.01, -0.088, 0.018), (0.085, -0.085, -0.13)], 0.009, 4), (0, 0, 0), sheet("leather_brown"), smooth=0, ao=False)
+
+
+def dome_light(x, y, z, r=0.215):
+    """Glass bowl under the ceiling, dead flies in the bottom. No light of its own."""
+    f = F((x, y, z), 0, "clamp")
+    f.add("r", _wrap(S.lathe([(r * 0.96, -0.030), (r, -0.026), (r, 0)], 12), (0, 64, 128, 80)), (0, 0, 0), P.M("v2_brass"), smooth=0, ao=False)
+    f.add("g", _wrap(S.lathe([(r * 0.30, -0.118), (r * 0.70, -0.096), (r * 0.94, -0.050), (r * 0.94, -0.026)], 12), (0, 10, 128, 118)), (0, 0, 0), P.M("v2_shade"), smooth=40, ao=False)
+
+
+def round_rug(x, y, rx, ry, mat="fabric_red"):
+    """Round rug: the drawing of rug() under a round outline."""
+    f = F((x, y, 0), 0, "rug")
+    n, q, t = 18, Quads(), 0.0155
+    top = [(math.cos(2 * PI * i / n) * rx, math.sin(2 * PI * i / n) * ry, t) for i in range(n)]
+    q.add(top, [_px(64 + 62 * p[0] / rx, 64 - 62 * p[1] / ry) for p in top], (0, 0, 1))
+    for i in range(n):
+        k = (i + 1) % n
+        q.rect([(*top[i][:2], 0.0005), (*top[k][:2], 0.0005), top[k], top[i]], (8, 5, 40, 7), (top[i][0], top[i][1], 0))
     f.add("r", q.done(), (0, 0, 0), tint("rug", mat), smooth=0, ao=False)

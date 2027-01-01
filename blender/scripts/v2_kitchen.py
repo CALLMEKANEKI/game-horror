@@ -12,7 +12,7 @@ from props import F
 from props_v2 import (DOOR_ZONE, DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _block, _board, _body, _darken, _frame, _front, _mix, _mul, _noise,
                       _picture_uv, _plain, _planar, _px, _tube, _uv_cells, _wrap, sheet, tint)
 
-ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap", "soap")
+ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap", "soap", "hob", "griddle", "duct", "shake_mixer", "pie_case", "ledge")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -404,3 +404,114 @@ def hand_dryer(x, y, z, yaw=0.0):
     f.add("b", _planar(S.prism([(0.01, -0.13), (0.01, 0.15), (-0.12, 0.15), (-0.165, 0.10), (-0.165, -0.06), (-0.13, -0.13)], 0.27), FACE), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
     f.add("n", _wrap(S.lathe([(0.046, -0.055), (0.038, 0.02)], 7), (0, 0, 128, 64)), (0, -0.085, -0.130), sheet("metal_dark"), smooth=0, ao=False)
     f.add("p", _wrap(S.move(S.lathe([(0.036, 0), (0.030, 0.016)], 8), rot=(PI / 2, 0, 0)), (0, 0, 64, 64)), (0, -0.163, 0.03), P.M("black"), smooth=0, ao=False)
+
+
+# ------------------------------------------------------------------ cooking line and bar
+def hob(x, y, z, yaw=0.0):
+    """Built-in gas hob on a worktop, four iron crosses."""
+    f = F((x, y, z), yaw, "hob")
+    bm = S.move(S.box((0.56, 0.48, 0.020)), (0, 0, 0.010))
+    bm.normal_update()
+    lid, rest = S.split_faces(bm, lambda q: q.normal.z < 0.9)
+    f.add("t", _picture_uv(lid, axes=(0, 1)), (0, 0, 0), P.M("v2_hob"), smooth=0, ao=False)
+    f.add("e", _planar(rest, EDGE), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+    for i, (dx, dy, r) in enumerate(((-0.14, -0.10, 0.085), (0.14, -0.10, 0.072), (-0.14, 0.11, 0.072), (0.14, 0.11, 0.085))):
+        for k in range(2):
+            a = k * PI / 2 + 0.08 * (i == 1)
+            c, s = math.cos(a) * r, math.sin(a) * r
+            f.add("g%d%d" % (i, k), _tube([(dx - c, dy - s, 0.020), (dx - c, dy - s, 0.042 + 0.001 * k), (dx + c, dy + s, 0.042 + 0.001 * k), (dx + c, dy + s, 0.020)], 0.009, 4, rows=EDGE), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+
+
+def _t_griddle():
+    """Steel plate from above: burnt ring in the middle, scraper marks, grease channel in front."""
+    r = np.random.default_rng(1310)
+    xx, yy = C.grid()
+    img = _plain((0.20, 0.195, 0.19), 1310, 0.10)
+    img = _mix(img, (0.055, 0.045, 0.04), np.exp(-(((xx - 52) / 34) ** 2 + ((yy - 56) / 26) ** 2)) * np.clip(0.85 + 0.5 * _noise(r, 16, 8), 0, 1))
+    img = _mix(img, (0.34, 0.33, 0.31), np.exp(-(((xx - 100) / 16) ** 2 + ((yy - 50) / 30) ** 2)) * 0.5)
+    img[112:122, 6:122] = (0.05, 0.04, 0.03)
+    return img
+
+
+P.LIB["v2_griddle"] = _t_griddle
+
+
+def griddle(x, y, yaw=0.0, w=1.5, d=0.75, h=0.9):
+    """Flat-top grill of a diner kitchen on a steel cabinet, splash guard, five knobs."""
+    f = F((x, y, 0), yaw, "Grill")
+    f.add("b", _body(w - 0.02, d - 0.05, 0.10, h - 0.03, 0.16), (0, 0.02, 0), sheet("metal"), smooth=0)
+    f.add("k", _block(w - 0.10, d - 0.14, 0.10), (0, 0.03, 0), P.M("black"), smooth=0)
+    bm = S.move(S.box((w, d, 0.045)), (0, 0, h - 0.0075))
+    bm.normal_update()
+    lid, rest = S.split_faces(bm, lambda q: q.normal.z < 0.9)
+    f.add("t", _picture_uv(lid, axes=(0, 1)), (0, 0, 0), P.M("v2_griddle"), smooth=0)
+    f.add("e", _planar(rest, EDGE), (0, 0, 0), sheet("metal"), smooth=0)
+    f.add("s", _planar(S.prism([(d / 2 - 0.03, h + 0.01), (d / 2, h + 0.01), (d / 2, h + 0.20), (d / 2 - 0.015, h + 0.20)], w), FACE), (0, 0, 0), sheet("metal"), smooth=0)
+    for i in range(5):
+        k = S.lathe([(0.028, 0), (0.026, 0.016), (0.017, 0.032)], 6)
+        k.transform(Matrix.Rotation(PI / 2, 4, "X") @ Matrix.Rotation(0.6 if i == 1 else 0.0, 4, "Z"))
+        f.add("n%d" % i, _wrap(k, (0, 0, 64, 64)), (-w / 2 + w * (i + 0.5) / 5, -d / 2 + 0.045, h - 0.11), P.M("black"), smooth=0, ao=False)
+    for sx in (-1, 1):
+        f.add("d%d" % sx, _front(w / 2 - 0.05, 0.50, 0.022, DOOR_ZONE, sx > 0), (sx * w / 4, -d / 2 + 0.036, 0.40), tint("front", "metal"), smooth=0)
+        _steel_bar(f, "h%d" % sx, (sx * 0.06, -d / 2 + 0.026, 0.52), 0.16, True)
+    f.hit("c", (w, d, h), (0, 0, h / 2))
+
+
+def duct(x, y, z0, z1, s=0.4, mat="metal"):
+    """Square air duct with two flanges."""
+    f = F((x, y, 0), 0, "Vent")
+    f.add("d", _body(s, s, z0, z1, 0.10), (0, 0, 0), sheet(mat), smooth=0, ao=False)
+    for i, k in enumerate((0.25, 0.75)):
+        f.add("f%d" % i, _block(s + 0.05, s + 0.05, 0.035), (0, 0, z0 + (z1 - z0) * k), sheet(mat), smooth=0, ao=False)
+
+
+def shake_mixer(x, y, z, yaw=0.0):
+    """Milkshake mixer: weighted foot, post, motor head, steel cup."""
+    f = F((x, y, z), yaw, "shake")
+    f.add("b", _planar(S.loft([S.ring(0, 0, zz, a, b, 8, 4.0) for zz, a, b in ((0, 0.095, 0.115), (0.022, 0.095, 0.115), (0.035, 0.075, 0.095))]), FACE), (0, 0, 0), sheet("plastic_teal"), smooth=0, ao=False)
+    f.add("p", _tube([(0, 0.075, 0.03), (0, 0.070, 0.40)], 0.022, 5), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    f.add("m", _planar(S.loft([S.ring(0, 0, zz, a, b, 8, 3.0) for zz, a, b in ((0.37, 0.050, 0.085), (0.40, 0.065, 0.105), (0.49, 0.060, 0.100), (0.53, 0.035, 0.070))]), FACE), (0, 0.01, 0), sheet("plastic_teal"), smooth=35, ao=False)
+    f.add("s", _tube([(0, -0.045, 0.37), (0, -0.045, 0.20)], 0.008, 4), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    f.add("c", _wrap(S.lathe([(0.038, 0.036), (0.050, 0.20), (0.046, 0.20), (0.040, 0.12)], 8), (0, 0, 128, 64)), (0, -0.045, 0), sheet("chrome"), smooth=0, ao=False)
+
+
+def _t_pie():
+    """From above: lattice crust, cherry filling, a darker rim."""
+    r = np.random.default_rng(1311)
+    xx, yy = C.grid()
+    img = _plain((0.42, 0.08, 0.07), 1311, 0.12)
+    img[((xx + yy) % 26 < 11) | ((xx - yy) % 26 < 11)] = (0.68, 0.46, 0.23)
+    d = np.hypot(xx - 64, yy - 64)
+    img[d > 50] = (0.60, 0.38, 0.18)
+    return _mix(img, (0.30, 0.16, 0.08), np.clip(0.3 + 0.8 * _noise(r, 16, 8), 0, 0.5))
+
+
+P.LIB["v2_pie"] = _t_pie
+
+
+def pie_case(x, y, z, yaw=0.0, w=1.1, d=0.5, h=0.5):
+    """Cake display on a counter, open to the front: chrome posts, glass shelf edge, five pies, one with a piece missing."""
+    f = F((x, y, z), yaw, "PieCase")
+    f.add("b", _block(w + 0.02, d + 0.02, 0.05), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    f.add("t", _block(w, d, 0.035, 0.3, 0.012), (0, 0, h - 0.035), sheet("chrome"), smooth=0, ao=False)
+    f.add("k", S.move(_board(w - 0.04, h - 0.08, 0.016, 0.1), (0, d / 2 - 0.02, h / 2 + 0.005), (PI / 2, 0, 0)), (0, 0, 0), sheet("plastic_white"), smooth=0, ao=False)
+    f.add("s", S.move(_board(w - 0.04, d - 0.10, 0.018), (0, 0.02, 0.255)), (0, 0, 0), sheet("plastic_white"), smooth=0, ao=False)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            f.add("p%d%d" % (sx, sy), _tube([(sx * (w / 2 - 0.02), sy * (d / 2 - 0.02), 0.04), (sx * (w / 2 - 0.02), sy * (d / 2 - 0.02), h - 0.02)], 0.014, 4), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    for i, (px, pz, cut) in enumerate(((-0.34, 0.05, 0), (0.0, 0.05, 2), (0.34, 0.05, 0), (-0.20, 0.264, 0), (0.24, 0.264, 3))):
+        n, q = 10, Quads()
+        for j in range(n - cut):
+            a, b = 2 * PI * j / n - 2.0, 2 * PI * (j + 1) / n - 2.0
+            A, B = (math.cos(a), math.sin(a)), (math.cos(b), math.sin(b))
+            q.add([(0, 0, 0.058), (A[0] * 0.13, A[1] * 0.13, 0.050), (B[0] * 0.13, B[1] * 0.13, 0.050)], [_px(64, 64), _px(64 + 62 * A[0], 64 - 62 * A[1]), _px(64 + 62 * B[0], 64 - 62 * B[1])], (0, 0, 1))
+            q.add([(A[0] * 0.13, A[1] * 0.13, 0.050), (B[0] * 0.13, B[1] * 0.13, 0.050), (B[0] * 0.105, B[1] * 0.105, 0.0), (A[0] * 0.105, A[1] * 0.105, 0.0)], [_px(2, 2), _px(20, 2), _px(20, 8), _px(2, 8)], (A[0] + B[0], A[1] + B[1], 0))
+        if cut:
+            for a, s in ((-2.0, 1), (2 * PI * (n - cut) / n - 2.0, -1)):
+                q.add([(0, 0, 0), (math.cos(a) * 0.105, math.sin(a) * 0.105, 0), (math.cos(a) * 0.13, math.sin(a) * 0.13, 0.050), (0, 0, 0.058)], [_px(64, 64), _px(74, 64), _px(76, 56), _px(64, 56)], (math.sin(a) * s, -math.cos(a) * s, 0))
+        f.add("pie%d" % i, q.done(), (px, 0.0, pz), P.M("v2_pie"), smooth=0, ao=False)
+
+
+def ledge(x, y, z, yaw=0.0, w=2.0, d=0.35, mat="chrome"):
+    """Serving board in a wall opening. z = middle of the board."""
+    F((x, y, z), yaw, "Sill").add("b", _board(w, d, 0.05, 0.1, 0.0, 0.014), (0, 0, 0), sheet(mat), smooth=0, ao=False)

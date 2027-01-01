@@ -9,9 +9,9 @@ import common as C
 import props as P
 import shapes as S
 from props import F
-from props_v2 import FACE, LOW, N, PI, TINT, Quads, _bend, _frame, _mix, _mul, _noise, _picture_uv, _plain, _planar, _px, _tube, _uvl, _wrap, _write, sheet, tint
+from props_v2 import EDGE, FACE, LOW, N, PI, TINT, Quads, _bend, _frame, _mix, _mul, _noise, _picture_uv, _plain, _planar, _px, _tube, _uvl, _wrap, _write, sheet, tint
 
-ITEMS = ("cup", "bottle", "can", "tumbler", "shoes", "clothes", "trash_bin", "trash_bag", "paper", "crumpled", "poster", "cable", "ashtray", "photo")
+ITEMS = ("cup", "bottle", "can", "tumbler", "shoes", "clothes", "trash_bin", "trash_bag", "paper", "crumpled", "poster", "cable", "ashtray", "photo", "phone", "desk_phone", "pay_phone", "knife", "jewel_box", "perfume", "splat")
 
 
 # ------------------------------------------------------------------ drawings
@@ -423,3 +423,114 @@ def photo(x, y, z, yaw=0.0):
     f = F((x, y, z), yaw, "photo")
     _frame(f, "p", 0.17, 0.22, 0.018, -0.012, -0.008, -0.004, 0.010, sheet("wood_dark"), P.M("v2_photo"), (0, 0, 0.111), (-0.12, 0, 0), cover=True)
     f.add("strut", _tube([(0, 0.020, 0.135), (0, 0.072, 0.003)], 0.006, 4), (0, 0, 0), sheet("wood_dark"), smooth=0, ao=False)
+
+
+# ------------------------------------------------------------------ things on tables and in hands
+def _t_phone():
+    """Columns 0-63: lit screen with a clock and a message. Columns 64-127: black back and edges."""
+    xx, yy = C.grid()
+    img = np.ones((N, N, 3)) * C.col((0.16, 0.30, 0.42)) * (1.2 - 0.5 * yy / N)[:, :, None]
+    _write(img, "1:07", 10, 20, 2, (0.86, 0.92, 0.94))
+    img[52:74, 8:56] = (0.70, 0.76, 0.78)
+    img[58:61, 13:44] = img[65:68, 13:36] = (0.24, 0.28, 0.32)
+    img[:, 64:] = (0.03, 0.03, 0.035)
+    img[:, :4] = img[:, 60:64] = img[:6, :64] = img[122:, :64] = (0.02, 0.02, 0.025)
+    return img
+
+
+def _t_deskphone():
+    """Columns 0-63 key pad of a wall or desk phone, 64-127 plain black plastic with a paper label."""
+    img = _plain((0.085, 0.085, 0.09), 1521, 0.06)
+    for a in range(4):
+        for b in range(3):
+            img[36 + a * 21:50 + a * 21, 10 + b * 17:22 + b * 17] = (0.56, 0.55, 0.51)
+    img[8:26, 10:54] = (0.50, 0.47, 0.38)
+    img[14:17, 15:48] = (0.16, 0.14, 0.12)
+    img[20:40, 78:114] = (0.55, 0.52, 0.42)
+    return img
+
+
+P.LIB.update({"v2_phone": _t_phone, "v2_deskphone": _t_deskphone})
+P.EMIT["v2_phone"] = 1.3
+
+
+def phone(x, y, z, yaw=0.0):
+    """Smartphone lying face up, screen on. (x, y, z): on the table."""
+    f = F((x, y, z), yaw, "Phone")
+    bm = S.box((0.076, 0.155, 0.012))
+    bm.normal_update()
+    face, rest = S.split_faces(bm, lambda q: q.normal.z < 0.9)
+    f.add("s", _picture_uv(face, (0, 0, 64, 128), (0, 1)), (0, 0, 0.0065), P.M("v2_phone"), smooth=0, ao=False)
+    f.add("b", _picture_uv(rest, (70, 50, 120, 120), (0, 1)), (0, 0, 0.0065), P.M("v2_deskphone"), smooth=0, ao=False)
+
+
+def _handset(f, n, p, rot=(0, 0, 0)):
+    path = [(0, -0.105, 0.0), (0, -0.088, 0.026), (0, 0.0, 0.036), (0, 0.088, 0.026), (0, 0.105, 0.0)]
+    f.add(n, _picture_uv(S.tube(path, 0.020, 6), (70, 50, 120, 120), (0, 1)), p, P.M("v2_deskphone"), rot=rot, smooth=0, ao=False)
+
+
+def desk_phone(x, y, z, yaw=0.0):
+    """Push-button phone with its receiver on the cradle. Keys face -Y."""
+    f = F((x, y, z), yaw, "Phone")
+    bm = S.prism([(-0.095, 0), (0.095, 0), (0.095, 0.072), (0.055, 0.076), (-0.095, 0.026)], 0.17)
+    bm.normal_update()
+    keys, rest = S.split_faces(bm, lambda q: not (0.5 < q.normal.z < 0.985 and q.normal.y < -0.1))
+    f.add("k", _picture_uv(keys, (0, 0, 64, 128), (0, 1)), (0, 0, 0), P.M("v2_deskphone"), smooth=0, ao=False)
+    f.add("b", _picture_uv(rest, (70, 50, 120, 120), (0, 1)), (0, 0, 0), P.M("v2_deskphone"), smooth=0, ao=False)
+    _handset(f, "h", (0, 0.070, 0.078), (0, 0, PI / 2))
+
+
+def pay_phone(x, y, z, yaw=0.0):
+    """Wall telephone: steel box, key pad, receiver on a hook, cord. (x, y) on the wall, z = middle, front = -Y."""
+    f = F((x, y, z), yaw, "Phone")
+    bm = S.prism([(0.0, -0.27), (-0.13, -0.27), (-0.15, -0.20), (-0.11, 0.27), (0.0, 0.27)], 0.30)
+    bm.normal_update()
+    f.add("b", _planar(bm, FACE), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    q = Quads()
+    slope = lambda zz: -0.15 + 0.04 * (zz + 0.20) / 0.47 - 0.006
+    q.rect([(-0.03, slope(-0.17), -0.17), (0.13, slope(-0.17), -0.17), (0.13, slope(0.15), 0.15), (-0.03, slope(0.15), 0.15)], (0, 0, 64, 128), (0, -1, 0))
+    f.add("k", q.done(), (0, 0, 0), P.M("v2_deskphone"), smooth=0, ao=False)
+    q = Quads()
+    q.rect([(-0.13, slope(0.18), 0.18), (0.13, slope(0.18), 0.18), (0.13, slope(0.25), 0.25), (-0.13, slope(0.25), 0.25)], (4, 4, 60, 30), (0, -1, 0))
+    f.add("l", q.done(), (0, 0, 0), P.M("screen_glow"), smooth=0, ao=False)
+    _handset(f, "h", (-0.088, -0.145, 0.03), (PI / 2, 0, 0))
+    f.add("c", _tube([(-0.088, -0.16, -0.085), (-0.10, -0.17, -0.30), (-0.03, -0.14, -0.44), (0.05, -0.10, -0.35), (0.06, -0.07, -0.26)], 0.009, 4), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
+
+
+def knife(x, y, z, yaw=0.0):
+    """Kitchen knife, point to -Y. (x, y, z): middle of the handle."""
+    f = F((x, y, z), yaw, "Knife")
+    f.add("h", _planar(S.prism([(-0.055, -0.014), (0.060, -0.018), (0.065, 0.012), (-0.055, 0.014)], 0.022), EDGE), (0, 0, 0), sheet("wood_dark"), smooth=0, ao=False)
+    f.add("b", _planar(S.prism([(-0.055, 0.014), (-0.055, -0.026), (-0.20, -0.022), (-0.29, 0.014)], 0.005), FACE), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+
+
+def jewel_box(x, y, z, yaw=0.0, mat="fabric_red"):
+    """Small velvet box with a brass clasp."""
+    f = F((x, y, z), yaw, "jewel")
+    f.add("b", _picture_uv(S.box((0.14, 0.10, 0.038)), (4, 96, 124, 126)), (0, 0, 0.019), tint("seat", mat), smooth=0, ao=False)
+    f.add("l", _picture_uv(S.box((0.146, 0.106, 0.022), 0.0, (0.90, 0.86)), (4, 4, 124, 92), (0, 1)), (0, 0, 0.0495), tint("seat", mat), smooth=0, ao=False)
+    f.add("c", S.box((0.022, 0.010, 0.020)), (0, -0.053, 0.040), P.M("v2_brass"), smooth=0, ao=False)
+
+
+def perfume(x, y, z, h=0.12, mat="plastic_red"):
+    """Scent bottle: square flask, gold cap."""
+    f = F((x, y, z), (x * 310 + y * 170) % 60 - 30, "bottle")
+    f.add("b", _picture_uv(S.loft([S.ring(0, 0, zz, r, r * 0.7, 8, 4.0) for zz, r in ((0, 0.026), (h * 0.55, 0.030), (h * 0.68, 0.010))])), (0, 0, 0), tint("soap", mat), smooth=0, ao=False)
+    f.add("c", _wrap(S.lathe([(0.013, h * 0.68), (0.012, h)], 6), (0, 64, 64, 80)), (0, 0, 0), P.M("v2_brass"), smooth=0, ao=False)
+
+
+def splat(x, y, z, yaw=0.0, w=0.8, h=0.5, seed=1):
+    """Dried stain on a wall: ragged edge, three runs downwards. (x, y) on the wall, front = -Y."""
+    f, r = F((x, y, z), yaw, "Splat"), random.Random(seed)
+    n, q = 30, Quads()
+    runs = {r.randint(18, 19): 0.55, r.randint(21, 23): 1.0, r.randint(25, 26): 0.75}
+    pts = []
+    for i in range(n):
+        a = 2 * PI * i / n
+        k = r.uniform(0.62, 1.0)
+        pts.append((math.cos(a) * w / 2 * k, math.sin(a) * h / 2 * k - runs.get(i, 0) * h * 0.6))
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        q.add([(0, -0.014, 0), (a[0], -0.014, a[1]), (b[0], -0.014, b[1])], [_px(64 + 90 * p[0], 64 - 90 * p[1]) for p in ((0, 0), a, b)], (0, -1, 0))
+        q.add([(a[0], -0.014, a[1]), (b[0], -0.014, b[1]), (b[0] * 1.02, 0, b[1] * 1.02), (a[0] * 1.02, 0, a[1] * 1.02)], [_px(4, 4), _px(20, 4), _px(20, 8), _px(4, 8)], (a[0] + b[0], -0.1, a[1] + b[1]))
+    f.add("s", q.done(), (0, 0, 0), P.M("blood"), smooth=0, ao=False)

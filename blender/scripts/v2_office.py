@@ -2,7 +2,7 @@
 import math
 
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import common as C
 import furniture as OLD
@@ -13,7 +13,7 @@ from props_v2 import (DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _ben
                       _picture_uv, _plain, _planar, _px, _top, _tube, _wrap, _write, sheet, tint)
 from v2_kitchen import _steel_bar
 
-ITEMS = ("office_chair", "desk", "monitor", "keyboard", "cubicle", "copier", "vending", "register", "ceil_light", "diner_stool", "jukebox", "tv", "office_bench")
+ITEMS = ("office_chair", "desk", "monitor", "keyboard", "cubicle", "copier", "vending", "register", "ceil_light", "diner_stool", "jukebox", "tv", "office_bench", "menu_board", "wall_clock", "neon_sign", "neon_strip", "iv_stand", "patient_monitor", "tray")
 
 
 # ------------------------------------------------------------------ drawings
@@ -460,3 +460,131 @@ def jukebox(x, y, yaw):
         f.add("tr%d" % sx, S.move(_board(0.34, 0.05, 0.035, 0.2), (sx * 0.395, -0.262, 0.235), UP), (0, 0, 0), sheet("chrome"), smooth=0)
     f.hit("c", (0.9, 0.56, 1.5), (0, 0, 0.75))
     light(f.w((0, -0.8, 1.0)), (0.5, 0.6, 1.0), 0.8, 4.5)
+
+
+# ------------------------------------------------------------------ signs and clocks
+def _t_menu():
+    """Black board, white plastic letters, two prices missing. Rows 0-31 are used (4 m x 0.8 m: 3 cm per pixel)."""
+    img = _plain((0.05, 0.05, 0.055), 1220, 0.10)
+    pale, warm = (0.80, 0.77, 0.68), (0.80, 0.52, 0.18)
+    _write(img, "MENU", 52, 2, 1, warm)
+    for i, (a, b) in enumerate((("BURGER 7", "COFFEE 2"), ("FRIES 3", "SHAKE"), ("HOT DOG", "PIE 4"))):
+        _write(img, a, 8, 9 + i * 7, 1, pale)
+        _write(img, b, 74, 9 + i * 7, 1, pale)
+    return img
+
+
+def _t_clock():
+    """Clock face, ten to two; yellowed, a stain at the lower edge."""
+    r = np.random.default_rng(1221)
+    xx, yy = C.grid()
+    img = _plain((0.70, 0.67, 0.57), 1221, 0.06)
+    u, v = xx - 63.5, yy - 63.5
+    d, a = np.hypot(u, v), np.arctan2(u, -v)
+    img[(d > 44) & (d < 55) & (np.abs((a + PI / 12) % (PI / 6) - PI / 12) * d < 3)] = (0.10, 0.09, 0.09)
+    for ang, ln, wd in ((-PI / 3, 42, 2.4), (PI / 3 * 0.98, 28, 3.4)):
+        along, side = u * math.sin(ang) - v * math.cos(ang), u * math.cos(ang) + v * math.sin(ang)
+        img[(along > -7) & (along < ln) & (np.abs(side) < wd)] = (0.07, 0.065, 0.065)
+    img = _mix(img, (0.40, 0.30, 0.18), np.clip((yy - 96) / 30 + 0.4 * _noise(r, 16, 8), 0, 1) * 0.5 * (yy > 84))
+    img[d > 61] = (0.30, 0.05, 0.06)
+    return img
+
+
+def _t_ecg():
+    """Bedside monitor: a flat green pulse line with two beats, numbers at the right."""
+    xx, yy = C.grid()
+    img = np.ones((N, N, 3)) * C.col((0.02, 0.05, 0.05))
+    img[(xx < 84) & ((yy % 24 < 1) | (xx % 21 < 1))] = (0.04, 0.10, 0.09)
+    for y0, amp, c in ((34, 22, (0.30, 0.90, 0.45)), (80, 9, (0.85, 0.75, 0.25)), (106, 6, (0.35, 0.70, 0.90))):
+        t = (xx[0] % 42) / 42
+        line = y0 - amp * (np.exp(-((t - 0.45) / 0.035) ** 2) - 0.35 * np.exp(-((t - 0.54) / 0.03) ** 2) + 0.18 * np.exp(-((t - 0.78) / 0.07) ** 2))
+        for x in range(84):
+            a, b = sorted((line[x], line[min(x + 1, 127)]))
+            img[int(a) - 1:int(b) + 2, x] = c
+    _write(img, "58", 92, 20, 3, (0.30, 0.90, 0.45))
+    _write(img, "91", 92, 68, 3, (0.35, 0.70, 0.90))
+    img[100:104, 92:118] = img[110:114, 92:108] = (0.45, 0.45, 0.40)
+    return img
+
+
+P.LIB.update({"v2_menu": _t_menu, "v2_clock": _t_clock, "v2_ecg": _t_ecg})
+P.EMIT["v2_ecg"] = 1.3
+
+
+def menu_board(x, y, z, yaw=0.0, w=4.0, h=0.8):
+    """Letter board above the pass of a diner. (x, y) on the wall."""
+    _frame(F((x, y, z), yaw, "Menu"), "m", w, h, 0.05, -0.055, -0.045, -0.038, 0.0, sheet("chrome"), P.M("v2_menu"), zone=(0, 0, 128, 32))
+
+
+def wall_clock(x, y, z, yaw=0.0, r=0.28):
+    f = F((x, y, z), yaw, "clock")
+    bm = S.lathe([(r, 0), (r, 0.040), (r - 0.018, 0.052)], 12)
+    bm.transform(Matrix.Rotation(PI / 2, 4, "X"))
+    bm.normal_update()
+    face, rest = S.split_faces(bm, lambda q: q.normal.y > -0.95)
+    f.add("f", _picture_uv(face), (0, 0, 0), P.M("v2_clock"), smooth=0, ao=False)
+    f.add("r", _planar(rest, EDGE), (0, 0, 0), sheet("vinyl_red"), smooth=0, ao=False)
+
+
+STROKES = {"O": [[(0, 0), (0, 1), (1, 1), (1, 0), (0, 0)]], "P": [[(0, 0), (0, 1), (1, 1), (1, 0.45), (0, 0.45)]],
+           "E": [[(1, 0), (0, 0), (0, 1), (1, 1)], [(0, 0.5), (0.8, 0.5)]], "N": [[(0, 0), (0, 1), (1, 0), (1, 1)]]}
+
+
+def neon_sign(x, y, z, yaw=0.0, text="OPEN", w=0.9, h=0.28, mat="neon_red"):
+    """Bent glass tubes on a black rail. Letters of STROKES only. (x, y, z) is the middle."""
+    f = F((x, y, z), yaw, "Neon")
+    cell = w / len(text)
+    for i, ch in enumerate(text):
+        for j, s in enumerate(STROKES[ch]):
+            f.add("l%d%d" % (i, j), S.tube([(-w / 2 + cell * (i + 0.15 + 0.70 * a), -0.025, -h / 2 + 0.02 + (h - 0.04) * b) for a, b in s], 0.014, 4), (0, 0, 0), P.M(mat), smooth=0, ao=False)
+    for k, zz in enumerate((-h / 2 - 0.012, h / 2 + 0.012)):
+        f.add("r%d" % k, S.box((w, 0.022, 0.018)), (0, 0, zz), sheet("black"), smooth=0, ao=False)
+    for k, sx in enumerate((-1, 1)):
+        f.add("s%d" % k, S.box((0.018, 0.018, h + 0.03)), (sx * (w / 2 - 0.009), 0, 0), sheet("black"), smooth=0, ao=False)
+
+
+def neon_strip(x, y, z, yaw=0.0, w=4.0, mat="neon_blue"):
+    """Long straight tube on brackets. (x, y) on the wall, front = -Y."""
+    f = F((x, y, z), yaw, "Neon")
+    f.add("t", S.tube([(-w / 2 + 0.05, -0.045, 0), (w / 2 - 0.05, -0.045, 0)], 0.020, 6), (0, 0, 0), P.M(mat), smooth=0, ao=False)
+    n = max(2, int(w / 2.2))
+    for i in range(n + 1):
+        f.add("b%d" % i, S.box((0.06, 0.070, 0.050)), (-w / 2 + 0.03 + (w - 0.06) * i / n, -0.034, 0), sheet("black"), smooth=0, ao=False)
+
+
+# ------------------------------------------------------------------ hospital
+def iv_stand(x, y, yaw=0.0):
+    """Drip stand on five castors, bag nearly empty, hose down to the bed."""
+    f = F((x, y, 0), yaw, "iv")
+    steel = sheet("metal")
+    for i in range(5):
+        a = 2 * PI * i / 5
+        c, s = math.cos(a), math.sin(a)
+        f.add("f%d" % i, _tube([(0, 0, 0.085), (c * 0.24, s * 0.24, 0.055)], 0.014, 4, 0.010), (0, 0, 0), steel, smooth=0)
+        f.add("w%d" % i, S.box((0.028, 0.028, 0.046)), (c * 0.235, s * 0.235, 0.024), P.M("black"), smooth=0)
+    f.add("p", _tube([(0, 0, 0.06), (0, 0, 1.90)], 0.013, 5), (0, 0, 0), steel, smooth=0)
+    f.add("h", _tube([(-0.11, 0, 1.915), (-0.09, 0, 1.885), (0.09, 0, 1.885), (0.11, 0, 1.915)], 0.007, 4), (0, 0, 0), steel, smooth=0)
+    f.add("b", _planar(S.loft([S.ring(0, 0, zz, a, b, 8, 3.0) for zz, a, b in ((1.62, 0.018, 0.012), (1.66, 0.052, 0.024), (1.83, 0.055, 0.020), (1.87, 0.020, 0.006))]), FACE), (-0.09, 0, 0), sheet("plastic_white"), smooth=40, ao=False)
+    f.add("t", _tube([(-0.09, 0, 1.62), (-0.10, -0.02, 1.30), (-0.03, -0.06, 0.95), (0.16, -0.08, 0.80)], 0.006, 3), (0, 0, 0), sheet("plastic_white"), smooth=0, ao=False)
+
+
+def patient_monitor(x, y, yaw=0.0):
+    """Heart monitor on a trolley stand, screen on, front = -Y."""
+    f = F((x, y, 0), yaw, "mon")
+    steel = sheet("metal")
+    for i in range(4):
+        a = PI / 4 + i * PI / 2
+        c, s = math.cos(a), math.sin(a)
+        f.add("f%d" % i, _tube([(0, 0, 0.09), (c * 0.24, s * 0.24, 0.055)], 0.016, 4, 0.011), (0, 0, 0), steel, smooth=0)
+        f.add("w%d" % i, S.box((0.03, 0.03, 0.046)), (c * 0.235, s * 0.235, 0.024), P.M("black"), smooth=0)
+    f.add("p", _tube([(0, 0, 0.06), (0, 0, 1.13)], 0.020, 5), (0, 0, 0), steel, smooth=0)
+    f.add("b", _planar(S.box((0.44, 0.13, 0.30), 0.0, (0.94, 0.94)), FACE), (0, 0.035, 1.30), sheet("plastic_white"), smooth=0, ao=False)
+    _frame(f, "s", 0.48, 0.35, 0.028, -0.052, -0.044, -0.038, -0.028, sheet("plastic_white"), P.M("v2_ecg"), (0, 0, 1.30), cover=True)
+    f.add("c", _tube([(0.16, 0.09, 1.20), (0.20, 0.10, 0.90), (0.10, 0.06, 0.60), (0.03, 0.03, 0.45)], 0.008, 4), (0, 0, 0), sheet("black"), smooth=0, ao=False)
+
+
+def tray(x, y, z, yaw=0.0, w=0.35, d=0.25):
+    """Steel instrument tray with a raised rim, empty."""
+    f = F((x, y, z), yaw, "Tray")
+    rings = [S.ring(0, 0, zz, a, b, 12, 5.0) for zz, a, b in ((0, w / 2 - 0.02, d / 2 - 0.02), (0.030, w / 2, d / 2), (0.030, w / 2 - 0.010, d / 2 - 0.010), (0.006, w / 2 - 0.028, d / 2 - 0.028))]
+    f.add("t", _planar(S.loft(rings), FACE), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
