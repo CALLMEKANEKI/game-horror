@@ -100,7 +100,7 @@ Chốt ngày 01/01/2027. Thay cho thứ tự theo số của prompt.
 | 10 | Prompt 05 đợt B, C | |
 | 11 | Prompt 05 đợt D: NPC và đặt nhân vật vào cảnh | Cuối cùng, khi bố cục mọi cảnh đã ổn định |
 
-Prompt 03 đã xong, trừ khe tường và cửa L02 (bảng "Việc cần sửa").
+Prompt 03 đã xong.
 
 ## Việc cần sửa
 
@@ -108,8 +108,8 @@ Cập nhật ngày 01/01/2027, sau khi thay đồ vật bằng `props_v2` (commi
 
 | Việc | Nơi xảy ra | Prompt | Trạng thái |
 |---|---|---|---|
-| **Khe tường:** tường ghép từ nhiều hộp, chưa dùng `wall()` | L02 (`build_beatrice_room.py`) | 03 | Chưa làm |
-| **Cửa mở được** | L02, L05, L06, L13, L15, L22, L24. Đã có: L01, L03 | 03 (L02), 06, 08, 10 | Chưa làm |
+| **Khe tường:** tường ghép từ nhiều hộp. Nay cả phòng là một lưới (`wall_shell` trong `build_beatrice_room.py`) | L02 | 03 | Xong |
+| **Cửa mở được** | L05, L06, L13, L15, L22, L24. Đã có: L01, L02, L03 | 06, 08, 10 | Chưa làm |
 | **Chuyển cảnh bằng cửa:** `to_scene` có rồi, chưa có tên spawn | L06, L18 (`door.gd`, `location_scene.gd`) | 06 | Chưa làm |
 | **Biên map và đường kéo dài** | L10, L11, L14, L16, L18, L19, L21, L25 và sân L22. Đã có: L08 | 06, 07, 08, 10 | Chưa làm |
 | **Hướng ghế:** sofa quay lưng về bàn, ghế quay lưng về giường | Sofa L15 (`locs_ch3.py:70`), ghế L24 (`locs_ch4.py:143`) | 08, 10 | Chưa làm |

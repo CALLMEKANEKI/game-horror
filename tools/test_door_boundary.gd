@@ -27,6 +27,9 @@ func _run() -> void:
 		await _open_scene("l03_kaine_apartment")
 		await _test_door("door_bedroom")
 		await _test_locked("door_bedroom")
+		await _open_scene("beatrice_room", "ch1_b")
+		await _test_door("door_front")
+		await _test_locked("door_front")
 		await _open_scene("l01_office")
 		await _test_door("door_restroom")
 		await _test_door("door_meeting")
@@ -48,10 +51,10 @@ func _check(ok: bool, what: String) -> void:
 	print("%s %s" % ["DAT " if ok else "LOI ", what])
 
 
-func _open_scene(id: String) -> void:
+func _open_scene(id: String, folder: String = "locations") -> void:
 	print("--- ", id)
 	_release()
-	change_scene_to_file("res://scenes/locations/%s.tscn" % id)
+	change_scene_to_file("res://scenes/%s/%s.tscn" % [folder, id])
 	await _ticks(3)
 	_player = root.get_camera_3d().get_parent() as CharacterBody3D
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

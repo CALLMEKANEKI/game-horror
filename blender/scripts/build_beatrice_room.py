@@ -13,7 +13,7 @@ Outputs:
 Conventions:
     - Blender Z-up, metres. glTF export converts to Y-up for Godot.
     - Object names ending in "-col" get a trimesh StaticBody3D when Godot imports the GLB.
-    - Empties named spawn_*, light_*, interact_* are markers. Godot code replaces them.
+    - Empties named spawn_*, light_*, interact_*, door_* are markers. Godot code replaces them.
     - Room interior: x in [-3.5, 3.5], y in [-2.75, 2.75], z in [0, 2.8].
       Back wall (-Y): bed + wardrobe. Left wall (-X): window + sofa. Right wall (+X): desk + bookshelf.
       Front wall (+Y): kitchenette, fridge, door (right).
@@ -292,7 +292,7 @@ GROUPS = [
 MARKER_GROUPS = {
     "light_kitchen": (0, 1), "light_lamp_l": (-1, -1), "light_lamp_r": (-1, -1), "light_window": (-1, 0),
     "interact_wardrobe": (0, -1), "interact_mirror": (1, -1), "interact_necklace_box": (1, 0),
-    "interact_door": (1, 1), "interact_window": (-1, 0), "interact_bed": (-1, -1),
+    "interact_window": (-1, 0), "interact_bed": (-1, -1),
     "interact_sofa": (-1, 1), "interact_fridge": (0, 1), "interact_bookshelf": (1, 0),
 }
 
@@ -484,42 +484,124 @@ OXL, OYB, OYF = -3.5, -2.75, 2.75   # old wall positions (furniture is authored 
 W, D, H = 7.0 + 2 * DX, 5.5 + 2 * DY, 3.6
 XL, XR, YB, YF = -W / 2, W / 2, -D / 2, D / 2
 
-add_box("Floor", (W + 0.2, D + 0.2, 0.1), (0, 0, -0.05), "floor_wood", tile=2.0, collide=True)
+DOOR_X, DOOR_W, DOOR_H = 3.75, 0.9, 2.1
+DOOR_HOLE = (DOOR_X - DOOR_W / 2 - 0.02, DOOR_X + DOOR_W / 2 + 0.02, -0.05, DOOR_H + 0.03)      # the frame overlaps the edge, as in P.wall_grid()
+HX0, HX1, HY0, HY1 = 2.25, 5.25, YF + 0.1, YF + 1.9           # short closed hallway, so that the open door does not show the void
+LEVELS = [-0.05, 0.12, 0.90, 0.94, 1.51, 2.10, DOOR_H + 0.03, H - 0.07, H + 0.05]   # shared by all walls
+SHELL_MATS = ("wall_plaster", "dado", "trim", "tiles")
+
+
+def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts):
+    """All four walls of a room as one mesh seen from inside. Base board, dado, rail and crown are steps in this mesh, not
+    boxes in front of it, and every face shares its corner points with the next one, so vertex snapping cannot open a crack.
+    profile(side, u, z) -> (how far the surface stands out into the room, material); holes: {side: (u0, u1, z0, z1)};
+    hole_depth: where the edge of a hole ends (negative = into the wall); cuts: {side: extra cut positions}."""
+    frames = {"s": (x0, x1, lambda u, d: (u, y0 + d)), "n": (x0, x1, lambda u, d: (u, y1 - d)),
+              "w": (y0, y1, lambda u, d: (x0 + d, u)), "e": (y0, y1, lambda u, d: (x1 - d, u))}
+    ends = {"s": ("w", "e"), "n": ("w", "e"), "w": ("s", "n"), "e": ("s", "n")}
+    us = {}
+    for side, (a, b, _) in frames.items():
+        # No other cuts: extra points along a straight board make it wobble when the camera moves.
+        us[side] = sorted({a, b, *cuts.get(side, ()), *(holes[side][:2] if side in holes else ())})
+
+    def cell(side, i, j):
+        u, z = (us[side][i] + us[side][i + 1]) / 2, (LEVELS[j] + LEVELS[j + 1]) / 2
+        h = holes.get(side)
+        if h and h[0] < u < h[1] and h[2] < z < h[3]:
+            return hole_depth, None
+        return profile(side, u, z)
+
+    def point(side, i, j, k, depth):
+        """Corner i of the cells in band j, at level k. At the room corners it lies on the surface of the next wall (mitre)."""
+        a, b, at = frames[side]
+        near = 0 if side in "sw" else len(us[ends[side][0]]) - 2
+        far = 0 if side in "sw" else len(us[ends[side][1]]) - 2
+        u = min(max(us[side][i], a + cell(ends[side][0], near, j)[0]), b - cell(ends[side][1], far, j)[0])
+        return (*at(u, depth), LEVELS[k])
+
+    bm = bmesh.new()
+    uv = C.uv_layer(bm)
+    verts = {}
+
+    def face(pts, normal, mat):
+        vs = []
+        for p in pts:
+            v = verts.setdefault(tuple(round(c, 5) for c in p), None) or bm.verts.new(p)
+            verts[tuple(round(c, 5) for c in p)] = v
+            if v not in vs:
+                vs.append(v)
+        if len(vs) < 3:
+            return
+        fc = bm.faces.new(vs)
+        fc.normal_update()
+        if fc.calc_area() < 1e-8:
+            bm.faces.remove(fc)
+            return
+        if fc.normal.dot(Vector(normal)) < 0:
+            fc.normal_flip()
+        fc.material_index = SHELL_MATS.index(mat)
+        ax, tile = max(range(3), key=lambda c: abs(normal[c])), 2.0 if mat == "wall_plaster" else 1.0
+        for lp in fc.loops:
+            c = lp.vert.co
+            lp[uv].uv = [q / tile for q in ((c.y, c.z), (c.x, c.z), (c.x, c.y))[ax]]
+
+    for side in frames:
+        inward = {"s": (0, 1, 0), "n": (0, -1, 0), "w": (1, 0, 0), "e": (-1, 0, 0)}[side]
+        along = (1, 0, 0) if side in "sn" else (0, 1, 0)
+        for i in range(len(us[side]) - 1):
+            for j in range(len(LEVELS) - 1):
+                d, mat = cell(side, i, j)
+                if mat:
+                    face([point(side, i, j, j, d), point(side, i + 1, j, j, d), point(side, i + 1, j, j + 1, d), point(side, i, j, j + 1, d)], inward, mat)
+                if j + 2 < len(LEVELS):                       # step to the band above
+                    e, other = cell(side, i, j + 1)
+                    if mat or other:
+                        face([point(side, i, j, j + 1, d), point(side, i + 1, j, j + 1, d), point(side, i + 1, j + 1, j + 1, e), point(side, i, j + 1, j + 1, e)],
+                             (0, 0, 1 if d > e else -1), (mat if d > e else other) or mat or other)
+                if i + 2 < len(us[side]):                     # step to the next cell in this band
+                    e, other = cell(side, i + 1, j)
+                    if d != e:
+                        face([point(side, i + 1, j, j, d), point(side, i + 1, j, j, e), point(side, i + 1, j, j + 1, e), point(side, i + 1, j, j + 1, d)],
+                             [c if d > e else -c for c in along], (mat if d > e else other) or mat or other)
+    obj = _finish(name, bm, SHELL_MATS[0], (0, 0, 0), (0, 0, 0), (1, 1, 1), False, shift=False)
+    for mat in SHELL_MATS[1:]:
+        obj.data.materials.append(MATERIALS[mat])
+    obj["keep"] = True
+
+
+def moulding(side, u, z, door_side="n"):
+    """Base board, wainscot (dado), chair rail and crown. No rail on the west wall, where the room has its window."""
+    if z > H - 0.07:
+        return 0.07, "trim"
+    if z < 0.94 and not (side == door_side and abs(u - DOOR_X) < 0.51):     # the door frame stands here
+        if z < 0.12:
+            return 0.035, "trim"
+        if z < 0.90:
+            return 0.025, "dado"
+        if side != "w" and not (side == "n" and -1.1 < u < 1.3):
+            return 0.045, "trim"
+    if side == "n" and -1.1 < u < 1.3 and 0.90 < z < 1.51:                   # tiles above the kitchen counter
+        return 0.02, "tiles"
+    return 0.0, "wall_plaster"
+
+
+DOOR_CUTS = (DOOR_X - 0.51, DOOR_X + 0.51)
+wall_shell("Walls", XL, YB, XR, YF, moulding, {"w": (-0.9, 0.9, 0.90, 2.10), "n": DOOR_HOLE}, -0.1,
+           {"n": (-1.1, 1.3) + DOOR_CUTS, "w": (YB + 0.045, YF - 0.045)})
+wall_shell("Hall_Walls", HX0, HY0, HX1, HY1, lambda side, u, z: moulding("e" if side == "n" else side, u, z, "s"), {"s": DOOR_HOLE}, 0.0,
+           {"s": DOOR_CUTS, "w": (HY0 + 0.045, HY1 - 0.045)})
+P.floor_patches([(XL - 0.1, YB - 0.1, XR + 0.1, HY0, "floor_wood", 2.0), (HX0 - 0.1, HY0, HX1 + 0.1, HY1 + 0.1, "floor_wood", 2.0)], cell=20.0)
 add_box("Ceiling", (W + 0.2, D + 0.2, 0.1), (0, 0, H + 0.05), "ceiling", tile=2.0, collide=True)
-add_box("Wall_Back", (W + 0.2, 0.1, H), (0, YB - 0.05, H / 2), "wall_plaster", tile=2.0, collide=True)
-
-# Left wall (-X) with window opening y[-0.9,0.9], z[0.9,2.1]
-add_box("Wall_Left_Low", (0.1, D, 0.9), (XL - 0.05, 0, 0.45), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Left_High", (0.1, D, H - 2.1), (XL - 0.05, 0, 2.1 + (H - 2.1) / 2), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Left_A", (0.1, D / 2 - 0.9, 1.2), (XL - 0.05, -(0.9 + (D / 2 - 0.9) / 2), 1.5), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Left_B", (0.1, D / 2 - 0.9, 1.2), (XL - 0.05, 0.9 + (D / 2 - 0.9) / 2, 1.5), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Right", (0.1, D, H), (XR + 0.05, 0, H / 2), "wall_plaster", tile=2.0, collide=True)
-
-# Front wall (+Y) with door opening x[2.3,3.2], z[0,2.15]
-add_box("Wall_Front_Main", (7.8, 0.1, H), (-0.6, YF + 0.05, H / 2), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Front_End", (0.3, 0.1, H), (4.35, YF + 0.05, H / 2), "wall_plaster", tile=2.0, collide=True)
-add_box("Wall_Front_Lintel", (0.9, 0.1, H - 2.15), (3.75, YF + 0.05, 2.15 + (H - 2.15) / 2), "wall_plaster", tile=2.0, collide=True)
-
-# Wainscot (dado), chair rail, baseboard, crown molding: these make the walls look built, not boxed
-add_box("Dado_Back", (W, 0.025, 0.9), (0, YB + 0.0125, 0.45), "dado")
-add_box("Dado_Left", (0.025, D, 0.9), (XL + 0.0125, 0, 0.45), "dado")
-add_box("Dado_Right", (0.025, D, 0.9), (XR - 0.0125, 0, 0.45), "dado")
-add_box("Dado_Front_Main", (7.8, 0.025, 0.9), (-0.6, YF - 0.0125, 0.45), "dado")
-add_box("Dado_Front_End", (0.3, 0.025, 0.9), (4.35, YF - 0.0125, 0.45), "dado")
-add_box("Rail_Back", (W, 0.045, 0.04), (0, YB + 0.0225, 0.92), "trim")
-add_box("Rail_Right", (0.045, D, 0.04), (XR - 0.0225, 0, 0.92), "trim")
-add_box("Rail_Front_Main", (7.8, 0.045, 0.04), (-0.6, YF - 0.0225, 0.92), "trim")
-add_box("Base_Back", (W, 0.035, 0.12), (0, YB + 0.0175, 0.06), "trim")
-add_box("Base_Left", (0.035, D, 0.12), (XL + 0.0175, 0, 0.06), "trim")
-add_box("Base_Right", (0.035, D, 0.12), (XR - 0.0175, 0, 0.06), "trim")
-add_box("Base_Front_Main", (7.8, 0.035, 0.12), (-0.6, YF - 0.0175, 0.06), "trim")
-add_box("Crown_Back", (W, 0.07, 0.07), (0, YB + 0.035, H - 0.035), "trim")
-add_box("Crown_Left", (0.07, D, 0.07), (XL + 0.035, 0, H - 0.035), "trim")
-add_box("Crown_Right", (0.07, D, 0.07), (XR - 0.035, 0, H - 0.035), "trim")
-add_box("Crown_Front", (W, 0.07, 0.07), (0, YF - 0.035, H - 0.035), "trim")
+add_box("Hall_Ceiling", (HX1 - HX0 + 0.2, HY1 - HY0 + 0.1, 0.1), ((HX0 + HX1) / 2, (HY0 + HY1 + 0.1) / 2, H + 0.05), "ceiling", tile=2.0, collide=True)
+for _n, _x0, _y0, _x1, _y1, _z0 in (
+        ("Back", XL, YB - 0.1, XR, YB, 0), ("Left", XL - 0.1, YB, XL, YF, 0), ("Right", XR, YB, XR + 0.1, YF, 0),
+        ("Front_A", XL, YF, DOOR_HOLE[0], HY0, 0), ("Front_B", DOOR_HOLE[1], YF, HX1, HY0, 0), ("Lintel", DOOR_HOLE[0], YF, DOOR_HOLE[1], HY0, DOOR_HOLE[3]),
+        ("Hall_W", HX0 - 0.1, HY0, HX0, HY1, 0), ("Hall_E", HX1, HY0, HX1 + 0.1, HY1, 0), ("Hall_N", HX0, HY1, HX1, HY1 + 0.1, 0)):
+    C.add_collider("Wall_" + _n, (_x1 - _x0, _y1 - _y0, H - _z0), ((_x0 + _x1) / 2, (_y0 + _y1) / 2, (H + _z0) / 2))
 
 # Everything below uses the shared props (props_v2.py). Coordinates are real room coordinates.
-V.door(3.75, YF + 0.05, 0, 0.9, 2.1, trim="trim")
+V.door(DOOR_X, YF + 0.05, 0, DOOR_W, DOOR_H, trim="trim", ident="front")
+print("DOORS:", P.CFG["doors"])          # same numbers as DOORS in scripts/ch1_b/beatrice_room.gd
 V.window(XL - 0.03, 0, 0.9, 90, 1.8, 1.2, "window_glow", trim="trim")
 V.curtain(XL + 0.13, -1.25, 90, 0.85, 0.15, 2.25, "fabric_curtain")
 V.curtain(XL + 0.13, 1.25, 90, 0.85, 0.15, 2.25, "fabric_curtain")
@@ -559,7 +641,6 @@ V.counter(0.1, 3.18, 0, 2.4, 0.62, 0.9, "wood_light", "plastic_counter", basins=
 V.tap(-0.6, 3.40, 0.9)
 V.hob(0.7, 3.18, 0.9)
 V.wall_cabinet(-0.3, 3.31, 1.54, 0, 1.6, 0.62, 0.36, "wood_light")
-add_box("Backsplash", (2.4, 0.02, 0.62), (0.1, 2.74, 1.2), "tiles")
 V.fridge(1.6, 3.16, 0, "plastic_white", 1.75)
 V.coat_hooks(3.10, YF, 1.75, 0, "wood_dark", "fabric_quilt")
 V.shoe_rack(4.32, 3.0, -90, 0.74, 0.30, 0.34, "wood_dark")
@@ -589,7 +670,6 @@ add_marker("light_window", (-3.2, 0.0, 1.6))
 add_marker("interact_wardrobe", (1.0, -1.75, 1.2))
 add_marker("interact_mirror", (2.6, -2.25, 1.2))
 add_marker("interact_necklace_box", (3.0, -0.5, 0.9))
-add_marker("interact_door", (2.75, 2.3, 1.1))
 add_marker("interact_window", (-3.1, 0.0, 1.5))
 add_marker("interact_bed", (BX, -0.8, 0.6))
 add_marker("interact_sofa", (-2.7, SFY, 0.6))
@@ -637,6 +717,7 @@ shading = scene.display.shading
 shading.light = "STUDIO"
 shading.color_type = "TEXTURE"
 shading.show_object_outline = False
+shading.show_backface_culling = True      # the walls are seen from inside only
 scene.render.resolution_x = 960
 scene.render.resolution_y = 540
 scene.render.image_settings.file_format = "PNG"

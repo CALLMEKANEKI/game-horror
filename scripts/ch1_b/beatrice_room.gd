@@ -1,9 +1,10 @@
 extends Node3D
 ## L02 - Beatrice's apartment (Chapter 1 and 2).
 ## Loads the Blender GLB, converts materials to PS1, and swaps the marker empties for
-## the player spawn, lights and Interactable nodes.
+## the player spawn, lights, doors and Interactable nodes.
 
 const ROOM_SCENE: PackedScene = preload("res://assets/models/beatrice_room.glb")
+const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
 
 ## Yaw of the player at spawn, degrees. 135 looks toward the bed.
 @export var spawn_yaw_deg: float = 135.0
@@ -12,12 +13,16 @@ const PROMPTS := {
 	"interact_wardrobe": "[E] Chọn trang phục",
 	"interact_mirror": "[E] Soi gương",
 	"interact_necklace_box": "[E] Mở hộp",
-	"interact_door": "[E] Mở cửa",
 	"interact_window": "[E] Nhìn ra cửa sổ",
 	"interact_bed": "[E] Nằm xuống",
 	"interact_sofa": "[E] Ngồi xuống",
 	"interact_fridge": "[E] Mở tủ lạnh",
 	"interact_bookshelf": "[E] Xem kệ sách",
+}
+
+## marker name -> Door.setup() settings. Sizes are printed by build_beatrice_room.py ("DOORS:").
+const DOORS := {
+	"door_front": {"angle": 90.0, "prompt": "[E] Mở cửa", "hinge": -1, "width": 0.895, "height": 2.115},
 }
 
 ## marker name -> [color, energy, range]
@@ -72,7 +77,7 @@ func _process_markers(room: Node) -> void:
 	var markers: Array[Node3D] = []
 	for node in room.find_children("*", "Node3D", true, false):
 		var n := String(node.name)
-		if n.begins_with("spawn_") or n.begins_with("light_") or n.begins_with("interact_"):
+		if n.begins_with("spawn_") or n.begins_with("light_") or n.begins_with("interact_") or n.begins_with("door_"):
 			markers.append(node as Node3D)
 	for marker in markers:
 		var n := String(marker.name)
@@ -84,6 +89,8 @@ func _process_markers(room: Node) -> void:
 			_add_light(pos, cfg[0], cfg[1], cfg[2])
 		elif PROMPTS.has(n):
 			_add_interactable(n, pos)
+		elif DOORS.has(n):
+			_add_door(n, marker)
 
 
 func _add_light(pos: Vector3, color: Color, energy: float, light_range: float) -> void:
@@ -108,6 +115,17 @@ func _add_interactable(id: String, pos: Vector3) -> void:
 	item.position = pos
 	item.interacted.connect(_on_interacted.bind(id))
 	add_child(item)
+
+
+func _add_door(id: String, marker: Node3D) -> void:
+	var door := DOOR_SCENE.instantiate() as Door
+	door.name = id
+	door.setup(DOORS[id])
+	door.transform = marker.global_transform
+	add_child(door)
+	for part in marker.get_children():
+		part.reparent(door)
+	door.interacted.connect(_on_interacted.bind(id))
 
 
 func _on_interacted(_by: Node, id: String) -> void:
