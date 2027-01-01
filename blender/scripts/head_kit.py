@@ -4,10 +4,11 @@ Parts every head is made of: sheet regions, face grid, hair, fringe, ear and the
 A head is one file in heads/, named <character>_<number>.py. It holds everything from the neck up, so heads can be swapped:
     FACE_ROWS               one row per height, seven points from the middle of the face to behind the ear: (x, y, z)
     SIDES (optional)        scale across the face for those seven points
+    NECK (optional)         rings from the bottom up: height, radius, centre y, shade. Short hair needs a third one behind the ears
     BASE, SKIN_TONE         colours of the face, and of neck and hands
     paint(img, X, Z, A, blob)           details of the face
     hair_color(yy, drift, light)        colour of the hair, root (yy = 0) to end
-    build_hair(b)           calls hair(), fringe(), ear()
+    build_hair(b)           long hair: hair(), fringe(), ear(). Short hair: crop(), fringe(), tuft(), ear_solid()
 
 Numbers are for a body of 1.75 m (see characters.py). The sheet is 128x128.
 """
@@ -26,6 +27,7 @@ FACE_Z = (1.505, 1.735)                         # z range the face covers on the
 # how far each face column lies from the middle: metres on the skin -> share of half the sheet region
 FACE_X = (0.0, 0.0125, 0.030, 0.053, 0.073, 0.095, 0.115)
 SIDES = (1.04, 1.04, 1.04, 1.03, 0.98, 0.93, 0.92)          # the sides keep clear of the hair
+NECK = ((1.455, 0.056, 0.006, 0.55), (1.556, 0.044, 0.010, 0.55))
 HAIR_MID, HAIR_R = Vector((0, 0.004, 1.655)), (0.091, 0.117, 0.095)
 
 
@@ -76,7 +78,7 @@ class Figure(K.Body):
                                                           uv(region, at[0] + size * math.sin(b), at[1] + size * math.cos(b)), uv(region, *at)])
 
 # ------------------------------------------------------------------ mesh
-def build_face(b, head):
+def build_face(b, head, with_neck=True):
     sides = getattr(head, "SIDES", SIDES)
     rows = []
     for j, row in enumerate(head.FACE_ROWS):
@@ -95,7 +97,9 @@ def build_face(b, head):
         for i in range(12):
             c = i - 6
             b.quad([rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]], [place(j, c), place(j, c + 1), place(j + 1, c + 1), place(j + 1, c)])
-    neck = [[b.vert(co, K.spine_weights(z), 0.55) for co in K.oval(0, y, z, r, r * 1.05, [45 * k for k in range(8)])] for z, r, y in ((1.455, 0.056, 0.006), (1.556, 0.044, 0.010))]
+    if not with_neck:                           # the body brings its own
+        return
+    neck = [[b.vert(co, K.spine_weights(z), sh) for co in K.oval(0, y, z, r, r * 1.05, [45 * k for k in range(8)])] for z, r, y, sh in getattr(head, "NECK", NECK)]
     b.sheet(neck, (4, 100, 60, 124))
 
 
@@ -158,21 +162,28 @@ def hair(b, strands, parting, low, tip, front=0.9, lock=0.006, ragged=(0.018, -0
 def fringe(b, locks, span=(-54, 54), top=0.005, off=0.0):
     """
     One piece over the crown, then it breaks up into locks with skin between them.
-    locks: how wide each still is at brow height, where its tip points (degrees), how low it hangs
+    locks: how wide each still is at brow height, where its tip points (degrees), how low it hangs;
+           optional: its share of the whole width, height angle at which it parts from the one before
     top: how far its upper edge stands off the hair. off: lifts the locks below it
     """
     n = len(locks)
     wide = span[1] - span[0]
     edge = [span[0] + wide * k / n for k in range(n + 1)]
+    split = [25] * (n + 1)
+    half = [wide / 2 / n * lock[0] for lock in locks]
+    if len(locks[0]) > 3:
+        part = [0.0] + list(np.cumsum([lock[3] for lock in locks]) / sum(lock[3] for lock in locks))
+        edge = [span[0] + wide * float(p) for p in part]
+        split = [lock[4] for lock in locks] + [25]
+        half = [(edge[k + 1] - edge[k]) / 2 * locks[k][0] for k in range(n)]
     high = [b.vert(shell(a * 0.55, 56, top), {"head": 1.0}, 0.86) for a in edge]
-    low = [b.vert(shell(a, 25, off + 0.002 + 0.003 * (k % 2)), {"head": 1.0}, 0.94) for k, a in enumerate(edge)]
-    for k, (share, to, z) in enumerate(locks):
+    low = [b.vert(shell(a, split[k], off + 0.002 + 0.003 * (k % 2)), {"head": 1.0}, 0.94) for k, a in enumerate(edge)]
+    for k, (to, z) in enumerate(lock[1:3] for lock in locks):
         u = [k / n, (k + 1) / n]
         b.quad([high[k], high[k + 1], low[k + 1], low[k]], [uv(HAIR, u[0], 0.06), uv(HAIR, u[1], 0.06), uv(HAIR, u[1], 0.34), uv(HAIR, u[0], 0.34)])
         mid = (edge[k] + edge[k + 1]) / 2 * 0.6 + to * 0.4
-        half = wide / 2 / n * share
         out = off - 0.004 + 0.003 * (k % 2)
-        pair = [b.vert(shell(mid + d, 7, out), {"head": 1.0}, 1.0) for d in (-half, half)]
+        pair = [b.vert(shell(mid + d, 7, out), {"head": 1.0}, 1.0) for d in (-half[k], half[k])]
         end = shell(to, 0, out - 0.002)
         end.z = z
         end = b.vert(end, {"head": 1.0}, 0.90)
@@ -187,6 +198,56 @@ def ear(b, outline, side="r", shade=0.58):
     b.lid(ring, SKIN, {"head": 1.0}, lift=(s * 0.006, -0.001, 0), shade=shade, at=(0.3, 0.5), size=0.06)
 
 
+# ---- short hair
+def scalp(az, el, out=0.0):
+    """shell(), carried on below the widest line of the head: el = -60 is the nape, 14.5 cm further down."""
+    if el >= 0:
+        return shell(az, el, out)
+    a, k = math.radians(az), 1 - 0.48 * (el / 60) ** 2
+    return Vector(((HAIR_R[0] + out) * k * math.sin(a), HAIR_MID.y - (HAIR_R[1] + out) * k * math.cos(a), HAIR_MID.z + el / 60 * 0.145))
+
+
+def crop(b, line, out=0.0, lock=0.004, whorl=(180, 84), hug=0.014, dark=0.80):
+    """
+    Short hair as one cap. line: where each column ends, all round the head: direction (-180..180), height angle as in scalp().
+    out: volume. lock: every second column stands out that much. whorl: where the hair starts on the crown
+    hug: how close the edge comes to the head at the temples, so that the ears show
+    """
+    top = b.vert(shell(*whorl), {"head": 1.0}, 0.80)
+    cols = []
+    for i, (az, el) in enumerate(line):
+        col = [top]
+        for t, sh in ((0.24, 0.92), (0.50, 1.0), (0.76, 0.96), (1.0, 0.82)):
+            o = (out + (lock if i % 2 else 0.0)) * math.sin(math.pi * min(t, 0.62) / 1.24)
+            late = max(0.0, t - 0.5) * 2
+            o *= 1 - late * max(0.0, math.cos(math.radians(az))) ** 0.5                         # the front edge dives under the fringe
+            o -= hug * late * abs(math.sin(math.radians(az)))
+            col.append(b.vert(scalp(az, 90 + (el - 90) * t, o), {"head": 1.0}, sh * (1.0 if i % 2 else 0.84)))
+        col.append(b.vert(scalp(az, el + 5, -0.020 - hug * abs(math.sin(math.radians(az)))), {"head": 1.0}, dark))                      # thickness of the edge
+        cols.append(col)
+    b.sheet(list(zip(*cols)), HAIR, ts=[0.02, 0.20, 0.42, 0.66, 0.92, 1.0])
+
+
+def tuft(b, az, el, to, out=0.018, wide=9, high=12, shade=1.0):
+    """A pointed lock that leaves the cap: root at (az, el), tip over `to` (direction, height angle), `out` away from the head."""
+    turn = math.cos(math.radians(max(el, 0))) + 0.15
+    root = [b.vert(scalp(az + d / turn, el + e, 0.001), {"head": 1.0}, 0.80 * shade) for d, e in ((-wide, 0), (0, high), (wide, 0))]
+    tip = b.vert(scalp(*to, out), {"head": 1.0}, shade)
+    u = (az / 360) % 0.8
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        b.quad([root[i], root[j], tip], [uv(HAIR, u + 0.06 * i, 0.20), uv(HAIR, u + 0.06 * j, 0.20), uv(HAIR, u + 0.06, 0.62)])
+
+
+def ear_solid(b, side, at=(0.008, 1.613), size=1.0, stand=0.020, shade=0.62):
+    """An ear that can be seen from behind too. at: its middle (y, z)."""
+    s = -1 if side == "r" else 1
+    outline = ((-0.013, 0.013, 0.35), (-0.003, 0.028, 0.75), (0.013, 0.023, 1.0), (0.012, -0.003, 0.85), (-0.002, -0.027, 0.45), (-0.012, -0.014, 0.25))
+    root = [b.vert((s * 0.060, at[0] + y * size * 0.75, at[1] + z * size * 0.85), {"head": 1.0}, 0.70) for y, z, _ in outline]
+    rim = [b.vert((s * (0.066 + stand * o), at[0] + y * size, at[1] + z * size), {"head": 1.0}, 1.0) for y, z, o in outline]
+    b.sheet([root, rim], (6, 102, 30, 122))
+    b.lid(rim, SKIN, {"head": 1.0}, lift=(-s * 0.005, 0.001, 0), shade=shade, at=(0.3, 0.5), size=0.06)
+
+
 # ------------------------------------------------------------------ paint
 def over(img, mask, rgb):
     """Lays a colour over an image where mask (0..1) says so."""
@@ -197,6 +258,46 @@ def over(img, mask, rgb):
 def soft(d, w):
     """1 inside (d < 0), 0 outside, over a border w wide."""
     return np.clip(0.5 - d / w, 0, 1)
+
+
+def eye(img, X, Z, s, at=(0.0312, 1.6302), half=0.0160, up=0.0060, down=0.0040, tilt=0.0002, iris=0.0066, color=(0.30, 0.22, 0.16), gaze=(0.0, 0.0),
+        white=(0.78, 0.75, 0.72), lash=(0.10, 0.07, 0.065), lid=0.0011, fold=0.0034):
+    """One eye, s = 1: her or his left. up, down: how far it opens. tilt: the outer corner that much higher. gaze: both irises move that way."""
+    x = (X * s - at[0]) / half
+    top = at[1] + tilt * x + up * np.sqrt(np.clip(1 - np.abs(x + 0.02) ** 2.2, 0, 1))
+    low = at[1] - 0.0006 + tilt * x - down * np.clip(1 - np.abs(x - 0.12) ** 2.2, 0, 1)
+    inside = (np.abs(x) < 1.0) & (Z < top) & (Z > low)
+    over(img, inside * 1.0, white)
+    cx, cz = at[0] - 0.0004 + s * gaze[0], at[1] + 0.0006 + gaze[1]
+    d = np.hypot(X * s - cx, Z - cz)
+    over(img, inside * soft(d - iris, 0.0010), np.array(color) * 0.42)
+    over(img, inside * soft(d - iris * 0.80, 0.0013), color)
+    over(img, inside * soft(d - iris * 0.42, 0.0010), (0.04, 0.035, 0.04))
+    over(img, inside * 0.58 * np.clip((Z - top + 0.0030) / 0.0030, 0, 1), (0.14, 0.10, 0.10))    # shadow of the lid
+    over(img, soft(np.maximum(np.abs(X - s * cx + 0.0026), np.abs(Z - cz - 0.0024)) - 0.0010, 0.0006), (0.93, 0.92, 0.90))
+    over(img, (np.abs(x) < 1.07) * soft(np.abs(Z - top - 0.0006) - lid, 0.0010), lash)
+    over(img, 0.50 * (np.abs(x) < 0.98) * soft(np.abs(Z - low + 0.0005) - 0.0008, 0.0012), (0.36, 0.22, 0.20))
+    over(img, 0.45 * (np.abs(x) < 1.0) * soft(np.abs(Z - top - fold) - 0.0006, 0.0011), (0.42, 0.28, 0.24))
+
+
+def brow(img, X, Z, s, start=(0.0130, 1.6475), long=0.0370, rise=0.0040, fall=0.0050, thick=0.0034, color=(0.18, 0.13, 0.11), a=0.85):
+    """One eyebrow, from its inner end outwards: climbs by `rise` up to two thirds of its length, then drops by `fall`."""
+    t = (X * s - start[0]) / long
+    c = np.clip(t, 0, 1)
+    line = start[1] + rise * np.sin(np.clip(c / 0.66, 0, 1) * math.pi / 2) - fall * np.clip((c - 0.66) / 0.34, 0, 1) ** 1.5
+    over(img, a * ((t > 0) & (t < 1)) * soft(np.abs(Z - line) - thick * (1 - 0.60 * c ** 1.6), 0.0016) * np.clip(t / 0.14 + 0.45, 0, 1), color)
+
+
+def mouth(img, X, Z, half=0.0235, z=1.5668, up=0.0044, down=0.0066, curl=0.0, skew=0.0, upper=(0.62, 0.39, 0.345), lower=(0.73, 0.48, 0.425), a=0.75):
+    """Closed mouth. curl: corners higher (+) or lower (-). skew: only the corner on his left higher."""
+    m = X / half
+    wide = np.abs(m) < 1
+    seam = z + 0.0006 * np.cos(m * 4.0) + curl * np.abs(m) ** 2 + skew * np.clip(m, 0, 1) ** 2
+    bow = up * np.clip(1 - np.abs(m) ** 1.7, 0, 1) - up * 0.24 * np.exp(-(X / 0.0030) ** 2)
+    under = down * np.clip(1 - np.abs(m) ** 2.3, 0, 1)
+    over(img, a * wide * soft(seam - Z, 0.0008) * soft(Z - seam - bow, 0.0014), upper)
+    over(img, a * wide * soft(Z - seam, 0.0008) * soft(seam - under - Z, 0.0018), lower)
+    over(img, 0.90 * (np.abs(m) < 1.05) * soft(np.abs(Z - seam) - 0.0009, 0.0008), (0.30, 0.150, 0.135))
 
 
 def shrink(img, n=4):

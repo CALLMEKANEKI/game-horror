@@ -1,14 +1,21 @@
 class_name CharacterViewer
 extends Node3D
-## Shows the characters, one at a time, with their animations. Development scene: reads keys directly instead of the input map.
+## Shows the characters, one at a time or Kaine and Alice side by side, with their animations. Development scene: reads keys directly instead of the input map.
 ## The ground moves under the feet at the speed the walk was made for, so sliding feet are easy to see.
 
 ## m/s at playback speed 1 for a body of MODEL_HEIGHT; a smaller body takes smaller steps.
 ## Same numbers as WALK_SPEED and HEIGHT in blender/scripts/characters.py.
 const WALK_SPEED := 1.15
 const MODEL_HEIGHT := 1.75
-## name, model, height in metres. alice_1, alice_2 ...: the same body with different heads, one file each in blender/scripts/heads/.
+## name, model, height in metres. Kaine_A_1, Kaine_B_1 ...: body A, B or C (blender/scripts/body_kit.py) with head 1, 2 ... alice_1, alice_2 ...: the same body with different heads, one file each in blender/scripts/heads/.
 const CHARACTERS: Array[Array] = [
+	["Kaine_C_1", "res://assets/models/Kaine_C_1.glb", 1.78],
+	["Kaine_A_1", "res://assets/models/Kaine_A_1.glb", 1.78],
+	["Kaine_A_2", "res://assets/models/Kaine_A_2.glb", 1.78],
+	["Kaine_A_3", "res://assets/models/Kaine_A_3.glb", 1.78],
+	["Kaine_B_1", "res://assets/models/Kaine_B_1.glb", 1.88],
+	["Kaine_B_2", "res://assets/models/Kaine_B_2.glb", 1.88],
+	["Kaine_B_3", "res://assets/models/Kaine_B_3.glb", 1.88],
 	["alice_1", "res://assets/models/alice_1.glb", 1.65],
 	["alice_2", "res://assets/models/alice_2.glb", 1.65],
 	["alice_3", "res://assets/models/alice_3.glb", 1.65],
@@ -16,6 +23,11 @@ const CHARACTERS: Array[Array] = [
 	["alice_5", "res://assets/models/alice_5.glb", 1.65],
 	["thân mẫu", "res://assets/models/body_sample.glb", 1.75],
 ]
+## Who stands beside the shown character in the side by side view: Alice beside Kaine, Kaine beside everybody else.
+const BESIDE_KAINE: Array = ["alice_now", "res://assets/models/alice_now.glb", 1.65]
+const BESIDE_OTHERS: Array = ["kaine_home", "res://assets/models/kaine_home.glb", 1.78]
+## Metres from the middle to each of the two.
+const PAIR_OFFSET := 0.46
 const SPEED_STEP := 0.25
 const SPEED_MAX := 3.0
 const TURN_SPEED := 1.8
@@ -34,6 +46,9 @@ var camera: Camera3D
 
 var _index: int = 0
 var _model: Node3D
+var _pair_view: bool = false
+var _partner: Node3D
+var _partner_player: AnimationPlayer
 var _face_view: bool = false
 var _floor: MeshInstance3D
 var _label: Label
@@ -58,13 +73,43 @@ func show_character(index: int) -> void:
 	if _model != null:
 		_model.queue_free()
 	_index = index
-	_model = (load(CHARACTERS[index][1]) as PackedScene).instantiate() as Node3D
-	Ps1Material.apply_to_tree(_model)
-	add_child(_model)
-	player = _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	_model = _spawn(CHARACTERS[index][1])
+	player = _animation_player(_model)
 	_names = player.get_animation_list()
+	show_pair(_pair_view)
 	play(maxi(_names.find(playing), 0))
+
+
+## Puts the other one of Kaine and Alice beside the shown character, or takes them away again.
+func show_pair(on: bool) -> void:
+	_pair_view = on
+	if _partner != null:
+		_partner.queue_free()
+		_partner = null
+		_partner_player = null
+	_model.position.x = -PAIR_OFFSET if on else 0.0
+	if on:
+		_partner = _spawn(_beside()[1])
+		_partner.position.x = PAIR_OFFSET
+		_partner_player = _animation_player(_partner)
+		if player.current_animation != "":
+			_partner_player.play(player.current_animation)
 	_place_camera()
+
+
+func _beside() -> Array:
+	return BESIDE_KAINE if String(CHARACTERS[_index][0]).to_lower().begins_with("kaine") else BESIDE_OTHERS
+
+
+func _spawn(path: String) -> Node3D:
+	var model := (load(path) as PackedScene).instantiate() as Node3D
+	Ps1Material.apply_to_tree(model)
+	add_child(model)
+	return model
+
+
+func _animation_player(model: Node3D) -> AnimationPlayer:
+	return model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 
 
 func walk_speed() -> float:
@@ -74,18 +119,22 @@ func walk_speed() -> float:
 func play(index: int) -> void:
 	if index < _names.size():
 		player.play(_names[index], FADE_SECONDS)
+		if _partner_player != null:
+			_partner_player.play(_names[index], FADE_SECONDS)
 
 
 func _process(delta: float) -> void:
 	player.speed_scale = speed
+	if _partner_player != null:
+		_partner_player.speed_scale = speed * float(CHARACTERS[_index][2]) / float(_beside()[2])	# one floor for both: shorter legs step faster
 	var turn := float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
 	if turn != 0.0:
 		_yaw += turn * TURN_SPEED * delta
 		_place_camera()
 	if player.current_animation == "walk":
 		_floor.position.z = fposmod(_floor.position.z - walk_speed() * speed * delta, FLOOR_TILE)
-	_label.text = "%s   %s   x%.2f\nC: đổi nhân vật   %s   F: cận mặt\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
-		CHARACTERS[_index][0], player.current_animation, speed, _key_list()]
+	_label.text = "%s   %s   x%.2f\nC: đổi nhân vật   %s   F: cận mặt   B: Kaine cạnh Alice\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
+		_title(), player.current_animation, speed, _key_list()]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -107,6 +156,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_face_view = not _face_view
 				_distance = 0.6 if _face_view else 1.9
 				_place_camera()
+			KEY_B:
+				show_pair(not _pair_view)
 			KEY_W:
 				speed = minf(speed + SPEED_STEP, SPEED_MAX)
 			KEY_S:
@@ -115,6 +166,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				speed = 0.0 if speed > 0.0 else 1.0
 			_:
 				play(event.physical_keycode - KEY_1 if event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_9 else _names.size())
+
+
+func _title() -> String:
+	var title := "%s (%.2f m)" % [CHARACTERS[_index][0], CHARACTERS[_index][2]]
+	return title + "  |  %s (%.2f m)" % [_beside()[0], _beside()[2]] if _pair_view else title
 
 
 func _key_list() -> String:

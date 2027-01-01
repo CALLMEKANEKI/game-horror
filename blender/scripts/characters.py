@@ -38,8 +38,11 @@ HIP, KNEE, ANKLE = Vector((0.090, 0.005, 0.920)), Vector((0.088, -0.002, 0.490))
 BALL, TOE_TIP, HEEL = Vector((0.090, -0.100, 0.020)), Vector((0.090, -0.180, 0.0)), Vector((0.090, 0.070, 0.0))
 
 
+ARM_LONG = 1.0                                  # arm length of a character, times this. Set it before building
+
+
 def arm(d, out=0.0, y=0.0):
-    return SHOULDER + ARM_DIR * d + ARM_OUT * out + Vector((0, y, 0))
+    return SHOULDER + ARM_DIR * (d * ARM_LONG) + ARM_OUT * out + Vector((0, y, 0))
 
 
 def bones():
