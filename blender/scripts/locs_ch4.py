@@ -148,7 +148,7 @@ def hospital():
     P.spawn(2.4, 1.0, look=(2.0, 3.0))
 
 
-@loc("l25_snow_forest", "L25 Rừng thông phủ tuyết")
+@loc("l25_snow_forest", "L25 Rừng thông phủ tuyết", v2=True)
 def snow_forest():
     P.env(bg=(0.10, 0.13, 0.22), ambient=(0.46, 0.52, 0.64), fog=((0.42, 0.50, 0.65), 0.035))
     P.ground(-50, -50, 50, 50, "snow", tile=4.0)
