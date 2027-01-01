@@ -1,6 +1,6 @@
 class_name CharacterViewer
 extends Node3D
-## Shows the characters, one at a time or Kaine and Alice side by side, with their animations. Development scene: reads keys directly instead of the input map.
+## Shows the characters, one at a time, Kaine and Alice side by side, or Alice, Kaine and Beatrice in a row, with their animations. Development scene: reads keys directly instead of the input map.
 ## The ground moves under the feet at the speed the walk was made for, so sliding feet are easy to see.
 
 ## m/s at playback speed 1 for a body of MODEL_HEIGHT; a smaller body takes smaller steps.
@@ -10,6 +10,7 @@ const MODEL_HEIGHT := 1.75
 ## name, model, height in metres. Kaine_A_1, Kaine_B_1 ...: body A, B or C (blender/scripts/body_kit.py) with head 1, 2 ... alice_1, alice_2 ...: the same body with different heads, one file each in blender/scripts/heads/.
 const CHARACTERS: Array[Array] = [
 	["Kaine_C_1", "res://assets/models/Kaine_C_1.glb", 1.78],
+	["Kaine_C_4", "res://assets/models/Kaine_C_4.glb", 1.78],
 	["Kaine_A_1", "res://assets/models/Kaine_A_1.glb", 1.78],
 	["Kaine_A_2", "res://assets/models/Kaine_A_2.glb", 1.78],
 	["Kaine_A_3", "res://assets/models/Kaine_A_3.glb", 1.78],
@@ -21,11 +22,16 @@ const CHARACTERS: Array[Array] = [
 	["alice_3", "res://assets/models/alice_3.glb", 1.65],
 	["alice_4", "res://assets/models/alice_4.glb", 1.65],
 	["alice_5", "res://assets/models/alice_5.glb", 1.65],
+	["beatrice_1", "res://assets/models/beatrice_1.glb", 1.67],
+	["beatrice_2", "res://assets/models/beatrice_2.glb", 1.67],
 	["thân mẫu", "res://assets/models/body_sample.glb", 1.75],
 ]
 ## Who stands beside the shown character in the side by side view: Alice beside Kaine, Kaine beside everybody else.
 const BESIDE_KAINE: Array = ["alice_now", "res://assets/models/alice_now.glb", 1.65]
 const BESIDE_OTHERS: Array = ["kaine_home", "res://assets/models/kaine_home.glb", 1.78]
+const ROW: Array[Array] = [BESIDE_KAINE, BESIDE_OTHERS, ["beatrice_modest", "res://assets/models/beatrice_modest.glb", 1.67]]
+## Metres between neighbours in the row of three.
+const ROW_STEP := 0.66
 ## Metres from the middle to each of the two.
 const PAIR_OFFSET := 0.46
 const SPEED_STEP := 0.25
@@ -47,8 +53,9 @@ var camera: Camera3D
 var _index: int = 0
 var _model: Node3D
 var _pair_view: bool = false
-var _partner: Node3D
-var _partner_player: AnimationPlayer
+var _row_view: bool = false
+## Who else stands there: {who: name, model, height; model: Node3D; player: AnimationPlayer}
+var _partners: Array[Dictionary] = []
 var _face_view: bool = false
 var _floor: MeshInstance3D
 var _label: Label
@@ -83,18 +90,39 @@ func show_character(index: int) -> void:
 ## Puts the other one of Kaine and Alice beside the shown character, or takes them away again.
 func show_pair(on: bool) -> void:
 	_pair_view = on
-	if _partner != null:
-		_partner.queue_free()
-		_partner = null
-		_partner_player = null
+	_row_view = false
+	_clear_partners()
+	_model.visible = true
 	_model.position.x = -PAIR_OFFSET if on else 0.0
 	if on:
-		_partner = _spawn(_beside()[1])
-		_partner.position.x = PAIR_OFFSET
-		_partner_player = _animation_player(_partner)
-		if player.current_animation != "":
-			_partner_player.play(player.current_animation)
+		_add_partner(_beside(), PAIR_OFFSET)
 	_place_camera()
+
+
+## Alice, Kaine and Beatrice in a row, instead of the shown character.
+func show_row(on: bool) -> void:
+	show_pair(false)
+	_row_view = on
+	if on:
+		_model.visible = false
+		for i in ROW.size():
+			_add_partner(ROW[i], (i - 1) * ROW_STEP)
+	_place_camera()
+
+
+func _add_partner(who: Array, x: float) -> void:
+	var model := _spawn(who[1])
+	model.position.x = x
+	var partner := _animation_player(model)
+	if player.current_animation != "":
+		partner.play(player.current_animation)
+	_partners.append({"who": who, "model": model, "player": partner})
+
+
+func _clear_partners() -> void:
+	for partner in _partners:
+		(partner["model"] as Node3D).queue_free()
+	_partners.clear()
 
 
 func _beside() -> Array:
@@ -119,21 +147,21 @@ func walk_speed() -> float:
 func play(index: int) -> void:
 	if index < _names.size():
 		player.play(_names[index], FADE_SECONDS)
-		if _partner_player != null:
-			_partner_player.play(_names[index], FADE_SECONDS)
+		for partner in _partners:
+			(partner["player"] as AnimationPlayer).play(_names[index], FADE_SECONDS)
 
 
 func _process(delta: float) -> void:
 	player.speed_scale = speed
-	if _partner_player != null:
-		_partner_player.speed_scale = speed * float(CHARACTERS[_index][2]) / float(_beside()[2])	# one floor for both: shorter legs step faster
+	for partner in _partners:
+		(partner["player"] as AnimationPlayer).speed_scale = speed * float(CHARACTERS[_index][2]) / float(partner["who"][2])	# one floor for both: shorter legs step faster
 	var turn := float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
 	if turn != 0.0:
 		_yaw += turn * TURN_SPEED * delta
 		_place_camera()
 	if player.current_animation == "walk":
 		_floor.position.z = fposmod(_floor.position.z - walk_speed() * speed * delta, FLOOR_TILE)
-	_label.text = "%s   %s   x%.2f\nC: đổi nhân vật   %s   F: cận mặt   B: Kaine cạnh Alice\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
+	_label.text = "%s   %s   x%.2f\nC: đổi nhân vật   %s   F: cận mặt   B: Kaine cạnh Alice   T: cả ba\nA/D, kéo chuột: xoay   lăn chuột: xa gần\nW/S: tốc độ   Space: dừng/chạy" % [
 		_title(), player.current_animation, speed, _key_list()]
 
 
@@ -158,6 +186,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_place_camera()
 			KEY_B:
 				show_pair(not _pair_view)
+			KEY_T:
+				show_row(not _row_view)
 			KEY_W:
 				speed = minf(speed + SPEED_STEP, SPEED_MAX)
 			KEY_S:
@@ -169,6 +199,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _title() -> String:
+	if _row_view:
+		return "  |  ".join(ROW.map(func(who: Array) -> String: return "%s (%.2f m)" % [who[0], who[2]]))
 	var title := "%s (%.2f m)" % [CHARACTERS[_index][0], CHARACTERS[_index][2]]
 	return title + "  |  %s (%.2f m)" % [_beside()[0], _beside()[2]] if _pair_view else title
 

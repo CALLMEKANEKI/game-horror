@@ -37,7 +37,7 @@ JEANS, SHOE, SEAT = (0, 76, 92, 128), (92, 76, 128, 104), (92, 104, 128, 128)
 FACE_SKIN, CLOTH = 0, 1                         # material slots
 ARM_SKIN = (4, 100, 60, 124)                    # on the sheet of the head
 JEANS_Z = (0.878, 0.036)                        # height of hip and ankle on the sheet
-CHOSEN = "C_1"                                  # body_head that kaine_home.glb wears
+CHOSEN = "C_4"                                  # body_head that kaine_home.glb wears
 MAX_TRIS = {"A": 2200, "B": 2600, "C": 2300}
 
 SLEEVE_END = 0.190                              # how far below the shoulder the sleeve reaches
