@@ -14,7 +14,7 @@ from props_v2 import (EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _bend, _bl
                       _planar, _px, _tube, _uvl, _wrap, _write, sheet, tint)
 
 ITEMS = ("building", "building_far", "streetlamp", "tree_pine", "tree_round", "tree_dead", "dumpster", "crate", "barrel", "pillar", "pipe", "shopfront",
-         "sign_post", "fence_bars", "bar_rail", "awning", "wall_lamp", "gate_beam", "escalator", "flower", "flesh")
+         "sign_post", "fence_bars", "bar_rail", "awning", "wall_lamp", "gate_beam", "hand_rail", "escalator", "flower", "flesh")
 
 
 # ------------------------------------------------------------------ drawings: walls (3 m = 128 px, z = 0 on the last row)
@@ -1028,6 +1028,11 @@ def gate_beam(x, y, z, yaw=0.0, span=4.9, w=3.2, h=0.6, mat="wood_dark"):
         f.add("t%d" % i, _tube([(-span / 2, 0.055, zz), (span / 2, 0.055, zz)], 0.032, 5), (0, 0, 0), sheet("metal_dark"), smooth=0, ao=False)
     for i in range(3):
         f.add("b%d" % i, _board(w - 0.02 * (i == 1), h / 3 - 0.012, 0.040, 0.31 * i), (0.01 * (i - 1), 0, (1 - i) * h / 3), sheet(mat), rot=(PI / 2, 0.004 * (i == 2), 0), smooth=0, ao=False)
+
+
+def hand_rail(p0, p1, r=0.038, mat="metal"):
+    """Plain tube on top of a railing, from p0 to p1."""
+    C.add_bmesh(P.uid("Rail"), _tube([p0, p1], r, 6), (0, 0, 0), sheet(mat), smooth=0)
 
 
 def _t_steps():

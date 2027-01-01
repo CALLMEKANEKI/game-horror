@@ -10,8 +10,9 @@
   "interact_front_door": "[E] Cửa trước",
   "interact_booth": "[E] Ngồi vào bàn"
  },
+ "doors": {},
  "lights": {
-  "light_51": {
+  "light_25": {
    "color": [
     1.0,
     0.95,
@@ -20,7 +21,7 @@
    "energy": 0.7,
    "range": 5.0
   },
-  "light_105": {
+  "light_71": {
    "color": [
     0.5,
     0.6,
@@ -29,7 +30,7 @@
    "energy": 0.8,
    "range": 4.5
   },
-  "light_124": {
+  "light_89": {
    "color": [
     1.0,
     0.8,
@@ -38,7 +39,7 @@
    "energy": 0.9,
    "range": 6.0
   },
-  "light_126": {
+  "light_91": {
    "color": [
     1.0,
     0.8,
@@ -47,7 +48,7 @@
    "energy": 0.9,
    "range": 6.0
   },
-  "light_128": {
+  "light_93": {
    "color": [
     1.0,
     0.85,
@@ -56,7 +57,7 @@
    "energy": 0.9,
    "range": 6.5
   },
-  "light_130": {
+  "light_95": {
    "color": [
     1.0,
     0.85,
@@ -65,7 +66,7 @@
    "energy": 0.9,
    "range": 6.5
   },
-  "light_132": {
+  "light_97": {
    "color": [
     1.0,
     0.95,
@@ -74,7 +75,7 @@
    "energy": 0.9,
    "range": 6.5
   },
-  "light_134": {
+  "light_99": {
    "color": [
     1.0,
     0.95,

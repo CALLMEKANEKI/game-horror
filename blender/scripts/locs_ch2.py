@@ -111,7 +111,7 @@ def kaine_apartment():
     P.spawn(10.4, 6.5, look=(8.0, 2.4))
 
 
-@loc("l06_restaurant", "L06 Quán ăn nhà Alice (diner kiểu Mỹ)")
+@loc("l06_restaurant", "L06 Quán ăn nhà Alice (diner kiểu Mỹ)", v2=True)
 def restaurant():
     P.env(bg=(0.03, 0.03, 0.06), ambient=(0.38, 0.35, 0.36))
     H = 3.8
@@ -158,35 +158,24 @@ def restaurant():
     P.counter(7.5, 7.5, 180, 6.5, 0.6, 0.95, "wall_teal", "chrome")
     P.coffee_machine(5.0, 7.5, 0.95, 180)
     for mx in (6.6, 7.1):
-        f = P.F((mx, 7.5, 0.95), 0, "shake")
-        f.cyl("base", 0.12, 0.12, 0.05, (0, 0, 0.02), "chrome", seg=8)
-        f.cyl("pole", 0.025, 0.025, 0.55, (0, 0, 0.3), "chrome", seg=5)
-        f.cyl("cup", 0.1, 0.08, 0.18, (0, 0, 0.25), "plastic_white", seg=8)
-    C.add_box(P.uid("PieCase"), (1.1, 0.5, 0.5), (9.0, 7.5, 1.2), P.M("glass_light"), bevel=0.02, bsegs=1)
-    C.add_box(P.uid("PieBase"), (1.12, 0.52, 0.06), (9.0, 7.5, 0.97), P.M("chrome"))
-    for i in range(3):
-        f = P.F((8.65 + i * 0.35, 7.5, 1.03), 0, "pie")
-        f.cyl("p", 0.14, 0.14, 0.06, (0, 0, 0.03), "food", seg=8)
-    C.add_box(P.uid("Menu"), (4.0, 0.04, 0.8), (7.5, 7.95, 2.35), P.M("black"))
-    for i in range(4):
-        C.add_box(P.uid("MenuLine"), (3.4, 0.01, 0.04), (7.5, 7.92, 2.6 - i * 0.16), P.M("paper"))
-    C.add_box(P.uid("Sill"), (5.0, 0.35, 0.05), (7.0, 7.8, 1.0), P.M("chrome"))
+        P.shake_mixer(mx, 7.5, 0.95, 0)
+    P.pie_case(9.0, 7.5, 0.95, 0)
+    P.menu_board(7.5, 7.94, 2.35)
+    P.ledge(7.0, 7.8, 1.0, 0, 5.0, 0.35)
     # jukebox, neon, clock, posters
     P.jukebox(13.45, 6.2, -90)
-    C.add_box(P.uid("NeonOpen"), (0.9, 0.04, 0.28), (7.2, 0.15, 2.7), P.M("neon_red"))
-    C.add_box(P.uid("NeonBlue"), (13.0, 0.04, 0.06), (7.0, 7.94, 3.0), P.M("neon_blue"))
-    C.add_box(P.uid("NeonPink"), (13.0, 0.04, 0.06), (7.0, 7.94, 2.9), P.M("neon_pink"))
-    f = P.F((13.9, 4.2, 2.3), 0, "clock")
-    f.cyl("face", 0.28, 0.28, 0.05, (0, 0, 0), "plastic_white", seg=12, rot=(0, math.pi / 2, 0))
+    P.neon_sign(7.2, 0.15, 2.7, 180)
+    P.neon_strip(7.0, 7.94, 3.0, 0, 13.0, "neon_blue")
+    P.neon_strip(7.0, 7.94, 2.9, 0, 13.0, "neon_pink")
+    P.wall_clock(13.94, 4.2, 2.3, -90)
     P.poster(0.04, 4.8, 1.9, 90, 0.9, 1.2, "poster_a")
     P.poster(13.94, 6.2, 1.9, -90, 0.9, 1.2, "poster_c")
     # kitchen
     for sx in (2.4, 3.4):
         P.stove(sx, 11.62, 0)
-    C.add_box(P.uid("Grill"), (1.5, 0.75, 0.9), (5.4, 11.6, 0.45), P.M("metal"), collide=True)
-    C.add_box(P.uid("GrillTop"), (1.4, 0.65, 0.03), (5.4, 11.6, 0.92), P.M("black"))
+    P.griddle(5.4, 11.56, 0)
     P.hood(4.1, 11.5, 2.2, 0, 4.4, 1.0)
-    C.add_box(P.uid("Vent"), (0.4, 0.4, 0.7), (4.1, 11.6, 3.0), P.M("chrome"))
+    P.duct(4.1, 11.6, 2.78, H, 0.4, "chrome")
     P.table(6.8, 9.6, 0, 2.6, 0.9, 0.9, "chrome", "metal_dark")
     P.fridge(12.6, 11.62, 0, "metal", 1.9)
     P.sink(9.8, 11.6, 0, mirror=False)
