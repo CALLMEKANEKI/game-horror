@@ -585,7 +585,10 @@ PEOPLE = {
     "alice_diner": ("alice_diner", "alice_5", alice_diner, sheet_diner, {"Apron": apron}),
     "beatrice_young": ("beatrice_young", "beatrice_young", beatrice_young, sheet_young, {"Bag": bag}),
     "beatrice_night": ("beatrice_night", "beatrice_2", beatrice_night, sheet_night, {}),
-    "kai_casual": ("kai_casual", "kai_1", kai_casual, sheet_kai, {}),
+    "kai_casual": ("kai_casual", "kai_2", kai_casual, sheet_kai, {}),                          # the one in the game: change the head here
+    "kai_1": ("kai_casual", "kai_1", kai_casual, sheet_kai, {}),
+    "kai_2": ("kai_casual", "kai_2", kai_casual, sheet_kai, {}),
+    "kai_3": ("kai_casual", "kai_3", kai_casual, sheet_kai, {}),
     "father": ("father", "father_1", father, sheet_father, {}),
     "father_past": ("father", "father_past", father, sheet_father, {}),
     "mother": ("mother", "mother_1", mother, sheet_mother, {}),
@@ -600,7 +603,7 @@ def make(name):
     bpy.context.scene.render.fps = K.FPS
     face = name + "_face"
     textures = {face: H.sheet_head(head), name: sheet()}
-    if name == "kai_casual":
+    if key == "kai_casual":
         textures["kai_jacket"] = sheet_kai_jacket()
     if name == "beatrice_young":                # not in the GLB: scripts/ch1_b/flashback_2.gd puts it on her
         textures["beatrice_young_smirk"] = H.sheet_head(types.SimpleNamespace(**{**vars(head), "paint": head.paint_smirk}))
@@ -627,7 +630,7 @@ def make(name):
         e = H.Figure()
         build(e, body)
         parts.append(K.skin(e, rig, part, [mats[name]], f, sharp=50))
-    if name == "kai_casual":
+    if key == "kai_casual":
         old = Coat.SKIRT                        # cut for Kaine: wider for this belly
         torso = body["torso"]
         Coat.SKIRT = tuple((z, *(float(np.interp(z, [r[0] for r in torso], [r[i] for r in torso])) + d for i, d in ((1, 0.030), (2, 0.032), (3, 0.0))), p, edge + 6, sh) for z, _, _, _, p, edge, sh in old)
