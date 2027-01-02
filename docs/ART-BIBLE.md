@@ -51,12 +51,12 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 | L02 | 12.252 | L11 | 53.388 | L19 | 6.988 |
 | L03 | 29.940 | L12 | 8.684 | L20 | 3.600 |
 | L04 | 8.648 | L13 | 19.844 | L21 | 15.084 |
-| L05 | 7.952 | L14 | 17.640 | L22 | 5.808 |
+| L05 | 33.740 | L14 | 17.640 | L22 | 5.808 |
 | L06 | 45.356 | L15 | 12.220 | L24 | 6.064 |
 | L07 | 25.330 | L16 | 14.788 | L25 | 44.568 |
 | L08 | 30.904 | L17 | 4.316 | | |
 
-L02 và L03 đo lại ngày 02/01/2027, sau khi dời phòng tắm vào trong căn hộ. L05 đo lại cùng ngày, sau khi xếp 5 ghế quanh bàn ăn (số cũ 17.300 đã lỗi thời).
+L02 và L03 đo lại ngày 02/01/2027, sau khi dời phòng tắm vào trong căn hộ. L05 đo lại cùng ngày, sau khi dựng nhà 2 tầng có đồ đạc.
 
 ## Texture
 
@@ -76,7 +76,7 @@ L02 và L03 đo lại ngày 02/01/2027, sau khi dời phòng tắm vào trong c�
 | Lối đi tối thiểu | 1,0 m, riêng ô cửa 0,9 m |
 | Mắt người chơi | 1,6 m |
 
-K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3,0 m, trừ L15. Nguồn: `docs/CANH-DOT-2.md` (L05, L15), `docs/prompts/09-trung-tam-thuong-mai.md` (L07), còn lại theo code. Code của L05, L07, L15 chưa theo bản mới, chờ prompt 08 và 09.
+K chủ động chọn các chiều cao trần này. Không hạ xuống 2,6–3,0 m, trừ L15. Nguồn: `docs/CANH-DOT-2.md` (L05, L15), `docs/prompts/09-trung-tam-thuong-mai.md` (L07), còn lại theo code. Code của L07, L15 chưa theo bản mới, chờ prompt 08 và 09.
 
 ## Ánh sáng
 

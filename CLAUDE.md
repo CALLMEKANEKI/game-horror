@@ -80,7 +80,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 - Marker: ``interact_<tên>`` (lời nhắc lấy từ JSON), ``light_N`` (thông số đèn trong JSON), ``spawn_player``. Không cần sửa GDScript cho cảnh mới.
 - Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu. Nút "Chơi Chương 1, ngày 1" chạy slice; thứ tự cảnh nằm trong `scripts/core/story_flow.gd` (autoload `StoryFlow`).
 - Nhân vật trong cảnh dùng `Actor` (`scripts/core/actor.gd`): `Actor.create("kaine_out")`, `play("walk")`, `sit(...)`. Ví dụ: `scripts/ch1_b/evening_drive.gd`.
-- Test (chạy từ thư mục project, `--headless --path . --fixed-fps 60 -s res://tools/<tên>.gd`): `test_story_flow`, `test_dialogue`, `test_door_boundary`, `test_bathroom`.
+- Test (chạy từ thư mục project, `--headless --path . --fixed-fps 60 -s res://tools/<tên>.gd`): `test_story_flow`, `test_dialogue`, `test_door_boundary`, `test_bathroom`, `test_nightmare`.
 
 ## Lỗi hay gặp
 

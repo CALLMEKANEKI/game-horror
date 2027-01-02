@@ -31,7 +31,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 
 ### Giai đoạn 2. Kaine và Alice xa nhau
 12. Alice kết hôn với gã. Sẩy thai khi cưới khoảng 5–6 tháng. Trầm cảm khoảng 1 năm. Nhà chồng đối xử tệ. [CÓ]
-13. Beatrice đi du học. Trong thời gian này Beatrice thay đổi, tự dằn vặt, từng làm hại bản thân (chỉ hint qua vật dụng). [CÓ/SUY RA về thời điểm] Trước khi cô đi: Alice đã biết mình bị lừa, cãi nhau và tát Beatrice; bố mẹ về, bố đạp Alice, mẹ chửi Alice. [CÓ] (Chương 1, flashback 2)
+13. Beatrice đi du học. Trong thời gian này Beatrice thay đổi, tự dằn vặt, từng làm hại bản thân (ngoài đời chỉ hint qua vật dụng), từng tự tử và được cứu, người cứu là ai để mở. [CÓ/SUY RA về thời điểm] Trước khi cô đi: Alice đã biết mình bị lừa, cãi nhau và tát Beatrice; bố mẹ về, bố tát Alice ngã, mẹ chửi Alice. [CÓ] (Chương 1, flashback 2)
 14. **Trước cổng trường:** đầu lĩnh nhóm tội phạm đòi Kaine trả "một lần giúp". Kaine hỏi "các anh sẽ không làm hại ai trong đó chứ?", hắn không trả lời thẳng, Kaine im lặng rồi gật đầu. Vài ngày sau xảy ra vụ khủng bố sinh học trên du thuyền (345 người chết), chỉ xuất hiện qua bài báo dán trong phòng Kaine. [CÓ] Thời điểm so với các mốc khác: [MỞ]. Gợi ý: Kaine bỏ đi sau chia tay nên đầu lĩnh "tìm rất lâu".
 15. Kaine sống một mình, làm IT, kiệm lời, hút thuốc, nhìn tấm ảnh cũ mỗi đêm. Khoảng hai năm sau chia tay. [CÓ] (bản đầu K ghi 2–2,5 năm)
 
@@ -46,7 +46,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 21. Kaine nhắn tin với Alice, gặp lại, đưa Alice về phòng uống rượu. Alice nói đang ly thân, đang làm y tá, nắm tay Kaine: "Làm ơn, cứu em với." Kaine hứa bảo vệ. Hai người ngủ chung. [CÓ] (Chương 3, Kaine ngày 1)
 22. Alice phát hiện Kaine đang quen Beatrice, gọi chất vấn. Kaine hoãn việc Beatrice gặp gia đình anh và chuyện cưới hỏi; Beatrice nổi điên. [CÓ] (Chương 3, Kaine ngày 2)
 23. Một ngày của Beatrice: sáng chọn trang phục, ban ngày đi làm cùng phòng với Kaine, tối Kaine lái xe đưa về nhà bố mẹ. Beatrice nghĩ Kaine còn giận chuyện cô làm sai báo cáo, ngủ gật, gặp ác mộng. Kaine chê bộ đồ, không muốn Beatrice mặc kiểu cũ nữa. Hai người ghé đón Alice ở lề đường. Beatrice thấy Kaine nổi nóng khi nghe Alice kể về nhà chồng, rủa cả nhà đó chết hết. [CÓ] Năm người ăn tối ở nhà bố mẹ, Kaine đưa Alice về, rồi đưa Beatrice về và hôn cô. [NHÁP, K chưa duyệt lời] (Chương 1, ngày 1). Vị trí trong dòng thời gian: sau khi Alice đã biết chuyện Kaine và Beatrice, trước ngày Alice giết gã chủ nợ. [SUY RA]
-23b. Chương 1, ngày 2–3 của Beatrice: cô mặc bộ kín đáo theo ý Kaine, ban ngày chưa có nội dung [CHỜ K THIẾT KẾ]. Cuối ngày 3 Kaine uống rượu với Kai ở nhà Kaine (L03), góc nhìn Kaine; Kai nhận xét Beatrice khác hẳn lúc mới gặp. Trước án mạng đầu tiên (mục 24). [CÓ]
+23b. Chương 1, ngày 2–3 của Beatrice: cô mặc bộ kín đáo theo ý Kaine, ban ngày chưa có nội dung [CHỜ K THIẾT KẾ]. Đêm ngày 2 cô gặp ác mộng (L26). Cuối ngày 3 Kaine uống rượu với Kai ở nhà Kaine (L03), góc nhìn Kaine; Kai nhận xét Beatrice khác hẳn lúc mới gặp. Trước án mạng đầu tiên (mục 24). [CÓ]
 24. **Án mạng đầu tiên:** nhà kho bỏ hoang, Alice giết gã chủ nợ. Kaine có lựa chọn báo cảnh sát hoặc không, dù chọn gì cũng giúp Alice dọn hiện trường. [CÓ] (Chương 3, Kaine ngày 3)
 25. **Alice giết cả gia đình 3 người của kẻ từng bắt nạt cô**, tính cả kẻ đó (cộng gã chủ nợ là 4 người). Kaine tiếp tục dọn. [CÓ] (Chương 3, Kaine ngày 4)
 26. Kaine đi tiêu hủy, vứt xác; Kai (trong đội điều tra) thấy nhưng không nhận ra, rượt đuổi, Kaine để lại manh mối trên người Kai. Kaine mời Kai về nhà uống rượu (L03), dựng chứng cứ giả hướng suy luận lên mình và hủy bằng chứng liên quan đến Alice trên người Kai. [CÓ/MỞ] cách triển khai. (Chương 3, Kaine ngày 5)
@@ -77,6 +77,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 | Chương 1, flashback 1 | Beatrice | Mục 1 (thuở trước) |
 | Chương 1, ngày 2 | Beatrice | Mục 23b, trước án mạng |
 | Chương 1, flashback 2 | Beatrice, cuối cảnh chuyển sang mắt Alice | Cuộc cãi nhau Alice–Beatrice, trước khi Beatrice đi du học (mục 13) |
+| Chương 1, ác mộng đêm ngày 2 | Beatrice | Trong mơ, đêm giữa ngày 2 và 3 (mục 23b) |
 | Chương 1, ngày 3 | Beatrice | Mục 23b, trước án mạng |
 | Chương 1, cuối ngày 3 | Kaine | Mục 23b, uống rượu với Kai ở nhà Kaine, L03 (trước án mạng) |
 | Chương 2, ngày 1–5 | Kaine | Mục 16 đến 20 |

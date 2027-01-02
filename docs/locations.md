@@ -28,6 +28,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 | Mã | Bối cảnh | Ghi chú | Cỡ | Ưu tiên |
 |---|---|---|---|---|
 | L08 | **Lề đường nơi Alice đứng chờ** (đường phố, vỉa hè) | Beatrice và Kaine ghé đón Alice trước khi về nhà bố mẹ. Alice ở nhà khác, đứng sẵn dưới lề đường rồi lên xe nói chuyện. Không dựng nhà, chỉ một đoạn phố ngắn. | S | P0 |
+| L26 | **Hành lang ác mộng** | Đêm ngày 2, sau flashback 2. Hành lang nhà dài 148 m, 9 ngã rẽ, mũi tên và chữ trên tường, cuối là căn phòng có ghế. Khác L17: không có tường thịt. | M | P0 |
 | L09 | **Đã bỏ** | Hai cảnh uống rượu với Kai (Ch1 cuối ngày 3, Ch3 ngày 5) chuyển sang L03. | - | - |
 
 ### Chương 2
@@ -109,7 +110,7 @@ Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | L02 | `ch1_b/beatrice_room` | Phòng 9x7 m, phòng tắm có bồn tắm ở góc đông nam, nằm trong phòng, cửa ở vách bắc. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
 | L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm). Phòng tắm (tắm đứng) giữa bếp và lối vào, cửa ở vách nam. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
 | L04 | `shared/car_interior` | Vô lăng bên trái. Cảnh chơi: `ch1_b/evening_drive` (phố chạy ngoài cửa kính). Mở riêng thì ngoài cửa kính trống |
-| L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm. Chương 1 ngày 1 dùng bàn ăn 5 ghế (`scripts/ch1_b/family_dinner.gd`, bát đĩa `dinner_set.glb`) |
+| L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm. Nhà 2 tầng. Ngày 1 dùng bàn ăn 6 ghế (`scripts/ch1_b/family_dinner.gd`, bát đĩa `dinner_set.glb`), flashback 1 và 2 dùng bếp và phòng khách. Đèn từng phòng tắt được bằng `set_lamp()` |
 | L06 | `locations/l06_restaurant` | Sảnh, bếp, nhà vệ sinh, cửa sau |
 | L07 | `locations/l07_mall` | Chưa có trạng thái sau vụ nổ |
 | L08 | `locations/l08_roadside_alice` | Chỉ còn phố. Alice và xe do `ch1_b/evening_drive` đặt vào |
@@ -130,6 +131,7 @@ Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | L23 | - | Đã gộp vào L22 |
 | L24 | `locations/l24_hospital` | |
 | L25 | `locations/l25_snow_forest` | Chỉ trạng thái yên bình, chưa có bản méo mó |
+| L26 | `locations/l26_nightmare_corridor` | Cảnh chơi: `ch1_b/nightmare`. Gồm phòng cửa sổ, hành lang, phòng cuối. Ảnh trong cửa sổ do `tools/capture_window.gd` chụp từ cuối flashback 2, flashback 2 đổi thì chạy lại |
 
 Dựng lại: `tools/build_locations.ps1 [mã_cảnh ...]` (không tham số = tất cả). Mã cảnh nằm trong `blender/scripts/locs_ch*.py`.
 

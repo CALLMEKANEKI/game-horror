@@ -22,11 +22,11 @@ Nhân vật điều khiển: Beatrice. Bản này chép từ code và dữ liệ
 | 8 | L05 | Năm người cùng nhau ăn tối, nói chuyện sau đó đi về | Beatrice, Kaine, Alice, bố mẹ của Alice và Beatrice | 2–3 phút | [NHÁP] |
 | 9 | L04 + phố L08 | Kaine đưa Alice về. | Beatrice, Kaine, Alice | khoảng 1 phút | [NHÁP] |
 | 10 | phố L08 | Kaine đưa Beatrice về nhà, Kaine hôn Beatrice | Beatrice, Kaine | khoảng 1 phút | [NHÁP] |
-| 11 | Màn hình đen | "Hết ngày 1", về menu | Không có ai | 3 giây | [ĐÃ DUYỆT] |
+| 11 | Màn hình đen | Chuyển sang flashback 1 rồi ngày 2 | Không có ai | 3 giây | [ĐÃ DUYỆT] |
 
 Tổng: khoảng 5-10 phút.
 
-**Trình tự** nằm trong `scripts/core/story_flow.gd`. Nút "Chơi Chương 1, ngày 1" ở menu xóa mọi cờ và lựa chọn cũ rồi mở cảnh đầu. Mỗi cảnh kết thúc khi một cờ được đặt:
+**Trình tự** nằm trong `scripts/core/story_flow.gd`. Nút "CHƠI MỚI: CHƯƠNG 1" ở menu xóa mọi cờ và lựa chọn cũ rồi mở cảnh đầu. Mỗi cảnh kết thúc khi một cờ được đặt:
 
 | Bước | Cảnh Godot | Cờ kết thúc |
 |---|---|---|
@@ -324,8 +324,8 @@ File `data/dialogue/bathroom.json`, phần `beatrice_room`:
 
 > K đã sửa một phần lời trong JSON ngày 02/01/2027, chờ K duyệt cả nhịp.
 
-- **Ai có mặt:** **Beatrice** (người chơi). **Kaine**, **Alice**, **bố** và **mẹ** của Alice và Beatrice. Bố mẹ dùng model khung.
-- **Cảnh:** L05, `scripts/ch1_b/family_dinner.gd`. Năm người đã ngồi sẵn quanh bàn tròn, không có đoạn đi vào nhà. Từ trái sang: Kaine, bố, mẹ, Alice.
+- **Ai có mặt:** **Beatrice** (người chơi). **Kaine**, **Alice**, **bố** và **mẹ** của Alice và Beatrice. Bố mẹ dùng model `father`, `mother`, chờ K duyệt.
+- **Cảnh:** L05, `scripts/ch1_b/family_dinner.gd`. Năm người đã ngồi sẵn quanh bàn dài ở phòng ăn mới, không có đoạn đi vào nhà. Beatrice và Kaine ngồi một bên; mẹ và Alice ngồi cạnh nhau bên đối diện; bố ngồi đầu bàn. Từ trái sang trong hình: mẹ, Alice, bố, Kaine. Ghế đầu bàn bên kia để trống.
 - **Thời lượng:** 2–3 phút.
 
 **Người chơi làm gì:** ngồi tại bàn, đọc thoại, không đi lại. Không có lựa chọn.
@@ -441,9 +441,7 @@ Phần `after_alice`:
 - **Beatrice:** Báo cáo em làm sai ấy. Anh phải ở lại sửa mà.
 - **Kaine:** À. Không sao đâu. Em đừng lo.
 - **Beatrice:** *(Có thật không?)*
-- **Beatrice:** *(Anh ngủ ngon nhá.)*
-- **Beatrice:** *(Mình cũng ngủ ngon nhé anh.)*
-- **Beatrice:** *(Anh ấy vẫn yêu mình. Khớp. Chắc chắn là khớp.)*
+- **Beatrice:** Anh ngủ ngon nhá.
 - **Kaine:** Ừ. Ngủ sớm đi.
 - **Beatrice:** *(Mình sẽ không để mất anh đâu.)*
 - **Beatrice:** *(Mình sẽ không để mất anh đâu.)*
@@ -463,9 +461,9 @@ Kaine hôn Beatrice, màn hình tối. Phần `kiss`, trên nền đen:
 
 - **Ai có mặt:** không có ai, chỉ có chữ.
 
-Màn hình đen, chữ "Hết ngày 1" trong 2,5 giây, rồi về menu. Chữ nằm ở `END_TEXT` trong `story_flow.gd`. Chưa lưu game.
+Màn hình đen, không về menu. Sang flashback 1 (L05), rồi sáng ngày 2. Phần sau: `docs/script/CH1-DAY2-3.md`.
 
-**Đã chốt 02/01/2027, chưa làm:** sau ngày 1 chuyển thẳng sang flashback 1 (L05), không về menu. Xem Task 7 trong `docs/SPEC.md`.
+**Lưu game:** mỗi bước tự lưu khi bắt đầu, một ô lưu. Menu có nút "CHƠI TIẾP (ngày N)", vào lại từ đầu bước đang dở. Chơi mới thì ghi đè ô lưu cũ.
 
 ---
 
@@ -482,11 +480,8 @@ Ngày 1 có đi làm; Beatrice nghĩ Kaine giận vì báo cáo; Kaine chê bộ
 ### Nội dung và code
 - Chưa có gói đồ ăn khi Beatrice đưa cho Alice.
 - 6 vật ở L02 và 4 vật ở L01 bấm E chưa có phản hồi.
-- Model khung chờ model thật: ba bộ đồ của Beatrice, đồng nghiệp, NPC (prompt 05 đợt D), bố, mẹ.
-- Lựa chọn `ch1_day1_anger` chưa có hệ quả về sau.
-- Nối ngày 1 sang flashback 1 rồi ngày 2 (Task 7 trong `docs/SPEC.md`).
-- L05 dựng lại thì bàn ăn đổi chỗ và đổi hình: phải sửa lại nhịp 8.
-- `GameState.save_game()` có sẵn nhưng chưa được gọi. Hết ngày 1 chưa đổi `current_day`.
+- Model khung chờ model thật: ba bộ đồ của Beatrice, đồng nghiệp, NPC (prompt 05 đợt D). Bố và mẹ đã có model thật, chờ K duyệt.
+- Lựa chọn `ch1_day1_anger` đã lưu, đổi một câu độc thoại sáng ngày 2. Hệ quả thật: K thiết kế sau.
 - Chưa có nhạc. Âm nền và tiếng động tự tạo (`tools/make_sfx.py`) đã gắn cho cả ngày 1, bộ thêm ngày 02/01/2027 chờ K nghe duyệt.
 - Trang Itch.io cần cảnh báo thêm: âm thanh rất to đột ngột và màn hình chớp trắng.
 - Cần một lần chơi thật từ đầu tới cuối để đo thời lượng.

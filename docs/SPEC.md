@@ -14,7 +14,7 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 - Hai ending, tùy Beatrice bắn hay không bắn Alice:
   - Bắn: "Cừu Đen Im Lặng".
   - Không bắn: [chưa chốt: tên ending].
-- Content warning trên trang Itch.io.
+- Content warning trên trang Itch.io. Phải ghi rõ: tự làm hại bản thân, tự sát, bạo lực, máu, hù dọa bất ngờ. Trước ác mộng Chương 1 có màn cảnh báo và nút bỏ qua.
 
 ## Ngoài phạm vi
 - Open world.
@@ -85,14 +85,14 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ t�
 - **Còn thiếu:** [chưa chốt: thứ tự các biến thể]
 
 ### Task 7: Phần còn lại của Chương 1
-Chốt 02/01/2027. Luồng chơi: ngày 1 → flashback 1 → ngày 2 → flashback 2 → ngày 3 → cảnh uống rượu (góc nhìn Kaine) → hết Chương 1.
+Chốt 02/01/2027. Luồng chơi: ngày 1 → flashback 1 → ngày 2 → flashback 2 → ác mộng (L26) → ngày 3 → cảnh uống rượu (góc nhìn Kaine) → hết Chương 1.
 - **Sáng ngày 2 và 3 (L02):** ba bộ của ngày 1 vẫn hiện nhưng bị khóa, bấm vào thì hiện "anh ấy bảo không thích mình mang như thế này". Chỉ chọn được `beatrice_modest`. Cửa ra khóa tới khi chọn xong.
 - **Ban ngày ngày 2 và 3:** chỉ làm khung, một màn hình chuyển ngắn với chữ "[CHỜ K THIẾT KẾ]". Không viết nội dung.
 - **Flashback 1 và 2 (L05):** nội dung trong `docs/story-bible.md`. Alice mặc `alice_diner`.
 - **Cảnh uống rượu (L03):** người chơi là Kaine, ngồi ở marker `seat_kaine`; Kai (`kai_casual`) ngồi ở `seat_kai`.
 - **Xong khi:** chơi liền từ sáng ngày 1 tới hết Chương 1, không phải quay về menu.
 - **Không làm:** nội dung ban ngày ngày 2 và 3.
-- **Còn thiếu:** [chưa chốt: lời thoại của flashback 1, flashback 2 và cảnh uống rượu]
+- **Còn thiếu:** ban ngày ngày 2 và 3 (K thiết kế). Lời của hai flashback và cảnh uống rượu là nháp, chờ K sửa
 
 ## Thứ tự chạy
 
@@ -121,14 +121,14 @@ K duyệt ngày 02/01/2027. Chèn sau bước 3, trước bước 4 của bảng
 |---|---|---|
 | C1 | Lưu mốc ngày 1, commit theo nhóm | Chỉ commit khi K gõ "commit nhóm <tên>". Không push |
 | C2 | K chốt nội dung ngày 2, 3 | Chưa chốt thì giữ màn hình "[CHỜ K THIẾT KẾ]" |
-| C3 | Mạch nhiều ngày: `StoryFlow` chạy ngày 1–3, gọi thật `save_game()`, `load_game()` và `current_day`, hệ quả của lựa chọn `ch1_day1_anger` | Hệ quả cụ thể: [chưa chốt] |
-| C4 | Ngày 2 và 3: sáng ở L02 (khóa 3 bộ đồ), ban ngày là màn hình giữ chỗ | Cần C3 |
-| C5 | Nhân vật: `alice_diner` và `kai_casual` (05B), `father` và `mother` hai bản (05C), rồi `beatrice_young` (05A) | `alice_diner`, `father`, `mother` cần trước flashback 1; `beatrice_young` trước flashback 2; `kai_casual` trước cảnh uống rượu |
-| C6 | L05 mới (tách từ prompt 08). Dựng khung nhà và cầu thang trước, **dừng chờ K duyệt**, rồi mới đặt đồ | Spawn theo tên. Sửa `family_dinner.gd` theo bàn mới, chạy lại test chơi trọn ngày 1 |
-| C7 | Flashback 1 | Cần C3, C5, C6 |
-| C8 | Flashback 2 | Làm thử động tác tát, đạp, ngã trước, K duyệt rồi mới ráp |
-| C9 | Cảnh uống rượu ở L03, góc nhìn Kaine | Cần `kai_casual` |
-| C10 | Chơi liền cả Chương 1, test, cập nhật kịch bản | Sau cùng |
+| C3 | Mạch nhiều ngày: `StoryFlow` chạy ngày 1–3, gọi thật `save_game()`, `load_game()` và `current_day`, hệ quả của lựa chọn `ch1_day1_anger` | Xong. Lựa chọn đã lưu và đổi một câu độc thoại sáng ngày 2; hệ quả thật K thiết kế sau |
+| C4 | Ngày 2 và 3: sáng ở L02 (khóa 3 bộ đồ), ban ngày là màn hình giữ chỗ | Xong |
+| C5 | Nhân vật: `alice_diner` và `kai_casual` (05B), `father` và `mother` hai bản (05C), rồi `beatrice_young` (05A) | `alice_diner`, `father`, `mother` cần trước flashback 1; `beatrice_young` trước flashback 2; `kai_casual` trước cảnh uống rượu. Đã dựng đủ 7 model (`char_cast.py`), chờ K duyệt |
+| C6 | L05 mới (tách từ prompt 08). Dựng khung nhà và cầu thang trước, **dừng chờ K duyệt**, rồi mới đặt đồ | Spawn theo tên. Sửa `family_dinner.gd` theo bàn mới, chạy lại test chơi trọn ngày 1. Xong: K duyệt khung ngày 02/01/2027, đã đặt đồ vào `l05_parents_house`, test `test_stairs`. Đồ đạc chờ K xem |
+| C7 | Flashback 1 | Xong, lời nháp: `scenes/ch1_b/flashback_1.tscn`, `ch1_flashback_1.json` |
+| C8 | Flashback 2 | Làm thử động tác tát, đạp, ngã trước, K duyệt rồi mới ráp. Xong, lời nháp: K duyệt động tác ngày 02/01/2027; `scenes/ch1_b/flashback_2.tscn`, `ch1_flashback_2.json`, code động tác `scripts/core/blows.gd` |
+| C9 | Cảnh uống rượu ở L03, góc nhìn Kaine | Xong, lời nháp: `scenes/ch1_b/kai_drinks.tscn`, `ch1_day3_drinks.json` |
+| C10 | Chơi liền cả Chương 1, test, cập nhật kịch bản | Test tự động đạt. Chờ K chơi tay một lượt |
 
 ## Việc cần sửa
 
