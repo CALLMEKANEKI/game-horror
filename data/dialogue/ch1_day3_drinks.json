@@ -1,5 +1,5 @@
 {
-	"note": "[NHÁP] Chờ K chỉnh lời. Cuối ngày 3, góc nhìn Kaine. Trước các vụ án: Kai không được nhắc tới vụ án nào. Giữa hai phần, Kai uống một ngụm.",
+	"note": "[NHÁP] Chờ K chỉnh lời. Cuối ngày 3, góc nhìn Kaine. Kẻ trong bản tin là một người khác, không phải Alice; ở Chương 3 Kaine đổ tội cho hắn. Giữa hai phần, Kai uống một ngụm. Phần last: camera đưa sát vào mặt Kaine đang uống rượu.",
 	"parts": {
 		"arrive": [
 			{"who": "Kai", "text": "Nhà mày vẫn lạnh như cũ. Được cái có rượu."},
@@ -21,8 +21,34 @@
 			{"who": "Kaine", "text": "...", "zoom": "Kai"},
 			{"who": "Kai", "text": "Mày may mắn đấy. Mà cũng lạ. Có ai tự dưng biến thành người khác đâu."}
 		],
+		"news": [
+			{"who": "Bản tin", "text": "Cảnh sát vẫn chưa tìm ra kẻ đứng sau loạt án mạng đang gây hoang mang cho cả thành phố.", "zoom": "Bản tin"},
+			{"who": "Bản tin", "text": "Các nạn nhân không quen biết nhau. Hiện trường gần như không để lại dấu vết nào.", "zoom": "Bản tin"},
+			{"who": "Bản tin", "text": "Người dân được khuyên không nên ra đường một mình vào ban đêm.", "zoom": "Bản tin"}
+		],
+		"case": [
+			{"who": "Kai", "text": "Vụ của đội tao đấy."},
+			{"who": "Kaine", "text": "Mày nằm trong đội điều tra à?"},
+			{"who": "Kai", "text": "Ừ. Mãi không phá được. Họp suốt ngày mà toàn đi lòng vòng."},
+			{"who": "Kai", "text": "Nói thật, hôm nay tao tới là vì chuyện này. Mày rành tâm lý tội phạm. Mày nhìn vụ này kiểu gì?"},
+			{"who": "Kaine", "text": "Tao làm IT."},
+			{"who": "Kai", "text": "IT mà trong nhà có cả kệ sách tội phạm. Nói đi."}
+		],
+		"profile": [
+			{"who": "Kaine", "text": "Bọn mày đang tìm người có thù với nạn nhân?"},
+			{"who": "Kai", "text": "Ừ. Không ra ai cả."},
+			{"who": "Kaine", "text": "Vậy thì đừng hỏi ai ghét họ. Hỏi xem họ giống ai."},
+			{"who": "Kai", "text": "Giống ai là sao?"},
+			{"who": "Kaine", "text": "Loại người này không giết người lạ. Trong đầu họ chỉ có một người, và họ giết đi giết lại người đó."},
+			{"who": "Kaine", "text": "Hiện trường sạch là vì họ không hoảng. Sáng hôm sau họ vẫn đi làm, vẫn chào hàng xóm."},
+			{"who": "Kai", "text": "Tức là có khi ngồi ngay cạnh mà mình cũng không biết.", "zoom": "Kai"},
+			{"who": "Kaine", "text": "Ừ."}
+		],
 		"end": [
-			{"who": "Kaine", "text": "Uống đi. Muộn rồi."},
+			{"who": "Kai", "text": "Nghe mày nói mà tao lạnh cả sống lưng. Để mai tao thử lật lại theo hướng đó."},
+			{"who": "Kaine", "text": "Uống đi. Muộn rồi."}
+		],
+		"last": [
 			{"who": "Kaine", "text": "Người tôi tả hôm đó không phải là một mẫu người. Là một người có thật.", "thought": true}
 		]
 	}

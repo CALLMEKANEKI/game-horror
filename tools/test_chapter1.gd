@@ -51,6 +51,13 @@ func _test_saves() -> void:
 		_check(_flow.saved_step() == -1, "save hong '%s': bo qua" % text.left(24))
 	await _open(MENU)
 	_check(current_scene.find_child("Continue", true, false) == null, "menu: khong co save thi khong co nut choi tiep")
+	for day: int in [1, 2, 3]:
+		await _open(MENU)
+		_state.set_flag("old_flag")
+		(current_scene.find_child("Day%d" % day, true, false) as Button).pressed.emit()
+		await _until_step("l02_morning" if day == 1 else "day%d_morning" % day)
+		await _until(func() -> bool: return current_scene._box.is_playing())
+		_check(_state.current_day == day and current_scene._day == day and current_scene.scene_file_path == ROOM and _state.flags.is_empty(), "menu: nut NGAY %d vao sang ngay %d, co cu da xoa" % [day, day])
 	await _resume("day2_morning", "stay_silent")
 	_check(_state.choices.get("ch1_day1_anger") == "stay_silent" and _state.flags.get("drive_done") == true, "choi tiep: co va lua chon con nguyen")
 
@@ -240,10 +247,28 @@ func _test_drinks() -> void:
 		nearest = minf(nearest, glass.global_position.distance_to(s._kai.mouth_position()))
 		await process_frame
 	_check(nearest < 0.10, "L03: uong, ly toi mieng (%.2f m)" % nearest)
+	for who: Node3D in [s._kai, s._kaine]:
+		var hips: Vector3 = who.joint("hips")
+		_check(hips.y > 0.60 and hips.x > 7.70, "L03: %s ngoi tren dem, khong chim vao ghe (hong cao %.2f, cach tua %.2f m)" % [who.name, hips.y, hips.x - 7.53])
+		for foot in ["foot_l", "foot_r"]:
+			var at_foot: Vector3 = who.joint(foot)
+			_check(at_foot.x > 8.08 and at_foot.y < 0.16, "L03: %s %s dat xuong san, truoc ghe" % [who.name, foot])
+	_check(not s._news.visible and not s._kaine.visible, "L03: luc dau chua co ban tin, chua thay Kaine")
+	var order: Array[String] = []
+	var drinking := [false]
+	s._box.line_shown.connect(func(line: Dictionary) -> void:
+		order.append("%s|%s" % [line["who"], line["text"]])
+		drinking[0] = s._kaine.visible and not s._view._camera.current and s._kaine.skeleton.find_children("*", "BoneAttachment3D", false, false)[0].get_child(0).global_position.distance_to(s._kaine.mouth_position()) < 0.10
+		if line["who"] == "Bản tin":
+			_check(s._news.visible, "L03: ban tin hien tren tivi khi doc '%s...'" % (line["text"] as String).left(20)))
 	for i in 4000:
 		if _flow.step_id() != "l03_drinks" or _flow._busy:
 			break
 		await _key(KEY_E)
+	var news := order.find_custom(func(line: String) -> bool: return line.begins_with("Bản tin|"))
+	var ideal := order.find_custom(func(line: String) -> bool: return line.contains("mẫu vợ lý tưởng"))
+	_check(ideal >= 0 and news > ideal and news < order.size() - 4, "L03: ban tin sau doan noi ve Beatrice, roi moi ban vu an")
+	_check(drinking[0] and order[-1].begins_with("Kaine|"), "L03: cau cuoi la cua Kaine, camera quay mat Kaine dang uong")
 	_check(_state.flags.get("drinks_done") == true, "L03: noi het chuyen thi sang man ket")
 
 

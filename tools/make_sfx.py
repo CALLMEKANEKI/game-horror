@@ -250,3 +250,7 @@ bend = 1 + 0.16 * np.clip(s / 0.12, 0, 1) - 0.22 * np.clip((s - 0.5) / 1.0, 0, 1
 voices = sum(a * np.sign(np.sin(2 * np.pi * np.cumsum(hz * bend * (1 + 0.025 * np.sin(2 * np.pi * v * s))) / RATE)) for hz, a, v in ((620, 1.0, 27), (655, 0.8, 31), (934, 0.7, 23), (310, 0.6, 19)))
 voice = noise(s, 700, 4800) * 1.6 + low(voices, 5200)
 write("scream", np.tanh(2.0 * voice / np.abs(voice).max()) * np.clip(s / 0.012, 0, 1) * np.exp(-np.clip(s - 0.55, 0, None) * 4.5) + 0.8 * tone(s, 0.0, 48, 6), 0.95)
+
+s = t(2.4)                                      # the news begin: four urgent notes and a long one, out of a small loudspeaker
+notes = sum(tone(s, at, hz, k, 0.5) + 0.6 * tone(s, at, hz * 1.5, k, 0.3) for at, hz, k in ((0.00, 392, 11), (0.16, 392, 11), (0.32, 392, 11), (0.48, 523, 9), (0.80, 466, 2.2)))
+write("tv_news", low(notes, 3000) - low(notes, 260), 0.5)

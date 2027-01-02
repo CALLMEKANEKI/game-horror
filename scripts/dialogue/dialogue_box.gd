@@ -19,6 +19,7 @@ const COLORS := {
 	"Mẹ": Color("#D9A7C7"),
 	"Bố": Color("#C9A679"),
 	"Đồng nghiệp": Color("#A9C48F"),
+	"Bản tin": Color("#9FC7C9"),
 }
 const OTHER_COLOR := Color(0.72, 0.72, 0.72)
 const THOUGHT_COLOR := Color(0.74, 0.74, 0.80)

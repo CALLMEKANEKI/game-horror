@@ -14,6 +14,8 @@ const ZOOM_FOV := 24.0
 
 ## Name in the dialogue file -> Actor or any Node3D.
 var people: Dictionary[String, Node3D] = {}
+## Where "zoom" looks when it is not the same place: people may be looked at a little lower, a close picture needs the face.
+var faces: Dictionary[String, Node3D] = {}
 var enabled: bool = true
 ## How far below the faces the shared picture is centred, degrees: what stands in front of them stays above the text.
 var wide_lower_deg: float = 0.0
@@ -87,7 +89,7 @@ func _on_line_shown(line: Dictionary) -> void:
 	if people.has(zoom):
 		_before = _view.look_point()
 		_zoomed = true
-		_view.look_at_point(point_of(people[zoom]), TURN_SECONDS * 2.0, ZOOM_FOV)
+		_view.look_at_point(point_of(faces.get(zoom, people[zoom])), TURN_SECONDS * 2.0, ZOOM_FOV)
 		return
 	if _zoomed:
 		_zoomed = false
