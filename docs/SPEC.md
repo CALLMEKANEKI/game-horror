@@ -23,7 +23,7 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 
 ## Hiện trạng
 - Cả 23 bối cảnh đã có bản dựng đầu tiên: hình khối, ánh sáng, điểm tương tác.
-- Mới có ở Chương 1 ngày 1: hoạt ảnh nhân vật, hội thoại, minigame, vài tiếng động tự tạo (`tools/make_sfx.py`). Các phần khác chưa có. Chưa có biến thể ngày/đêm/mưa.
+- Mới có ở Chương 1 ngày 1: hoạt ảnh nhân vật, hội thoại, minigame, tiếng động và âm nền tự tạo (`tools/make_sfx.py`). Các phần khác chưa có. Chưa có biến thể ngày/đêm/mưa.
 - Nhấn E hiện chỉ đặt cờ trong `GameState` và in log.
 
 ## Quyết định đợt 2 (31/12/2026)
@@ -45,13 +45,13 @@ Việc của từng cảnh: `docs/CANH-DOT-2.md`. Prompt: `docs/prompts/01` đ�
 
 ## Task
 
-Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ tự cảnh khi chơi (chốt 02/01/2027): L02 (sáng) → L01 (đi làm) → L04 (tối). Ác mộng, phố L08 và lúc Alice lên xe nằm chung trong một cảnh L04 (`scenes/ch1_b/evening_drive.tscn`).
+Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ tự cảnh khi chơi (chốt 02/01/2027): L02 (sáng) → L01 (đi làm) → L04 (tối) → L05 (ăn tối) → L04 (đưa về). Ác mộng, phố L08 và lúc Alice lên xe nằm chung trong một cảnh L04 (`scenes/ch1_b/evening_drive.tscn`).
 
 ### Task 1: Chọn trang phục (L02)
 - **Yêu cầu:** Buổi sáng, Beatrice chọn trang phục ở tủ quần áo. Lựa chọn lưu bằng `GameState.record_choice`.
 - **Xong khi:** nhấn E ở tủ, chọn được một bộ, và lựa chọn có trong `GameState.choices`. Chạy headless không có dòng `ERROR`.
-- **Không làm:** trang phục cho ngày 2 và 3.
-- **Còn thiếu:** K duyệt lời. Chốt 02/01/2027: 3 bộ phong cách thoáng, chọn bằng chữ, mỗi bộ chỉ đổi một câu của Kaine khi đưa áo khoác. Dữ liệu: `data/ch1/outfits.json` (bản nháp). Trong truyện, cửa L02 khóa tới khi đã chọn.
+- **Không làm:** trang phục cho ngày 2 và 3 (xem Task 7).
+- **Còn thiếu:** K duyệt lời. Chốt 02/01/2027: 3 bộ phong cách thoáng, chọn bằng chữ, xem được khi soi gương đứng (model tạm), mỗi bộ đổi một câu Kaine chê bộ đồ. Dữ liệu: `data/ch1/outfits.json` (bản nháp). Trong truyện, cửa L02 khóa tới khi đã chọn.
 
 ### Task 2: Hội thoại
 - **Yêu cầu:** Đọc hội thoại và lựa chọn từ JSON UTF-8 trong `data/dialogue/`, code đặt trong `scripts/dialogue/`.
@@ -63,14 +63,14 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ t�
 - **Yêu cầu:** Kaine (`kaine_out`) lái, Beatrice (người chơi) ngồi ghế phụ rồi ngủ gật. Ác mộng: cô cầm lái, nhìn ra sau thấy Kaine hôn Alice, xe tải lao tới, tỉnh dậy. Xe chạy trong phố L08, dừng đón Alice, Alice mở cửa lên ghế sau và nói chuyện. Theo Chương 1 ngày 1 trong story bible.
 - **Xong khi:** chơi liền từ lúc lên xe tới lúc nói chuyện với Alice, không phải quay về menu.
 - **Đã dựng (02/01/2027), chờ K duyệt:** `scripts/ch1_b/evening_drive.gd`. Xe đứng yên, phố chạy ngược lại. Lời thoại: `data/dialogue/ch1_day1_drive.json`, `ch1_day1_pickup.json` [NHÁP].
-- **Không làm:** nhà của Alice, flashback tối ngày 2 và 3.
+- **Không làm:** nhà của Alice, flashback 1 và 2 (xem Task 7).
 
 ### Task 4: Minigame văn phòng (L01)
 - **Yêu cầu:** Minigame bắt đầu từ máy tính ở L01, code đặt trong `scripts/minigames/`.
 - **Xong khi:** bắt đầu, hoàn thành và thoát được minigame, người chơi đi lại được sau khi thoát.
 - **Đã dựng (02/01/2027), chờ K duyệt:** `scripts/minigames/office_task.gd`, nội dung ở `data/minigames/ch1_day1.json` [NHÁP], cảnh `scenes/ch1_b/office_day.tscn`.
 - **Không làm:** bản khó hơn của Chương 2.
-- **Còn thiếu:** không. Chốt 02/01/2027: L01 nằm giữa L02 và L04. Minigame nhập liệu: đối chiếu từng dòng rồi chọn "khớp" hoặc "lệch", 8 dòng, không giới hạn giờ, các dòng cuối dần thành suy nghĩ về Kaine; sai thì làm lại dòng đó, thoát giữa chừng được.
+- **Còn thiếu:** không. Chốt 02/01/2027: L01 nằm giữa L02 và L04. Minigame nhập liệu: đối chiếu từng dòng rồi chọn "khớp" hoặc "lệch", 8 dòng rồi thêm 5 dòng sau khi Kaine vào họp, không giới hạn giờ, các dòng cuối dần thành suy nghĩ về Kaine; sai thì làm lại dòng đó, thoát giữa chừng được.
 
 ### Task 5: Âm thanh
 - **Yêu cầu:** Thêm âm thanh cho các cảnh trong slice, file đặt trong `assets/audio/`.
@@ -84,6 +84,16 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ t�
 - **Không làm:** dựng lại hình khối. Phân biệt bằng ánh sáng và màu.
 - **Còn thiếu:** [chưa chốt: thứ tự các biến thể]
 
+### Task 7: Phần còn lại của Chương 1
+Chốt 02/01/2027. Luồng chơi: ngày 1 → flashback 1 → ngày 2 → flashback 2 → ngày 3 → cảnh uống rượu (góc nhìn Kaine) → hết Chương 1.
+- **Sáng ngày 2 và 3 (L02):** ba bộ của ngày 1 vẫn hiện nhưng bị khóa, bấm vào thì hiện "anh ấy bảo không thích mình mang như thế này". Chỉ chọn được `beatrice_modest`. Cửa ra khóa tới khi chọn xong.
+- **Ban ngày ngày 2 và 3:** chỉ làm khung, một màn hình chuyển ngắn với chữ "[CHỜ K THIẾT KẾ]". Không viết nội dung.
+- **Flashback 1 và 2 (L05):** nội dung trong `docs/story-bible.md`. Alice mặc `alice_diner`.
+- **Cảnh uống rượu (L03):** người chơi là Kaine, ngồi ở marker `seat_kaine`; Kai (`kai_casual`) ngồi ở `seat_kai`.
+- **Xong khi:** chơi liền từ sáng ngày 1 tới hết Chương 1, không phải quay về menu.
+- **Không làm:** nội dung ban ngày ngày 2 và 3.
+- **Còn thiếu:** [chưa chốt: lời thoại của flashback 1, flashback 2 và cảnh uống rượu]
+
 ## Thứ tự chạy
 
 Chốt ngày 01/01/2027. Thay cho thứ tự theo số của prompt.
@@ -94,15 +104,31 @@ Chốt ngày 01/01/2027. Thay cho thứ tự theo số của prompt.
 | 2 | Prompt 05 đợt A: Beatrice | Dùng lại khung của 04 |
 | 3 | Task 1–4 ở trên | Vertical slice chạy được |
 | 4 | Prompt 06: L06, L18, L10, L13 | |
-| 5 | Prompt 08: L15, L17, L14, L16, rồi L05 | L05 làm cuối trong prompt này |
+| 5 | Prompt 08: L15, L17, L14, L16 | L05 đã tách ra, làm ở C6 |
 | 6 | Kính trong suốt trong `ps1_spatial.gdshader` | Làm một lần, trước prompt 10. L22, L24 cần, L07 dùng cho lan can |
 | 7 | Prompt 10: L24, L25, L19, L21, L22 | |
 | 8 | Prompt 07: L11 | |
 | 9 | Prompt 09: L07 | |
-| 10 | Prompt 05 đợt B, C | |
+| 10 | Prompt 05 đợt B, C, phần còn lại | Phần Chương 1 cần đã làm trước, ở C5 |
 | 11 | Prompt 05 đợt D: NPC và đặt nhân vật vào cảnh | Cuối cùng, khi bố cục mọi cảnh đã ổn định |
 
 Prompt 03 đã xong.
+
+### Thứ tự cho phần còn lại của Chương 1
+K duyệt ngày 02/01/2027. Chèn sau bước 3, trước bước 4 của bảng trên. Nhân vật và L05 làm ở đây thì không làm lại sau. Các đợt 05B, 05C cần cho Chương 1 chạy trước L05 mới.
+
+| Bước | Việc | Ghi chú |
+|---|---|---|
+| C1 | Lưu mốc ngày 1, commit theo nhóm | Chỉ commit khi K gõ "commit nhóm <tên>". Không push |
+| C2 | K chốt nội dung ngày 2, 3 | Chưa chốt thì giữ màn hình "[CHỜ K THIẾT KẾ]" |
+| C3 | Mạch nhiều ngày: `StoryFlow` chạy ngày 1–3, gọi thật `save_game()`, `load_game()` và `current_day`, hệ quả của lựa chọn `ch1_day1_anger` | Hệ quả cụ thể: [chưa chốt] |
+| C4 | Ngày 2 và 3: sáng ở L02 (khóa 3 bộ đồ), ban ngày là màn hình giữ chỗ | Cần C3 |
+| C5 | Nhân vật: `alice_diner` và `kai_casual` (05B), `father` và `mother` hai bản (05C), rồi `beatrice_young` (05A) | `alice_diner`, `father`, `mother` cần trước flashback 1; `beatrice_young` trước flashback 2; `kai_casual` trước cảnh uống rượu |
+| C6 | L05 mới (tách từ prompt 08). Dựng khung nhà và cầu thang trước, **dừng chờ K duyệt**, rồi mới đặt đồ | Spawn theo tên. Sửa `family_dinner.gd` theo bàn mới, chạy lại test chơi trọn ngày 1 |
+| C7 | Flashback 1 | Cần C3, C5, C6 |
+| C8 | Flashback 2 | Làm thử động tác tát, đạp, ngã trước, K duyệt rồi mới ráp |
+| C9 | Cảnh uống rượu ở L03, góc nhìn Kaine | Cần `kai_casual` |
+| C10 | Chơi liền cả Chương 1, test, cập nhật kịch bản | Sau cùng |
 
 ## Việc cần sửa
 

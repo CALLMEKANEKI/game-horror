@@ -106,10 +106,10 @@ Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 | Mã | Scene | Ghi chú giả định |
 |---|---|---|
 | L01 | `locations/l01_office` | Một biến thể (ban ngày), minigame ở `ch1_b/office_day`. Còn thiếu: ngày vắng, đêm |
-| L02 | `ch1_b/beatrice_room` | Phòng 9x7 m, phòng tắm 2,7x2,4 m (bồn tắm) sau tường nam, cửa giữa tủ áo và gương. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
-| L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm). Phòng tắm 2,6x2,3 m (tắm đứng) sau tường bắc, cửa giữa chậu cây và gương. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
+| L02 | `ch1_b/beatrice_room` | Phòng 9x7 m, phòng tắm có bồn tắm ở góc đông nam, nằm trong phòng, cửa ở vách bắc. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
+| L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm). Phòng tắm (tắm đứng) giữa bếp và lối vào, cửa ở vách nam. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
 | L04 | `shared/car_interior` | Vô lăng bên trái. Cảnh chơi: `ch1_b/evening_drive` (phố chạy ngoài cửa kính). Mở riêng thì ngoài cửa kính trống |
-| L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm |
+| L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm. Chương 1 ngày 1 dùng bàn ăn 5 ghế (`scripts/ch1_b/family_dinner.gd`, bát đĩa `dinner_set.glb`) |
 | L06 | `locations/l06_restaurant` | Sảnh, bếp, nhà vệ sinh, cửa sau |
 | L07 | `locations/l07_mall` | Chưa có trạng thái sau vụ nổ |
 | L08 | `locations/l08_roadside_alice` | Chỉ còn phố. Alice và xe do `ch1_b/evening_drive` đặt vào |

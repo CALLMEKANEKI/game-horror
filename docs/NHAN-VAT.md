@@ -23,16 +23,20 @@ Nguồn duy nhất về ngoại hình nhân vật. Ảnh tham chiếu: `docs/ref
 | `kaine_patient` | L24 | Áo liền quần xanh mòng két, có đai eo, cổ lọ kẻ sọc bên trong, tất trắng, dép. Bỏ mọi phù hiệu và chữ | `kaine_2_benh-nhan` |
 | `kaine_winter` | L25 | Áo khoác dài màu xám đen kiểu măng tô, cổ lớn có vạt choàng vai, cúc kim loại. Dài tới gối | `kaine_3_ao-khoac-dong` |
 | `alice_now` | Mọi cảnh hiện tại | Hoodie đỏ rượu có túi trước, khăn len đỏ tươi quấn cổ, chân váy kẻ caro xanh đỏ, tất đen | `alice_1_hien-tai` |
-| `alice_diner` | Mọi flashback thời Kaine làm ở quán (gồm L11, L13, L18) | Váy phục vụ xanh nhạt cổ bẻ, tạp dề trắng, băng đô trắng. Ngoài quán thì ẩn tạp dề. **Tóc vẫn là tóc của Alice**, không phải tóc đỏ như ảnh | `alice_2_phuc-vu-quan` |
+| `alice_diner` | Mọi flashback thời Kaine làm ở quán (gồm L11, L13, L18) và hai flashback Chương 1 ở L05 (K chốt 02/01/2027) | Váy phục vụ xanh nhạt cổ bẻ, tạp dề trắng, băng đô trắng. Ngoài quán thì ẩn tạp dề. **Tóc vẫn là tóc của Alice**, không phải tóc đỏ như ảnh | `alice_2_phuc-vu-quan` |
 | `beatrice_bold` | Chương 2 ngày 1–2 | Áo ôm trắng, tay và vai ren, nơ cổ; quần short đen đính khoen; khuyên tai vòng | `beatrice_1_thoang` |
-| `beatrice_modest` | Chương 1, và mọi cảnh hiện tại từ Chương 2 ngày 3 | Blazer xám rộng, áo đen bên trong, jeans xanh ống rộng, túi đen đeo chéo. Từ Chương 2 ngày 4 có dây chuyền mảnh (chi tiết cốt truyện) | `beatrice_2_kin-dao` |
-| `beatrice_young` | Flashback Chương 1 | Áo thun đen ngắn viền chỉ hồng, quần jeans đen rách tua, túi hồng, giày đế dày hồng, tóc buộc cao rối | `beatrice_3_thoi-tre` |
+| `beatrice_modest` | Chương 1 ngày 2, 3 (bộ duy nhất chọn được), và mọi cảnh hiện tại từ Chương 2 ngày 3 | Blazer xám rộng, áo đen bên trong, jeans xanh ống rộng, túi đen đeo chéo. Từ Chương 2 ngày 4 có dây chuyền mảnh (chi tiết cốt truyện) | `beatrice_2_kin-dao` |
+| `beatrice_young` | Chương 1, flashback 2 (flashback 1 là góc nhìn của cô, không thấy model) | Áo thun đen ngắn viền chỉ hồng, quần jeans đen rách tua, túi hồng, giày đế dày hồng, tóc buộc cao rối | `beatrice_3_thoi-tre` |
 | `beatrice_prison` | L22 | Áo và quần cùng màu xanh dương đậm, cổ bẻ, hai túi ngực, không họa tiết | `beatrice_4_ao-tu` |
-| `kai_casual` | Uống rượu ở nhà Kaine | Người to béo, vai dày. Áo khoác đen, áo len xám khóa kéo, quần tối | `kai_1_dang-nguoi-thuong-phuc` |
+| `kai_casual` | Uống rượu ở nhà Kaine (Chương 1 cuối ngày 3, Chương 3 ngày 5) | Người to béo, vai dày. Áo khoác đen, áo len xám khóa kéo, quần tối | `kai_1_dang-nguoi-thuong-phuc` |
 | `kai_police` | L16, L22, L24 | `kai_casual` nhưng thay áo khoác bằng áo gió xanh navy, chữ **POLICE** vàng sau lưng và trên tay áo | `kai_2_ao-canh-sat` |
 | `sophie` | L17, L25 | Bé gái, hai búi tóc buộc dây đỏ, áo vạt chéo xanh ngọc viền hồng. Mắt đỏ. Bản L17: méo mó bằng tỷ lệ xương (đầu to, tay dài), không dựng model mới | `sophie` |
 
-Trang phục Beatrice chọn ở Chương 1 ngày 1 là lựa chọn bằng chữ (`data/ch1/outfits.json`), không cần model.
+Trang phục Beatrice chọn ở Chương 1 ngày 1 chọn bằng chữ (`data/ch1/outfits.json`), nhìn thấy khi soi gương đứng. Ba model tạm `beatrice_lace`, `beatrice_slip_dress`, `beatrice_red_top` do `blender/scripts/char_outfits.py` tạo: đầu thật, thân mẫu, quần áo là mảng màu. Chưa có model thật.
+
+Nhân vật chưa có model (`father`, `mother`, `npc_*`) dùng thân mẫu tô màu, bảng `PLACEHOLDER_COLORS` trong `scripts/core/actor.gd`. Thêm file `assets/models/<id>.glb` là game tự dùng model thật.
+
+Ngày 2 và 3: ba bộ của ngày 1 bị khóa, chỉ chọn được `beatrice_modest`.
 
 Người phụ nữ bí ẩn (L25) là `beatrice_modest` + áo khoác dài; mặt giấu bằng góc máy.
 
@@ -51,8 +55,8 @@ Tự thiết kế, không có ảnh. Phải khác nhau rõ về dáng, tóc và 
 |---|---|
 | `boss` | Đầu lĩnh: 55 tuổi, gầy, cao, tóc bạc chải ngược, vest xám than, không cà vạt |
 | `creditor` | Gã chủ nợ: 45 tuổi, thấp đậm, đầu hói, sơ mi hoa, dây chuyền vàng. Thêm texture mặt biến dạng. Thi thể ở L14 là model riêng, đã không còn nhận ra |
-| `father` | Bố Alice: 58 tuổi, gầy, ria mép, gi-lê len. Bản flashback: tóc đen |
-| `mother` | Mẹ Alice: 55 tuổi, tóc ngắn uốn, áo len cài cúc. Bản flashback: tóc đen |
+| `father` | Bố Alice: 58 tuổi, gầy, ria mép, gi-lê len. Bản flashback: tóc đen (Chương 1 flashback 1, 2; Chương 2) |
+| `mother` | Mẹ Alice: 55 tuổi, tóc ngắn uốn, áo len cài cúc. Bản flashback: tóc đen (như bố) |
 | `thug_a` | 35 tuổi, to cao, đầu trọc, áo bomber đen |
 | `thug_b` | 30 tuổi, gầy, tóc dài buộc sau, áo khoác jeans. Là "gã quen quen" ở L07 |
 | `bully`, `bully_husband`, `bully_mother` | Ba người ở L15: phụ nữ 28 tuổi áo xanh · đàn ông 32 tuổi áo cam · phụ nữ 60 tuổi váy ngủ. Chỉ cần tư thế nằm |

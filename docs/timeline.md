@@ -6,6 +6,8 @@ Cập nhật 27/12/2026: K đã xác nhận các mục [SUY RA] là đúng. Tên
 
 Cập nhật 31/12/2026: L09 đã bỏ, hai cảnh uống rượu giữa Kaine và Kai diễn ra ở nhà Kaine (L03). L23 đã gộp vào L22 "Đồn cảnh sát". Gia đình kẻ bắt nạt gồm 3 người, tính cả kẻ bắt nạt.
 
+Cập nhật 02/01/2027: K chốt ngày 2 và 3 của Chương 1 diễn ra **trước** khi Alice giết người, không trùng với phần Beatrice ở Chương 3. Chương 1 có đúng hai flashback: flashback 1 sau ngày 1, flashback 2 sau ngày 2.
+
 Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận để xếp thứ tự, K chưa nói thẳng. **[MỞ]** = K chưa quyết. Mốc thời gian cụ thể (năm, tháng) K chưa ấn định, chỉ có khoảng cách tương đối.
 
 ---
@@ -13,7 +15,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 ## PHẦN 1. THỨ TỰ THỜI GIAN TRONG TRUYỆN
 
 ### Giai đoạn 0. Trước khi nhân vật chính (Kaine) gặp Alice
-1. Bố mẹ Alice và Beatrice thiên vị Beatrice, lừa Alice để dồn tiền cho Beatrice đi du học. Beatrice nghe lén bố mẹ lừa Alice và thóa mạ Alice ("mày hy sinh vì tao là đúng rồi..."). [CÓ] (Chương 1, flashback). Thời điểm chính xác so với quan hệ Alice–Kaine: [MỞ].
+1. Bố mẹ Alice và Beatrice thiên vị Beatrice, lừa Alice để dồn tiền cho Beatrice đi du học. Beatrice nghe lén bố mẹ lừa Alice và thóa mạ Alice ("mày hy sinh vì tao là đúng rồi..."). [CÓ] (Chương 1, flashback 1). Thời điểm chính xác so với quan hệ Alice–Kaine: [MỞ].
 2. Alice bị bạn học bắt nạt thời học sinh (chỉ gợi ý qua vật dụng trong nhà, có thể thêm flashback). [CÓ/MỞ]
 3. Bố mẹ Kaine thuộc một nhóm tội phạm (bắt cóc, khủng bố). Kaine từ chối gia nhập. Bố mẹ Kaine chết khi làm nhiệm vụ. [CÓ]
 
@@ -29,7 +31,7 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 
 ### Giai đoạn 2. Kaine và Alice xa nhau
 12. Alice kết hôn với gã. Sẩy thai khi cưới khoảng 5–6 tháng. Trầm cảm khoảng 1 năm. Nhà chồng đối xử tệ. [CÓ]
-13. Beatrice đi du học. Trong thời gian này Beatrice thay đổi, tự dằn vặt, từng làm hại bản thân (chỉ hint qua vật dụng). [CÓ/SUY RA về thời điểm]
+13. Beatrice đi du học. Trong thời gian này Beatrice thay đổi, tự dằn vặt, từng làm hại bản thân (chỉ hint qua vật dụng). [CÓ/SUY RA về thời điểm] Trước khi cô đi: Alice đã biết mình bị lừa, cãi nhau và tát Beatrice; bố mẹ về, bố đạp Alice, mẹ chửi Alice. [CÓ] (Chương 1, flashback 2)
 14. **Trước cổng trường:** đầu lĩnh nhóm tội phạm đòi Kaine trả "một lần giúp". Kaine hỏi "các anh sẽ không làm hại ai trong đó chứ?", hắn không trả lời thẳng, Kaine im lặng rồi gật đầu. Vài ngày sau xảy ra vụ khủng bố sinh học trên du thuyền (345 người chết), chỉ xuất hiện qua bài báo dán trong phòng Kaine. [CÓ] Thời điểm so với các mốc khác: [MỞ]. Gợi ý: Kaine bỏ đi sau chia tay nên đầu lĩnh "tìm rất lâu".
 15. Kaine sống một mình, làm IT, kiệm lời, hút thuốc, nhìn tấm ảnh cũ mỗi đêm. Khoảng hai năm sau chia tay. [CÓ] (bản đầu K ghi 2–2,5 năm)
 
@@ -43,12 +45,13 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 ### Giai đoạn 4. Kaine gặp lại Alice, chuỗi án mạng
 21. Kaine nhắn tin với Alice, gặp lại, đưa Alice về phòng uống rượu. Alice nói đang ly thân, đang làm y tá, nắm tay Kaine: "Làm ơn, cứu em với." Kaine hứa bảo vệ. Hai người ngủ chung. [CÓ] (Chương 3, Kaine ngày 1)
 22. Alice phát hiện Kaine đang quen Beatrice, gọi chất vấn. Kaine hoãn việc Beatrice gặp gia đình anh và chuyện cưới hỏi; Beatrice nổi điên. [CÓ] (Chương 3, Kaine ngày 2)
-23. Beatrice thấy Kaine nổi nóng khi nghe Alice kể về nhà chồng, có lời đòi giết cả nhà đó. Beatrice ghé nhà Alice trước khi về nhà bố mẹ, Kaine bảo Beatrice đừng mặc kiểu cũ nữa và đưa áo khoác. [CÓ] (Chương 1, ngày 1). Vị trí trong dòng thời gian: sau khi Alice đã biết chuyện Kaine và Beatrice, trước ngày Alice giết gã chủ nợ. [SUY RA]
+23. Một ngày của Beatrice: sáng chọn trang phục, ban ngày đi làm cùng phòng với Kaine, tối Kaine lái xe đưa về nhà bố mẹ. Beatrice nghĩ Kaine còn giận chuyện cô làm sai báo cáo, ngủ gật, gặp ác mộng. Kaine chê bộ đồ, không muốn Beatrice mặc kiểu cũ nữa. Hai người ghé đón Alice ở lề đường. Beatrice thấy Kaine nổi nóng khi nghe Alice kể về nhà chồng, rủa cả nhà đó chết hết. [CÓ] Năm người ăn tối ở nhà bố mẹ, Kaine đưa Alice về, rồi đưa Beatrice về và hôn cô. [NHÁP, K chưa duyệt lời] (Chương 1, ngày 1). Vị trí trong dòng thời gian: sau khi Alice đã biết chuyện Kaine và Beatrice, trước ngày Alice giết gã chủ nợ. [SUY RA]
+23b. Chương 1, ngày 2–3 của Beatrice: cô mặc bộ kín đáo theo ý Kaine, ban ngày chưa có nội dung [CHỜ K THIẾT KẾ]. Cuối ngày 3 Kaine uống rượu với Kai ở nhà Kaine (L03), góc nhìn Kaine; Kai nhận xét Beatrice khác hẳn lúc mới gặp. Trước án mạng đầu tiên (mục 24). [CÓ]
 24. **Án mạng đầu tiên:** nhà kho bỏ hoang, Alice giết gã chủ nợ. Kaine có lựa chọn báo cảnh sát hoặc không, dù chọn gì cũng giúp Alice dọn hiện trường. [CÓ] (Chương 3, Kaine ngày 3)
 25. **Alice giết cả gia đình 3 người của kẻ từng bắt nạt cô**, tính cả kẻ đó (cộng gã chủ nợ là 4 người). Kaine tiếp tục dọn. [CÓ] (Chương 3, Kaine ngày 4)
 26. Kaine đi tiêu hủy, vứt xác; Kai (trong đội điều tra) thấy nhưng không nhận ra, rượt đuổi, Kaine để lại manh mối trên người Kai. Kaine mời Kai về nhà uống rượu (L03), dựng chứng cứ giả hướng suy luận lên mình và hủy bằng chứng liên quan đến Alice trên người Kai. [CÓ/MỞ] cách triển khai. (Chương 3, Kaine ngày 5)
 27. Kaine ở công ty: rửa tay liên tục (sau vụ án đầu tiên, Beatrice xin lỗi sau cãi vả); không mang cơm trưa, giật mình; Beatrice làm thịt xào ớt, Kaine nôn. [CÓ] (Chương 3, Beatrice ngày 1–3). Những ngày này nằm trong khoảng sau án mạng đầu tiên. [SUY RA]
-28. Chương 1, ngày 2–3 của Beatrice (Beatrice ăn mặc kín đáo, minigame văn phòng, flashback Beatrice bị Alice tát, bố mẹ đánh Alice) cũng diễn ra sau khi Alice bắt đầu giết người. Cuối ngày 3 Kaine uống rượu với Kai ở nhà Kaine (L03), Kai nhận xét Beatrice khác hẳn lúc mới gặp. [CÓ] (Chương 1)
+28. (Đã chuyển lên mục 23b ngày 02/01/2027. Giữ số để các mục sau không đổi.)
 
 ### Giai đoạn 5. Kết
 29. Alice gọi cho đầu lĩnh nhóm tội phạm, đề nghị thỏa thuận: cô giúp hắn một việc, hắn tha cho Kaine và Alice. [CÓ] (Chương 4, mở đầu)
@@ -71,10 +74,11 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 | Thứ tự chơi | Nhân vật điều khiển | Điểm thời gian trong truyện (số ở Phần 1) |
 |---|---|---|
 | Chương 1, ngày 1 | Beatrice | Mục 23 |
-| Chương 1, ngày 2 và 3 | Beatrice | Mục 28, sau án mạng |
-| Flashback tối ngày 2 | Beatrice | Mục 1 (thuở trước) |
-| Flashback tối ngày 3 | Beatrice | Cuộc cãi nhau Alice–Beatrice, trước khi Beatrice đi du học (mục 13) |
-| Cuối ngày 3 | Kaine | Uống rượu với Kai ở nhà Kaine, L03 (sau án mạng) |
+| Chương 1, flashback 1 | Beatrice | Mục 1 (thuở trước) |
+| Chương 1, ngày 2 | Beatrice | Mục 23b, trước án mạng |
+| Chương 1, flashback 2 | Beatrice, cuối cảnh chuyển sang mắt Alice | Cuộc cãi nhau Alice–Beatrice, trước khi Beatrice đi du học (mục 13) |
+| Chương 1, ngày 3 | Beatrice | Mục 23b, trước án mạng |
+| Chương 1, cuối ngày 3 | Kaine | Mục 23b, uống rượu với Kai ở nhà Kaine, L03 (trước án mạng) |
 | Chương 2, ngày 1–5 | Kaine | Mục 16 đến 20 |
 | Chương 2, 3 flashback | Kaine | Mục 4, 5, 6–7 |
 | Chương 3, Kaine ngày 1–5 | Kaine | Mục 21 đến 26 |
@@ -90,10 +94,10 @@ Chú thích: **[CÓ]** = K đã viết rõ. **[SUY RA]** = mình suy luận đ�
 ---
 
 ## ĐIỂM MÂU THUẪN / CHƯA RÕ CẦN K QUYẾT
-1. **Flashback Chương 1:** trong bản của K có chỗ ghi "flashback ngày 1", chỗ ghi tối ngày 2 và 3. Mình đã xếp tối ngày 2 và 3 (hai flashback) theo mô tả chi tiết.
+1. **Flashback Chương 1:** đã chốt 02/01/2027. Flashback 1 ngay sau ngày 1, flashback 2 ngay sau ngày 2, ngày 3 không có.
 2. **Thời điểm Beatrice đi du học** so với quan hệ Alice–Kaine: K chưa nói. Cần xác định để biết Beatrice có từng gặp Kaine hay thấy Alice với Kaine không. Mình xếp ở Giai đoạn 2 (mục 13) vì Kaine không biết Beatrice tồn tại khi còn yêu Alice.
 3. **Khoảng cách chia tay đến lúc gặp Beatrice:** bản đầu "hơn 2,5 năm", bản mới K chưa viết lại.
 4. **Flashback cổng trường:** trong bản đầu Kaine còn là sinh viên (có thể là trường của Kaine). Bản mới K chưa nói thời điểm. Mình để ở mục 14.
-5. **Chương 1, ngày 1 (mục 23)** đặt ở giữa Chương 3 ngày 2 và ngày 3 là suy luận của mình. K xác nhận hoặc sửa.
+5. **Chương 1 (mục 23, 23b)** đặt ở giữa Chương 3, Kaine ngày 2 và ngày 3. K đã chốt ngày 2, 3 là trước án mạng đầu tiên; vị trí sau Kaine ngày 2 vẫn là suy luận, K xác nhận hoặc sửa.
 6. **Cái thai là của Kaine?** K viết Kaine nói "có phải là của anh không", Alice im lặng, chưa trả lời. Game cần quyết định để Beatrice và người chơi có đáp án không.
 7. **Số người Alice đã giết:** bản đầu K ghi "đã 4 người" (gã chủ nợ + gia đình ba người của kẻ bắt nạt), cộng thêm hai thành viên nhóm tội phạm và những nạn nhân vụ nổ. Cần chốt con số nếu game hiển thị ở đâu đó (báo, TV).

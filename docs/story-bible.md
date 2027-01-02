@@ -7,7 +7,7 @@ Nguồn: kịch bản K viết và chỉnh sửa trong cuộc trò chuyện. M�
 ## Tổng quan
 - Thể loại: horror tâm lý, narrative nặng, exploration không open world, nhiều khu vực nhỏ (chỗ làm, phòng, nơi thủ tiêu, trung tâm thương mại).
 - Cấu trúc: 4 chương, thời gian không theo thứ tự nhưng giữ mạch logic.
-- Người chơi điều khiển 2 nhân vật: Beatrice (chương 1, một phần chương 3) và Kaine (chương 2, phần lớn chương 3, chương 4). Kaine có thể đưa ra lựa chọn nhưng kết cục anh ta vẫn đi vào bóng tối.
+- Người chơi điều khiển 2 nhân vật: Beatrice (chương 1 trừ cảnh cuối ngày 3, một phần chương 3) và Kaine (cảnh cuối chương 1, chương 2, phần lớn chương 3, chương 4). Kaine có thể đưa ra lựa chọn nhưng kết cục anh ta vẫn đi vào bóng tối.
 - Ban ngày chương 1 và 2: minigame ẩn dụ công việc văn phòng (chương 2 khó hơn chương 1). Chương 3 bỏ minigame văn phòng, vào thẳng sự kiện. Chương 4 là kết thúc.
 - Hai ending: tùy Beatrice bắn hay không bắn Alice ở cuối chương 4.
 
@@ -21,13 +21,15 @@ Nguồn: kịch bản K viết và chỉnh sửa trong cuộc trò chuyện. M�
 - **Gã chồng và nhà chồng của Alice**; **kẻ từng bắt nạt Alice** (cả gia đình 3 người, tính cả kẻ bắt nạt, bị Alice giết).
 - **Bố mẹ Alice và Beatrice**: thiên vị Beatrice, lừa Alice, bạo hành Alice.
 
-## Chương 1 — góc nhìn Beatrice (3 ngày)
+## Chương 1 — góc nhìn Beatrice, trừ cảnh cuối ngày 3 là góc nhìn Kaine (3 ngày)
+Luồng chơi (K chốt 02/01/2027): ngày 1 → flashback 1 → ngày 2 → flashback 2 → ngày 3 → cảnh uống rượu (góc nhìn Kaine) → hết Chương 1. Đúng hai flashback, ngày 3 không có.
+
 Mốc thời gian: sau khi Kaine đã gặp lại Alice và quay lại với Alice; Alice đã biết Kaine đang quen Beatrice. Cơ chế: mỗi sáng chọn trang phục.
-- **Ngày 1** (phong cách thoáng như ban đầu): độc thoại về việc Kaine lạnh nhạt dần; Kaine lái xe, Beatrice ngồi ghế phụ rồi ngủ gật. Trong mơ cô là người cầm lái, nghe tiếng động nên nhìn ra sau: Kaine đang ôm hôn một người phụ nữ khác (Alice). Vài lời thoại, tiếng còi, quay lên thì một chiếc xe tải hú còi lao tới. Tỉnh dậy, Kaine vẫn đang lái. Cả hai về thăm gia đình Beatrice nhưng ghé chỗ Alice trước; Alice (đang ở nhà khác) đứng chờ sẵn ở lề đường, không vào nhà. Kaine bảo Beatrice đừng mặc kiểu này nữa và đưa áo khoác. Alice mở cửa lên ngồi ghế sau, nói chuyện; Beatrice chứng kiến Kaine nổi nóng khi nghe nhà chồng Alice đối xử tệ, có lời lẽ đòi giết cả nhà đó.
-- **Ngày 2 và 3**: mốc thời gian đã sau khi Alice giết người và Kaine là đồng phạm. Beatrice ăn mặc kín đáo theo mong muốn của anh. Ban ngày: công việc máy tính, minigame (nội dung chưa định).
-- **Flashback tối ngày 2**: Beatrice đêm khuya xuống bếp lấy nước, thấy bố mẹ dùng lời ngon ngọt lừa Alice để dồn tiền cho Beatrice du học. Beatrice không đồng cảm mà thóa mạ Alice ("mày hy sinh vì tao là đúng rồi...").
-- **Flashback tối ngày 3**: Alice đã biết tất cả, cãi nhau với Beatrice, tát Beatrice; Beatrice chửi rủa tàn nhẫn hơn. Bố mẹ về, bố đạp Alice, mẹ chửi Alice. Góc máy chuyển sang Alice nhìn thấy Beatrice cười đắc chí.
-- Cuối ngày 3: Kaine uống rượu với Kai ở nhà Kaine (L03); Kai nhận xét Beatrice khác hẳn lúc mới gặp, đang thay đổi thành mẫu vợ lý tưởng Kaine từng kể.
+- **Ngày 1** (phong cách thoáng như ban đầu): buổi sáng Beatrice chọn trang phục ở nhà, rồi đi làm: ngồi ở bàn nhìn thấy Kaine, đối chiếu hóa đơn (minigame), các dòng cuối dần thành suy nghĩ về việc Kaine lạnh nhạt. Buổi tối Kaine lái xe, kiệm lời; Beatrice nghĩ anh còn giận chuyện mình làm sai báo cáo. Cô ngồi ghế phụ rồi ngủ gật. Trong mơ cô là người cầm lái, nghe tiếng động nên nhìn ra sau: Kaine đang ôm hôn một người phụ nữ khác (Alice). Vài lời thoại, tiếng còi, quay lên thì một chiếc xe tải hú còi lao tới. Tỉnh dậy, Kaine vẫn đang lái; anh chê bộ đồ của Beatrice, tỏ ý không muốn cô mặc kiểu này. Cả hai về nhà bố mẹ Beatrice ăn tối (Kaine nhắc trong tin nhắn lúc ở công ty) nhưng ghé đón Alice trước; Alice (đang ở nhà khác) đứng chờ sẵn ở lề đường, không vào nhà. Alice mở cửa lên ngồi ghế sau, nói chuyện; cô kể đã ở chỗ khác mấy hôm, hôm kia bị nhà chồng khóa cửa, đứng ngoài sân tới sáng, chồng ngồi trong nhà nghe hết. Beatrice chứng kiến Kaine nổi nóng, rủa cả nhà đó chết hết, và chọn lên tiếng hoặc im lặng. Sau đó năm người ăn tối ở nhà bố mẹ: bố mẹ quan tâm Beatrice, hờ hững với Alice, không ai nói ra; Kaine nhắc chuyện Alice bị khóa cửa thì bố gạt đi. Kaine đưa Alice về chỗ cũ, rồi đưa Beatrice về nhà và hôn cô. (Ba đoạn này đã có trong game, lời đang là bản nháp.)
+- **Flashback 1** (ngay sau ngày 1, ở L05): Beatrice đêm khuya xuống bếp lấy nước, thấy bố mẹ dùng lời ngon ngọt lừa Alice để dồn tiền cho Beatrice du học. Beatrice không đồng cảm mà thóa mạ Alice ("mày hy sinh vì tao là đúng rồi..."). Alice mặc `alice_diner`.
+- **Ngày 2 và 3**: diễn ra trước khi Alice giết người, nên không trùng với phần Beatrice ở Chương 3 (K chốt 02/01/2027, thay bản cũ ghi là sau án mạng). Buổi sáng ở L02, Beatrice chọn đồ: ba bộ của ngày 1 bị khóa, bấm vào thì hiện câu "anh ấy bảo không thích mình mang như thế này". Chỉ còn một bộ kín đáo (`beatrice_modest`), chọn xong mới ra được cửa. Ban ngày: [CHỜ K THIẾT KẾ].
+- **Flashback 2** (ngay sau ngày 2, ở L05): Alice đã biết tất cả, cãi nhau với Beatrice, tát Beatrice; Beatrice chửi rủa tàn nhẫn hơn. Bố mẹ về, bố đạp Alice, mẹ chửi Alice. Góc máy chuyển sang Alice nhìn thấy Beatrice cười đắc chí. Alice mặc `alice_diner`, Beatrice là `beatrice_young`.
+- **Cuối ngày 3** (góc nhìn Kaine, ngồi ở `seat_kaine`): Kaine uống rượu với Kai ở nhà Kaine (L03), Kai mặc `kai_casual`; Kai nhận xét Beatrice khác hẳn lúc mới gặp, đang thay đổi thành mẫu vợ lý tưởng Kaine từng kể. Hết Chương 1.
 - Gợi ý, chưa chốt: ngày 2 Beatrice thấy lịch sử tin nhắn bị xóa trên máy chung; ngày 3 Beatrice nấu cơm hàn gắn, anh về nhà với áo khoác có mùi nước hoa lạ.
 
 ## Chương 2 — góc nhìn Kaine (5–7 ngày, chưa ấn định)
@@ -74,11 +76,11 @@ Phần Kaine (5 ngày) và phần Beatrice (3 ngày). Gợi ý chưa chốt: xen
 - Tên "Sophie": cần foreshadow sớm (vật dụng nhỏ trong phòng Kaine ở chương 2) trước khi ác mộng chương 3.
 - Kẻ từng bắt nạt Alice: gợi ý qua vật dụng trong nhà (kể chuyện gián tiếp), có thể thêm flashback.
 - Chi tiết Alice từng bị người chú sàm sỡ đã bỏ; thay bằng flashback quan hệ Alice và Kaine, và vụ gã chủ nợ.
-- Thứ tự flashback chương 1 và 2 có thể đổi; flashback chương 3 và 4 đã ổn. Nguyên tắc gợi ý: flashback xuất hiện khi cảm xúc hiện tại cộng hưởng với ký ức (ví dụ flashback gặp Alice đặt vào ngày anh nhận ra con đường quen thuộc).
+- Thứ tự flashback chương 1 đã chốt (02/01/2027), chương 2 có thể đổi; flashback chương 3 và 4 đã ổn. Nguyên tắc gợi ý: flashback xuất hiện khi cảm xúc hiện tại cộng hưởng với ký ức (ví dụ flashback gặp Alice đặt vào ngày anh nhận ra con đường quen thuộc).
 - Đã chốt 31/12/2026: L09 đã bỏ, mọi cảnh uống rượu giữa Kaine và Kai ở nhà Kaine (L03). L23 đã gộp vào L22 "Đồn cảnh sát". Tên cửa hàng, trường, đồn trong game đều hư cấu.
 
 ## Việc còn mở
-- Nội dung ban ngày ngày 2–3 chương 1; số ngày chính xác chương 2.
+- Nội dung ban ngày ngày 2–3 chương 1 (K sẽ thiết kế, game để chỗ trống); số ngày chính xác chương 2.
 - Tên ending không bắn.
 - Vị trí flashback đêm mưa (cuối chương 2 hay đầu chương 3).
 - Cách triển khai chứng cứ giả ở chương 3 ngày 5.

@@ -48,15 +48,15 @@ Nguồn: `project.godot`, `shaders/ps1_post.gdshader`, `shaders/ps1_spatial.gdsh
 | Cảnh | Tam giác | Cảnh | Tam giác | Cảnh | Tam giác |
 |---|---|---|---|---|---|
 | L01 | 72.172 | L10 | 48.204 | L18 | 8.240 |
-| L02 | 12.302 | L11 | 53.388 | L19 | 6.988 |
-| L03 | 29.880 | L12 | 8.684 | L20 | 3.600 |
+| L02 | 12.252 | L11 | 53.388 | L19 | 6.988 |
+| L03 | 29.940 | L12 | 8.684 | L20 | 3.600 |
 | L04 | 8.648 | L13 | 19.844 | L21 | 15.084 |
-| L05 | 17.300 | L14 | 17.640 | L22 | 5.808 |
+| L05 | 7.952 | L14 | 17.640 | L22 | 5.808 |
 | L06 | 45.356 | L15 | 12.220 | L24 | 6.064 |
 | L07 | 25.330 | L16 | 14.788 | L25 | 44.568 |
 | L08 | 30.904 | L17 | 4.316 | | |
 
-L02 và L03 đo lại ngày 02/01/2027, sau khi thêm phòng tắm.
+L02 và L03 đo lại ngày 02/01/2027, sau khi dời phòng tắm vào trong căn hộ. L05 đo lại cùng ngày, sau khi xếp 5 ghế quanh bàn ăn (số cũ 17.300 đã lỗi thời).
 
 ## Texture
 
@@ -135,7 +135,7 @@ Quyết định mới của K: cho phép mòn có chủ đích, bỏ bevel toàn
 L03, căn hộ Kaine (`scenes/locations/l03_kaine_apartment.tscn`). Các cảnh khác so theo cảnh này, vì bố cục đã duyệt và cảnh dùng `props.py`. Bản đang dựng là 10 × 7 m; bố cục mới dưới đây làm ở prompt 03.
 
 Bố cục đã duyệt, không tự đổi:
-- **L03 căn hộ Kaine:** 12 × 8 m, theo `docs/ref/mat-bang/L03_can-ho-Kaine.png`. Phòng khách thông bếp, không có bàn ăn, không có quầy đảo; phòng ngủ có cửa riêng; ban công. Phòng tắm kèm vệ sinh (thêm 02/01/2027, chưa có trong ảnh mặt bằng) nằm sau tường bắc, x 6,5–9,1, y 8,1–10,4, trần 2,6 m. Bảng ghim báo ở tường tây phòng ngủ, marker `interact_board`. Hai chỗ ngồi quanh bàn thấp, marker `seat_kaine` và `seat_kai` (nguồn marker: `docs/prompts/03-canh-slice.md`).
+- **L03 căn hộ Kaine:** 12 × 8 m, theo `docs/ref/mat-bang/L03_can-ho-Kaine.png`. Phòng khách thông bếp, không có bàn ăn, không có quầy đảo; phòng ngủ có cửa riêng; ban công. Phòng tắm kèm vệ sinh (thêm 02/01/2027, chưa có trong ảnh mặt bằng) nằm trong căn hộ, giữa bếp và lối vào, x 6,5–9,1, y 5,9–7,95, cửa ở vách nam. Bảng ghim báo ở tường tây phòng ngủ, marker `interact_board`. Hai chỗ ngồi quanh bàn thấp, marker `seat_kaine` và `seat_kai` (nguồn marker: `docs/prompts/03-canh-slice.md`).
 - **L01 văn phòng:** open-plan hiện đại; phòng họp kính sát vách nhà vệ sinh; nhà vệ sinh có 3 bồn rửa, gương và 4 buồng có cửa. Đợt 2 thêm khu nghỉ, cửa kính phòng họp và đồ ở lối vào.
 - **L06 quán ăn:** diner kiểu Mỹ, booth đỏ, quầy và ghế đẩu chrome, jukebox, neon. Đợt 2 thêm cửa nhà vệ sinh, cửa buồng; cửa sau dẫn sang L18.
 
