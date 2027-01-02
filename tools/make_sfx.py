@@ -213,3 +213,40 @@ def clink(s, at):
 s = t(14.0)                                     # knives and forks on plates, the clock on the wall
 clock = sum(tone(s, k + 0.05, 1500 if k % 2 else 1250, 130) for k in range(14))
 write("dinner_loop", scattered(14.0, clink, 0.3, (0.35, 1.7)) + 0.16 * clock + 0.5 * low(rng.normal(size=len(s)), 300), 0.3)
+
+s = t(0.45)                                     # a slap: sharp, hardly any bass
+write("slap", 1.6 * low(rng.normal(size=len(s)), 5200) * hit(s, 0.012, 75) + 0.5 * noise(s, 700, 2400) * hit(s, 0.012, 28) + 0.5 * tone(s, 0.012, 210, 60), 0.75)
+
+s = t(0.6)                                      # a kick into the stomach: dull, through cloth
+write("kick", 1.8 * low(rng.normal(size=len(s)), 420) * hit(s, 0.015, 26) + 1.2 * tone(s, 0.015, 74, 24) + 0.25 * noise(s, 900, 2600) * hit(s, 0.02, 45), 0.8)
+
+s = t(1.1)                                      # somebody falls on a wooden floor: hips first, then the arm
+fall = sum(size * (1.4 * low(rng.normal(size=len(s)), 300) * hit(s, at, 20) + tone(s, at, hz, 17) + 0.22 * noise(s, 500, 1900) * hit(s, at, 30))
+           for at, size, hz in ((0.02, 1.0, 62), (0.21, 0.55, 88), (0.33, 0.3, 105)))
+write("body_fall", fall, 0.8)
+
+s = t(0.9)                                      # the slap of the father: the same skin, far more weight, and the room answers
+crack = 1.8 * low(rng.normal(size=len(s)), 6500) * hit(s, 0.008, 42) + 1.3 * noise(s, 600, 2600) * hit(s, 0.008, 20) + 1.1 * tone(s, 0.008, 165, 30)
+room = sum(a * np.roll(low(crack, 2600), int(RATE * d)) for d, a in ((0.031, 0.35), (0.058, 0.26), (0.097, 0.18), (0.151, 0.11)))
+write("slap_hard", np.tanh(2.2 * (crack + room) / np.abs(crack).max()), 0.97)
+
+s = t(0.5)                                      # a knife through cloth into a body: a short rip, then a wet thud
+write("stab", 1.2 * noise(s, 1500, 5200) * hit(s, 0.008, 60) + 1.6 * low(rng.normal(size=len(s)), 380) * hit(s, 0.025, 24) + 0.7 * noise(s, 300, 1100) * hit(s, 0.04, 30) + 0.7 * tone(s, 0.02, 82, 26), 0.8)
+
+s = t(0.8)                                      # the heart of Beatrice: two dull beats, 75 a minute before the pitch is raised
+write("heartbeat_loop", sum(k * (tone(s, at, 52, 20) + 0.5 * tone(s, at, 78, 32)) for at, k in ((0.03, 1.0), (0.25, 0.65))), 0.8)
+
+s = t(12.0)                                     # the nightmare: two low notes that beat against each other, air in a long corridor. Whole periods, so it loops
+beats = np.sin(2 * np.pi * 41 * s) + 0.9 * np.sin(2 * np.pi * 41.5 * s) + 0.35 * np.sin(2 * np.pi * 58 * s) * (1 + np.sin(2 * np.pi * s / 6))
+air = low(rng.normal(size=len(s)), 420)
+fade = np.clip(np.minimum(s, 12.0 - s) / 0.8, 0, 1)
+write("nightmare_loop", beats + 1.6 * air / np.abs(air).max() * (0.5 + 0.5 * np.sin(2 * np.pi * s / 4)) * fade, 0.35)
+
+s = t(0.45)                                     # a needle and the thread behind it: a tick, then a dry pull
+write("stitch", 0.8 * noise(s, 2400, 6000) * hit(s, 0.01, 90) + 0.5 * noise(s, 1200, 4200) * np.exp(-((s - 0.20) / 0.07) ** 2) * (0.6 + 0.4 * np.sin(2 * np.pi * 46 * s)), 0.5)
+
+s = t(1.5)                                      # the figure jumps at her: a torn scream of several voices, all of it at once
+bend = 1 + 0.16 * np.clip(s / 0.12, 0, 1) - 0.22 * np.clip((s - 0.5) / 1.0, 0, 1)
+voices = sum(a * np.sign(np.sin(2 * np.pi * np.cumsum(hz * bend * (1 + 0.025 * np.sin(2 * np.pi * v * s))) / RATE)) for hz, a, v in ((620, 1.0, 27), (655, 0.8, 31), (934, 0.7, 23), (310, 0.6, 19)))
+voice = noise(s, 700, 4800) * 1.6 + low(voices, 5200)
+write("scream", np.tanh(2.0 * voice / np.abs(voice).max()) * np.clip(s / 0.012, 0, 1) * np.exp(-np.clip(s - 0.55, 0, None) * 4.5) + 0.8 * tone(s, 0.0, 48, 6), 0.95)
