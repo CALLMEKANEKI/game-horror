@@ -45,6 +45,20 @@ func _ready() -> void:
 		box.add_child(resume)
 		resume.grab_focus()
 
+	var days_title := Label.new()
+	days_title.text = "  CHỌN NGÀY  (chơi mới từ ngày đó, ghi đè bản lưu)"
+	box.add_child(days_title)
+	var row := HBoxContainer.new()
+	box.add_child(row)
+	var days := StoryFlow.days()
+	for day in days:
+		var b := Button.new()
+		b.name = "Day%d" % day
+		b.text = "NGÀY %d" % day
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(StoryFlow.start.bind(days[day]))
+		row.add_child(b)
+
 	var title := Label.new()
 	title.text = "  CHỌN BỐI CẢNH  (F1 trong game = quay lại đây)"
 	box.add_child(title)

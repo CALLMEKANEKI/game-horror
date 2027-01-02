@@ -1,7 +1,8 @@
 extends SceneTree
 ## Headless test for the shared door and the L08 boundary. Drives the real player with real input actions.
 ##
-## godot_console --headless --path . --fixed-fps 60 -s res://tools/test_door_boundary.gd [-- --only=doors|boundary]
+## godot_console --headless --path . --fixed-fps 60 -s res://tools/test_door_boundary.gd [-- --only=doors|homes|office|boundary]
+## homes and office are the two halves of doors, to run at the same time.
 ##
 ## Exit code 0 = every check passed. The boundary is also tested switched off: the player must fall then, otherwise
 ## the test itself is blind.
@@ -23,7 +24,7 @@ func _run() -> void:
 		if a.begins_with("--only="):
 			only = a.substr(7)
 	await process_frame
-	if only != "boundary":
+	if only in ["", "doors", "homes"]:
 		await _open_scene("l03_kaine_apartment")
 		await _test_door("door_bedroom")
 		await _test_locked("door_bedroom")
@@ -32,6 +33,7 @@ func _run() -> void:
 		await _test_door("door_front")
 		await _test_door("door_bath")
 		await _test_locked("door_front")
+	if only in ["", "doors", "office"]:
 		await _open_scene("l01_office")
 		await _test_door("door_restroom")
 		await _test_door("door_meeting")
@@ -40,7 +42,7 @@ func _run() -> void:
 		_check((current_scene.get_node("door_front") as Door).locked, "door_front L01: khoa san")
 		await _test_locked("door_front")
 		await _test_to_scene()
-	if only != "doors":
+	if only in ["", "boundary"]:
 		await _test_boundary()
 	print("KET QUA: %d kiem tra, %d loi" % [_checks, _failed])
 	quit(1 if _failed > 0 else 0)

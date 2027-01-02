@@ -64,11 +64,20 @@ func step_id() -> String:
 	return STEPS[_index]["id"] if is_active() else ""
 
 
-## New game: forgets every flag and choice, then opens the first scene.
-func start() -> void:
+## New game: forgets every flag and choice, then opens the first scene, or the step the menu asks for.
+func start(index: int = 0) -> void:
 	stop()
 	GameState.reset()
-	_go_to(0, 0.0)
+	_go_to(index, 0.0)
+
+
+## Day -> index of its first step.
+func days() -> Dictionary[int, int]:
+	var found: Dictionary[int, int] = {}
+	for i in STEPS.size():
+		if not found.has(STEPS[i]["day"]):
+			found[STEPS[i]["day"]] = i
+	return found
 
 
 ## Index of the step in the save file, -1 when there is nothing to go on with.
