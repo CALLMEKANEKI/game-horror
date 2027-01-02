@@ -35,7 +35,7 @@ Nguồn duy nhất về ngoại hình nhân vật. Ảnh tham chiếu: `docs/ref
 
 Trang phục Beatrice chọn ở Chương 1 ngày 1 chọn bằng chữ (`data/ch1/outfits.json`), nhìn thấy khi soi gương đứng. Ba model tạm `beatrice_lace`, `beatrice_slip_dress`, `beatrice_red_top` do `blender/scripts/char_outfits.py` tạo: đầu thật, thân mẫu, quần áo là mảng màu. Chưa có model thật.
 
-Bảy model do `blender/scripts/char_cast.py` tạo ngày 02/01/2027, chờ K duyệt: `alice_diner` (tạp dề là lưới riêng `Apron`, ẩn được), `beatrice_young` (túi là lưới `Bag`), `kai_casual`, `father`, `mother` và bản tóc đen cho flashback `father_past`, `mother_past`. Đầu đánh số: `heads/kai_1.py`, `father_1.py`, `mother_1.py`.
+Bảy model do `blender/scripts/char_cast.py` tạo ngày 02/01/2027, chờ K duyệt: `alice_diner` (tạp dề là lưới riêng `Apron`, ẩn được), `beatrice_young` (túi là lưới `Bag`), `kai_casual`, `father`, `mother` và bản tóc đen cho flashback `father_past`, `mother_past`. Đầu đánh số: `heads/kai_1.py` (bản đầu), `kai_2.py` (mặt theo ảnh K gửi 02/01/2027, không râu, tóc rẽ ngôi như trong ảnh), `kai_3.py` (mặt của `kai_2`, tóc của `kai_1`), `kai_casual` trong game dùng `kai_2` (K chốt 02/01/2027); đổi đầu ở bảng `PEOPLE` trong `char_cast.py`. Ảnh chân dung không đưa vào repo. Các đầu khác: `father_1.py`, `mother_1.py`.
 
 Nhân vật chưa có model (`npc_*`) dùng thân mẫu tô màu, bảng `PLACEHOLDER_COLORS` trong `scripts/core/actor.gd`. Thêm file `assets/models/<id>.glb` là game tự dùng model thật.
 

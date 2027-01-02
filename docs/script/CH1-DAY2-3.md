@@ -207,7 +207,7 @@ Mở tủ quần áo:
 ## Uống rượu với Kai [NHÁP]
 
 - **Ở:** L03, buổi tối. Người chơi là Kaine, ngồi trên sofa. Kai (`kai_casual`) ngồi bên trái, tay cầm ly.
-- Trước các vụ án, nên Kai không nhắc vụ án nào.
+- Kẻ giết người trong bản tin là một người khác, không phải Alice. Cảnh này nằm trước án mạng đầu tiên của Alice. Ở Chương 3, khi dọn hiện trường cho Alice, Kaine lợi dụng vụ này để đổ tội cho hắn.
 
 - **Kai:** Nhà mày vẫn lạnh như cũ. Được cái có rượu.
 - **Kaine:** Mày tới vì rượu chứ có tới vì tao đâu.
@@ -232,7 +232,39 @@ Mở tủ quần áo:
 
 *Kai uống một ngụm.*
 
+*Tivi đang chiếu phim thì bị cắt ngang bởi bản tin đêm. Cả hai nhìn lên.*
+
+- **Bản tin:** Cảnh sát vẫn chưa tìm ra kẻ đứng sau loạt án mạng đang gây hoang mang cho cả thành phố.
+- **Bản tin:** Các nạn nhân không quen biết nhau. Hiện trường gần như không để lại dấu vết nào.
+- **Bản tin:** Người dân được khuyên không nên ra đường một mình vào ban đêm.
+
+*Kai quay lại nhìn Kaine.*
+
+- **Kai:** Vụ của đội tao đấy.
+- **Kaine:** Mày nằm trong đội điều tra à?
+- **Kai:** Ừ. Mãi không phá được. Họp suốt ngày mà toàn đi lòng vòng.
+- **Kai:** Nói thật, hôm nay tao tới là vì chuyện này. Mày rành tâm lý tội phạm. Mày nhìn vụ này kiểu gì?
+- **Kaine:** Tao làm IT.
+- **Kai:** IT mà trong nhà có cả kệ sách tội phạm. Nói đi.
+
+*Kai uống một ngụm.*
+
+- **Kaine:** Bọn mày đang tìm người có thù với nạn nhân?
+- **Kai:** Ừ. Không ra ai cả.
+- **Kaine:** Vậy thì đừng hỏi ai ghét họ. Hỏi xem họ giống ai.
+- **Kai:** Giống ai là sao?
+- **Kaine:** Loại người này không giết người lạ. Trong đầu họ chỉ có một người, và họ giết đi giết lại người đó.
+- **Kaine:** Hiện trường sạch là vì họ không hoảng. Sáng hôm sau họ vẫn đi làm, vẫn chào hàng xóm.
+- **Kai:** Tức là có khi ngồi ngay cạnh mà mình cũng không biết.
+- **Kaine:** Ừ.
+
+*Kai uống một ngụm.*
+
+- **Kai:** Nghe mày nói mà tao lạnh cả sống lưng. Để mai tao thử lật lại theo hướng đó.
 - **Kaine:** Uống đi. Muộn rồi.
+
+*Camera rời mắt Kaine, quay mặt Kaine đang uống rượu, đưa sát dần.*
+
 - **Kaine:** *(Người tôi tả hôm đó không phải là một mẫu người. Là một người có thật.)*
 
 **Cờ:** `drinks_done`. Sau đó hiện "Hết Chương 1", về menu.
