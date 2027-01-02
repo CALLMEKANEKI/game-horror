@@ -2,10 +2,10 @@
  "title": "L03 Căn hộ Kaine",
  "mode": "walk",
  "prompts": {
-  "interact_photo": "[E] Tấm ảnh cũ",
+  "interact_photo": "[E] Xem",
   "interact_board": "[E] Bảng ghim báo",
-  "interact_ashtray": "[E] Gạt tàn thuốc",
-  "interact_books": "[E] Sách tâm lý học tội phạm",
+  "interact_ashtray": "[E] Hút thuốc",
+  "interact_books": "[E] Đọc sách",
   "interact_bed": "[E] Nằm xuống",
   "interact_sink": "[E] Rửa tay",
   "interact_bath_sink": "[E] Rửa tay",
@@ -15,15 +15,6 @@
   "interact_balcony": "[E] Ra ban công"
  },
  "doors": {
-  "door_bathroom": {
-   "locked": false,
-   "angle": -90,
-   "to_scene": "",
-   "prompt": "[E] Mở cửa",
-   "hinge": 1,
-   "width": 0.895,
-   "height": 2.115
-  },
   "door_front": {
    "locked": true,
    "angle": 90.0,
@@ -40,6 +31,15 @@
    "prompt": "[E] Mở cửa",
    "hinge": 1,
    "width": 0.945,
+   "height": 2.115
+  },
+  "door_bathroom": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.895,
    "height": 2.115
   }
  },
@@ -71,7 +71,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_65": {
+  "light_66": {
    "color": [
     1.0,
     0.92,
@@ -80,17 +80,17 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_80": {
+  "light_85": {
    "color": [
     0.85,
     0.95,
     1.0
    ],
    "energy": 0.9,
-   "range": 2.9,
+   "range": 2.7,
    "side_room": true
   },
-  "light_92": {
+  "light_97": {
    "color": [
     0.5,
     0.7,
@@ -99,7 +99,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_94": {
+  "light_99": {
    "color": [
     1.0,
     0.82,
@@ -108,7 +108,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_100": {
+  "light_105": {
    "color": [
     1.0,
     0.92,
@@ -117,7 +117,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_131": {
+  "light_136": {
    "color": [
     1.0,
     0.78,
@@ -126,7 +126,7 @@
    "energy": 1.8,
    "range": 3.4
   },
-  "light_178": {
+  "light_183": {
    "color": [
     0.6,
     0.7,

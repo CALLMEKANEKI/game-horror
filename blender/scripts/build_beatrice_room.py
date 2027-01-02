@@ -487,18 +487,21 @@ XL, XR, YB, YF = -W / 2, W / 2, -D / 2, D / 2
 DOOR_X, DOOR_W, DOOR_H = 3.75, 0.9, 2.1
 DOOR_HOLE = (DOOR_X - DOOR_W / 2 - 0.02, DOOR_X + DOOR_W / 2 + 0.02, -0.05, DOOR_H + 0.03)      # the frame overlaps the edge, as in P.wall_grid()
 HX0, HX1, HY0, HY1 = 2.25, 5.25, YF + 0.1, YF + 1.9           # short closed hallway, so that the open door does not show the void
-BATH_X = 2.5                                                  # door in the back wall, between the wardrobe and the mirror
+BATH_X = 2.6                                                  # door of the bathroom, in its north wall
 BATH_HOLE = (BATH_X - DOOR_W / 2 - 0.02, BATH_X + DOOR_W / 2 + 0.02, -0.05, DOOR_H + 0.03)
-BX0, BX1, BY0, BY1, BH = 1.2, 3.9, YB - 2.5, YB - 0.1, 2.6     # bathroom
+BX0, BX1, BY0, BY1, BH = 2.05, XR, YB, -1.2, 2.6               # bathroom: the south-east corner of the flat
+PX, PY = BX0 - 0.1, BY1 + 0.1                                 # its partitions, seen from the room
 LEVELS = [-0.05, 0.12, 0.90, 0.94, 1.51, 2.10, DOOR_H + 0.03, H - 0.07, H + 0.05]   # shared by all walls
 SHELL_MATS = ("wall_plaster", "dado", "trim", "tiles")
 
 
-def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts):
+def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts, sides="snwe", convex=None):
     """All four walls of a room as one mesh seen from inside. Base board, dado, rail and crown are steps in this mesh, not
     boxes in front of it, and every face shares its corner points with the next one, so vertex snapping cannot open a crack.
     profile(side, u, z) -> (how far the surface stands out into the room, material); holes: {side: (u0, u1, z0, z1)};
-    hole_depth: where the edge of a hole ends (negative = into the wall); cuts: {side: extra cut positions}."""
+    hole_depth: where the edge of a hole ends (negative = into the wall); cuts: {side: extra cut positions}.
+    sides: only these walls. convex: {side: 0 or -1}, the end of that wall (first, last) turns an outer corner."""
+    convex = convex or {}
     frames = {"s": (x0, x1, lambda u, d: (u, y0 + d)), "n": (x0, x1, lambda u, d: (u, y1 - d)),
               "w": (y0, y1, lambda u, d: (x0 + d, u)), "e": (y0, y1, lambda u, d: (x1 - d, u))}
     ends = {"s": ("w", "e"), "n": ("w", "e"), "w": ("s", "n"), "e": ("s", "n")}
@@ -519,6 +522,8 @@ def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts):
         a, b, at = frames[side]
         near = 0 if side in "sw" else len(us[ends[side][0]]) - 2
         far = 0 if side in "sw" else len(us[ends[side][1]]) - 2
+        if side in convex and us[side][i] == us[side][convex[side]]:
+            return (*at(us[side][i] + (depth if convex[side] else -depth), depth), LEVELS[k])
         u = min(max(us[side][i], a + cell(ends[side][0], near, j)[0]), b - cell(ends[side][1], far, j)[0])
         return (*at(u, depth), LEVELS[k])
 
@@ -548,7 +553,7 @@ def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts):
             c = lp.vert.co
             lp[uv].uv = [q / tile for q in ((c.y, c.z), (c.x, c.z), (c.x, c.y))[ax]]
 
-    for side in frames:
+    for side in sides:
         inward = {"s": (0, 1, 0), "n": (0, -1, 0), "w": (1, 0, 0), "e": (-1, 0, 0)}[side]
         along = (1, 0, 0) if side in "sn" else (0, 1, 0)
         for i in range(len(us[side]) - 1):
@@ -572,7 +577,7 @@ def wall_shell(name, x0, y0, x1, y1, profile, holes, hole_depth, cuts):
     obj["keep"] = True
 
 
-def moulding(side, u, z, doors={"n": DOOR_X, "s": BATH_X}):
+def moulding(side, u, z, doors={"n": DOOR_X}):
     """Base board, wainscot (dado), chair rail and crown. No rail on the west wall, where the room has its window."""
     if z > H - 0.07:
         return 0.07, "trim"
@@ -596,19 +601,22 @@ def bath_wall(side, u, z):
 
 DOOR_CUTS = (DOOR_X - 0.51, DOOR_X + 0.51)
 BATH_CUTS = (BATH_X - 0.51, BATH_X + 0.51)
-wall_shell("Walls", XL, YB, XR, YF, moulding, {"w": (-0.9, 0.9, 0.90, 2.10), "n": DOOR_HOLE, "s": BATH_HOLE}, -0.1,
-           {"s": BATH_CUTS, "n": (-1.1, 1.3) + DOOR_CUTS, "w": (YB + 0.045, YF - 0.045)})
+wall_shell("Walls", XL, YB, XR, YF, moulding, {"w": (-0.9, 0.9, 0.90, 2.10), "n": DOOR_HOLE,
+                                                       "s": (PX + 0.02, XR, -1, 10), "e": (YB, PY - 0.02, -1, 10)}, -0.1,      # open behind the bathroom
+           {"n": (-1.1, 1.3) + DOOR_CUTS, "w": (YB + 0.045, YF - 0.045)})
 wall_shell("Hall_Walls", HX0, HY0, HX1, HY1, lambda side, u, z: moulding("e" if side == "n" else side, u, z, {"s": DOOR_X}), {"s": DOOR_HOLE}, 0.0,
            {"s": DOOR_CUTS, "w": (HY0 + 0.045, HY1 - 0.045)})
+wall_shell("Walls_BathN", PX, PY, XR, YF, lambda side, u, z: moulding(side, u, z, {"s": BATH_X}), {"s": BATH_HOLE}, -0.1, {"s": BATH_CUTS}, "s", {"s": 0})
+wall_shell("Walls_BathW", XL, YB, PX, PY, lambda side, u, z: moulding(side, u, z, {}), {}, 0.0, {}, "e", {"e": -1})
 wall_shell("Bath_Walls", BX0, BY0, BX1, BY1, bath_wall, {"n": BATH_HOLE}, 0.0, {"n": BATH_CUTS})
 P.floor_patches([(XL - 0.1, YB - 0.1, XR + 0.1, HY0, "floor_wood", 2.0), (HX0 - 0.1, HY0, HX1 + 0.1, HY1 + 0.1, "floor_wood", 2.0),
-                 (BX0 - 0.1, BY0 - 0.1, BX1 + 0.1, BY1, "floor_tile", 1.5)], cell=20.0)
+                 (BX0 - 0.05, BY0 - 0.1, BX1 + 0.1, BY1 + 0.05, "floor_tile", 1.5)], cell=20.0)
 add_box("Ceiling", (W + 0.2, D + 0.2, 0.1), (0, 0, H + 0.05), "ceiling", tile=2.0, collide=True)
 add_box("Hall_Ceiling", (HX1 - HX0 + 0.2, HY1 - HY0 + 0.1, 0.1), ((HX0 + HX1) / 2, (HY0 + HY1 + 0.1) / 2, H + 0.05), "ceiling", tile=2.0, collide=True)
-add_box("Bath_Ceiling", (BX1 - BX0 + 0.1, BY1 - BY0 + 0.1, 0.1), ((BX0 + BX1) / 2, (BY0 + BY1 - 0.1) / 2, BH + 0.05), "ceiling", tile=2.0, collide=True)
+add_box("Bath_Ceiling", (BX1 - BX0, BY1 - BY0, 0.1), ((BX0 + BX1) / 2, (BY0 + BY1) / 2, BH + 0.05), "ceiling", tile=2.0, collide=True)
 for _n, _x0, _y0, _x1, _y1, _z0 in (
-        ("Back_A", XL, BY1, BATH_HOLE[0], YB, 0), ("Back_B", BATH_HOLE[1], BY1, XR, YB, 0), ("Back_L", BATH_HOLE[0], BY1, BATH_HOLE[1], YB, BATH_HOLE[3]),
-        ("Bath_W", BX0 - 0.1, BY0, BX0, BY1, 0), ("Bath_E", BX1, BY0, BX1 + 0.1, BY1, 0), ("Bath_S", BX0, BY0 - 0.1, BX1, BY0, 0),
+        ("Back", XL, YB - 0.1, XR, YB, 0), ("Bath_W", PX, YB, BX0, PY, 0), ("Bath_NA", BX0, BY1, BATH_HOLE[0], PY, 0),
+        ("Bath_NB", BATH_HOLE[1], BY1, XR, PY, 0), ("Bath_NL", BATH_HOLE[0], BY1, BATH_HOLE[1], PY, BATH_HOLE[3]),
         ("Left", XL - 0.1, YB, XL, YF, 0), ("Right", XR, YB, XR + 0.1, YF, 0),
         ("Front_A", XL, YF, DOOR_HOLE[0], HY0, 0), ("Front_B", DOOR_HOLE[1], YF, HX1, HY0, 0), ("Lintel", DOOR_HOLE[0], YF, DOOR_HOLE[1], HY0, DOOR_HOLE[3]),
         ("Hall_W", HX0 - 0.1, HY0, HX0, HY1, 0), ("Hall_E", HX1, HY0, HX1 + 0.1, HY1, 0), ("Hall_N", HX0, HY1, HX1, HY1 + 0.1, 0)):
@@ -616,7 +624,7 @@ for _n, _x0, _y0, _x1, _y1, _z0 in (
 
 # Everything below uses the shared props (props_v2.py). Coordinates are real room coordinates.
 V.door(DOOR_X, YF + 0.05, 0, DOOR_W, DOOR_H, trim="trim", ident="front")
-V.door(BATH_X, YB - 0.05, 180, DOOR_W, DOOR_H, trim="trim", ident="bath")
+V.door(BATH_X, (BY1 + PY) / 2, 180, DOOR_W, DOOR_H, trim="trim", ident="bath", hinge=1, angle=-90)
 print("DOORS:", P.CFG["doors"])          # same numbers as DOORS in scripts/ch1_b/beatrice_room.gd
 V.window(XL - 0.03, 0, 0.9, 90, 1.8, 1.2, "window_glow", trim="trim")
 V.curtain(XL + 0.13, -1.25, 90, 0.85, 0.15, 2.25, "fabric_curtain")
@@ -630,18 +638,18 @@ for nx in (-4.2, -1.8):
     V.nightstand(nx, -3.26, 180, 0.48, 0.42, 0.55, "wood_light")
     V.table_lamp(nx, -3.28, 0.55)
 V.wardrobe(1.0, -3.18, 180, 1.7, 2.35, "wood_dark")
-V.mirror(3.6, -3.38, 0.905, 180, 0.72, 1.8, "wood_dark", lean=0.07)
+V.mirror(-0.65, -3.38, 0.905, 180, 0.72, 1.8, "wood_dark", lean=0.07)
 V.poster(-3.0, YB, 1.85, 180, 0.72, 0.92, "poster_a")
 V.rug(-3.0, -0.85, 2.6, 1.5, "fabric_rug")
 
 # ---- vanity (right wall)
-V.desk(4.12, -0.9, -90, 1.5, 0.72, "wood_light", pc=False)
-V.oval_mirror(XR, -0.9, 1.6, -90, 0.68, 0.97)
-V.stool(3.42, -0.9, "fabric_couch", 0.46, 0.20)
-V.jewel_box(4.0, -0.5, 0.76, -90, "fabric_velvet")
-for bx, by, bh in ((4.2, -1.0, 0.12), (4.05, -1.15, 0.09), (4.25, -0.75, 0.16)):
+V.desk(4.12, -0.25, -90, 1.5, 0.72, "wood_light", pc=False)
+V.oval_mirror(XR, -0.25, 1.6, -90, 0.68, 0.97)
+V.stool(3.42, -0.25, "fabric_couch", 0.46, 0.20)
+V.jewel_box(4.0, 0.15, 0.76, -90, "fabric_velvet")
+for bx, by, bh in ((4.2, -0.35, 0.12), (4.05, -0.5, 0.09), (4.25, -0.1, 0.16)):
     V.perfume(bx, by, 0.76, bh, "plastic_scent")
-V.shelf(4.32, 1.05, -90, 1.3, 1.9, 0.34, "wood_dark", True, 9)
+V.shelf(4.32, 1.09, -90, 1.13, 1.9, 0.34, "wood_dark", True, 9)
 
 # ---- living area (left wall)
 V.sofa(-4.04, 2.5, 90, 1.95, "fabric_couch")
@@ -668,19 +676,19 @@ V.table(0.6, 0.4, 0, 1.1, 1.1, 0.75, "wood_light", "wood_dark", rnd=True)
 V.chair(0.6, -0.28, 180, "wood_dark", "fabric_quilt")
 V.chair(0.6, 1.08, 0, "wood_dark", "fabric_quilt")
 
-# ---- bathroom (behind the back wall)
-V.bathtub(BX0 + 0.86, BY0 + 0.385, 180, 1.7, 0.75, curtain_mat="fabric_quilt")
-V.sink(BX0 + 0.255, -4.45, 90)
-V.soap(BX0 + 0.13, -4.69, 0.80, 90, "plastic_scent")
-V.cup(BX0 + 0.12, -4.22, 0.80)
-V.toilet(BX1 - 0.39, -4.82, -90)
-V.paper_roll(BX1 - 0.02, -5.28, 0.72, -90)
-V.towel_rail(BX1 - 0.02, -5.62, 1.30, -90, "fabric_quilt", 0.5)
-V.rug(2.35, -4.95, 0.85, 0.5, "fabric_couch")
-for px, py, ph in ((3.10, -5.90, 0.17), (3.20, -5.84, 0.13), (3.31, -5.91, 0.20)):
+# ---- bathroom: basin opposite the door, tub along the east wall
+V.bathtub(BX1 - 0.385, BY0 + 0.86, -90, 1.7, 0.75, curtain_mat="fabric_quilt")
+V.sink(2.60, BY0 + 0.255, 180)
+V.soap(2.84, BY0 + 0.13, 0.80, 180, "plastic_scent")
+V.cup(2.37, BY0 + 0.12, 0.80)
+V.toilet(3.30, BY0 + 0.39, 180)
+V.paper_roll(2.98, BY0 + 0.02, 0.72, 180)
+V.towel_rail(BX0 + 0.02, -2.65, 1.30, 90, "fabric_quilt", 0.5)
+V.rug(2.75, -2.55, 0.85, 0.5, "fabric_couch")
+for px, py, ph in ((4.26, -1.60, 0.17), (4.20, -1.50, 0.13), (4.27, -1.39, 0.20)):
     V.perfume(px, py, 0.34, ph, "plastic_scent")
-V.nightstand(3.22, BY0 + 0.235, 180, 0.42, 0.36, 0.34, "wood_light")
-V.dome_light(2.55, -4.6, BH)
+V.nightstand(BX1 - 0.235, -1.50, -90, 0.42, 0.36, 0.34, "wood_light")
+V.dome_light(3.1, -2.3, BH)
 
 # Ceiling fixtures (the light markers below hang right under them)
 for lx, ly in ((0, 0.2), (-2.8, 0.0), (2.8, 0.0)):
@@ -693,22 +701,22 @@ add_marker("spawn_player", (1.7, -0.5, 0.0))
 add_marker("light_ceiling", (0, 0.2, H - 0.25))
 add_marker("light_ceiling_l", (-2.8, 0.0, H - 0.25))
 add_marker("light_ceiling_r", (2.8, 0.0, H - 0.25))
-add_marker("light_bath", (2.55, -4.6, BH - 0.25))
+add_marker("light_bath", (3.1, -2.3, BH - 0.25))
 add_marker("light_kitchen", (0.1, 1.9, 2.4))
 add_marker("light_lamp_l", (-3.2, -2.5, 1.0))
 add_marker("light_lamp_r", (-0.8, -2.5, 1.0))
 add_marker("light_window", (-3.2, 0.0, 1.6))
-add_marker("interact_bath_sink", (BX0 + 0.21, -4.45, 0.955))      # at the spout: the water starts here
-add_marker("interact_bath_mirror", (BX0 + 0.055, -4.45, 1.70))
-add_marker("interact_bath_toilet", (BX1 - 0.12, -4.82, 0.75))
+add_marker("interact_bath_sink", (2.60, BY0 + 0.21, 0.955))      # at the spout: the water starts here
+add_marker("interact_bath_mirror", (2.60, BY0 + 0.055, 1.70))
+add_marker("interact_bath_toilet", (3.30, BY0 + 0.12, 0.75))
 add_marker("interact_wardrobe", (1.0, -1.75, 1.2))
-add_marker("interact_mirror", (2.6, -2.25, 1.2))
-add_marker("interact_necklace_box", (3.0, -0.5, 0.9))
+add_marker("interact_mirror", (-1.65, -2.25, 1.2))
+add_marker("interact_necklace_box", (3.0, 0.15, 0.9))
 add_marker("interact_window", (-3.1, 0.0, 1.5))
 add_marker("interact_bed", (BX, -0.8, 0.6))
 add_marker("interact_sofa", (-2.7, SFY, 0.6))
 add_marker("interact_fridge", (1.6, 1.85, 1.1))
-add_marker("interact_bookshelf", (3.0, 1.05, 1.0))
+add_marker("interact_bookshelf", (3.0, 1.09, 1.0))
 
 bpy.context.view_layer.update()
 C.merge_static()
@@ -780,7 +788,7 @@ FRONT_RIGHT = ("Ceiling", "Wall_Right", "Wall_Front", "Dado_Right", "Dado_Front"
                "Base_Right", "Base_Front", "Crown_Right", "Crown_Front", "Door", "Hook", "Hanging_Bag",
                "Shelf_Back")
 render_view("beatrice_room_layout_top", (0.0, 0.0, 13.0), (0.0, 0.0, 0.0), lens=24.0, hide_prefix=("Ceiling", "Crown"))
-render_view("beatrice_room_bath_top", (2.55, -4.8, 7.0), (2.55, -4.81, 0.0), lens=30.0, hide_prefix=("Ceiling", "Bath_Ceiling", "Props_ceiling"))
+render_view("beatrice_room_bath_top", (3.2, -2.3, 6.5), (3.2, -2.31, 0.0), lens=30.0, hide_prefix=("Ceiling", "Bath_Ceiling", "Props_ceiling"))
 render_view("beatrice_room_cutaway", (10.0, 10.0, 8.0), (0.0, 0.0, 0.6), lens=24.0, hide_prefix=FRONT_RIGHT)
 render_view("beatrice_room_door_corner", (4.2, 3.1, 2.3), (-2.8, -1.0, 0.8))
 render_view("beatrice_room_window_corner", (-4.0, -1.5, 2.2), (3.0, 2.0, 0.9))

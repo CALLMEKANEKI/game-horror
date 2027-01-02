@@ -35,6 +35,10 @@ def roadside():
     P.spawn(1.9, -9.0, look=(4.9, 4.5))
 
 
+# angles round the dining table of L05, 0 = east, 90 = north. Beatrice sits at -90 and sees the other four
+DINNER_SEATS = (-90, 10, 63, 117, 170)
+
+
 @loc("l05_parents_house", "L05 Nhà bố mẹ Alice và Beatrice", v2=True)
 def parents_house():
     P.env(bg=(0.03, 0.03, 0.05), ambient=(0.34, 0.31, 0.32), title="")
@@ -59,10 +63,8 @@ def parents_house():
     P.stove(8.0, 5.65, 0)
     P.fridge(11.5, 5.65, 0, "plastic_white", 1.85)
     P.table(9.6, 2.5, 0, 1.2, 1.2, 0.75, "wood_light", "wood_dark", rnd=True)
-    P.chair(9.6, 3.35, 0, "wood_dark", "fabric_beige")
-    P.chair(9.6, 1.65, 180, "wood_dark", "fabric_beige")
-    P.chair(8.75, 2.5, 90, "wood_dark", "fabric_beige")
-    P.chair(10.45, 2.5, -90, "wood_dark", "fabric_beige")
+    for a in DINNER_SEATS:
+        P.chair(9.6 + 0.85 * math.cos(math.radians(a)), 2.5 + 0.85 * math.sin(math.radians(a)), a - 90, "wood_dark", "fabric_beige")
     P.ceil_light(3.5, 3.0, 3.5, 1.0, 0.4, "lamp_glow", color=(1.0, 0.85, 0.6), energy=1.0, rng=7.5)
     P.ceil_light(9.5, 3.0, 3.5, 1.0, 0.4, "fluor", color=(1.0, 0.95, 0.85), energy=1.0, rng=7.0)
     P.interact("fridge", (11.5, 4.9, 1.2), "[E] Mở tủ lạnh")
@@ -76,8 +78,6 @@ def parents_house():
     P.cup(9.2, 5.6, 0.91)
     P.cup(9.9, 5.7, 0.91, "plastic_blue")
     P.paper(8.6, 5.6, 0.91, 10, 2, 32)
-    P.paper(9.6, 2.5, 0.76, 40, 3, 33)
-    P.cup(9.9, 2.7, 0.76)
     for sx, sy, sa in ((1.4, 0.7, 20), (1.6, 0.95, -10)):
         P.shoes(sx, sy, sa, "leather_black")
     P.trash_bin(11.4, 4.2)
@@ -121,7 +121,7 @@ def office():
     k = 0
     for by in (2.3, 6.5):
         for bx in (4.5, 9.0, 13.5):
-            _bench(bx, by, 0, on=(k % 3 != 0, True, k % 4 != 1, True))
+            _bench(bx, by, 0, on=(True, k != 0, k % 4 != 1, True))      # bench 0: Beatrice sits at the window, the screen across from her is off
             k += 1
     # glass meeting room (north middle). The walls stop inside the walls they meet, never on their far face.
     P.wall("x", 9.0, 6.94, 16.47, H, "glass_wall", [(8.4, 1.0, 0, 2.1, "door", {"ident": "meeting", "mat": "metal_dark", "trim": "metal_dark", "glass": "glass_light"})])
@@ -160,8 +160,9 @@ def office():
     for lx, ly in ((3.6, 11.0), (4.5, 5.0), (9.0, 5.0), (13.5, 5.0), (9.5, 11.0), (14.0, 11.0), (19.0, 3.0), (19.2, 9.6)):
         P.ceil_light(lx, ly, H, 2.6, 0.22, "fluor", energy=0.9, rng=8.5)
     P.poster(0.04, 5.0, 1.7, 90, 1.4, 1.0, "poster_b")
-    P.interact("computer", (3.7, 2.0, 1.0), "[E] Làm việc trên máy tính")
-    P.interact("desk_beatrice", (3.7, 2.6, 0.9), "[E] Bàn của Beatrice")
+    # Beatrice's seat is the window side of the front row: she faces Kaine. Too far to press from the aisle.
+    P.interact("computer", (3.7, 1.65, 0.95), "[E] Làm việc trên máy tính")
+    P.interact("desk_beatrice", (3.1, 1.65, 0.9), "[E] Bàn của Beatrice")
     P.interact("desk_kaine", (9.8, 7.7, 0.9), "[E] Bàn của Kaine")
     P.interact("lunch", (21.4, 3.2, 1.0), "[E] Ăn trưa")
     P.interact("sink", (21.3, 9.35, 1.0), "[E] Rửa tay")
