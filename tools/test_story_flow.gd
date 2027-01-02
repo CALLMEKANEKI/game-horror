@@ -10,6 +10,8 @@ const ROOM := "res://scenes/ch1_b/beatrice_room.tscn"
 const CAR := "res://scenes/shared/car_interior.tscn"
 const OFFICE := "res://scenes/ch1_b/office_day.tscn"
 const DRIVE := "res://scenes/ch1_b/evening_drive.tscn"
+const DINNER := "res://scenes/ch1_b/family_dinner.tscn"
+const HOME := "res://scenes/ch1_b/drive_home.tscn"
 
 var _flow: Node
 var _state: Node
@@ -39,6 +41,8 @@ func _run() -> void:
 	await _play()
 	_check(_state.flags.is_empty() and _state.choices.is_empty(), "choi moi: co va lua chon cu da xoa")
 
+	_check(current_scene._box.is_playing() and current_scene._hud._goals != null, "L02: vao canh co cau mo dau va bang chi dan")
+	await _hear(current_scene._box)
 	_press("interact_bed")
 	await _frames(90)
 	_check(_at(ROOM, "l02_morning"), "L02: bam do vat khac thi o lai")
@@ -55,12 +59,20 @@ func _run() -> void:
 	_check(_at(DRIVE, "l04_drive"), "L01 -> L04 (len xe)")
 	await _test_drive()
 	await _until(func() -> bool: return current_scene.speed > 3.0)
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == DINNER)
+	await _settle()
+	_check(_at(DINNER, "l05_dinner"), "L04 -> L05 (an toi)")
+	await _test_dinner()
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == HOME)
+	await _settle()
+	_check(_at(HOME, "l04_home"), "L05 -> L04 (dua ve)")
+	await _test_home()
 	await _until(func() -> bool: return _flow._black.modulate.a > 0.99)
 	await _frames(5)
 	_check((_flow._label as Label).text == "Hết ngày 1" and _flow._black.modulate.a > 0.99, "het truyen: hien '%s'" % _flow._label.text)
 	await _frames(180)
 	_check(current_scene.scene_file_path == MENU and not _flow.is_active() and not paused and _flow._black.modulate.a == 0.0, "het truyen: ve menu, man hinh sang lai")
-	_check(_seen.slice(-4) == ([ROOM, OFFICE, DRIVE, MENU] as Array[String]), "khong qua menu giua chung")
+	_check(_seen.slice(-6) == ([ROOM, OFFICE, DRIVE, DINNER, HOME, MENU] as Array[String]), "khong qua menu giua chung")
 
 	await _open(CAR)
 	var wheel := current_scene.get_node("interact_wheel") as Node3D
@@ -92,7 +104,9 @@ func _run() -> void:
 
 ## F1 right after the door is opened: the waiting transition must be dropped.
 func _test_f1() -> void:
+	await _hear(current_scene._box)
 	_press("interact_wardrobe")
+	await _hear(current_scene._box)
 	await _key(KEY_1)
 	_press("door_front")
 	await _frames(5)
@@ -123,20 +137,61 @@ func _test_outfit() -> void:
 			reached = player._last_prompt == "[E] Chọn trang phục"
 	_check(reached, "L02: dung truoc tu thay '%s'" % player._last_prompt)
 
+	_press("interact_mirror")
+	_check(not current_scene._mirror.is_open() and player.controls_enabled, "L02: chua thay do thi chua soi guong duoc")
 	await _key(KEY_E)
+	_check(current_scene._box.is_playing() and not panel.is_open(), "L02: mo tu thi Beatrice noi truoc")
+	await _hear(current_scene._box)
 	_check(panel.is_open() and not player.controls_enabled, "L02: bam E o tu thi hien bang, nhan vat dung yen")
 	await _key(KEY_ESCAPE)
 	_check(not panel.is_open() and player.controls_enabled and door.locked and _state.choices.is_empty(), "L02: Esc dong bang, chua chon, cua van khoa")
 	await _key(KEY_E)
+	await _hear(current_scene._box)
 	await _key(KEY_DOWN)
 	await _key(KEY_ENTER)
 	_check(_state.choices.get("ch1_day1_outfit") == "slip_dress" and not panel.is_open(), "L02: mui ten + Enter chon bo thu hai")
+	await _test_mirror(player)
 	await _key(KEY_E)
+	await _hear(current_scene._box)
 	await _key(KEY_3)
 	_check(_state.choices.get("ch1_day1_outfit") == "red_top", "L02: mo lai doi sang bo thu ba")
 	_check(not door.locked and door.get_prompt() == "[E] Mở cửa" and player.controls_enabled, "L02: chon xong thi cua mo duoc")
 	for option: Dictionary in current_scene._outfits["options"]:
 		_check(option.get("kaine_line", "") != "", "trang phuc '%s' co cau cua Kaine" % option["id"])
+
+
+## The mirror with real input: turn, face, zoom, leave. Every outfit has its model.
+func _test_mirror(player: Player) -> void:
+	var mirror: Node = current_scene._mirror
+	for option: Dictionary in current_scene._outfits["options"]:
+		_check(mirror.has_model(option["id"]), "guong: co model bo '%s'" % option["id"])
+	_press("interact_mirror")
+	await _frames(3)
+	_check(mirror.is_open() and root.get_camera_3d() == mirror._camera and not player.controls_enabled, "guong: chuyen sang goc nhin thu ba")
+	_check(String(mirror._who.name) == "beatrice_slip_dress", "guong: dung bo dang mac")
+	var yaw: float = mirror._yaw
+	Input.action_press("move_right")
+	await _frames(20)
+	Input.action_release("move_right")
+	_check(mirror._yaw > yaw + 0.3, "guong: D xoay quanh")
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(100, 0)
+	yaw = mirror._yaw
+	Input.parse_input_event(motion)
+	await _frames(3)
+	_check(mirror._yaw < yaw - 0.3, "guong: chuot xoay quanh")
+	await _key(KEY_F)
+	var near: float = mirror._distance
+	_check(mirror._face and near < 0.8, "guong: F can mat")
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	Input.parse_input_event(wheel)
+	await _frames(3)
+	_check(mirror._distance < near, "guong: lan chuot phong to")
+	await _key(KEY_E)
+	await _frames(3)
+	_check(not mirror.is_open() and root.get_camera_3d() == player._camera and player.controls_enabled, "guong: E tra lai goc nhin thu nhat")
 
 
 ## Presses and releases a real key.
@@ -155,6 +210,8 @@ func _test_office() -> void:
 	var player := root.get_camera_3d().get_parent() as Player
 	var task: OfficeTask = current_scene._task
 	_check(current_scene._box.is_playing(), "L01: vao canh thi co doc thoai")
+	var kaine: Node3D = current_scene._kaine
+	_check(kaine.visible and kaine.global_position.distance_to((current_scene.get_node("interact_desk_kaine") as Node3D).global_position) < 1.5, "L01: Kaine ngoi o ban cua minh")
 	await _hear(current_scene._box)
 	var from := player.global_position
 	Input.action_press("move_forward")
@@ -162,29 +219,77 @@ func _test_office() -> void:
 	Input.action_release("move_forward")
 	_check(player.global_position.distance_to(from) > 1.0, "L01: di lai duoc")
 	var desk := (current_scene.get_node("interact_computer") as Node3D).global_position
-	var found := 0
-	for step in 16:
-		var side := Vector3(0, 0, 1).rotated(Vector3.UP, step * TAU / 16)
-		player.global_position = Vector3(desk.x, 0.05, desk.z) + side * 0.95
-		player.velocity = Vector3.ZERO
-		player.rotation.y = atan2(side.x, side.z)
-		root.get_camera_3d().rotation.x = -0.5
-		await _frames(12)
-		if player.current_prompt() == "[E] Làm việc trên máy tính" and player.global_position.y > -0.1:
-			found += 1
-			if found == 1:
-				_check(current_scene._hud._prompt_label.text == player.current_prompt(), "L01: loi nhac hien tren man hinh")
-				await _key(KEY_E)
-				_check(task.is_open() and not player.controls_enabled, "L01: bam E thi mo bang nhap lieu, nhan vat dung yen")
-				await _key(KEY_2)
-				_check(task.line == 0 and task._note.text.begins_with("Sai"), "L01: tra loi sai thi lam lai dong do")
-				await _key(KEY_1)
-				_check(task.line == 1, "L01: tra loi dung thi sang dong sau")
-				await _key(KEY_ESCAPE)
-				_check(not task.is_open() and player.controls_enabled and task.line == 1, "L01: Esc roi ban, giu dong dang lam")
-	_check(found >= 3, "L01: may tinh bam duoc tu %d/16 phia" % found)
+	player.global_position = Vector3(desk.x, 0.05, desk.z + 0.95)
+	player.velocity = Vector3.ZERO
+	await _until(func() -> bool: return current_scene._box.is_playing())
+	var eyes := player.eye_position()
+	_check(player.seated and eyes.y > 1.1 and eyes.y < 1.3 and absf(eyes.x - desk.x) < 0.05, "L01: toi ban thi Beatrice ngoi xuong (mat cao %.2f m) roi dong nghiep noi" % eyes.y)
+	_check(not player.controls_enabled, "L01: dang noi thi camera khoa")
+	await _frames(40)
+	_check(_looks_at(current_scene._talk.point_of(current_scene._talk.people["Đồng nghiệp"])) < 6.0, "L01: camera quay sang dong nghiep")
+	await _hear_until(current_scene._box, "làm sai sao")
+	await _frames(70)
+	_check(_looks_at(kaine.head_position()) < 3.0 and root.get_camera_3d().fov < 30.0, "L01: camera phong to ve phia Kaine")
+	await _hear(current_scene._box)
+	await _frames(60)
+	_check(player.controls_enabled and root.get_camera_3d().fov > 74.0, "L01: noi xong thi nhin tu do, het phong to")
+	from = player.global_position
+	Input.action_press("move_forward")
+	await _frames(30)
+	Input.action_release("move_forward")
+	_check(player.global_position.distance_to(from) < 0.01, "L01: dang ngoi thi khong di duoc")
+	_check(player.current_prompt() == "[E] Làm việc trên máy tính", "L01: ngoi tai ban thay loi nhac '%s'" % player.current_prompt())
+	_check(current_scene._hud._prompt_label.text == player.current_prompt(), "L01: loi nhac hien tren man hinh")
+	await _key(KEY_E)
+	_check(task.is_open() and not player.controls_enabled, "L01: bam E thi mo bang nhap lieu")
+	await _key(KEY_2)
+	_check(task.line == 0 and task._note.text.begins_with("Sai"), "L01: tra loi sai thi lam lai dong do")
+	await _key(KEY_1)
+	_check(task.line == 1, "L01: tra loi dung thi sang dong sau")
+	await _key(KEY_ESCAPE)
+	_check(not task.is_open() and player.controls_enabled and task.line == 1, "L01: Esc roi bang, giu dong dang lam")
 	_press("interact_computer")
 	_check(task.is_open(), "L01: ngoi lai lam tiep")
+	await _do_task(task)
+	_check(task.is_done(), "L01: xong 8 dong")
+	var screen: Node = current_scene._messages
+	await _until(func() -> bool: return screen.is_open())
+	_check(screen.is_open() and not player.controls_enabled, "L01: xong viec thi hien tin nhan")
+	for i in 20:
+		if screen.is_open():
+			await _key(KEY_E)
+	_check(not screen.is_open(), "L01: doc het tin nhan")
+	var others: Array = current_scene._seated.slice(0, 5)
+	var chairs := others.map(func(who: Actor) -> Vector3: return who.position)
+	await _until(func() -> bool: return kaine.position.z < -9.2)
+	_check(others.map(func(who: Actor) -> Vector3: return who.position) == chairs, "L01: Kaine vao phong hop thi nam nguoi kia van ngoi")
+	_check(_looks_at(current_scene.DOOR_LOOK) < 1.0, "L01: camera nhin co dinh vao cua")
+	await _until(func() -> bool: return current_scene._box.is_playing())
+	_check("Lại họp" in current_scene._box._text_label.text, "L01: Beatrice nghi '%s'" % current_scene._box._text_label.text)
+	await _frames(200)
+	_check(_looks_at(current_scene.DOOR_LOOK) < 1.0, "L01: nam nguoi kia di thi camera van o cua")
+	await _hear(current_scene._box)
+	await _until(func() -> bool: return player.controls_enabled)
+	_check(current_scene._cover.modulate.a == 0.0 and task.line == 0 and task._data["lines"].size() in range(4, 7), "L01: hop roi thi con %d dong nua" % task._data["lines"].size())
+	await _frames(5)
+	_check(player.current_prompt() == "[E] Làm việc trên máy tính", "L01: lai co loi nhac lam viec")
+	await _key(KEY_E)
+	_check(task.is_open(), "L01: bam E thi lam tiep luot hai")
+	await _do_task(task)
+	_check(task.is_done(), "L01: xong luot hai")
+	await _until(func() -> bool: return current_scene._cover.modulate.a > 0.5)
+	for who: Actor in current_scene._seated.slice(0, 5) + [kaine]:
+		_check(who.position.z < -9.2 and who.position.x > 8.0, "L01: %s da vao phong hop" % who.name)
+	await _until(func() -> bool: return current_scene._box.is_playing())
+	_check(not kaine.visible and current_scene._clock.text == "18:00", "L01: man hinh den '18:00', Kaine da xuong xe")
+	_press("interact_computer")
+	_check(not task.is_open(), "L01: lam xong thi khong mo lai")
+	await _hear(current_scene._box)
+	await _settle()
+
+
+## Every line that is left, with the right answer.
+func _do_task(task: OfficeTask) -> void:
 	while task.is_open():
 		var before: int = task.line
 		await _key(KEY_1 if task._data["lines"][task.line]["same"] else KEY_2)
@@ -192,11 +297,6 @@ func _test_office() -> void:
 			_check(false, "L01: dong %d khong nhan dap an dung" % (before + 1))
 			break
 		await _frames(110)
-	_check(task.is_done() and player.controls_enabled, "L01: xong 8 dong")
-	_press("interact_computer")
-	_check(not task.is_open(), "L01: lam xong thi khong mo lai")
-	await _hear(current_scene._box)
-	await _settle()
 
 
 ## The whole drive: every line with E, the look back in the nightmare, Alice, the answer to Kaine.
@@ -204,6 +304,9 @@ func _test_drive() -> void:
 	var s := current_scene
 	var view: SeatedView = s._view
 	var box: Node = s._box
+	await _until(func() -> bool: return box.is_playing())
+	await _frames(40)
+	_check(not view.controls_enabled and absf(view.yaw_deg() - 90.0) < 25.0, "L04: dang noi thi camera khoa, quay sang Kaine (%.0f do)" % view.yaw_deg())
 	_check(view.position.x > 0.3 and s._kaine.visible and s._kaine.position.x < -0.3, "L04: Kaine ngoi lai ben trai, Beatrice ben phai")
 	_check(s.speed > 8.0 and s._world == s._loop, "L04: xe dang chay")
 	var far := 0.0
@@ -223,13 +326,24 @@ func _test_drive() -> void:
 	view.set_look(0.0, -150.0, -8.0)        # what the mouse does
 	await _until(func() -> bool: return box.is_playing())
 	_check(not view.controls_enabled and absf(view.yaw_deg() + 142.0) < 1.0, "ac mong: quay ra sau thi vao doan cat canh")
+	var lips: float = s._him.mouth_position().distance_to(s._her.mouth_position())
+	await _hear_until(box, "Hôn em đi")
+	await _frames(90)
+	var kiss: float = s._him.mouth_position().distance_to(s._her.mouth_position())
+	_check(lips > 0.1 and kiss < 0.01, "ac mong: 'Hon em di' thi moi cham moi (%.3f -> %.3f m)" % [lips, kiss])
 	await _hear(box)
 	await _until(func() -> bool: return s._truck.visible)
+	var rush := 0
+	while s._cover.color != Color.WHITE and rush < 600:
+		rush += 1
+		await process_frame
+	_check(rush < 75, "ac mong: xe tai lao toi trong %.1f giay" % (rush / 60.0))
+	_check(absf(view.yaw_deg()) < 1.0 and s.find_children("*", "AudioStreamPlayer", false, false).any(func(p: AudioStreamPlayer) -> bool: return p.stream.resource_path.ends_with("truck_crash.wav") and p.volume_db == 0.0), "ac mong: man hinh trang cung luc voi tieng dam to nhat")
 	await _until(func() -> bool: return not s._truck.visible)
 	_check(absf(view.yaw_deg()) < 1.0 and s._cover.modulate.a == 1.0, "ac mong: quay len, xe tai lao toi, man hinh toi")
 	await _until(func() -> bool: return box.is_playing())
-	_check(s._kaine.visible and not s._lovers.visible and view.position.x > 0.3 and view.controls_enabled and s._world == s._roadside, "tinh day: Kaine van lai, Beatrice o ghe phu")
-	_check(s._outfit_line().begins_with("Đứng từ đầu đường"), "Kaine noi dung cau theo bo da chon")
+	_check(s._kaine.visible and not s._lovers.visible and view.position.x > 0.3 and s._world == s._roadside, "tinh day: Kaine van lai, Beatrice o ghe phu")
+	_check(s._outfit_line() == JSON.parse_string(FileAccess.get_file_as_string("res://data/ch1/outfits.json"))["options"][2]["kaine_line"], "Kaine noi dung cau theo bo da chon")
 	await _hear(box)
 	await _until(func() -> bool: return s.speed == 0.0)
 	var alice: Actor = s._alice
@@ -239,9 +353,85 @@ func _test_drive() -> void:
 	_check(alice.global_position.x > 1.2, "cua sau mo khi Alice con o ngoai")
 	await _until(func() -> bool: return box.is_playing())
 	var hips := alice.to_global(alice._bone_at("hips"))
-	_check(door.rotation.y < 0.01 and absf(hips.x) < 0.4 and hips.z > 0.9 and hips.z < 1.3 and view.controls_enabled, "Alice ngoi ghe sau, cua da dong")
+	_check(door.rotation.y < 0.01 and absf(hips.x) < 0.4 and hips.z > 0.9 and hips.z < 1.3, "Alice ngoi ghe sau, cua da dong")
+	await _frames(40)
+	_check(not view.controls_enabled and absf(view.yaw_deg() - 120.0) < 15.0, "ba nguoi tren xe: mot goc rong thay ca Kaine va Alice (%.0f do)" % view.yaw_deg())
 	await _hear(box)
 	_check(_state.choices.get("ch1_day1_anger") == "stay_silent" and _state.choices.get("ch1_day1_outfit") == "red_top", "lua chon tren xe va trang phuc deu duoc luu")
+
+
+## Plays until this line is on the screen.
+func _hear_until(box: Node, text: String) -> void:
+	for i in 300:
+		if box.is_playing() and text in box._text_label.text:
+			return
+		await _key(KEY_E)
+	_check(false, "khong thay cau '%s'" % text)
+
+
+## Text of the first line that zooms in on someone, or of a line after it. K edits the words, so they are not written here.
+func _zoomed(file: String, part: String, who: String, after: int = 0) -> String:
+	var box: GDScript = load("res://scripts/dialogue/dialogue_box.gd")
+	var lines: Array = box.load_parts(box.DIR + file)[part]
+	for i in lines.size():
+		if lines[i].get("zoom", "") == who:
+			return lines[i + after]["text"]
+	_check(false, "%s/%s: khong co cau nao quay sang %s" % [file, part, who])
+	return ""
+
+
+func _test_dinner() -> void:
+	var s := current_scene
+	var people: Dictionary = s._people
+	await _until(func() -> bool: return s._box.is_playing())
+	await _frames(40)
+	var camera := root.get_camera_3d()
+	var size := camera.get_viewport().get_visible_rect().size
+	_check(camera == s._view._camera and not s._view.controls_enabled, "L05: ngoi ban an, camera khoa")
+	for who: String in people:
+		var at := camera.unproject_position(people[who].head_position())
+		_check(at.x > size.x * 0.08 and at.x < size.x * 0.92 and at.y > size.y * 0.05 and at.y < size.y * 0.7, "L05: thay %s trong goc rong" % who)
+	var wide: float = s._view.yaw_deg()
+	await _hear_until(s._box, _zoomed("ch1_day1_dinner.json", "dinner", "Alice"))
+	await _frames(60)
+	_check(_looks_at(people["Alice"].head_position()) < 3.0, "L05: nghi ve Alice thi camera quay sang Alice")
+	await _hear_until(s._box, _zoomed("ch1_day1_dinner.json", "dinner", "Alice", 1))
+	await _frames(40)
+	_check(absf(s._view.yaw_deg() - wide) < 2.0 and camera.fov > 74.0, "L05: cau sau ve lai goc rong")
+	await _hear(s._box)
+
+
+func _test_home() -> void:
+	var s := current_scene
+	await _until(func() -> bool: return s._box.is_playing())
+	_check(s._alice.get_parent() == s and s._alice.visible and s._kaine.visible, "ve nha: Alice van ngoi ghe sau")
+	await _hear(s._box)
+	await _until(func() -> bool: return s.speed == 0.0)
+	_check(s._alice.visible, "ve nha: xe dung roi Alice moi xuong")
+	await _until(func() -> bool: return not s._alice.visible)
+	_check(s._alice.position.x > 7.0 and not s._engine.playing, "ve nha: Alice di khuat vao hem, xe chua no may")
+	await _until(func() -> bool: return s._box.is_playing())
+	await _hear_until(s._box, _zoomed("ch1_day1_home.json", "after_alice", "Kaine"))
+	await _frames(60)
+	_check(_looks_at(s._kaine.head_position()) < 3.0, "ve nha: camera quay sang Kaine")
+	await _hear(s._box)
+	await _until(func() -> bool: return s._engine.playing)
+	await _until(func() -> bool: return s._box.is_playing())
+	_check(s.speed == 0.0 and absf(s._travelled - s.HOME_STOP) < 0.05 and not s._alice.visible, "ve nha: dung o doan pho khac, chi con hai nguoi")
+	var before: Vector3 = s._kaine.head_position()
+	await _hear(s._box)
+	await _until(func() -> bool: return s._box.is_playing())
+	_check(s._cover.modulate.a == 1.0 and s._box.layer > s._cover.get_parent().layer, "ve nha: cau nghi cuoi hien tren nen den")
+	var eye: Vector3 = s._view.eye_position()
+	var gap: float = s._kaine.head_position().distance_to(eye)
+	_check(gap < before.distance_to(eye) - 0.15, "ve nha: Kaine nghieng lai gan (con %.2f m)" % gap)
+	await _hear(s._box)
+
+
+## Degrees between the middle of the picture and a point.
+func _looks_at(point: Vector3) -> float:
+	var camera := root.get_camera_3d()
+	return rad_to_deg((point - camera.global_position).angle_to(-camera.global_basis.z))
 
 
 ## Presses E until the conversation is over. A question is answered with the second option.

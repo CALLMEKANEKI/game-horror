@@ -4,6 +4,11 @@ extends CharacterBody3D
 
 signal prompt_changed(text: String)
 
+const NORMAL_FOV := 75.0
+## Metres from one footstep to the next.
+const STRIDE := 1.25
+const SPRINT_STRIDE := 1.7
+
 @export var walk_speed: float = 3.0
 @export var sprint_speed: float = 5.0
 @export var mouse_sensitivity: float = 0.0025
@@ -11,12 +16,16 @@ signal prompt_changed(text: String)
 @export var gravity: float = 14.0
 
 var controls_enabled: bool = true
+## On a chair: looks around and presses E, but does not walk.
+var seated: bool = false
 
 var _camera: Camera3D
 var _ray: RayCast3D
 var _pitch: float = 0.0
 var _current: Node = null
 var _last_prompt: String = ""
+var _turning: Tween
+var _walked: float = 0.0
 
 
 func _ready() -> void:
@@ -60,6 +69,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if seated:
+		_update_interaction()
+		return
 	var input_dir := Vector2.ZERO
 	var speed := walk_speed
 	if controls_enabled:
@@ -74,7 +86,59 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= gravity * delta
 	move_and_slide()
+	if is_on_floor():
+		_walked += Vector2(get_real_velocity().x, get_real_velocity().z).length() * delta
+		if _walked > (STRIDE if speed <= walk_speed else SPRINT_STRIDE):
+			_walked = 0.0
+			Sfx.play(self, "footstep", -15.0, randf_range(0.9, 1.1))
 	_update_interaction()
+
+
+## Slides onto a chair. at: floor below the eyes. The chair has collision, so the body has none from here on.
+func sit_down(at: Vector3, eye_height: float, seconds: float) -> void:
+	seated = true
+	velocity = Vector3.ZERO
+	(find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D).disabled = true
+	var tween := create_tween().set_parallel()
+	tween.tween_property(self, "global_position", at, seconds).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(_camera, "position:y", eye_height, seconds).set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+
+func make_current() -> void:
+	_camera.make_current()
+
+
+## Where the eyes are, before any leaning.
+func eye_position() -> Vector3:
+	return global_position + Vector3.UP * _camera.position.y
+
+
+## A point straight ahead. look_at_point() with it brings this view back.
+func look_point() -> Vector3:
+	return _camera.global_position - _camera.global_basis.z * 5.0
+
+
+## Turns to a point by itself (conversations, cutscenes). fov: vertical, smaller = zoomed in.
+func look_at_point(point: Vector3, seconds: float, fov: float = NORMAL_FOV) -> void:
+	var way := point - eye_position()
+	var from := Vector3(rotation.y, _pitch, _camera.fov)
+	var to := Vector3(from.x + angle_difference(from.x, atan2(-way.x, -way.z)), atan2(way.y, Vector2(way.x, way.z).length()), fov)
+	if _turning != null:
+		_turning.kill()
+	if seconds <= 0.0:
+		_face(to)
+		return
+	_turning = create_tween()
+	_turning.tween_method(_face, from, to, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## yaw, pitch (radians), fov (degrees)
+func _face(look: Vector3) -> void:
+	rotation.y = look.x
+	_pitch = look.y
+	_camera.rotation.x = look.y
+	_camera.fov = look.z
 
 
 func current_prompt() -> String:

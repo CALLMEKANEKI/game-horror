@@ -39,6 +39,9 @@ func _play_part(file: String, part: String, lines: Array, state: Node) -> void:
 	for pick in maxi(1, choice.get("options", []).size()):
 		state.choices = {}
 		var heard: Array[String] = []
+		var count_line := func(_line: Dictionary) -> void:
+			heard.append(_box._text_label.text)
+		_box.line_shown.connect(count_line)
 		var done := [false]
 		var run := func() -> void:
 			await _box.play(lines, {"outfit": "CAU THEO TRANG PHUC"})
@@ -52,10 +55,12 @@ func _play_part(file: String, part: String, lines: Array, state: Node) -> void:
 				_check(_box._panel.is_open(), "%s/%s: Esc khong bo qua duoc lua chon" % [file, part])
 				await _key(KEY_1 + pick as Key)
 				continue
-			await _key(KEY_E)
-			if _box._box.visible and _box._is_line_complete() and (heard.is_empty() or heard[-1] != _box._text_label.text):
-				heard.append(_box._text_label.text)
+			var before := heard.size()
+			if _box._box.visible:
 				_check(_box._text_label.get_line_count() <= 2, "%s/%s: '%s' vua hop thoai" % [file, part, heard[-1]])
+			await _key(KEY_E)
+			_check(heard.size() <= before + 1, "%s/%s: mot phim chi qua mot dong" % [file, part])
+		_box.line_shown.disconnect(count_line)
 		var wanted := _count(lines, pick)
 		_check(done[0] and not _box.is_playing() and heard.size() == wanted, "%s/%s: di het %d/%d dong" % [file, part, heard.size(), wanted])
 		_check("{" not in "".join(heard), "%s/%s: khong con cho trong chua dien" % [file, part])

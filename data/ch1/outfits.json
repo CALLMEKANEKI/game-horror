@@ -1,5 +1,5 @@
 {
-	"note": "[NHÁP] Chờ K duyệt lời. kaine_line: câu Kaine nói khi đưa áo khoác, tùy bộ đã chọn.",
+	"note": "Duyệt",
 	"choice_id": "ch1_day1_outfit",
 	"title": "Hôm nay mặc gì?",
 	"options": [
@@ -7,19 +7,19 @@
 			"id": "lace",
 			"label": "Áo ôm trắng tay ren, quần short đen",
 			"text": "Bộ này mình mặc từ hồi mới vào công ty.",
-			"kaine_line": "Ren mỏng thế này, ai cũng nhìn được. Đừng mặc kiểu này nữa. Khoác vào đi."
+			"kaine_line": "Ren mỏng thế này, ai cũng nhìn được. Lần sau em đừng mặc như vậy nữa."
 		},
 		{
 			"id": "slip_dress",
 			"label": "Váy hai dây đen, ngắn trên gối",
 			"text": "Lâu rồi anh không để ý mình mặc gì.",
-			"kaine_line": "Tối lạnh mà mặc hai dây. Đừng mặc kiểu này nữa. Khoác vào đi."
+			"kaine_line": "Tối lạnh mà mặc hai dây. Em không biết lạnh à?."
 		},
 		{
 			"id": "red_top",
 			"label": "Áo đỏ hở vai, chân váy ngắn",
 			"text": "Mặc màu này, chắc anh phải nhìn một cái.",
-			"kaine_line": "Đứng từ đầu đường đã thấy em rồi. Đừng mặc kiểu này nữa. Khoác vào đi."
+			"kaine_line": "Đừng mặc như này nữa. Anh không thích!"
 		}
 	]
 }

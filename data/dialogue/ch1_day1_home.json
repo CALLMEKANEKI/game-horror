@@ -1,0 +1,48 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời. Nhịp 9 và 10.",
+	"parts": {
+		"drop_alice": [
+			{"who": "Beatrice", "text": "Chị cầm lấy đồ ăn mẹ gói này."},
+			{"who": "Alice", "text": "Thôi, mẹ gói cho em mà."},
+			{"who": "Beatrice", "text": "Em ăn không hết đâu."},
+			{"who": "Alice", "text": "Vậy chị cảm ơn em."},
+			{"who": "Beatrice", "text": "Chị ở một mình có ổn không?"},
+			{"who": "Alice", "text": "Ổn hơn ở bên kia."},
+			{"who": "Kaine", "text": "Dừng ở đây nhé?"},
+			{"who": "Alice", "text": "Ừ, chỗ lúc nãy được rồi. Đi bộ vào một đoạn thôi."},
+			{"who": "Kaine", "text": "Khuya rồi. Vào tới nhà thì nhắn cho mọi người biết."},
+			{"who": "Alice", "text": "Biết rồi. Beatrice, ngủ ngon nhé."},
+			{"who": "Beatrice", "text": "Vâng. Chị ngủ ngon."}
+		],
+		"after_alice": [
+			{"who": "Beatrice", "text": "Dạo gần đây anh không bảo mình nhắn tin khi về tới nhà nữa.", "thought": true},
+			{"who": "Beatrice", "text": "Kaine dạo này hẳn phải căng thẳng lắm.", "thought": true, "zoom": "Kaine"},
+			{"who": "Beatrice", "text": "Mình về thôi anh."},
+			{"who": "Kaine", "text": "Ừ."}
+		],
+		"goodnight": [
+			{"who": "Kaine", "text": "Tới nhà em rồi."},
+			{"who": "Beatrice", "text": "Vâng. Hôm nay cảm ơn anh."},
+			{"who": "Kaine", "text": "Bố mẹ em nấu ngon mà."},
+			{"who": "Beatrice", "text": "Anh có ăn mấy đâu."},
+			{"who": "Kaine", "text": "Anh hơi mệt thôi."},
+			{"who": "Beatrice", "text": "Kaine này. Anh còn giận em à?"},
+			{"who": "Kaine", "text": "Giận gì cơ?"},
+			{"who": "Beatrice", "text": "Báo cáo em làm sai ấy. Anh phải ở lại sửa mà."},
+			{"who": "Kaine", "text": "À. Không sao đâu. Em đừng lo."},
+			{"who": "Beatrice", "text": "Có thật không?", "thought": true},
+			{"who": "Beatrice", "text": "Anh ngủ ngon nhá.", "thought": true},
+			{"who": "Beatrice", "text": "Mình cũng ngủ ngon nhé anh.", "thought": true},
+			{"who": "Beatrice", "text": "Anh ấy vẫn yêu mình. Khớp. Chắc chắn là khớp.", "thought": true},
+			{"who": "Kaine", "text": "Ừ. Ngủ sớm đi."},
+			{"who": "Beatrice", "text": "Mình sẽ không để mất anh đâu.", "thought": true},
+			{"who": "Beatrice", "text": "Mình sẽ không để mất anh đâu.", "thought": true},
+			{"who": "Beatrice", "text": "Mình sẽ không để mất anh đâu.", "thought": true},
+			{"who": "Beatrice", "text": "Mình sẽ không để mất anh đâu.", "thought": true},
+			{"who": "Beatrice", "text": "Mình sẽ không để mất anh đâu.", "thought": true}
+		],
+		"kiss": [
+			{"who": "Beatrice", "text": "Anh ấy vẫn yêu mình. Khớp. Chắc chắn là khớp.", "thought": true}
+		]
+	}
+}

@@ -6,10 +6,15 @@ extends Node3D
 const ROOM_SCENE: PackedScene = preload("res://assets/models/beatrice_room.glb")
 const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
 const OUTFITS_PATH := "res://data/ch1/outfits.json"
+const LINES_PATH := "res://data/dialogue/ch1_day1_morning.json"
+const GOALS: Array[String] = ["Thay đồ và soi gương", "Đi làm"]
 const NOT_DRESSED_PROMPT := "Chưa thay đồ"
 
 ## Yaw of the player at spawn, degrees. 135 looks toward the bed.
 @export var spawn_yaw_deg: float = 135.0
+
+## How far from the marker of the mirror she stands while the player looks at her.
+const MIRROR_DISTANCE := 1.3
 
 const PROMPTS := {
 	"interact_wardrobe": "[E] Chọn trang phục",
@@ -28,7 +33,7 @@ const PROMPTS := {
 ## marker name -> Door.setup() settings. Sizes are printed by build_beatrice_room.py ("DOORS:").
 const DOORS := {
 	"door_front": {"angle": 90.0, "prompt": "[E] Mở cửa", "hinge": -1, "width": 0.895, "height": 2.115},
-	"door_bath": {"angle": 90.0, "prompt": "[E] Mở cửa", "hinge": -1, "width": 0.895, "height": 2.115},
+	"door_bath": {"angle": -90.0, "prompt": "[E] Mở cửa", "hinge": 1, "width": 0.895, "height": 2.115},
 }
 
 ## marker name -> [color, energy, range]
@@ -37,7 +42,7 @@ const LIGHTS := {
 	"light_ceiling_l": [Color(1.0, 0.92, 0.8), 0.9, 7.0],
 	"light_ceiling_r": [Color(1.0, 0.92, 0.8), 0.9, 7.0],
 	"light_kitchen": [Color(1.0, 0.95, 0.85), 0.8, 4.5],
-	"light_bath": [Color(1.0, 0.93, 0.84), 0.9, 3.2],
+	"light_bath": [Color(1.0, 0.93, 0.84), 0.9, 2.8],
 	"light_lamp_l": [Color(1.0, 0.75, 0.45), 0.7, 3.5],
 	"light_lamp_r": [Color(1.0, 0.75, 0.45), 0.7, 3.5],
 	"light_window": [Color(0.55, 0.7, 1.0), 0.6, 4.5],
@@ -49,6 +54,9 @@ var _player: Player
 var _hud: Ps1Hud
 var _panel: ChoicePanel
 var _bathroom: Bathroom
+var _box: DialogueBox
+var _lines: Dictionary = {}
+var _mirror: MirrorView
 
 
 func _ready() -> void:
@@ -73,8 +81,18 @@ func _ready() -> void:
 	add_child(_hud)
 	_player.prompt_changed.connect(_hud.set_prompt)
 
+	Sfx.loop(self, "room_loop", -16.0)
 	_bathroom = Bathroom.new(_player, _hud, "beatrice_room")
 	add_child(_bathroom)
+
+	_box = DialogueBox.new()
+	add_child(_box)
+	_lines = DialogueBox.load_parts(LINES_PATH)
+	# she stands in front of the mirror and looks into it, the camera is at the mirror
+	_mirror = MirrorView.new()
+	add_child(_mirror)
+	_mirror.position = Vector3(_marker_floor("interact_mirror").x, 0.0, _marker_floor("interact_mirror").z - MIRROR_DISTANCE)
+	_mirror.closed.connect(_on_mirror_closed)
 
 	_panel = ChoicePanel.new()
 	add_child(_panel)
@@ -84,6 +102,8 @@ func _ready() -> void:
 	# In the story she does not leave before she is dressed. Opened from the menu, the room stays free.
 	if StoryFlow.is_active() and not _outfits.is_empty():
 		_set_front_door(true, NOT_DRESSED_PROMPT)
+		_hud.set_goals(GOALS)
+		_say("start")
 
 
 func _load_outfits() -> Dictionary:
@@ -109,12 +129,45 @@ func _open_wardrobe() -> void:
 		return
 	_player.controls_enabled = false
 	_hud.set_prompt("")
+	await _say("wardrobe")
+	_player.controls_enabled = false
 	_panel.open(_outfits["title"], _outfits["options"])
 
 
 func _on_outfit_chosen(id: String) -> void:
 	GameState.record_choice(_outfits["choice_id"], id)
+	Sfx.play(self, "clothes")
 	_set_front_door(false, DOORS["door_front"]["prompt"])
+	(get_node("interact_mirror") as Interactable).prompt = PROMPTS["interact_mirror"]
+	if StoryFlow.is_active():
+		_hud.set_goals(GOALS, 1)
+
+
+## Lines of the morning. A missing file is reported by DialogueBox and must not stop the story.
+func _say(part: String) -> void:
+	if _lines.has(part):
+		await _box.play(_lines[part])
+
+
+func _marker_floor(id: String) -> Vector3:
+	return (get_node(id) as Node3D).position
+
+
+## In the outfit she has on. Not dressed yet: there is nothing to see.
+func _look_in_mirror() -> void:
+	var outfit: String = GameState.choices.get(_outfits.get("choice_id", ""), "")
+	if not MirrorView.has_model(outfit):
+		(get_node("interact_mirror") as Interactable).prompt = NOT_DRESSED_PROMPT
+		return
+	_player.controls_enabled = false
+	_hud.set_prompt("")
+	_mirror.open(outfit)
+
+
+func _on_mirror_closed() -> void:
+	_player.make_current()
+	_player.controls_enabled = true
+	_hud.set_prompt(_player.current_prompt())
 
 
 ## The player could not turn away while the panel was open, so the wardrobe is still in view.
@@ -196,7 +249,10 @@ func _on_interacted(_by: Node, id: String) -> void:
 	GameState.set_flag(id)
 	print("Interacted: ", id)
 	if id == "interact_wardrobe":
-		_open_wardrobe()
+		if not _box.is_playing():
+			_open_wardrobe()
+	elif id == "interact_mirror":
+		_look_in_mirror()
 	elif id.begins_with("interact_bath_"):
 		_bathroom.use(id, (get_node(id) as Node3D).global_position)
 

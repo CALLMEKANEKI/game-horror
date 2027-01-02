@@ -71,6 +71,7 @@ func _input(event: InputEvent) -> void:
 func _choose(index: int) -> void:
 	if not is_open():  # second click in the same frame
 		return
+	Sfx.play(self, "ui_select", 2.0)
 	var id: String = _options[index]["id"]
 	_close()
 	chosen.emit(id)

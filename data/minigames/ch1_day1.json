@@ -7,9 +7,16 @@
 		{"paper": ["HD-0418", "Xưởng in phía Tây", "4.870.000"], "screen": ["HD-0418", "Xưởng in phía Tây", "4.780.000"], "same": false},
 		{"paper": ["HD-0423", "Tiệm hoa góc phố", "615.000"], "screen": ["HD-0423", "Tiệm hoa góc phố", "615.000"], "same": true, "after": "Lâu rồi anh không mua hoa."},
 		{"paper": ["HD-0431", "Kho vật tư", "2.300.000"], "screen": ["HD-0413", "Kho vật tư", "2.300.000"], "same": false},
-		{"paper": ["HD-0438", "Quán ăn tầng trệt", "96.000"], "screen": ["HD-0438", "Quán ăn tầng trệt", "96.000"], "same": true, "after": "Trưa nay anh lại ăn một mình."},
+		{"paper": ["HD-0438", "Quán ăn tầng trệt", "96.000"], "screen": ["HD-0438", "Quán ăn tầng trệt", "96.000"], "same": true, "after": "Hôm qua anh lại ăn một mình."},
 		{"paper": ["Tuần này", "Anh nói anh bận", "3 lần"], "screen": ["Tuần này", "Anh nói anh bận", "5 lần"], "same": false, "after": "Mình đọc nhầm à?"},
 		{"paper": ["Tin nhắn", "Mình gửi cho anh", "6"], "screen": ["Tin nhắn", "Anh trả lời mình", "1"], "same": false, "after": "Tập trung nào."},
 		{"paper": ["Kaine", "vẫn còn", "yêu mình"], "screen": ["Kaine", "vẫn còn", "yêu mình"], "same": true, "after": "Khớp. Chắc chắn là khớp."}
+	],
+	"lines_after_meeting": [
+		{"paper": ["HD-0446", "Tiệm giặt ủi", "180.000"], "screen": ["HD-0446", "Tiệm giặt ủi", "180.000"], "same": true},
+		{"paper": ["HD-0449", "Công ty vận tải", "3.460.000"], "screen": ["HD-0449", "Công ty vận tải", "3.640.000"], "same": false, "after": "Trong kia họp lâu thật."},
+		{"paper": ["HD-0452", "Văn phòng phẩm", "275.000"], "screen": ["HD-0425", "Văn phòng phẩm", "275.000"], "same": false},
+		{"paper": ["Tối nay", "Trên xe của Kaine", "2 người"], "screen": ["Tối nay", "Trên xe của Kaine", "3 người"], "same": false, "after": "Ừ. Có cả Alice nữa."},
+		{"paper": ["Tối nay", "Ở nhà bố mẹ", "sẽ ổn thôi"], "screen": ["Tối nay", "Ở nhà bố mẹ", "sẽ ổn thôi"], "same": true, "after": "Khớp. Sẽ ổn thôi mà."}
 	]
 }

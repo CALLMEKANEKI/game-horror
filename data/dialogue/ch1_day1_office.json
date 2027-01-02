@@ -4,6 +4,23 @@
 		"start": [
 			{"who": "Beatrice", "text": "Còn một chồng hóa đơn phải nhập. Bàn mình ở dãy cuối, sát cửa sổ.", "thought": true}
 		],
+		"conversation": [
+			{"who": "Đồng nghiệp", "text": "Bạn trai cậu đến sớm lắm đấy. Hôm qua cũng tăng ca về trễ nữa."},
+			{"who": "Beatrice", "text": "Anh ấy phải sửa lại phần báo cáo mà mình làm sai sao?", "thought": true, "zoom": "Kaine"},
+			{"who": "Đồng nghiệp", "text": "Nhớ bù đắp cho anh ấy nhiều vào :)"},
+			{"who": "Beatrice", "text": "Tớ biết rồi."}
+		],
+		"message": [
+			{"who": "Kaine", "text": "Em nhớ là tối nay ta phải qua nhà bố mẹ em đấy."},
+			{"who": "Beatrice", "text": "Vâng em biết rồi ạ."},
+			{"who": "Kaine", "text": "À. Anh có đón thêm Alice nữa."},
+			{"who": "Beatrice", "text": "Cả Alice nữa ạ?"},
+			{"who": "Kaine", "text": "Sao vậy? Bố mẹ em cũng gọi chị ấy về mà."},
+			{"who": "Beatrice", "text": "Vâng em biết rồi ạ."}
+		],
+		"meeting": [
+			{"who": "Beatrice", "text": "Lại họp à. Dạo này anh ấy bận nhiều thật.", "thought": true}
+		],
 		"end": [
 			{"who": "Beatrice", "text": "Trời tối rồi. Anh đang đợi dưới xe.", "thought": true}
 		]

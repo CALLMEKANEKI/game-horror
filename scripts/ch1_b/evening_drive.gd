@@ -11,7 +11,6 @@ const TRUCK: PackedScene = preload("res://assets/models/truck.glb")
 const DRIVE_LINES := "res://data/dialogue/ch1_day1_drive.json"
 const PICKUP_LINES := "res://data/dialogue/ch1_day1_pickup.json"
 const OUTFITS_PATH := "res://data/ch1/outfits.json"
-const SFX := "res://assets/audio/sfx/%s.wav"
 
 const TILE := 56.0                  # length of drive_street, see blender/scripts/build_drive.py
 const FLOOR_HEIGHT := 0.28          # car floor above the road
@@ -22,6 +21,16 @@ const BRAKE := 2.2
 const PULL := 2.5                   # acceleration
 const LAMP_REACH := 36.0            # lamps further away are switched off, the fog hides them
 const PAVEMENT := 0.15
+## Steering wheel: V.car_wheel() in blender/scripts/v2_cars.py, Godot coordinates.
+const WHEEL := Vector3(-0.45, 0.95, -0.58)
+const WHEEL_RADIUS := 0.185
+const WHEEL_TILT := 0.39
+const HANDS_ON_WHEEL := 20.0        # degrees above the spokes, on both sides
+const TRUCK_FAR := -95.0
+const TRUCK_SECONDS := 1.1          # from the first light to the crash
+const TRUCK_HEARD := 3.5            # only heard, she still looks back. Both together: length of truck_approach.wav
+const TRUCK_TURN := 0.25
+const CRASH_SECONDS := 0.9          # white screen, as long as truck_crash.wav
 
 ## L08, in the coordinates of that street.
 const START_Z := 100.0
@@ -44,8 +53,14 @@ var _lamps: Array[OmniLight3D] = []
 var _kaine: Actor
 var _alice: Actor
 var _lovers: Node3D
+var _him: Actor
+var _her: Actor
+## Poses of him and her: faces apart, and kissing.
+var _apart: Array[Array] = []
+var _kissing: Array[Array] = []
 var _truck: Node3D
 var _box: DialogueBox
+var _talk: TalkCamera
 var _engine: AudioStreamPlayer
 var _engine_pitch: float = 1.0
 var _cover: ColorRect
@@ -63,14 +78,11 @@ func _ready() -> void:
 	_build_lights()
 	_box = DialogueBox.new()
 	add_child(_box)
-	_engine = AudioStreamPlayer.new()
-	var loop := load(SFX % "car_engine_loop") as AudioStreamWAV
-	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	loop.loop_end = int(loop.get_length() * loop.mix_rate)
-	_engine.stream = loop
-	_engine.volume_db = -14.0
-	add_child(_engine)
-	_engine.play()
+	_talk = TalkCamera.new(_box, _view)
+	add_child(_talk)
+	_talk.people = {"Kaine": _kaine}
+	_engine = Sfx.loop(self, "car_engine_loop", -14.0)
+	Sfx.loop(self, "night_loop", -14.0)
 	var layer := CanvasLayer.new()
 	layer.layer = 4
 	add_child(layer)
@@ -101,6 +113,7 @@ func _play_story() -> void:
 	await _nightmare(drive)
 	await _wake_up(drive)
 	await _pick_up_alice()
+	_talk.people["Alice"] = _alice
 	await _box.play(pickup["talk"])
 	_drive_off()
 	await _wait(2.5)
@@ -108,8 +121,10 @@ func _play_story() -> void:
 
 
 func _nightmare(lines: Dictionary) -> void:
+	_talk.enabled = false                   # the dream has its own camera, and the player has to turn round by hand
 	await _wait(0.8)
 	_set_mood(DREAM)
+	var drone := Sfx.loop(self, "dream_loop", -14.0)
 	_kaine.visible = false
 	_enter_street(_loop, 0.0)
 	_sit_in("cam_driver", -5.0)
@@ -129,25 +144,48 @@ func _nightmare(lines: Dictionary) -> void:
 	_view.controls_enabled = false
 	await _view.turn_to(-142.0, -6.0, 0.7)
 	await _wait(1.0)
+	_box.line_shown.connect(_on_dream_line)
 	await _box.play(lines["dream_back"])
-	_sound("truck_horn")
-	await _wait(0.35)
+	_box.line_shown.disconnect(_on_dream_line)
+	_sound("truck_approach", 0.0)           # far away at first, she still looks at the two
+	await _wait(TRUCK_HEARD)
 	_truck.visible = true
 	var rush := create_tween()
-	rush.tween_property(_truck, "position:z", -3.4, 1.9).from(-75.0)
-	await _view.turn_to(0.0, -2.0, 0.5)
+	rush.tween_property(_truck, "position:z", -3.4, TRUCK_SECONDS).from(TRUCK_FAR)
+	_view.turn_to(0.0, -2.0, TRUCK_TURN)
 	await rush.finished
+	drone.queue_free()
+	_sound("truck_crash", 0.0)              # the loudest thing in the game, on purpose
 	_cover.color = Color.WHITE
 	_cover.modulate.a = 1.0
 	_engine.stop()
-	await _wait(0.12)
+	await _wait(CRASH_SECONDS)
 	_cover.color = Color.BLACK
+	_sound("ear_ring", -8.0)
 	_truck.visible = false
 	_lovers.visible = false
-	await _wait(1.6)
+	await _wait(2.4)
+
+
+## "Kaine. Hôn em đi.": the last line in the dark, the two of them kiss.
+func _on_dream_line(line: Dictionary) -> void:
+	if line["who"] == "???":
+		_kiss_in_dream()
+
+
+func _kiss_in_dream() -> void:
+	var step := func(t: float) -> void:
+		_him.blend(t, _apart[0], _kissing[0])
+		_him.position = (_apart[0][0] as Vector3).lerp(_kissing[0][0], t)
+		_her.blend(t, _apart[1], _kissing[1])
+		_her.position = (_apart[1][0] as Vector3).lerp(_kissing[1][0], t)
+	var tween := create_tween()
+	tween.tween_method(step, 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
 
 
 func _wake_up(lines: Dictionary) -> void:
+	_talk.enabled = true
 	_set_mood(NIGHT)
 	_kaine.visible = true
 	_engine.play()
@@ -155,9 +193,11 @@ func _wake_up(lines: Dictionary) -> void:
 	_enter_street(_roadside, 0.0)
 	_sit_in("cam_passenger", 0.0)
 	_view.controls_enabled = true
+	_sound("gasp")
 	await _fade(0.0, 0.25)
 	await _wait(0.6)
 	await _box.play(lines["wake"], {"outfit": _outfit_line()})
+	await _view.turn_to(-20.0, 0.0, 0.8)    # back to the street: Alice stands under the lamp
 	if speed > 0.0:
 		await stopped
 
@@ -190,9 +230,11 @@ func _get_in() -> void:
 	_seat_alice()
 	var to := _alice.capture()
 	var turn_to := _alice.rotation.y
-	_alice.rotation.y = turn
-	_alice.position = from[0]
-	_alice.blend(0.0, from, to)
+	await _slide(from, to, turn, turn_to, 0.0, 1.0)
+
+
+## Between standing (t = 0) and sitting (t = 1).
+func _slide(from: Array, to: Array, turn: float, turn_to: float, start: float, end: float) -> void:
 	var step := func(t: float) -> void:
 		var bend := smoothstep(0.0, 0.55, t)
 		var slide := smoothstep(0.25, 1.0, t)
@@ -201,8 +243,9 @@ func _get_in() -> void:
 		_alice.position.x = lerpf(from[0].x, to[0].x, slide)
 		_alice.position.z = lerpf(from[0].z, to[0].z, smoothstep(0.0, 0.5, t))
 		_alice.position.y = lerpf(from[0].y, to[0].y, bend)
+	step.call(start)
 	var tween := create_tween()
-	tween.tween_method(step, 0.0, 1.0, 1.5)
+	tween.tween_method(step, start, end, 1.5)
 	await tween.finished
 
 
@@ -312,7 +355,7 @@ func _build_people() -> void:
 	add_child(_kaine)
 	_kaine.rotation.y = PI
 	_kaine.sit(Vector3(-0.45, 0.43, 0.02), [Vector3(0.13, -0.30, 0.72), Vector3(-0.13, -0.30, 0.72)], [Vector3(0.17, 0.52, 0.50), Vector3(-0.17, 0.52, 0.50)], 6.0)
-	_kaine.close_hands(75.0)
+	_hold_wheel(_kaine)
 	_alice = Actor.create("alice_now")
 	_roadside.add_child(_alice)
 	_alice.position = ALICE_SPOT
@@ -327,16 +370,60 @@ func _build_people() -> void:
 	_lovers = Node3D.new()
 	_lovers.visible = false
 	add_child(_lovers)
-	var him := Actor.create("kaine_out")
-	var her := Actor.create("alice_now")
-	_lovers.add_child(him)
-	_lovers.add_child(her)
-	him.rotation.y = PI - 0.95
-	her.rotation.y = PI + 0.95
-	him.sit(Vector3(0.06, 0.45, 1.10), [Vector3(0.12, -0.33, 0.45), Vector3(-0.12, -0.33, 0.45)], [Vector3(0.10, 0.26, 0.36), Vector3(-0.16, 0.36, 0.34)], -9.0)
-	her.sit(Vector3(0.45, 0.47, 1.06), [Vector3(0.12, -0.33, 0.45), Vector3(-0.12, -0.33, 0.45)], [Vector3(0.15, 0.50, 0.30), Vector3(-0.10, 0.46, 0.32)], -9.0)
-	him.turn_head(0.0, 6.0, 16.0)
-	her.turn_head(0.0, -8.0, 16.0)
+	_him = Actor.create("kaine_out")
+	_her = Actor.create("alice_now")
+	_lovers.add_child(_him)
+	_lovers.add_child(_her)
+	_embrace(0.16, 8.0)
+	_apart = [_him.capture(), _her.capture()]
+	_embrace(0.004, 17.0)
+	_kissing = [_him.capture(), _her.capture()]
+	for i in 2:
+		[_him, _her][i].blend(0.0, _apart[i], _kissing[i])
+		[_him, _her][i].position = _apart[i][0]
+
+
+## The two on the rear bench, arms round each other. gap: between their lips, metres. roll: heads to the side, degrees.
+func _embrace(gap: float, roll: float) -> void:
+	var feet: Array[Vector3] = [Vector3(0.12, -0.33, 0.45), Vector3(-0.12, -0.33, 0.45)]
+	var lap: Array[Vector3] = [Vector3(0.15, 0.10, 0.35), Vector3(-0.15, 0.10, 0.35)]
+	_him.rotation.y = PI - 0.95
+	_her.rotation.y = PI + 0.95
+	_him.sit(Vector3(0.02, 0.45, 1.10), feet, lap, -7.0)
+	_her.sit(Vector3(0.48, 0.49, 1.07), feet, lap, -7.0)
+	_him.bend(0.0, 20.0, 4.0)
+	_her.bend(0.0, -20.0, 4.0)
+	var his_face := _him.head_position()
+	_him.look_toward(_her.head_position(), 0.0)
+	_her.look_toward(his_face, 0.0)
+	_him.turn_head(0.0, 0.0, roll)
+	_her.turn_head(0.0, 0.0, roll)
+	var between := _her.mouth_position() - _him.mouth_position()
+	var move := (between - between.normalized() * gap) / 2.0
+	_him.global_position += move
+	_her.global_position -= move
+	# the near hands lie on shoulder and waist, the far ones are hidden behind the two
+	var shoulder := _him.joint("upper_arm_l")
+	var waist := _her.to_global(Vector3(0.0, 1.10, 0.0))
+	_lay_hand(_her, "r", shoulder + Vector3(0.05, 0.00, -0.08), Vector3(-0.75, 0.55, 0.1), Vector3(-0.3, -0.5, 0.8), 30.0)
+	_lay_hand(_him, "l", waist + Vector3(0.00, 0.02, -0.13), Vector3(1.0, 0.15, 0.25), Vector3(-0.2, 0.0, 1.0), 30.0)
+	_her.reach("l", _her.to_local(_him.joint("upper_arm_r") + Vector3(0.02, 0.04, 0.10)))
+	_him.reach("r", _him.to_local(waist + Vector3(-0.02, 0.05, 0.13)))
+
+
+## A hand in world coordinates, see Actor.grip().
+func _lay_hand(who: Actor, side: String, point: Vector3, along: Vector3, palm: Vector3, curl: float) -> void:
+	var turned := who.global_basis.inverse()
+	who.grip(side, who.to_local(point), turned * along, turned * palm, curl)
+
+
+## Both hands round the rim, thumbs up.
+func _hold_wheel(driver: Actor) -> void:
+	for side: String in ["l", "r"]:
+		var aside := -1.0 if side == "l" else 1.0
+		var a := deg_to_rad(HANDS_ON_WHEEL)
+		var rim := WHEEL + Vector3(aside * cos(a), sin(a) * cos(WHEEL_TILT), -sin(a) * sin(WHEEL_TILT)) * WHEEL_RADIUS
+		_lay_hand(driver, side, rim, Vector3(-aside * 0.25, 0.15, -1.0), Vector3(-aside, -0.25, 0.0), 95.0)
 
 
 func _seat_alice() -> void:
@@ -409,10 +496,5 @@ func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
 
 
-func _sound(id: String) -> void:
-	var player := AudioStreamPlayer.new()
-	player.stream = load(SFX % id)
-	player.volume_db = -6.0
-	player.finished.connect(player.queue_free)
-	add_child(player)
-	player.play()
+func _sound(id: String, volume_db: float = -6.0) -> void:
+	Sfx.play(self, id, volume_db)

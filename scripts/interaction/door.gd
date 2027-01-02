@@ -52,9 +52,12 @@ func _ready() -> void:
 func interact(by: Node) -> void:
 	set_physics_process(true)
 	if locked:
+		if _locked_left <= 0.0:
+			Sfx.play_at(self, "door_locked")
 		_locked_left = LOCKED_SECONDS
 		return
 	is_open = not is_open
+	Sfx.play_at(self, "door_open" if is_open else "door_close")
 	if is_open:
 		_set_solid(false)
 		interacted.emit(by)

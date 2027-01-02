@@ -1,0 +1,11 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời.",
+	"parts": {
+		"start": [
+			{"who": "Beatrice", "text": "Đến giờ đi làm rồi."}
+		],
+		"wardrobe": [
+			{"who": "Beatrice", "text": "Chọn một bộ đồ khiến anh ấy phải chú ý."}
+		]
+	}
+}

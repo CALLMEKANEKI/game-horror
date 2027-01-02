@@ -13,6 +13,8 @@ const STEPS: Array[Dictionary] = [
 	{"id": "l02_morning", "scene": "res://scenes/ch1_b/beatrice_room.tscn", "done": "door_front", "wait": Door.SWING_TIME},
 	{"id": "l01_office", "scene": "res://scenes/ch1_b/office_day.tscn", "done": "office_done"},
 	{"id": "l04_drive", "scene": "res://scenes/ch1_b/evening_drive.tscn", "done": "drive_done"},
+	{"id": "l05_dinner", "scene": "res://scenes/ch1_b/family_dinner.tscn", "done": "dinner_done"},
+	{"id": "l04_home", "scene": "res://scenes/ch1_b/drive_home.tscn", "done": "home_done"},
 ]
 
 var _index: int = -1

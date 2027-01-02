@@ -4,6 +4,7 @@ extends CanvasLayer
 ## E, Enter, Space or a click: shows the whole line, then goes to the next one. The player can still look around.
 ## Usage: var parts := DialogueBox.load_parts(path); await box.play(parts["drive"])
 ##
+## "zoom": "Kaine" is optional too, see TalkCamera.
 ## A line: {"who": "Kaine", "text": "...", "thought": true}. "thought" is optional and puts the text in brackets.
 ## A choice: {"choice": {"id", "title", "options": [{"id", "label", "text", "lines"}]}}, saved with GameState.record_choice().
 
@@ -14,11 +15,17 @@ const COLORS := {
 	"Kaine": Color("#8FB8DE"),
 	"Alice": Color("#E05A4E"),
 	"Kai": Color("#E6C35C"),
+	"Mẹ": Color("#D9A7C7"),
+	"Bố": Color("#C9A679"),
+	"Đồng nghiệp": Color("#A9C48F"),
 }
 const OTHER_COLOR := Color(0.72, 0.72, 0.72)
 const THOUGHT_COLOR := Color(0.74, 0.74, 0.80)
 const LETTERS_PER_SECOND := 45.0
 
+signal started(lines: Array)
+signal line_shown(line: Dictionary)
+signal ended
 signal _advanced
 
 var _box: Control
@@ -26,6 +33,7 @@ var _name_label: Label
 var _text_label: Label
 var _panel: ChoicePanel
 var _shown: float = 0.0
+var _depth: int = 0                 # play() calls itself for the lines after a choice
 
 
 func _init() -> void:
@@ -93,6 +101,9 @@ func is_playing() -> bool:
 
 ## words: replacements, {"outfit": "..."} fills in "{outfit}".
 func play(lines: Array, words: Dictionary = {}) -> void:
+	if _depth == 0:
+		started.emit(lines)
+	_depth += 1
 	for line: Dictionary in lines:
 		if line.has("choice"):
 			await _ask(line["choice"], words)
@@ -107,8 +118,12 @@ func play(lines: Array, words: Dictionary = {}) -> void:
 		_text_label.visible_characters = 0
 		_shown = 0.0
 		_box.visible = true
+		line_shown.emit(line)
 		await _advanced
 	_box.visible = false
+	_depth -= 1
+	if _depth == 0:
+		ended.emit()
 
 
 func _ask(choice: Dictionary, words: Dictionary) -> void:

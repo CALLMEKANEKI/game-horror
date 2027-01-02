@@ -6,6 +6,8 @@ const EXTRA := {
 	"res://scenes/shared/car_interior.tscn": "L04 Nội thất xe",
 	"res://scenes/ch1_b/office_day.tscn": "L01 Ngày 1: làm việc ở văn phòng",
 	"res://scenes/ch1_b/evening_drive.tscn": "L04 Ngày 1: trên xe, ác mộng, đón Alice",
+	"res://scenes/ch1_b/family_dinner.tscn": "L05 Ngày 1: bữa tối ở nhà bố mẹ",
+	"res://scenes/ch1_b/drive_home.tscn": "L04 Ngày 1: đưa Alice và Beatrice về",
 }
 
 

@@ -9,6 +9,8 @@ const PS1_POST: Shader = preload("res://shaders/ps1_post.gdshader")
 var enable_post: bool = true
 
 var _prompt_label: Label
+var _ui_layer: CanvasLayer
+var _goals: PanelContainer
 
 
 func _ready() -> void:
@@ -27,6 +29,7 @@ func _ready() -> void:
 
 	var ui_layer := CanvasLayer.new()
 	ui_layer.layer = 2
+	_ui_layer = ui_layer
 	add_child(ui_layer)
 	_prompt_label = Label.new()
 	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -39,6 +42,29 @@ func _ready() -> void:
 func set_prompt(text: String) -> void:
 	if _prompt_label != null:
 		_prompt_label.text = text
+
+
+## Small list at the top left of what to do now. done: how many of them, from the top, are finished.
+func set_goals(goals: Array[String], done: int = 0) -> void:
+	if _goals != null:
+		_goals.queue_free()
+		_goals = null
+	if goals.is_empty():
+		return
+	_goals = PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.0, 0.0, 0.0, 0.55)
+	style.set_content_margin_all(6.0)
+	_goals.add_theme_stylebox_override("panel", style)
+	_goals.position = Vector2(10.0, 10.0)
+	var box := VBoxContainer.new()
+	_goals.add_child(box)
+	for i in goals.size():
+		var label := Label.new()
+		label.text = ("x  " if i < done else "-  ") + goals[i]
+		label.add_theme_color_override("font_color", Color(0.5, 0.5, 0.54) if i < done else Color.WHITE)
+		box.add_child(label)
+	_ui_layer.add_child(_goals)
 
 
 func _unhandled_input(event: InputEvent) -> void:

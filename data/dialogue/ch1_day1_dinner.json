@@ -1,0 +1,163 @@
+{
+  "note": "[NHÁP] Chờ K chỉnh lời. Nhịp 8.",
+  "parts": {
+    "dinner": [
+      {
+        "who": "Mẹ",
+        "text": "Ăn đi con. Mẹ nấu toàn món con thích đấy, Beatrice."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Con cảm ơn mẹ."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Dạo này con gầy đi phải không? Ở công ty vất vả lắm à?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Không đâu mẹ. Chỉ hơi nhiều việc thôi ạ."
+      },
+      {
+        "who": "Bố",
+        "text": "Có Kaine làm cùng thì bố cũng yên tâm. Công việc của cháu dạo này thế nào?"
+      },
+      {
+        "who": "Kaine",
+        "text": "Vẫn ổn ạ. Chỉ là hay phải ở lại muộn."
+      },
+      {
+        "who": "Bố",
+        "text": "Còn trẻ thì cố mà làm. Nhưng nhớ để ý tới con bé nhà bác."
+      },
+      {
+        "who": "Kaine",
+        "text": "Vâng. Cháu nhớ ạ."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Anh trả lời bố còn dài hơn trả lời mình.",
+        "thought": true,
+        "zoom": "Kaine"
+      },
+      {
+        "who": "Mẹ",
+        "text": "Thế hai đứa tính tới đâu rồi?"
+      },
+      {
+        "who": "Kaine",
+        "text": "Dạ... bọn cháu vẫn đang thu xếp."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mẹ, chuyện đó để sau đi ạ."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Ừ thì mẹ chỉ hỏi vậy thôi."
+      },
+      {
+        "who": "Alice",
+        "text": "Đồ ăn ngon lắm ạ."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Ừ."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Từ nãy tới giờ, đây là câu đầu tiên mẹ nói với chị Alice.",
+        "thought": true,
+        "zoom": "Alice"
+      },
+      {
+        "who": "Bố",
+        "text": "Gia đình con sao rồi?"
+      },
+      {
+        "who": "Alice",
+        "text": "Con không ở bên đó mấy hôm rồi."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Lại giận dỗi gì nữa? Cố mà nhường nhịn đi. Chuyện nhỏ mà."
+      },
+      {
+        "who": "Alice",
+        "text": "Vâng. Con nhịn quen rồi."
+      },
+      {
+        "who": "Bố",
+        "text": "Ở vài hôm rồi về. Rồi quay về đúng sai gì cũng phải xin lỗi người ta."
+      },
+      {
+        "who": "Kaine",
+        "text": "Hôm kia họ khóa cửa, để Alice đứng ngoài sân tới sáng."
+      },
+      {
+        "who": "Mẹ",
+        "text": "..."
+      },
+      {
+        "who": "Bố",
+        "text": "Ừ.Chuyện thường ngày thôi. ALice không hòa thuận với họ lắm."
+      },
+	{
+        "who": "Kaine",
+        "text": "..."
+      },
+      {
+        "who": "Alice",
+        "text": "Thôi, không sao đâu. Cả nhà ăn đi, nguội hết rồi."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Chẳng ai nói gì nữa. Chỉ còn tiếng đũa chạm vào bát.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mẹ ơi, đồ ăn hôm nay ngon lắm ạ."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Ừ. Rảnh thì ghé. Mẹ nấu cho con với Kaine ăn."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Không biết Kaine đang nghĩ gì nhỉ.",
+        "thought": true,
+        "zoom": "Kaine"
+      },
+      {
+        "who": "Kaine",
+        "text": "Cũng muộn rồi. Cháu xin phép đưa Beatrice và Alice về."
+      },
+      {
+        "who": "Bố",
+        "text": "Ừ. Lái xe cẩn thận nhé cháu."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Beatrice, mang ít đồ ăn về đi con. Mẹ gói sẵn cho hai đứa rồi."
+      },
+	{
+        "who": "Beatrice",
+        "text": "Chỉ có phần của mình và Kaine? Vậy phần của Alice đâu?",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Con cảm ơn ạ. Con chào bố mẹ ạ."
+      },
+      {
+        "who": "Alice",
+        "text": "Con về đây."
+      },
+	  {
+		"who": "Kaine",
+		"text": "Cháu xin phép ạ."
+	  }
+    ]
+  }
+}

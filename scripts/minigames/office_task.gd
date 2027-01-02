@@ -28,18 +28,21 @@ func _init() -> void:
 	layer = 3
 
 
-func load_file(path: String) -> bool:
+## part: which list of lines. The work starts again at its first line.
+func load_file(path: String, part: String = "lines") -> bool:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	var ok: bool = data is Dictionary and data.has_all(["title", "columns", "lines"]) and data["lines"] is Array and not data["lines"].is_empty()
+	var ok: bool = data is Dictionary and data.has_all(["title", "columns", part]) and data[part] is Array and not data[part].is_empty()
 	if ok:
-		for entry: Variant in data["lines"]:
+		for entry: Variant in data[part]:
 			ok = ok and entry is Dictionary and entry.get("same") is bool
 			for side: String in ["paper", "screen"]:
 				ok = ok and entry.get(side) is Array and entry[side].size() == data["columns"].size()
 	if not ok:
-		push_error("OfficeTask: bad file %s" % path)
+		push_error("OfficeTask: bad file %s, %s" % [path, part])
 		return false
 	_data = data
+	_data["lines"] = data[part]
+	line = 0
 	return true
 
 
@@ -64,8 +67,10 @@ func answer(same: bool) -> void:
 		return
 	var entry: Dictionary = _data["lines"][line]
 	if same != entry["same"]:
+		Sfx.play(self, "task_wrong", -16.0)
 		_say("Sai. Xem lại dòng này.", WRONG)
 		return
+	Sfx.play(self, "task_ok", -4.0)
 	line += 1
 	var root := _root
 	if entry.has("after"):
@@ -78,6 +83,7 @@ func answer(same: bool) -> void:
 	if _root != root:                       # she left the desk meanwhile
 		return
 	if is_done():
+		Sfx.play(self, "task_done", -8.0)
 		_close()
 		finished.emit()
 	else:
@@ -87,6 +93,7 @@ func answer(same: bool) -> void:
 func _show_line(note: String) -> void:
 	var entry: Dictionary = _data["lines"][line]
 	_title.text = "%s    %d/%d" % [_data["title"], line + 1, _data["lines"].size()]
+	Sfx.play(self, "paper", -2.0)
 	var texts: Array = entry["paper"] + entry["screen"]
 	for i in _cells.size():
 		_cells[i].text = texts[i]

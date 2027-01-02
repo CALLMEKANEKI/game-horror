@@ -137,7 +137,8 @@ func _add_interactable(id: String, pos: Vector3) -> void:
 	item.needs_sight = id.begins_with("interact_bath_")
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(0.6, 1.0, 0.6)
+	# thin enough not to stick out of the back of a 12 cm wall
+	box.size = Vector3(0.36, 1.0, 0.36) if item.needs_sight else Vector3(0.6, 1.0, 0.6)
 	shape.shape = box
 	item.add_child(shape)
 	item.position = pos

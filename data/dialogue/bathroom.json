@@ -1,11 +1,12 @@
 {
-	"note": "[NHÁP] Chờ K chỉnh lời. Mỗi phần là suy nghĩ khi soi gương ở một căn hộ.",
+	"note": "Duyệt",
 	"parts": {
 		"beatrice_room": [
 			{"who": "Beatrice", "text": "Tóc ổn. Mặt cũng ổn. Chắc anh ấy sẽ để ý.", "thought": true}
 		],
 		"l03_kaine_apartment": [
-			{"who": "Kaine", "text": "Chắc là nên cạo râu", "thought": true}
+			{"who": "Kaine", "text": "Chắc là nên cạo râu", "thought": true},
+			{"who": "Kaine", "text": "Haiz", "thought": true}
 		]
 	}
 }

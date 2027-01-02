@@ -7,8 +7,8 @@ extends SceneTree
 
 ## scene, then Blender x, y where the player stands: tap and mirror, toilet, outside behind the wall
 const ROOMS := [
-	["res://scenes/ch1_b/beatrice_room.tscn", Vector2(2.05, -4.45), Vector2(3.0, -4.9), Vector2(2.2, -3.15)],
-	["res://scenes/locations/l03_kaine_apartment.tscn", Vector2(7.35, 8.8), Vector2(8.3, 9.25), Vector2(6.6, 7.65)],
+	["res://scenes/ch1_b/beatrice_room.tscn", Vector2(2.6, -2.72), Vector2(3.3, -2.35), Vector2(1.6, -2.45)],
+	["res://scenes/locations/l03_kaine_apartment.tscn", Vector2(8.25, 6.5), Vector2(7.3, 6.85), Vector2(9.65, 6.5)],
 ]
 
 var _checks := 0
