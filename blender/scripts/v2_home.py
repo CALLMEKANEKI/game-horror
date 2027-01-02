@@ -12,7 +12,7 @@ from props import F, light
 from props_v2 import (EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _bar, _bar_handle, _bend, _block, _board, _body, _cloth, _darken, _fill_books, _frame,
                       _front, _leg, _mix, _mul, _noise, _pad, _picture_uv, _planar, _px, _seam, _top, _tube, _turned, _wrap, sheet, sofa, tint)
 
-ITEMS = ("armchair", "chair", "stool", "bench", "booth", "wardrobe", "shoe_rack", "wall_shelf", "table_lamp", "hang_lamp", "curtain", "window", "mirror", "rug", "pillow", "oval_mirror", "coat_hooks", "dome_light", "round_rug")
+ITEMS = ("armchair", "chair", "stool", "bench", "booth", "wardrobe", "shoe_rack", "wall_shelf", "table_lamp", "hang_lamp", "curtain", "window", "mirror", "rug", "pillow", "oval_mirror", "coat_hooks", "dome_light", "round_rug", "fireplace", "carton")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -259,7 +259,8 @@ def hang_lamp(x, y, z_top, drop=1.0, color=(1.0, 0.8, 0.5), energy=1.2, rng=6.0)
     f.add("shade", _wrap(skin, (0, 16, 128, 110)), (0, 0, z), P.M("v2_metal"), rot=(0.02, 0.03, 0), smooth=35, ao=False)
     f.add("in", _wrap(inside, (0, 40, 128, 100)), (0, 0, z), P.M("v2_shade"), rot=(0.02, 0.03, 0), smooth=0, ao=False)
     f.add("bulb", S.lathe([(0.022, -0.185), (0.056, -0.155), (0.050, -0.100), (0.022, -0.05)], 7), (0, 0, z), P.M("lamp_glow"), ao=False)
-    light((x, y, z - 0.35), color, energy, rng)
+    if energy:
+        light((x, y, z - 0.35), color, energy, rng)
 
 
 def curtain(x, y, yaw=0.0, w=2.0, z0=0.1, z1=2.2, mat="fabric_green"):
@@ -357,6 +358,74 @@ def dome_light(x, y, z, r=0.215):
     f = F((x, y, z), 0, "clamp")
     f.add("r", _wrap(S.lathe([(r * 0.96, -0.030), (r, -0.026), (r, 0)], 12), (0, 64, 128, 80)), (0, 0, 0), P.M("v2_brass"), smooth=0, ao=False)
     f.add("g", _wrap(S.lathe([(r * 0.30, -0.118), (r * 0.70, -0.096), (r * 0.94, -0.050), (r * 0.94, -0.026)], 12), (0, 10, 128, 118)), (0, 0, 0), P.M("v2_shade"), smooth=40, ao=False)
+
+
+def _t_hearth():
+    """Inside of a fireplace, seen once: sooty bricks, ash on the floor, three burnt logs."""
+    r = np.random.default_rng(1041)
+    xx, yy = C.grid()
+    row = yy // 12
+    joint = (yy % 12 < 2) | ((xx + (row % 2) * 12) % 24 < 2)
+    img = _mul(np.ones((N, N, 3)) * C.col((0.24, 0.14, 0.11)), np.where(joint, 0.45, 1.0) * (1 + 0.15 * _noise(r, 16, 8)))
+    img = _mul(img, 1 - 0.80 * np.exp(-(((xx - 64) / 34) ** 2 + ((yy - 60) / 52) ** 2)))
+    img = _mix(img, (0.40, 0.38, 0.36), np.clip((yy - 112) / 8, 0, 1) * 0.8)
+    for cx, cy, tilt in ((56, 104, 0.10), (76, 101, -0.14), (64, 92, 0.22)):
+        d = np.abs(yy - cy - (xx - cx) * tilt)
+        on = (d < 6) & (np.abs(xx - cx) < 32)
+        img[on] = (np.array((0.13, 0.10, 0.085)) * (1.5 - d[:, :, None] / 7))[on]
+    return img
+
+
+P.LIB["v2_hearth"] = _t_hearth
+
+
+def fireplace(x, y, yaw=0.0, w=1.4, d=0.42, h=1.20):
+    """Cold fireplace: brick body, oak shelf, sooty hole. (x, y) on the wall, front = -Y."""
+    f = F((x, y, 0), yaw, "hearth")
+    hw, hz0, hz1 = w * 0.29, 0.10, 0.78
+    brick = P.M("wall_brick")
+    for sx in (-1, 1):
+        f.add("s%d" % sx, S.move(S.box((w / 2 - hw, d, h - 0.06)), (sx * (w / 2 + hw) / 2, -d / 2, (h - 0.06) / 2)), (0, 0, 0), brick, smooth=0)
+    f.add("lintel", S.move(S.box((hw * 2, d, h - 0.06 - hz1)), (0, -d / 2, (h - 0.06 + hz1) / 2)), (0, 0, 0), brick, smooth=0)
+    f.add("sill", S.move(_board(w + 0.16, d + 0.24, hz0, 0.2, 0, 0.02, LOW), (0, -(d + 0.24) / 2, hz0 / 2)), (0, 0, 0), P.M("wall_concrete"), smooth=0)
+    q, back = Quads(), -0.06
+    q.add([(-hw, back, hz0), (hw, back, hz0), (hw, back, hz1), (-hw, back, hz1)], [_px(20, 127.5), _px(108, 127.5), _px(108, 0.5), _px(20, 0.5)], (0, -1, 0))
+    for sx in (-1, 1):
+        q.add([(sx * hw, -d, hz0), (sx * hw, back, hz0), (sx * hw, back, hz1), (sx * hw, -d, hz1)], [_px(0.5, 110), _px(20, 110), _px(20, 0.5), _px(0.5, 0.5)], (-sx, 0, 0))
+    f.add("hole", q.done(), (0, 0, 0), P.M("v2_hearth"), smooth=0, ao=False)
+    for i, (py, pz, a) in enumerate(((-0.22, 0.15, 0.10), (-0.13, 0.15, -0.12), (-0.18, 0.235, 0.24))):
+        f.add("log%d" % i, _tube([(-0.24, py - a * 0.24, pz), (0.24, py + a * 0.24, pz + 0.01)], 0.045, 6), (0, 0, 0), sheet("wood_dark"), smooth=0, ao=False)
+    f.add("shelf", S.move(_board(w + 0.20, d + 0.10, 0.07, 0.5, 0.004, 0.02), (0, -(d + 0.10) / 2, h - 0.025)), (0, 0, 0), sheet("wood_dark"), smooth=0, ao=False)
+    f.hit("c", (w, d, h), (0, -d / 2, h / 2))
+
+
+def _t_carton():
+    """Cardboard: brown tape down the middle, a torn label, soft dented corners."""
+    r = np.random.default_rng(1043)
+    xx, yy = C.grid()
+    img = _mul(np.ones((N, N, 3)) * C.col((0.55, 0.40, 0.25)), 1 + 0.05 * _noise(r, 32, 8) + 0.03 * np.sin(yy * 1.6))
+    d = np.minimum(np.minimum(xx, 127 - xx), np.minimum(yy, 127 - yy))
+    img = _mix(img, (0.36, 0.25, 0.15), np.clip(0.7 - d / 7, 0, 1))
+    img = _mix(img, (0.66, 0.54, 0.34), np.where(np.abs(xx - 64) < 8, 0.75, 0))
+    img[(xx > 80) & (xx < 112) & (yy > 76 + 3 * np.sin(xx)) & (yy < 102)] = (0.72, 0.69, 0.60)
+    return img
+
+
+P.LIB["v2_carton"] = _t_carton
+
+
+def carton(x, y, yaw=0.0, w=0.46, d=0.36, h=0.34, z=0.0, open_=False):
+    """Moving box, never unpacked. open_: the flaps stand up."""
+    f = F((x, y, z), yaw, "carton")
+    box = S.loft([S.ring(0, 0, zz, w / 2 * k, d / 2 * k, 8, 9.0) for zz, k in ((0, 0.97), (h * 0.5, 1.02), (h, 0.98))])
+    for i, zone in enumerate(((0, 2), (1, 2))):
+        side, box = S.split_faces(box, lambda q, i=i: abs(q.normal[1 - i]) <= 0.7 or abs(q.normal.z) > 0.7)
+        f.add("s%d" % i, _picture_uv(side, axes=zone), (0, 0, 0), P.M("v2_carton"), smooth=0)
+    f.add("lid", _picture_uv(box, axes=(0, 1)), (0, 0, 0), P.M("v2_carton"), smooth=0)
+    if open_:
+        for sy in (-1, 1):
+            f.add("fl%d" % sy, _picture_uv(S.box((w * 0.94, 0.010, d * 0.46)), axes=(0, 2)), (0, sy * (d / 2 + 0.035), h + d * 0.19), P.M("v2_carton"), rot=(-sy * 0.42, 0, 0), smooth=0, ao=False)
+    f.hit("c", (w, d, h), (0, 0, h / 2))
 
 
 def round_rug(x, y, rx, ry, mat="fabric_red"):

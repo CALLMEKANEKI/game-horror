@@ -48,9 +48,10 @@ EYE, EBOX = 1.6, (0.3, 0.5)   # eye height; half width and half height of the bo
 OPEN_AREA = 0.25      # m2 of standing room that makes a spot an "open area"
 KINDS = ("VAT-VAT", "XUYEN-TUONG", "LOI-DI", "O-CUA", "KHONG-TOI")
 NOTE = "CO-CHU-Y"
+STAIRS = "Stair|StairPanel|StairSlope|StairHead|Landing|Baluster|Newel|Rail"
 RAILS, TREES, FLESH = "GlassRail|HandRail|Handrail|ChromeRail|Rail|fence", "pine|tree|Flower", "Mass|Blob"
 ON_PURPOSE = [(re.compile("^(%s)$" % a), re.compile("^(%s)$" % b)) for a, b in (
-    (RAILS, RAILS), (RAILS, "Wall|pillar"), ("pillar", "Wall"), (TREES, TREES), (FLESH, FLESH),
+    (RAILS, RAILS), (STAIRS, STAIRS), (RAILS, "Wall|pillar"), ("pillar", "Wall"), (TREES, TREES), (FLESH, FLESH),
     ("GirlHead", "person"), ("basin", "counter"), ("Backdrop", "Wall"))]
 LEAF = re.compile(r"^door\d+_(slab|p-?\d|knob)")
 
@@ -290,7 +291,7 @@ def hull(pts):
 
 def footprint(p):
     """Convex outline of the part of the mesh that is inside the walking height band."""
-    if p.hi[2] <= BAND[0] or p.lo[2] >= BAND[1]:
+    if p.hi[2] <= BAND[0] or p.lo[2] >= BAND[1] or p.tag.startswith("Stair"):        # stairs are walked on: tools/test_stairs.gd
         return None
     pts = [q[:2] for q in p.v if BAND[0] <= q[2] <= BAND[1]]
     for poly in p.polys:

@@ -1,6 +1,6 @@
 """
 dinner_set: bowls, chopsticks and dishes for the dinner of Chapter 1, day 1 (scripts/ch1_b/family_dinner.gd).
-The origin is the middle of the table top. One bowl per seat, SEATS has the same angles as the chairs of L05 (locs_ch1.py).
+The origin is the middle of the table top. One bowl for each of the five people, in front of the chairs of L05 (DINNER_SEATS in locs_ch1.py).
 
 Run: "C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe" -b --python-exit-code 1 -P blender\\scripts\\build_dinner.py
 """
@@ -35,10 +35,10 @@ def dish(x, y, r, content, seed):
 
 
 def dinner():
-    for i, a in enumerate(DINNER_SEATS):
-        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        bowl(0.43 * c, 0.43 * s, 0.058, 0.055, "rice", i)
-        f = F((0.43 * c, 0.43 * s, 0), a + 90, "sticks")          # to the right hand of whoever sits there
+    for i, (dx, dy, a) in enumerate(DINNER_SEATS[1:]):
+        x, y = dx - 0.45 * math.cos(math.radians(a)), dy - 0.45 * math.sin(math.radians(a))
+        bowl(x, y, 0.058, 0.055, "rice", i)
+        f = F((x, y, 0), a + 90, "sticks")          # to the right hand of whoever sits there
         for k in (0, 1):
             f.add("s%d" % k, S.box((0.006, 0.20, 0.006)), (0.090 + 0.014 * k, 0.0, 0.003), "wood_dark", rot=(0, 0, 0.05 * k), ao=False)
     bowl(0.0, 0.02, 0.125, 0.095, "soup", 7)

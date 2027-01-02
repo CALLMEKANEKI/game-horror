@@ -25,6 +25,13 @@ const CHARACTERS: Array[Array] = [
 	["alice_5", "res://assets/models/alice_5.glb", 1.65],
 	["beatrice_1", "res://assets/models/beatrice_1.glb", 1.67],
 	["beatrice_2", "res://assets/models/beatrice_2.glb", 1.67],
+	["alice_diner", "res://assets/models/alice_diner.glb", 1.65],
+	["beatrice_young", "res://assets/models/beatrice_young.glb", 1.67],
+	["kai_casual", "res://assets/models/kai_casual.glb", 1.80],
+	["father", "res://assets/models/father.glb", 1.70],
+	["father_past", "res://assets/models/father_past.glb", 1.70],
+	["mother", "res://assets/models/mother.glb", 1.57],
+	["mother_past", "res://assets/models/mother_past.glb", 1.57],
 	["thân mẫu", "res://assets/models/body_sample.glb", 1.75],
 ]
 ## Who stands beside the shown character in the side by side view: Alice beside Kaine, Kaine beside everybody else.

@@ -9,6 +9,7 @@ and the runner (build_location.py) calls P.finish(name, title) which exports the
 Coordinates: Blender, metres, Z up. Wall sides: n = +Y, s = -Y, e = +X, w = -X.
 Godot yaw (used for spawn): 0 looks toward +Y in Blender; positive turns left (toward -X).
 """
+import contextlib
 import json
 import math
 import os
@@ -220,8 +221,10 @@ def M(name):
 class F:
     """A local frame: build a prop in local coordinates, it lands rotated/moved in the world."""
 
+    base = 0.0          # height of the storey that is being furnished, see upstairs()
+
     def __init__(self, loc=(0, 0, 0), yaw=0.0, tag="p"):
-        self.o = Vector(loc)
+        self.o = Vector(loc) + Vector((0, 0, F.base))
         self.q = Quaternion((0, 0, 1), math.radians(yaw))
         self.tag = uid(tag)
 
@@ -255,6 +258,16 @@ class F:
         return C.add_ellipsoid("%s_%s" % (self.tag, n), radii, self.w(p), M(mat), segs=segs, rings=rings, rot=self.r(rot))
 
 
+@contextlib.contextmanager
+def upstairs(z):
+    """Inside this block every prop lands z higher. Not for wall(), lights, markers, and not for wall_shelf() (it nests two frames)."""
+    F.base = z
+    try:
+        yield
+    finally:
+        F.base = 0.0
+
+
 # ------------------------------------------------------------------ markers / config
 def env(bg=None, ambient=None, fog=None, rain=None, title=None):
     if bg is not None:
@@ -269,10 +282,10 @@ def env(bg=None, ambient=None, fog=None, rain=None, title=None):
         CFG["title"] = title
 
 
-def light(pos, color=(1.0, 0.9, 0.75), energy=1.0, rng=6.0, side_room=False):
+def light(pos, color=(1.0, 0.9, 0.75), energy=1.0, rng=6.0, side_room=False, name=None):
     """side_room: a small room with a low ceiling next to the main one. The lamp leaves meshes called Ceiling* alone, because lamps
-    shine through walls here; name the ceiling of the small room differently."""
-    name = uid("light_")
+    shine through walls here; name the ceiling of the small room differently. name: for a scene script that switches it off."""
+    name = "light_" + name if name else uid("light_")
     C.add_marker(name, pos)
     CFG["lights"][name] = {"color": list(color), "energy": energy, "range": rng}
     if side_room:
@@ -285,12 +298,15 @@ def interact(ident, pos, prompt):
     CFG["prompts"][name] = prompt
 
 
-def spawn(x, y, look=None, yaw=0.0):
-    C.add_marker("spawn_player", (x, y, 0.0))
+def spawn(x, y, look=None, yaw=0.0, name="player", z=0.0):
+    """Where the player starts. A location may have more of them by other names: see spawn_id in location_scene.gd."""
+    C.add_marker("spawn_" + name, (x, y, z))
     if look is not None:
-        CFG["spawn_yaw"] = math.degrees(math.atan2(-(look[0] - x), look[1] - y))
-    else:
+        yaw = math.degrees(math.atan2(-(look[0] - x), look[1] - y))
+    if name == "player":
         CFG["spawn_yaw"] = yaw
+    else:
+        CFG.setdefault("spawns", {})[name] = yaw
 
 
 # ------------------------------------------------------------------ level building

@@ -4,44 +4,266 @@
  "prompts": {
   "interact_fridge": "[E] Mở tủ lạnh",
   "interact_cup": "[E] Lấy cốc nước",
-  "interact_sofa": "[E] Ngồi xuống sofa",
   "interact_photos": "[E] Xem ảnh gia đình",
-  "interact_front_door": "[E] Cửa chính",
+  "interact_sofa": "[E] Ngồi xuống sofa",
   "interact_tv": "[E] Tivi"
  },
- "doors": {},
- "lights": {
-  "light_34": {
-   "color": [
-    1.0,
-    0.85,
-    0.6
-   ],
-   "energy": 1.0,
-   "range": 7.5
+ "doors": {
+  "door_back": {
+   "locked": true,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.895,
+   "height": 2.115
   },
-  "light_36": {
-   "color": [
-    1.0,
-    0.95,
-    0.85
-   ],
-   "energy": 1.0,
-   "range": 7.0
+  "door_front": {
+   "locked": true,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.995,
+   "height": 2.115
+  },
+  "door_store": {
+   "locked": true,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.895,
+   "height": 2.115
+  },
+  "door_parents": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.895,
+   "height": 2.115
+  },
+  "door_bath_parents": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.795,
+   "height": 2.115
+  },
+  "door_beatrice": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.895,
+   "height": 2.115
+  },
+  "door_alice": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": 1,
+   "width": 0.895,
+   "height": 2.115
+  },
+  "door_bath_alice": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.795,
+   "height": 2.115
+  },
+  "door_bath_beatrice": {
+   "locked": false,
+   "angle": 90.0,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": -1,
+   "width": 0.795,
+   "height": 2.115
   }
  },
- "spawn_yaw": -33.690067525979785,
+ "lights": {
+  "light_living": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.9,
+   "range": 6
+  },
+  "light_family": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.9,
+   "range": 6
+  },
+  "light_hall": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.9,
+   "range": 5
+  },
+  "light_corridor": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.6,
+   "range": 4.5
+  },
+  "light_kitchen": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 1.0,
+   "range": 6
+  },
+  "light_open": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.8,
+   "range": 5.2
+  },
+  "light_parents": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.8,
+   "range": 5.0
+  },
+  "light_landing": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.6,
+   "range": 5
+  },
+  "light_gallery": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.7,
+   "range": 4.5
+  },
+  "light_beatrice": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 1.0,
+   "range": 6
+  },
+  "light_alice": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.6,
+   "range": 5
+  },
+  "light_bath_parents": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.5,
+   "range": 3.4
+  },
+  "light_bath_alice": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.5,
+   "range": 3.4
+  },
+  "light_bath_beatrice": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.6,
+   "range": 4
+  },
+  "light_dining": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 1.1,
+   "range": 5
+  },
+  "light_nook": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.9,
+   "range": 4.5
+  },
+  "light_stairs": {
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "energy": 0.9,
+   "range": 5.0,
+   "both_storeys": true
+  }
+ },
+ "spawn_yaw": -0.0,
  "bg": [
   0.03,
   0.03,
   0.05
  ],
  "ambient": [
-  0.34,
-  0.31,
-  0.32
+  0.4,
+  0.37,
+  0.37
  ],
  "fog": null,
  "rain": false,
+ "storey": 3.75,
+ "spawns": {
+  "beatrice_room": -75.32360686254998,
+  "upstairs": -95.07960786001458
+ },
  "glb": "res://assets/models/l05_parents_house.glb"
 }

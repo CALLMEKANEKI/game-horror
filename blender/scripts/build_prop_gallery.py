@@ -155,6 +155,8 @@ GROUPS = [
         ("mocao", on_wall(_new(lambda x, y: V.coat_hooks(x, y, 1.75), (0.38, 0.03, 0.09), "wood_dark", -0.015, 1.7)), 0.2),
         ("dentronnho", _new(lambda x, y: V.dome_light(x, y, 2.9), (0.43, 0.43, 0.115), "lamp_glow", 0, 2.785), 0.22),
         ("thamtron", _new(lambda x, y: V.round_rug(x, y, 1.38, 1.14, "fabric_red"), (2.76, 2.28, 0.014), "fabric_red"), 1.4),
+        ("losuoi", on_wall(_new(lambda x, y: V.fireplace(x, y), (1.4, 0.42, 1.2), "wall_charcoal", -0.21)), 0.8),
+        ("thungcarton", _new(lambda x, y: V.carton(x, y, 10, open_=True), (0.44, 0.36, 0.34), "wood_light"), 0.35),
     ]),
     ("2. Bếp và vệ sinh", 4.0, 3.5, 3.0, [
         ("quaybep", lambda m, x, y: m.counter(x, y, 0, 2.6, 0.62, 0.92, "wall_charcoal", "chrome", basins=(0.5,)), 1.3),

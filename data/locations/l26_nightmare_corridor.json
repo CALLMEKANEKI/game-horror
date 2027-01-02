@@ -1,0 +1,298 @@
+{
+ "title": "L26 Hành lang ác mộng",
+ "mode": "walk",
+ "prompts": {},
+ "doors": {},
+ "lights": {
+  "light_back": {
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "energy": 1.1,
+   "range": 5.0
+  },
+  "light_hall1": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall2": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall3": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall4": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall5": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall6": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall7": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall8": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall9": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall10": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall11": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall12": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall13": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall14": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall15": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall16": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall17": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall18": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall19": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_hall20": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 0.75,
+   "range": 7.0
+  },
+  "light_hall21": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 7.0
+  },
+  "light_door": {
+   "color": [
+    1.0,
+    0.78,
+    0.52
+   ],
+   "energy": 1.0,
+   "range": 5.0
+  },
+  "light_past": {
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "energy": 1.2,
+   "range": 5.0
+  }
+ },
+ "spawn_yaw": -0.0,
+ "bg": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "ambient": [
+  0.2,
+  0.18,
+  0.21
+ ],
+ "fog": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "density": 0.045
+ },
+ "rain": false,
+ "window": [
+  40.0,
+  38.0,
+  1.5,
+  2.0,
+  1.125
+ ],
+ "route": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   20.0
+  ],
+  [
+   15.0,
+   20.0
+  ],
+  [
+   15.0,
+   5.0
+  ],
+  [
+   30.0,
+   5.0
+  ],
+  [
+   30.0,
+   -8.0
+  ],
+  [
+   16.0,
+   -8.0
+  ],
+  [
+   16.0,
+   -23.0
+  ],
+  [
+   2.0,
+   -23.0
+  ],
+  [
+   2.0,
+   -10.0
+  ],
+  [
+   -12.0,
+   -10.0
+  ]
+ ],
+ "glb": "res://assets/models/l26_nightmare_corridor.glb"
+}

@@ -285,7 +285,7 @@ def add_marker(name, loc):
 def merge_static(cell=6.0):
     """Join meshes that share a material inside each cell, so one prop is a few draw calls instead of dozens.
     Cells stay small because Godot's Compatibility renderer limits the lights per object. Collision meshes are kept,
-    and so is every object with o["keep"] set."""
+    and so is every object with o["keep"] set. ctx.storey: floor to floor height; storeys are not joined with each other."""
     groups = {}
     for o in [o for o in bpy.data.objects if o.type == "MESH"]:
         if o.name.split(".")[0].endswith(("-col", "-colonly")) or o.get("keep"):
@@ -293,13 +293,13 @@ def merge_static(cell=6.0):
         if not o.data.color_attributes:
             shade(o, 0.0, False)
         c = sum((o.matrix_world @ Vector(b) for b in o.bound_box), Vector()) / 8
-        key = (o.data.materials[0].name, int(c.x // cell), int(c.y // cell))
+        key = (o.data.materials[0].name, int(c.x // cell), int(c.y // cell), c.z > getattr(ctx, "storey", 1e9) - 0.1)
         groups.setdefault(key, []).append(o)
-    for (mat, cx, cy), objs in groups.items():
+    for (mat, cx, cy, up), objs in groups.items():
         if len(objs) > 1:
             with bpy.context.temp_override(active_object=objs[0], object=objs[0], selected_objects=objs, selected_editable_objects=objs):
                 bpy.ops.object.join()
-        objs[0].name = "Props_%s_%d_%d" % (mat, cx, cy)
+        objs[0].name = "Props_%s_%d_%d%s" % (mat, cx, cy, "_up" if up else "")
     ctx.objects = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
 
 

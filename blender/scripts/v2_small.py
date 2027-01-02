@@ -248,6 +248,52 @@ def _t_photo():
     return _frame_dirt(img, 1531)
 
 
+def _family(people, ground=(0.34, 0.42, 0.24), sky=(0.66, 0.66, 0.60), seed=1540):
+    """Colour photograph of people in front of a garden: (x, top, size, coat, hair, tail). No readable face, a smile at most."""
+    xx, yy = C.grid()
+    img = np.ones((N, N, 3)) * C.col(sky) * (0.86 + 0.2 * yy / N)[:, :, None]
+    img[yy > 78 + 3 * np.sin(xx / 9)] = ground
+    img[(yy < 78) & (yy > 48 + 8 * np.sin(xx / 7 + 1) + 5 * np.sin(xx / 3.1))] = np.array(ground) * 0.72
+    for cx, top, k, coat, hair, tail in people:
+        u, v = (xx - cx) / k, (yy - top) / k
+        img[(np.abs(u) < 15 + (v - 30) * 0.16) & (v > 30)] = coat
+        if tail:
+            img[(((u - 13) / 5) ** 2 + ((v - 16) / 12) ** 2) < 1] = hair
+        img[(u / 13) ** 2 + ((v - 13) / 14) ** 2 < 1] = hair
+        img[(np.abs(u) < 4) & (v > 24) & (v < 33)] = (0.66, 0.47, 0.36)
+        img[(u / 9.5) ** 2 + ((v - 17) / 11) ** 2 < 1] = (0.78, 0.58, 0.45)
+        img[(np.abs(np.abs(u) - 4) < 1.5) & (np.abs(v - 15) < 1.2)] = (0.16, 0.11, 0.09)
+        img[(np.abs(u) < 4) & (np.abs(v - 23 + (u / 4) ** 2 * 1.6) < 0.9)] = (0.55, 0.22, 0.20)
+    return _frame_dirt(img, seed)
+
+
+_BLACK, _PINK, _MUM, _DAD, _WHITE = (0.07, 0.06, 0.065), (0.80, 0.42, 0.52), (0.58, 0.30, 0.30), (0.24, 0.27, 0.22), (0.84, 0.82, 0.76)
+
+
+def _t_award():
+    """School certificate: red border, a ribbon, lines of writing nobody can read from here."""
+    xx, yy = C.grid()
+    img = np.ones((N, N, 3)) * C.col((0.86, 0.80, 0.62))
+    d = np.minimum(np.minimum(xx, 127 - xx), np.minimum(yy, 127 - yy))
+    img[(d > 5) & (d < 11)] = (0.62, 0.16, 0.13)
+    img[(d > 13) & (d < 15)] = (0.66, 0.50, 0.20)
+    img[(np.abs(yy - 32) < 5) & (np.abs(xx - 64) < 36)] = (0.58, 0.14, 0.12)
+    for y, w in ((52, 38), (64, 30), (76, 34)):
+        img[(np.abs(yy - y) < 1.6) & (np.abs(xx - 64) < w)] = (0.30, 0.26, 0.22)
+    img[np.hypot(xx - 94, yy - 96) < 10] = (0.74, 0.17, 0.13)
+    img[np.hypot(xx - 94, yy - 96) < 5] = (0.84, 0.64, 0.24)
+    return _frame_dirt(img, 1549)
+
+
+# the family of Alice and Beatrice. Beatrice is in every one, Alice only at the edge of the last, half cut off
+P.LIB.update({"v2_bea_child": lambda: _family([(64, 30, 1.5, _PINK, _BLACK, True)], seed=1541),
+              "v2_bea_school": lambda: _family([(64, 26, 1.6, _WHITE, _BLACK, True)], (0.45, 0.40, 0.34), (0.50, 0.60, 0.70), 1542),
+              "v2_bea_parents": lambda: _family([(28, 22, 1.25, _MUM, _BLACK, False), (100, 14, 1.3, _DAD, _BLACK, False), (64, 46, 1.2, _PINK, _BLACK, True)], seed=1543),
+              "v2_bea_birthday": lambda: _family([(38, 20, 1.3, _MUM, _BLACK, False), (82, 36, 1.35, (0.86, 0.72, 0.36), _BLACK, True)], (0.44, 0.24, 0.18), (0.56, 0.40, 0.30), 1544),
+              "v2_family": lambda: _family([(30, 26, 1.1, _MUM, _BLACK, False), (82, 18, 1.2, _DAD, _BLACK, False), (56, 50, 1.0, _PINK, _BLACK, True), (126, 46, 1.05, (0.36, 0.42, 0.50), _BLACK, False)], seed=1545),
+              "v2_award": _t_award})
+
+
 TINT.update({"mug": _t_mug, "bottle": _t_bottle, "can": _t_can, "shoe": _t_shoe, "rag": _t_rag, "bin": _t_bin})
 P.LIB.update({"v2_tumbler": _t_tumbler, "v2_laces": _t_laces, "v2_bag": _t_bag, "v2_paper": _t_paper, "v2_waste": _t_waste,
               "v2_poster_a": _t_poster_a, "v2_poster_b": _t_poster_b, "v2_poster_c": _t_poster_c,

@@ -485,6 +485,59 @@ def pose_walk(t, arms_out=9.0):
     return p, miss
 
 
+RUN_FRAMES = 18
+RUN_SPEED = 4.4                         # m/s. Same number as RUN_SPEED in scripts/core/actor.gd
+RUN_STANCE = 0.30
+# (phase, ankle y, ankle z, pitch) of a foot in the air, between leaving the ground and landing again. Forward is -y
+RUN_SWING = ((0.0, None), (0.30, (0.34, 0.50, 85.0)), (0.62, (-0.16, 0.42, 30.0)), (0.86, (-0.44, 0.20, -12.0)), (1.0, None))
+
+
+def run_foot(t):
+    """Foot at phase t (0 = lands), like walk_foot(): on the ground it moves back at RUN_SPEED."""
+    far = RUN_STANCE * RUN_SPEED * RUN_FRAMES / FPS
+    front, back = (-0.5 * far - 0.02, ANKLE.z, -6.0), (0.5 * far - 0.02, ANKLE.z + 0.10, 42.0)
+    if t <= RUN_STANCE:
+        u = t / RUN_STANCE
+        lift = max(0.0, (u - 0.45) / 0.55) ** 1.5
+        return Vector((0, front[0] + far * u, ANKLE.z + 0.10 * lift)), front[2] * max(0.0, 1 - 4 * u) + 42.0 * lift
+    u = (t - RUN_STANCE) / (1 - RUN_STANCE)
+    keys = [(p, v or (back if p == 0.0 else front)) for p, v in RUN_SWING]
+    i = max(k for k in range(len(keys) - 1) if keys[k][0] <= u)
+    (pa, a), (pb, b) = keys[i], keys[i + 1]
+
+    def slope(k, c):
+        k0, k1 = max(k - 1, 0), min(k + 1, len(keys) - 1)
+        return (keys[k1][1][c] - keys[k0][1][c]) / (keys[k1][0] - keys[k0][0])
+
+    s, h = (u - pa) / (pb - pa), pb - pa
+    y, z, pitch = ((2 * s ** 3 - 3 * s ** 2 + 1) * a[c] + (s ** 3 - 2 * s ** 2 + s) * h * slope(i, c) + (3 * s ** 2 - 2 * s ** 3) * b[c] + (s ** 3 - s ** 2) * h * slope(i + 1, c) for c in range(3))
+    return Vector((0, y, max(z, ANKLE.z))), pitch
+
+
+def pose_run(t, arms_out=9.0):
+    """Sprint of somebody who chases: bent forward, left arm pumping, right arm up with a knife in the fist."""
+    p = Pose()
+    c = math.cos(2 * math.pi * t)
+    p.shift = Vector((0, 0.0, -0.075 - 0.030 * math.cos(4 * math.pi * (t - 0.13))))
+    yaw = -9.0 * c
+    p.bend("hips", turn("z", yaw) @ turn("x", 9.0))
+    p.bend("spine", turn("z", -yaw * 0.8) @ turn("x", 7.0))
+    p.bend("chest", turn("z", -yaw * 1.3) @ turn("x", 4.0))
+    p.bend("neck", turn("x", -7.0))
+    p.bend("head", turn("z", yaw * 0.5) @ turn("x", -9.0))
+    miss = 0.0
+    for s, sx, phase in (("l", 1, t), ("r", -1, t + 0.5)):
+        at, pitch = run_foot(phase % 1.0)
+        miss = max(miss, p.leg(s, Vector((sx * 0.065, at.y, at.z)), turn("x", pitch)))
+        p.bend("toe_" + s, turn("x", -max(0.0, pitch) * (0.9 if phase % 1.0 < RUN_STANCE else 0.3)))
+    swing = -math.cos(2 * math.pi * (t - 0.03))
+    hang_arms(p, "l", 1, 8.0 + 46.0 * swing, 82.0, arms_out + 4.0)
+    hang_arms(p, "r", -1, 62.0 - 10.0 * swing, 96.0, arms_out + 14.0)
+    for s, sx, curl in (("l", 1, 50), ("r", -1, 78)):
+        p.bend("fingers_" + s, Quaternion(Vector((0, 1, 0)), math.radians(sx * curl)))
+    return p, miss
+
+
 IDLE_FRAMES = 120
 
 
