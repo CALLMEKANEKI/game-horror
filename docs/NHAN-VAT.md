@@ -32,6 +32,8 @@ Nguồn duy nhất về ngoại hình nhân vật. Ảnh tham chiếu: `docs/ref
 | `kai_police` | L16, L22, L24 | `kai_casual` nhưng thay áo khoác bằng áo gió xanh navy, chữ **POLICE** vàng sau lưng và trên tay áo | `kai_2_ao-canh-sat` |
 | `sophie` | L17, L25 | Bé gái, hai búi tóc buộc dây đỏ, áo vạt chéo xanh ngọc viền hồng. Mắt đỏ. Bản L17: méo mó bằng tỷ lệ xương (đầu to, tay dài), không dựng model mới | `sophie` |
 
+Trang phục Beatrice chọn ở Chương 1 ngày 1 là lựa chọn bằng chữ (`data/ch1/outfits.json`), không cần model.
+
 Người phụ nữ bí ẩn (L25) là `beatrice_modest` + áo khoác dài; mặt giấu bằng góc máy.
 
 ### Trạng thái đổi bằng texture, không dựng model mới

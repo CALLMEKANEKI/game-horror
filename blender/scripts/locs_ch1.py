@@ -24,10 +24,7 @@ def roadside():
     P.tree_round(5.0, -20.9, 4.5)
     P.tree_round(-5.6, 12, 4.5)
     P.barrel(5.9, 9.0, 0.8, 0.25, "plastic_green")
-    P.car_ext(1.9, -3.0, 0, "car_red")
-    P.person(4.9, 4.5, 90, shirt="cloth_red", pants="cloth_dark")
-    P.interact("alice", (4.9, 4.5, 1.0), "[E] Nói chuyện với Alice")
-    P.interact("car", (2.7, -3.0, 1.0), "[E] Lên xe")
+    # Alice and the car are not built here: scripts/ch1_b/evening_drive.gd drives through this street and puts her at (4.9, 4.5)
     for bx, by in ((6.1, 14.0), (-6.0, -6.0), (-5.9, 21.0), (6.3, -24.5), (5.9, 24.0)):
         P.trash_bag(bx, by, 0.3, 0.15)
     P.dumpster(-6.65, -23.5, 90)

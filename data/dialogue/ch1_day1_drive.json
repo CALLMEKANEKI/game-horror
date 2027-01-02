@@ -1,0 +1,35 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời. thought = độc thoại trong đầu. {outfit} = câu của Kaine theo trang phục, lấy từ data/ch1/outfits.json.",
+	"parts": {
+		"drive": [
+			{"who": "Beatrice", "text": "Hôm nay anh mệt à?"},
+			{"who": "Kaine", "text": "Không."},
+			{"who": "Beatrice", "text": "Từ lúc ra khỏi công ty anh chưa nói câu nào."},
+			{"who": "Kaine", "text": "Anh đang lái xe."},
+			{"who": "Beatrice", "text": "ANh vẫn còn giận chuyện mình làm sai báo cáo sao.", "thought": true},
+			{"who": "Beatrice", "text": "Dạo này mình hỏi một câu thì anh trả lời một câu.", "thought": true},
+			{"who": "Kaine", "text": "Còn xa. Em ngủ một chút đi."},
+			{"who": "Beatrice", "text": "Vâng..."}
+		],
+		"dream_start": [
+			{"who": "Beatrice", "text": "Mình đang lái à? Từ bao giờ?", "thought": true},
+			{"who": "Beatrice", "text": "Kaine đâu rồi?", "thought": true}
+		],
+		"dream_noise": [
+			{"who": "Beatrice", "text": "Có tiếng gì ở ghế sau.", "thought": true}
+		],
+		"dream_back": [
+			{"who": "Beatrice", "text": "Kaine?"},
+			{"who": "Beatrice", "text": "Người đó là ai?"},
+			{"who": "Kaine", "text": "Em nhìn đường đi."},
+			{"who": "???", "text": "Suỵt. Để cô ấy lái."}
+		],
+		"wake": [
+			{"who": "Kaine", "text": "Sao vậy?"},
+			{"who": "Beatrice", "text": "Không... em mơ thôi."},
+			{"who": "Kaine", "text": "Sắp tới chỗ Alice rồi."},
+			{"who": "Kaine", "text": "{outfit}"},
+			{"who": "Beatrice", "text": "Anh vẫn còn giận mình", "thought": true}
+		]
+	}
+}

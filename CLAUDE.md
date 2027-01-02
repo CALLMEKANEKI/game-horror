@@ -59,7 +59,7 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 - Game có nội dung nặng (giết người, bạo hành, tự sát, tấn công tình dục, trầm cảm, sẩy thai). Trang Itch.io cần content warning.
 
 ## Cách làm việc
-- Làm theo vertical slice trước: Chương 1 ngày 1 của Beatrice: phòng Beatrice (L02, chọn trang phục), nội thất xe (L04, ác mộng), văn phòng (L01, minigame), lề đường nơi Alice đứng chờ (L08). Flashback của Chương 1 nằm ở tối ngày 2 và 3 nên làm sau slice. Chưa mở rộng ra các chương khác khi slice chưa chạy.
+- Làm theo vertical slice trước: Chương 1 ngày 1 của Beatrice: phòng Beatrice (L02, sáng, chọn trang phục), văn phòng (L01, minigame), nội thất xe (L04, tối, ác mộng), phố L08 và lúc Alice lên xe (chung cảnh với L04). Flashback của Chương 1 nằm ở tối ngày 2 và 3 nên làm sau slice. Chưa mở rộng ra các chương khác khi slice chưa chạy.
 - Thứ tự làm việc (chốt 01/01/2027): prompt 04 (Alice, Kaine) → prompt 05 đợt A (Beatrice) → Task 1–4 trong `docs/SPEC.md` để slice chạy được → phần còn lại. Chi tiết: mục "Thứ tự chạy" trong `docs/SPEC.md`.
 - Giải thích ngắn lý thuyết trước mỗi bước kỹ thuật mới, vì K mới với Godot/Blender.
 - Chạy kiểm tra headless sau mỗi thay đổi lớn và báo lỗi thật, không đoán.
@@ -78,7 +78,9 @@ Nhân vật: Kaine (nhân vật chính), Alice, Beatrice, Kai (bạn của Kaine
 
 - Bối cảnh dạng dữ liệu: ``blender/scripts/props.py`` (tường, đường phố, marker) + ``furniture.py`` (đồ vật, xe, người, cây, nhà) + ``shapes.py`` (công cụ hình khối) + ``locs_ch1..4.py`` (mỗi cảnh một hàm ``@loc``). ``build_location.py`` xuất GLB, ``data/locations/<id>.json`` (lời nhắc E, đèn, hướng spawn, sương, mưa) và ``scenes/locations/<id>.tscn``. Godot chạy bằng ``scripts/core/location_scene.gd``. Muốn thêm cảnh: viết hàm mới, chạy ``tools/build_locations.ps1 <id>``.
 - Marker: ``interact_<tên>`` (lời nhắc lấy từ JSON), ``light_N`` (thông số đèn trong JSON), ``spawn_player``. Không cần sửa GDScript cho cảnh mới.
-- Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu. Hiện `project.godot` vẫn chạy `scenes/ch1_b/beatrice_room.tscn`, K sẽ xử lý riêng.
+- Menu chọn cảnh là scene chính (``scenes/location_menu.tscn``); F1 trong game quay lại menu. Nút "Chơi Chương 1, ngày 1" chạy slice; thứ tự cảnh nằm trong `scripts/core/story_flow.gd` (autoload `StoryFlow`).
+- Nhân vật trong cảnh dùng `Actor` (`scripts/core/actor.gd`): `Actor.create("kaine_out")`, `play("walk")`, `sit(...)`. Ví dụ: `scripts/ch1_b/evening_drive.gd`.
+- Test (chạy từ thư mục project, `--headless --path . --fixed-fps 60 -s res://tools/<tên>.gd`): `test_story_flow`, `test_dialogue`, `test_door_boundary`, `test_bathroom`.
 
 ## Lỗi hay gặp
 

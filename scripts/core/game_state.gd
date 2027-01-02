@@ -25,6 +25,14 @@ func record_choice(choice_id: String, value: Variant) -> void:
 	choices[choice_id] = value
 
 
+## New game.
+func reset() -> void:
+	current_chapter = 1
+	current_day = 1
+	flags = {}
+	choices = {}
+
+
 func save_game() -> bool:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:

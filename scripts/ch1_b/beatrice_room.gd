@@ -5,6 +5,8 @@ extends Node3D
 
 const ROOM_SCENE: PackedScene = preload("res://assets/models/beatrice_room.glb")
 const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
+const OUTFITS_PATH := "res://data/ch1/outfits.json"
+const NOT_DRESSED_PROMPT := "Chưa thay đồ"
 
 ## Yaw of the player at spawn, degrees. 135 looks toward the bed.
 @export var spawn_yaw_deg: float = 135.0
@@ -18,11 +20,15 @@ const PROMPTS := {
 	"interact_sofa": "[E] Ngồi xuống",
 	"interact_fridge": "[E] Mở tủ lạnh",
 	"interact_bookshelf": "[E] Xem kệ sách",
+	"interact_bath_sink": "[E] Rửa tay",
+	"interact_bath_mirror": "[E] Soi gương",
+	"interact_bath_toilet": "[E] Xả nước",
 }
 
 ## marker name -> Door.setup() settings. Sizes are printed by build_beatrice_room.py ("DOORS:").
 const DOORS := {
 	"door_front": {"angle": 90.0, "prompt": "[E] Mở cửa", "hinge": -1, "width": 0.895, "height": 2.115},
+	"door_bath": {"angle": 90.0, "prompt": "[E] Mở cửa", "hinge": -1, "width": 0.895, "height": 2.115},
 }
 
 ## marker name -> [color, energy, range]
@@ -31,12 +37,18 @@ const LIGHTS := {
 	"light_ceiling_l": [Color(1.0, 0.92, 0.8), 0.9, 7.0],
 	"light_ceiling_r": [Color(1.0, 0.92, 0.8), 0.9, 7.0],
 	"light_kitchen": [Color(1.0, 0.95, 0.85), 0.8, 4.5],
+	"light_bath": [Color(1.0, 0.93, 0.84), 0.9, 3.2],
 	"light_lamp_l": [Color(1.0, 0.75, 0.45), 0.7, 3.5],
 	"light_lamp_r": [Color(1.0, 0.75, 0.45), 0.7, 3.5],
 	"light_window": [Color(0.55, 0.7, 1.0), 0.6, 4.5],
 }
 
 var _spawn: Vector3 = Vector3(0.0, 0.05, 0.0)
+var _outfits: Dictionary = {}
+var _player: Player
+var _hud: Ps1Hud
+var _panel: ChoicePanel
+var _bathroom: Bathroom
 
 
 func _ready() -> void:
@@ -47,19 +59,68 @@ func _ready() -> void:
 	_build_environment()
 	_process_markers(room)
 
-	var player := Player.new()
-	add_child(player)
-	player.global_position = _spawn
+	_player = Player.new()
+	add_child(_player)
+	_player.global_position = _spawn
 	var yaw := spawn_yaw_deg
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--yaw="):
 			yaw = float(a.substr(6))
-	player.rotation.y = deg_to_rad(yaw)
+	_player.rotation.y = deg_to_rad(yaw)
 
-	var hud := Ps1Hud.new()
-	hud.enable_post = not _arg("--no-post")
-	add_child(hud)
-	player.prompt_changed.connect(hud.set_prompt)
+	_hud = Ps1Hud.new()
+	_hud.enable_post = not _arg("--no-post")
+	add_child(_hud)
+	_player.prompt_changed.connect(_hud.set_prompt)
+
+	_bathroom = Bathroom.new(_player, _hud, "beatrice_room")
+	add_child(_bathroom)
+
+	_panel = ChoicePanel.new()
+	add_child(_panel)
+	_panel.chosen.connect(_on_outfit_chosen)
+	_panel.closed.connect(_on_panel_closed)
+	_outfits = _load_outfits()
+	# In the story she does not leave before she is dressed. Opened from the menu, the room stays free.
+	if StoryFlow.is_active() and not _outfits.is_empty():
+		_set_front_door(true, NOT_DRESSED_PROMPT)
+
+
+func _load_outfits() -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(OUTFITS_PATH))
+	var ok: bool = typeof(data) == TYPE_DICTIONARY and data.has_all(["choice_id", "title", "options"]) and data["options"] is Array and not data["options"].is_empty()
+	if ok:
+		for option: Variant in data["options"]:
+			ok = ok and option is Dictionary and option.has_all(["id", "label", "text"])
+	if not ok:
+		push_error("BeatriceRoom: bad file %s" % OUTFITS_PATH)
+		return {}
+	return data
+
+
+func _set_front_door(locked: bool, prompt: String) -> void:
+	var door := get_node("door_front") as Door
+	door.locked = locked
+	door.prompt = prompt
+
+
+func _open_wardrobe() -> void:
+	if _outfits.is_empty():
+		return
+	_player.controls_enabled = false
+	_hud.set_prompt("")
+	_panel.open(_outfits["title"], _outfits["options"])
+
+
+func _on_outfit_chosen(id: String) -> void:
+	GameState.record_choice(_outfits["choice_id"], id)
+	_set_front_door(false, DOORS["door_front"]["prompt"])
+
+
+## The player could not turn away while the panel was open, so the wardrobe is still in view.
+func _on_panel_closed() -> void:
+	_player.controls_enabled = true
+	_hud.set_prompt(PROMPTS["interact_wardrobe"])
 
 
 func _build_environment() -> void:
@@ -86,19 +147,21 @@ func _process_markers(room: Node) -> void:
 			_spawn = Vector3(pos.x, 0.05, pos.z)
 		elif LIGHTS.has(n):
 			var cfg: Array = LIGHTS[n]
-			_add_light(pos, cfg[0], cfg[1], cfg[2])
+			_add_light(n, pos, cfg[0], cfg[1], cfg[2])
 		elif PROMPTS.has(n):
 			_add_interactable(n, pos)
 		elif DOORS.has(n):
 			_add_door(n, marker)
 
 
-func _add_light(pos: Vector3, color: Color, energy: float, light_range: float) -> void:
+func _add_light(id: String, pos: Vector3, color: Color, energy: float, light_range: float) -> void:
 	var light := OmniLight3D.new()
 	light.light_color = color
 	light.light_energy = energy
 	light.omni_range = light_range
 	light.position = pos
+	if id == "light_bath":
+		light.light_cull_mask &= ~Ps1Material.CEILING_LAYER
 	add_child(light)
 
 
@@ -107,6 +170,7 @@ func _add_interactable(id: String, pos: Vector3) -> void:
 	item.name = id
 	item.prompt = PROMPTS[id]
 	item.blocks_movement = false
+	item.needs_sight = id.begins_with("interact_bath_")
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(0.45, 0.9, 0.45)
@@ -131,6 +195,10 @@ func _add_door(id: String, marker: Node3D) -> void:
 func _on_interacted(_by: Node, id: String) -> void:
 	GameState.set_flag(id)
 	print("Interacted: ", id)
+	if id == "interact_wardrobe":
+		_open_wardrobe()
+	elif id.begins_with("interact_bath_"):
+		_bathroom.use(id, (get_node(id) as Node3D).global_position)
 
 
 ## Debug flags after "--" on the command line: --no-post, --no-ps1-mat, --yaw=<degrees>

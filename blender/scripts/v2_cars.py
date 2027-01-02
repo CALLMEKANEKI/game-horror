@@ -271,7 +271,7 @@ def _plain_uv(bm):
     return bm
 
 
-# ------------------------------------------------------------------ inside the car (L04). Car coordinates: +Y = front, driver at +X, floor z = 0
+# ------------------------------------------------------------------ inside the car (L04). Car coordinates: +Y = front, floor z = 0. The driver of L04 sits at -X (left-hand drive)
 def _t_dials():
     """Lights up. Rows 0-63: speedometer and rev counter. Rows 64-99: radio. Rows 100-127: warning lamps, all off but one."""
     xx, yy = C.grid()
@@ -366,20 +366,21 @@ def car_bench(x, y, yaw=0.0, w=1.70, mat="fabric_car"):
     f.hit("c", (w, 0.56, 0.42), (0, 0, 0.21))
 
 
-def car_dash(x=0.0, y=0.0, yaw=0.0):
-    """Dashboard of the eighties sedan: padded shelf, dial hood at the driver, centre stack with radio and heater, glove box, pedals."""
+def car_dash(x=0.0, y=0.0, yaw=0.0, driver=1):
+    """Dashboard of the eighties sedan: padded shelf, dial hood at the driver, centre stack with radio and heater, glove box, pedals.
+    driver: side of the steering wheel, 1 = +X, -1 = -X."""
     f = F((x, y, 0), yaw, "dash")
     dash, trim, black, chrome = sheet("plastic_dash"), sheet("plastic_trim"), sheet("black"), sheet("chrome")
     f.add("d", _planar(S.prism([(1.44, 0.10), (1.40, 0.88), (1.10, 0.890), (0.84, 0.862), (0.772, 0.820), (0.762, 0.775), (0.835, 0.735), (0.870, 0.60), (0.850, 0.46), (0.900, 0.36), (1.10, 0.26)], 1.80), FACE, 2.0), (0, 0, 0), dash, **FLAT)
     f.add("pad", _planar(S.prism([(0.775, 0.768), (0.752, 0.776), (0.750, 0.818), (0.790, 0.846), (0.800, 0.820)], 1.79), EDGE, 2.0), (0, 0, 0), dash, **FLAT)       # rubbed front roll
-    f.add("hood", _planar(S.prism([(0.765, 0.86), (0.785, 0.972), (0.718, 0.980), (0.715, 0.998), (0.86, 1.012), (1.02, 0.965), (1.12, 0.86)], 0.46), FACE, 2.0), (0.45, 0, 0), black, **FLAT)
+    f.add("hood", _planar(S.prism([(0.765, 0.86), (0.785, 0.972), (0.718, 0.980), (0.715, 0.998), (0.86, 1.012), (1.02, 0.965), (1.12, 0.86)], 0.46), FACE, 2.0), (0.45 * driver, 0, 0), black, **FLAT)
     for k, sx in enumerate((-1, 1)):
         q = Quads()
         q.rect([(-0.052, 0, -0.052), (0.052, 0, -0.052), (0.052, 0, 0.052), (-0.052, 0, 0.052)], (k * 64, 0, k * 64 + 64, 64), (0, -1, 0))
-        f.add("g%d" % k, q.done(), (0.45 + sx * 0.108, 0.768, 0.917), P.M("v2_dials"), rot=(-0.176, 0, 0), **FLAT)
+        f.add("g%d" % k, q.done(), (0.45 * driver + sx * 0.108, 0.768, 0.917), P.M("v2_dials"), rot=(-0.176, 0, 0), **FLAT)
     q = Quads()
     q.rect([(-0.040, 0, -0.009), (0.040, 0, -0.009), (0.040, 0, 0.009), (-0.040, 0, 0.009)], (4, 102, 124, 122), (0, -1, 0))
-    f.add("gw", q.done(), (0.45, 0.771, 0.900), P.M("v2_dials"), rot=(-0.176, 0, 0), **FLAT)
+    f.add("gw", q.done(), (0.45 * driver, 0.771, 0.900), P.M("v2_dials"), rot=(-0.176, 0, 0), **FLAT)
     f.add("st", _planar(S.prism([(0.90, 0.40), (0.900, 0.745), (0.797, 0.738), (0.775, 0.44)], 0.36), FACE, 2.0), (0, 0, 0), trim, **FLAT)
     for sx in (-1, 1):
         _frame(f, "v%d" % sx, 0.155, 0.080, 0.011, -0.014, -0.010, -0.002, 0.010, black, P.M("v2_vent"), (sx * 0.084, 0.794, 0.690), rot=(-0.07, 0, 0))
@@ -394,9 +395,10 @@ def car_dash(x=0.0, y=0.0, yaw=0.0):
         f.add("k%d" % i, _knob(r, 0.026), (kx, yy, kz), m, rot=(PI / 2, 0, 0), **FLAT)
         if i > 1:
             f.add("km%d" % i, S.box((0.005, 0.006, 0.020)), (kx + 0.010 * math.sin(turn), yy - 0.027, kz + 0.010 * math.cos(turn)), sheet("white"), rot=(0, turn, 0), **FLAT)
-    f.add("gl", S.move(_board(0.52, 0.185, 0.030, 0.35, 0.0, 0.006), (0, 0, 0), (PI / 2, 0, 0)), (-0.465, 0.848, 0.600), trim, rot=(0, 0.004, 0), **FLAT)
-    f.add("gt", _block(0.075, 0.016, 0.022), (-0.465, 0.826, 0.655), chrome, **FLAT)
+    f.add("gl", S.move(_board(0.52, 0.185, 0.030, 0.35, 0.0, 0.006), (0, 0, 0), (PI / 2, 0, 0)), (-0.465 * driver, 0.848, 0.600), trim, rot=(0, 0.004, 0), **FLAT)
+    f.add("gt", _block(0.075, 0.016, 0.022), (-0.465 * driver, 0.826, 0.655), chrome, **FLAT)
     for n, px, pw, h in (("gas", 0.53, 0.055, 0.14), ("brk", 0.40, 0.085, 0.075), ("clt", 0.28, 0.080, 0.075)):
+        px += 0.45 * (driver - 1)               # the accelerator is always on the right
         f.add("p" + n, S.move(_board(h, pw, 0.018, px), (0, 0, 0), UP), (px, 1.02, 0.17), sheet("rubber"), rot=(0.5, 0, PI / 2), **FLAT)
         f.add("a" + n, _tube([(px, 1.03, 0.18), (px, 1.14, 0.34)], 0.011, 4), (0, 0, 0), sheet("metal_dark"), **FLAT)
     f.hit("dash", (1.80, 0.60, 0.80), (0, 1.13, 0.45))

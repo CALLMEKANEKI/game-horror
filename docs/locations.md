@@ -15,7 +15,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 | L01 | **Văn phòng** | Ch1 (Beatrice), Ch2 (Kaine, minigame khó hơn), Ch3, Ch4 (đêm vắng, Kaine thâm quầng), ending không bắn (Kaine xin nghỉ việc) | Ngày thường, ngày vắng, đêm | Máy tính (minigame), bàn Beatrice, bàn Kaine, nhà vệ sinh (Kaine rửa tay liên tục), chỗ ăn trưa (thịt xào ớt) | L | P0 |
 | L02 | **Phòng/căn hộ Beatrice** | Ch1 mỗi sáng (chọn trang phục), Ch2 ngày 4 (nấu ăn, tặng dây chuyền) | Ch2: nhiều màu, cá tính. Ch1: dần gọn và kín đáo | Tủ quần áo (chọn trang phục), gương, bếp, hộp đựng dây chuyền, vật dụng hint việc từng tự làm hại bản thân | M | P0 |
 | L03 | **Phòng/căn hộ Kaine** | Ch1 cuối ngày 3 (uống rượu với Kai, Kai nhận xét Beatrice đã thay đổi), Ch2 tối trước ngày 1, Ch3 (Alice uống rượu, ác mộng ngày 4, ngày 5 uống rượu với Kai), Ch4 (Beatrice ngủ lại) | Gọn, rồi bừa bộn, rồi tồi tàn | Tấm ảnh cũ, gạt tàn thuốc, bài báo vụ du thuyền, sách tâm lý học tội phạm, vật nhỏ ghi tên "Sophie" (foreshadow), bồn rửa, giường | M | P1 |
-| L04 | **Nội thất xe ô tô** | Ch1 ngày 1 (ác mộng khi Beatrice lái, Alice lên xe), Ch2 ngày 5, Ch4 sáng đón gia đình | Ngày, đêm, mưa | Vô lăng, ghế sau (Alice), cửa sổ | S | P0 |
+| L04 | **Nội thất xe ô tô** | Ch1 ngày 1 (Kaine lái, Beatrice ngủ gật và mơ mình cầm lái, Alice lên ghế sau), Ch2 ngày 5, Ch4 sáng đón gia đình | Ngày, đêm, mưa | Vô lăng, ghế sau (Alice), cửa sổ | S | P0 |
 | L05 | **Nhà bố mẹ Alice và Beatrice** | Ch1 hai flashback, Ch2 ngày 5, Ch4 sáng | Flashback (đêm) và hiện tại (ngày) | Bếp, tủ lạnh/cốc nước (Beatrice nghe lén), phòng khách (cảnh đánh Alice), cửa trước, vật dụng gián tiếp kể chuyện (Alice bị bắt nạt, bố mẹ thiên vị) | L | P1 |
 | L06 | **Quán ăn nhà Alice** | Ch2 flashback 1, 2, 3, có thể cả flashback chia tay | Ban ngày đông khách, đêm đóng cửa | Bếp (minigame nấu ăn), sảnh phục vụ (minigame), nhà vệ sinh (Kaine khóc), sau quán (nghe lén bố mẹ Alice), cửa trước | L | P1 |
 | L07 | **Trung tâm thương mại** | Ch4 | Trước vụ nổ, sau vụ nổ (đổ nát, lửa, khói) | Thang cuốn (trung tâm cảnh), sảnh tầng trệt, khẩu súng, vật chặn (minigame giật súng) | L | P3 |
@@ -70,7 +70,7 @@ Kích cỡ dựng: S = một góc/phòng nhỏ, M = vài khu vực nối nhau, L
 ---
 
 ## D. Đề xuất thứ tự dựng
-1. **Vertical slice (P0):** L02 phòng Beatrice, L04 nội thất xe, L01 văn phòng, L08 lề đường. Ghép thành Chương 1 ngày 1.
+1. **Vertical slice (P0):** L02 phòng Beatrice, L01 văn phòng, L04 nội thất xe, L08 lề đường. Ghép thành Chương 1 ngày 1.
 2. Mở rộng Chương 1 (P1): L05 nhà bố mẹ (bếp và phòng khách) cho hai flashback.
 3. Chương 2 (P1): L03 phòng Kaine, L06 quán ăn, L10 và L11 hai cảnh đường phố, L12.
 4. Chương 3 (P2): L13 đến L18.
@@ -105,14 +105,14 @@ Tất cả 23 bối cảnh đã có bản dựng đầu tiên (hình khối, án
 
 | Mã | Scene | Ghi chú giả định |
 |---|---|---|
-| L01 | `locations/l01_office` | Một biến thể (ban ngày). Còn thiếu: ngày vắng, đêm |
-| L02 | `ch1_b/beatrice_room` | Đã dựng trước, phòng 9x7 m |
-| L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm) |
-| L04 | `shared/car_interior` | Chế độ ngồi, ngoài cửa kính chưa có cảnh |
+| L01 | `locations/l01_office` | Một biến thể (ban ngày), minigame ở `ch1_b/office_day`. Còn thiếu: ngày vắng, đêm |
+| L02 | `ch1_b/beatrice_room` | Phòng 9x7 m, phòng tắm 2,7x2,4 m (bồn tắm) sau tường nam, cửa giữa tủ áo và gương. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
+| L03 | `locations/l03_kaine_apartment` | Một biến thể (gọn đến tồi tàn chưa làm). Phòng tắm 2,6x2,3 m (tắm đứng) sau tường bắc, cửa giữa chậu cây và gương. Phòng tắm: rửa tay, soi gương, xả nước (`scripts/interaction/bathroom.gd`, lời ở `data/dialogue/bathroom.json`) |
+| L04 | `shared/car_interior` | Vô lăng bên trái. Cảnh chơi: `ch1_b/evening_drive` (phố chạy ngoài cửa kính). Mở riêng thì ngoài cửa kính trống |
 | L05 | `locations/l05_parents_house` | Buổi tối (flashback). Biến thể ban ngày chưa làm |
 | L06 | `locations/l06_restaurant` | Sảnh, bếp, nhà vệ sinh, cửa sau |
 | L07 | `locations/l07_mall` | Chưa có trạng thái sau vụ nổ |
-| L08 | `locations/l08_roadside_alice` | Alice là hình người tạm |
+| L08 | `locations/l08_roadside_alice` | Chỉ còn phố. Alice và xe do `ch1_b/evening_drive` đặt vào |
 | L09 | - | Đã bỏ |
 | L10 | `locations/l10_familiar_street` | Đường một chiều, hết đường là tường |
 | L11 | `locations/l11_chase_street` | Một chiều, xe Alice ở cuối |

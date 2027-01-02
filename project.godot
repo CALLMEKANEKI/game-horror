@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Game Horror"
-run/main_scene="res://scenes/ch1_b/beatrice_room.tscn"
+run/main_scene="res://scenes/location_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
 InputSetup="*res://scripts/core/input_setup.gd"
 GameState="*res://scripts/core/game_state.gd"
+StoryFlow="*res://scripts/core/story_flow.gd"
 
 [display]
 

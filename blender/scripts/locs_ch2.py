@@ -14,11 +14,14 @@ def kaine_apartment():
     P.env(bg=(0.03, 0.04, 0.08), ambient=(0.34, 0.35, 0.40))
     H = 3.4
     ops = {"s": [(1.55, 1.8, 0.75, 2.5, "window", None), (8.5, 2.6, 0, 2.5, "gap")],
-           "n": [(10.6, 0.95, 0, 2.1, "door", {"ident": "front", "locked": True}), (2.75, 1.3, 1.15, 2.5, "window", "glass_dark")]}
+           "n": [(10.6, 0.95, 0, 2.1, "door", {"ident": "front", "locked": True}),
+                 (8.1, 0.9, 0, 2.1, "door", {"ident": "bathroom", "hinge": 1, "angle": -90}), (2.75, 1.3, 1.15, 2.5, "window", "glass_dark")]}
+    # The floor is cut at y = 6.3: the lamp of the bathroom reaches the northern part only (8 lights per mesh).
     P.room(0, 0, 12, 8, H, "wall_white", "floor_oak", "ceiling_white", ops=ops,
-           inlays=[(1.0, 0.7, 3.4, 3.1, "fabric_grey", 1.0), (6.9, 0.9, 10.6, 3.6, "fabric_grey", 1.0),      # rugs
+           inlays=[(-0.12, 6.3, 12.12, 8.12, "floor_oak", 2.0), (1.0, 0.7, 3.4, 3.1, "fabric_grey", 1.0), (6.9, 0.9, 10.6, 3.6, "fabric_grey", 1.0),      # rugs
                    (1.9, 6.4, 3.5, 7.1, "fabric_charcoal", 1.0), (10.1, 7.2, 11.1, 7.85, "fabric_charcoal", 1.0),     # kitchen mat, door mat
-                   (5, -1.8, 12, -0.12, "floor_oak", 3.0)])      # balcony
+                   (5, -1.8, 12, -0.12, "floor_oak", 3.0),      # balcony
+                   (6.38, 8.12, 9.22, 10.52, "floor_tile", 1.5)])      # bathroom
     P.wall("y", 5.0, 0, 4.86, H, "wall_white", [(3.6, 0.95, 0, 2.1, "door", {"ident": "bedroom", "hinge": 1, "angle": -90})])
     P.wall("x", 4.8, 0, 4.94, H, "wall_white", heights=[2.13])
     C.add_box(P.uid("AccentBed"), (0.05, 4.74, H), (0.025, 2.37, H / 2), P.M("wall_accent_blue"))
@@ -61,6 +64,24 @@ def kaine_apartment():
     P.mirror(9.2, 8.0, 1.35, 0, 0.5, 1.3)
     P.plant(7.0, 7.55, 1.3, "plastic_white", spread=0.36)
     P.ceil_light(9.6, 6.3, H, 1.4, 0.2, "fluor", color=(1.0, 0.92, 0.8), energy=0.7, rng=6.0)
+    # ---- bathroom, north of the entry. The lining hides the plaster of the room wall.
+    BH = 2.6
+    P.wall("x", 8.145, 6.5, 9.1, BH, "wall_tile", [(8.1, 1.02, 0, 2.13, "gap")], t=0.05)
+    P.wall("x", 10.46, 6.38, 9.22, BH, "wall_tile")
+    for wx in (6.44, 9.16):
+        P.wall("y", wx, 8.12, 10.4, BH, "wall_tile")
+    C.add_box("Bath_Ceiling", (2.84, 2.40, 0.1), (7.8, 9.32, BH + 0.05), P.M("ceiling_white"), tile=2.0, collide=True)
+    P.shower(6.95, 9.95, 0, 0.9, 0.9)
+    P.sink(6.755, 8.80, 90)
+    P.soap(6.63, 8.56, 0.80, 90)
+    P.cup(6.62, 9.03, 0.80)
+    P.toilet(8.30, 10.01, 0)
+    P.paper_roll(8.78, 10.4, 0.72, 0)
+    P.trash_bin(8.90, 10.18)
+    P.towel_rail(9.1, 9.60, 1.30, -90, "fabric_charcoal")
+    P.rug(7.80, 9.20, 0.75, 0.45, "fabric_charcoal")
+    P.ceil_light(7.8, 9.25, BH, 0.6, 0.2, "fluor", energy=0)
+    P.light((7.8, 9.25, BH - 0.3), (0.85, 0.95, 1.0), 0.9, 2.9, side_room=True)
     # ---- living room: sofa for two drinkers, low table, TV
     P.sofa(7.65, 2.2, 90, 2.0, "fabric_charcoal")
     P.table(9.0, 2.2, 90, 1.0, 0.6, 0.4, "wood_oak", "metal_dark")
@@ -106,6 +127,9 @@ def kaine_apartment():
     P.interact("books", (11.8, 5.0, 1.5), "[E] Sách tâm lý học tội phạm")
     P.interact("bed", (1.3, 1.6, 0.6), "[E] Nằm xuống")
     P.interact("sink", (2.75, 7.45, 1.0), "[E] Rửa tay")
+    P.interact("bath_sink", (6.71, 8.80, 0.955), "[E] Rửa tay")      # at the spout: the water starts here
+    P.interact("bath_mirror", (6.555, 8.80, 1.70), "[E] Soi gương")
+    P.interact("bath_toilet", (8.30, 10.28, 0.75), "[E] Xả nước")
     P.interact("computer", (2.2, 4.3, 0.95), "[E] Máy tính")
     P.interact("balcony", (8.5, 0.3, 1.1), "[E] Ra ban công")
     P.spawn(10.4, 6.5, look=(8.0, 2.4))

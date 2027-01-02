@@ -1,10 +1,7 @@
 {
  "title": "L08 Lề đường (Alice đứng chờ)",
  "mode": "walk",
- "prompts": {
-  "interact_alice": "[E] Nói chuyện với Alice",
-  "interact_car": "[E] Lên xe"
- },
+ "prompts": {},
  "doors": {},
  "lights": {
   "light_98": {
@@ -79,7 +76,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_166": {
+  "light_164": {
    "color": [
     1.0,
     0.85,
@@ -88,7 +85,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_195": {
+  "light_193": {
    "color": [
     1.0,
     0.85,
@@ -97,7 +94,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_242": {
+  "light_240": {
    "color": [
     1.0,
     0.85,
@@ -106,7 +103,7 @@
    "energy": 1.5,
    "range": 9.0
   },
-  "light_271": {
+  "light_269": {
    "color": [
     1.0,
     0.85,

@@ -11,6 +11,7 @@ const MODEL_HEIGHT := 1.75
 const CHARACTERS: Array[Array] = [
 	["Kaine_C_1", "res://assets/models/Kaine_C_1.glb", 1.78],
 	["Kaine_C_4", "res://assets/models/Kaine_C_4.glb", 1.78],
+	["kaine_out", "res://assets/models/kaine_out.glb", 1.78],
 	["Kaine_A_1", "res://assets/models/Kaine_A_1.glb", 1.78],
 	["Kaine_A_2", "res://assets/models/Kaine_A_2.glb", 1.78],
 	["Kaine_A_3", "res://assets/models/Kaine_A_3.glb", 1.78],

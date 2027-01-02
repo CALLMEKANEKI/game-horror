@@ -1,0 +1,39 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời. Lựa chọn ch1_day1_anger: speak_up hoặc stay_silent.",
+	"parts": {
+		"talk": [
+			{"who": "Kaine", "text": "Đợi lâu không?"},
+			{"who": "Alice", "text": "Mới một lát thôi."},
+			{"who": "Alice", "text": "Beatrice. Lâu rồi không gặp em."},
+			{"who": "Beatrice", "text": "Vâng. Chào chị."},
+			{"who": "Beatrice", "text": "Cái khăn đỏ đó... giống hệt trong mơ.", "thought": true},
+			{"who": "Beatrice", "text": "Chị không ở bên nhà chồng à?"},
+			{"who": "Alice", "text": "Chị ở chỗ khác mấy hôm rồi."},
+			{"who": "Kaine", "text": "Có chuyện gì xảy ra vậy"},
+			{"who": "Alice", "text": "Vẫn vậy."},
+			{"who": "Alice", "text": "Hôm kia họ khóa cửa. Chị đứng ngoài sân tới sáng."},
+			{"who": "Kaine", "text": "Còn hắn?"},
+			{"who": "Alice", "text": "Ngồi trong nhà. Nghe thấy hết."},
+			{"who": "Kaine", "text": "Một lũ khốn nạn."},
+			{"who": "Kaine", "text": "Cái nhà đó, chết quách hết đi."},
+			{"who": "Beatrice", "text": "Mình chưa bao giờ nghe anh nói bằng giọng đó.", "thought": true},
+			{"choice": {
+				"id": "ch1_day1_anger",
+				"title": "Kaine siết chặt vô lăng.",
+				"options": [
+					{"id": "speak_up", "label": "“Anh đừng nói vậy.”", "text": "Lên tiếng.", "lines": [
+						{"who": "Beatrice", "text": "Anh đừng nói vậy."},
+						{"who": "Kaine", "text": "..."},
+						{"who": "Alice", "text": "Thôi. Cứ đi đi, kẻo muộn."}
+					]},
+					{"id": "stay_silent", "label": "Im lặng", "text": "Nhìn ra ngoài cửa kính.", "lines": [
+						{"who": "Alice", "text": "Beatrice ít nói hơn hồi trước nhỉ."},
+						{"who": "Kaine", "text": "Em mệt à?"},
+						{"who": "Beatrice", "text": "Một chút thôi ạ."}
+					]}
+				]
+			}},
+			{"who": "Beatrice", "text": "Kaine. Anh dạo này khác quá!", "thought": true}
+		]
+	}
+}

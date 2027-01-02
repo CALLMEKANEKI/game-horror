@@ -9,6 +9,8 @@ signal prompt_changed(text: String)
 @export var pitch_limit_deg: float = 65.0
 @export var mouse_sensitivity: float = 0.0025
 @export var interact_distance: float = 1.6
+## Who looks over the shoulder leans that way and forward, past the headrest: metres aside (x) and ahead (y).
+@export var lean: Vector2 = Vector2.ZERO
 
 var controls_enabled: bool = true
 
@@ -41,9 +43,32 @@ func set_look(base_yaw_deg: float, yaw_deg: float = 0.0, pitch_deg: float = 0.0)
 	_apply()
 
 
+## Turns the head by itself (cutscenes). Same angles as set_look().
+func turn_to(yaw_deg: float, pitch_deg: float, seconds: float) -> void:
+	var from := Vector2(_yaw, _pitch)
+	var to := Vector2(deg_to_rad(yaw_deg), deg_to_rad(pitch_deg))
+	var step := func(t: float) -> void:
+		_yaw = lerpf(from.x, to.x, t)
+		_pitch = lerpf(from.y, to.y, t)
+		_apply()
+	var tween := create_tween()
+	tween.tween_method(step, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
+
+
+func current_prompt() -> String:
+	return _last_prompt
+
+
+func yaw_deg() -> float:
+	return rad_to_deg(_yaw)
+
+
 func _apply() -> void:
 	rotation.y = _base_yaw + _yaw
 	_camera.rotation.x = _pitch
+	var turned := smoothstep(deg_to_rad(70.0), deg_to_rad(125.0), absf(_yaw))
+	_camera.position = Vector3(-signf(_yaw) * lean.x * turned, 0.0, -lean.y * turned).rotated(Vector3.UP, -_yaw)
 
 
 func _unhandled_input(event: InputEvent) -> void:

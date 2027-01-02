@@ -8,10 +8,22 @@
   "interact_books": "[E] Sách tâm lý học tội phạm",
   "interact_bed": "[E] Nằm xuống",
   "interact_sink": "[E] Rửa tay",
+  "interact_bath_sink": "[E] Rửa tay",
+  "interact_bath_mirror": "[E] Soi gương",
+  "interact_bath_toilet": "[E] Xả nước",
   "interact_computer": "[E] Máy tính",
   "interact_balcony": "[E] Ra ban công"
  },
  "doors": {
+  "door_bathroom": {
+   "locked": false,
+   "angle": -90,
+   "to_scene": "",
+   "prompt": "[E] Mở cửa",
+   "hinge": 1,
+   "width": 0.895,
+   "height": 2.115
+  },
   "door_front": {
    "locked": true,
    "angle": 90.0,
@@ -32,7 +44,7 @@
   }
  },
  "lights": {
-  "light_24": {
+  "light_27": {
    "color": [
     1.0,
     0.8,
@@ -41,7 +53,7 @@
    "energy": 0.8,
    "range": 3.2
   },
-  "light_35": {
+  "light_38": {
    "color": [
     1.0,
     0.92,
@@ -50,7 +62,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_51": {
+  "light_54": {
    "color": [
     1.0,
     0.92,
@@ -59,7 +71,7 @@
    "energy": 0.8,
    "range": 6.0
   },
-  "light_62": {
+  "light_65": {
    "color": [
     1.0,
     0.92,
@@ -68,7 +80,17 @@
    "energy": 0.7,
    "range": 6.0
   },
-  "light_74": {
+  "light_80": {
+   "color": [
+    0.85,
+    0.95,
+    1.0
+   ],
+   "energy": 0.9,
+   "range": 2.9,
+   "side_room": true
+  },
+  "light_92": {
    "color": [
     0.5,
     0.7,
@@ -77,7 +99,7 @@
    "energy": 0.5,
    "range": 4.0
   },
-  "light_76": {
+  "light_94": {
    "color": [
     1.0,
     0.82,
@@ -86,7 +108,7 @@
    "energy": 0.7,
    "range": 4.5
   },
-  "light_82": {
+  "light_100": {
    "color": [
     1.0,
     0.92,
@@ -95,7 +117,7 @@
    "energy": 0.8,
    "range": 7.0
   },
-  "light_113": {
+  "light_131": {
    "color": [
     1.0,
     0.78,
@@ -104,7 +126,7 @@
    "energy": 1.8,
    "range": 3.4
   },
-  "light_160": {
+  "light_178": {
    "color": [
     0.6,
     0.7,

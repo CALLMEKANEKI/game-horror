@@ -269,10 +269,14 @@ def env(bg=None, ambient=None, fog=None, rain=None, title=None):
         CFG["title"] = title
 
 
-def light(pos, color=(1.0, 0.9, 0.75), energy=1.0, rng=6.0):
+def light(pos, color=(1.0, 0.9, 0.75), energy=1.0, rng=6.0, side_room=False):
+    """side_room: a small room with a low ceiling next to the main one. The lamp leaves meshes called Ceiling* alone, because lamps
+    shine through walls here; name the ceiling of the small room differently."""
     name = uid("light_")
     C.add_marker(name, pos)
     CFG["lights"][name] = {"color": list(color), "energy": energy, "range": rng}
+    if side_room:
+        CFG["lights"][name]["side_room"] = True
 
 
 def interact(ident, pos, prompt):

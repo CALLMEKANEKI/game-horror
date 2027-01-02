@@ -23,7 +23,7 @@ Cốt truyện: `docs/story-bible.md`. Thứ tự sự kiện: `docs/timeline.md
 
 ## Hiện trạng
 - Cả 23 bối cảnh đã có bản dựng đầu tiên: hình khối, ánh sáng, điểm tương tác.
-- Chưa có: hoạt ảnh nhân vật, âm thanh, hội thoại, minigame, biến thể ngày/đêm/mưa.
+- Mới có ở Chương 1 ngày 1: hoạt ảnh nhân vật, hội thoại, minigame, vài tiếng động tự tạo (`tools/make_sfx.py`). Các phần khác chưa có. Chưa có biến thể ngày/đêm/mưa.
 - Nhấn E hiện chỉ đặt cờ trong `GameState` và in log.
 
 ## Quyết định đợt 2 (31/12/2026)
@@ -45,13 +45,13 @@ Việc của từng cảnh: `docs/CANH-DOT-2.md`. Prompt: `docs/prompts/01` đ�
 
 ## Task
 
-Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1 (L02, L04, L08, L01).
+Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1. Thứ tự cảnh khi chơi (chốt 02/01/2027): L02 (sáng) → L01 (đi làm) → L04 (tối). Ác mộng, phố L08 và lúc Alice lên xe nằm chung trong một cảnh L04 (`scenes/ch1_b/evening_drive.tscn`).
 
 ### Task 1: Chọn trang phục (L02)
 - **Yêu cầu:** Buổi sáng, Beatrice chọn trang phục ở tủ quần áo. Lựa chọn lưu bằng `GameState.record_choice`.
 - **Xong khi:** nhấn E ở tủ, chọn được một bộ, và lựa chọn có trong `GameState.choices`. Chạy headless không có dòng `ERROR`.
 - **Không làm:** trang phục cho ngày 2 và 3.
-- **Còn thiếu:** [chưa chốt: danh sách trang phục và ảnh hưởng của từng bộ]
+- **Còn thiếu:** K duyệt lời. Chốt 02/01/2027: 3 bộ phong cách thoáng, chọn bằng chữ, mỗi bộ chỉ đổi một câu của Kaine khi đưa áo khoác. Dữ liệu: `data/ch1/outfits.json` (bản nháp). Trong truyện, cửa L02 khóa tới khi đã chọn.
 
 ### Task 2: Hội thoại
 - **Yêu cầu:** Đọc hội thoại và lựa chọn từ JSON UTF-8 trong `data/dialogue/`, code đặt trong `scripts/dialogue/`.
@@ -60,15 +60,17 @@ Làm theo thứ tự. Task 1–4 là vertical slice Chương 1 ngày 1 (L02, L04
 - **Còn thiếu:** [chưa chốt: lời thoại Chương 1 ngày 1]
 
 ### Task 3: Xe và Alice (L04, L08)
-- **Yêu cầu:** Ác mộng khi Beatrice lái xe, rồi cảnh đón Alice ở lề đường và nói chuyện trên xe, theo Chương 1 ngày 1 trong story bible.
-- **Xong khi:** chơi liền từ L04 sang L08 và lên xe nói chuyện với Alice, không phải quay về menu.
+- **Yêu cầu:** Kaine (`kaine_out`) lái, Beatrice (người chơi) ngồi ghế phụ rồi ngủ gật. Ác mộng: cô cầm lái, nhìn ra sau thấy Kaine hôn Alice, xe tải lao tới, tỉnh dậy. Xe chạy trong phố L08, dừng đón Alice, Alice mở cửa lên ghế sau và nói chuyện. Theo Chương 1 ngày 1 trong story bible.
+- **Xong khi:** chơi liền từ lúc lên xe tới lúc nói chuyện với Alice, không phải quay về menu.
+- **Đã dựng (02/01/2027), chờ K duyệt:** `scripts/ch1_b/evening_drive.gd`. Xe đứng yên, phố chạy ngược lại. Lời thoại: `data/dialogue/ch1_day1_drive.json`, `ch1_day1_pickup.json` [NHÁP].
 - **Không làm:** nhà của Alice, flashback tối ngày 2 và 3.
 
 ### Task 4: Minigame văn phòng (L01)
 - **Yêu cầu:** Minigame bắt đầu từ máy tính ở L01, code đặt trong `scripts/minigames/`.
 - **Xong khi:** bắt đầu, hoàn thành và thoát được minigame, người chơi đi lại được sau khi thoát.
+- **Đã dựng (02/01/2027), chờ K duyệt:** `scripts/minigames/office_task.gd`, nội dung ở `data/minigames/ch1_day1.json` [NHÁP], cảnh `scenes/ch1_b/office_day.tscn`.
 - **Không làm:** bản khó hơn của Chương 2.
-- **Còn thiếu:** [chưa chốt: nội dung minigame và vị trí cảnh văn phòng trong Chương 1 ngày 1]
+- **Còn thiếu:** không. Chốt 02/01/2027: L01 nằm giữa L02 và L04. Minigame nhập liệu: đối chiếu từng dòng rồi chọn "khớp" hoặc "lệch", 8 dòng, không giới hạn giờ, các dòng cuối dần thành suy nghĩ về Kaine; sai thì làm lại dòng đó, thoát giữa chừng được.
 
 ### Task 5: Âm thanh
 - **Yêu cầu:** Thêm âm thanh cho các cảnh trong slice, file đặt trong `assets/audio/`.
@@ -116,7 +118,7 @@ Cập nhật ngày 01/01/2027, sau khi thay đồ vật bằng `props_v2` (commi
 | **Đồ còn dựng bằng `C.add_box`** | Ốp chân tường, nẹp chrome, sàn bếp L06; vũng nước L14, L16; kính L22 | 06, 08, 10 | Chưa làm |
 | **Chiều cao cửa** hơn 2,1 m | 2,2 m: 3 cửa và 1 ô trống L06. 2,4 m: L16, sẽ bỏ khi dựng lại | 06, 08 | [chưa chốt: giữ hay hạ ở L06] |
 | **Ambient riêng:** tự đặt, chưa nhân 0,7 | L02 (`scripts/ch1_b/beatrice_room.gd`), L04 (`scripts/shared/car_interior.gd`) | Không có | Chỉ ghi nhận |
-| **Cảnh chính:** đang là `scenes/ch1_b/beatrice_room.tscn`, quyết định là menu | `project.godot` | Không có. K tự xử lý | Chỉ ghi nhận |
+| **Cảnh chính:** đã đổi sang menu (`scenes/location_menu.tscn`) | `project.godot` | Task 1–4, phase 1 | Xong |
 | **Texture bẩn:** `wall_dirty` ngoài trời giữ theo `docs/ART-BIBLE.md`: L08 đã chốt giữ, cảnh khác tạm giữ, K quyết khi xem ảnh | L10, L11, L12, L16, L18, L19 | 06, 07, 08, 10 | L08 xong |
 
 Đã xong: import texture (0 file bật mipmap, nén VRAM hoặc thiếu `compress_to=0`), bồn rửa và khung tranh L02, tường L01 dựng bằng `wall()`, đồ vật của 23 cảnh đổi sang `props_v2`.

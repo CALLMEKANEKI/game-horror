@@ -11,12 +11,17 @@ const BLINK_STRENGTH := 3.0
 ## Materials with this name ending have see-through pixels (leaves, wire mesh).
 const CUTOUT_SUFFIX := "_cut"
 
+## Meshes called Ceiling* are on this layer, so that the lamp of a side room can leave them out.
+const CEILING_LAYER := 2
+
 
 static func apply_to_tree(root: Node) -> void:
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null:
 			continue
+		if mi.name.begins_with("Ceiling"):
+			mi.layers = CEILING_LAYER
 		for i in mi.mesh.get_surface_count():
 			var src := mi.mesh.surface_get_material(i)
 			if src is StandardMaterial3D:

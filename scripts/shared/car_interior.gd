@@ -1,5 +1,6 @@
 extends Node3D
-## L04 - Car interior. Seated camera at the driver's seat (Beatrice drives in Chapter 1).
+## L04 - Car interior on its own: seated camera at the driver's seat (left). The drive of Chapter 1 builds on this script
+## (scripts/ch1_b/evening_drive.gd).
 
 const CAR_SCENE: PackedScene = preload("res://assets/models/car_interior.glb")
 
@@ -9,20 +10,30 @@ const PROMPTS := {
 	"interact_rear_seat": "[E] Nhìn ghế sau",
 }
 
-var _cam_pos: Vector3 = Vector3(0.45, 1.12, 0.0)
+## Interaction boxes that are not the usual 0.4 m cube. The rear seat covers the whole bench.
+const BOX_SIZES := {
+	"interact_rear_seat": Vector3(1.6, 1.0, 0.6),
+}
+
+var _car: Node3D
+var _view: SeatedView
+var _hud: Ps1Hud
+## marker name -> position: cam_driver, cam_passenger, cam_rear
+var _seats: Dictionary[String, Vector3] = {}
 
 
 func _ready() -> void:
-	var car := CAR_SCENE.instantiate()
-	add_child(car)
+	_car = CAR_SCENE.instantiate()
+	add_child(_car)
 	if not _arg("--no-ps1-mat"):
-		Ps1Material.apply_to_tree(car)
+		Ps1Material.apply_to_tree(_car)
 	_build_environment()
-	_process_markers(car)
+	_process_markers(_car)
 
-	var view := SeatedView.new()
-	add_child(view)
-	view.position = _cam_pos
+	_view = SeatedView.new()
+	_view.yaw_limit_deg = 160.0  # the rear seat is 157 degrees behind
+	add_child(_view)
+	_view.position = _seats["cam_driver"]
 	var yaw := 0.0
 	var pitch := -8.0
 	for a in OS.get_cmdline_user_args():
@@ -30,12 +41,12 @@ func _ready() -> void:
 			yaw = float(a.substr(6))
 		elif a.begins_with("--pitch="):
 			pitch = float(a.substr(8))
-	view.set_look(0.0, yaw, pitch)
+	_view.set_look(0.0, yaw, pitch)
 
-	var hud := Ps1Hud.new()
-	hud.enable_post = not _arg("--no-post")
-	add_child(hud)
-	view.prompt_changed.connect(hud.set_prompt)
+	_hud = Ps1Hud.new()
+	_hud.enable_post = not _arg("--no-post")
+	add_child(_hud)
+	_view.prompt_changed.connect(_hud.set_prompt)
 
 
 func _build_environment() -> void:
@@ -55,11 +66,14 @@ func _process_markers(car: Node) -> void:
 		var n := String(node.name)
 		if n.begins_with("cam_") or n.begins_with("light_") or n.begins_with("interact_"):
 			markers.append(node as Node3D)
+	for node in car.find_children("*", "VehicleWheel3D", true, false):
+		node.name = "interact_wheel"  # the importer reads the suffix "_wheel" as a vehicle wheel and cuts it off
+		markers.append(node as Node3D)
 	for marker in markers:
 		var n := String(marker.name)
 		var pos := marker.global_position
-		if n == "cam_driver":
-			_cam_pos = pos
+		if n.begins_with("cam_"):
+			_seats[n] = pos
 		elif n == "light_dome":
 			var light := OmniLight3D.new()
 			light.light_color = Color(1.0, 0.88, 0.65)
@@ -74,7 +88,7 @@ func _process_markers(car: Node) -> void:
 			item.blocks_movement = false
 			var shape := CollisionShape3D.new()
 			var box := BoxShape3D.new()
-			box.size = Vector3(0.4, 0.4, 0.4)
+			box.size = BOX_SIZES.get(n, Vector3(0.4, 0.4, 0.4))
 			shape.shape = box
 			item.add_child(shape)
 			item.position = pos

@@ -77,9 +77,18 @@ func _physics_process(delta: float) -> void:
 	_update_interaction()
 
 
+func current_prompt() -> String:
+	return _last_prompt
+
+
+func _is_wall_between() -> bool:
+	var query := PhysicsRayQueryParameters3D.create(_camera.global_position, _ray.get_collision_point(), 1, [get_rid()])
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
 func _update_interaction() -> void:
 	var hit: Object = _ray.get_collider()
-	if hit != null and hit.has_method("interact"):
+	if hit != null and hit.has_method("interact") and not (hit is Interactable and hit.needs_sight and _is_wall_between()):
 		_current = hit as Node
 	else:
 		_current = null

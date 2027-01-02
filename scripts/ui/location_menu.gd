@@ -1,13 +1,16 @@
 extends Control
-## Dev scene picker: every location scene in one list. F1 inside any location comes back here.
+## Plays Chapter 1, day 1 from the start, or opens any location scene on its own. F1 inside any scene comes back here.
 
 const EXTRA := {
 	"res://scenes/ch1_b/beatrice_room.tscn": "L02 Căn hộ Beatrice",
 	"res://scenes/shared/car_interior.tscn": "L04 Nội thất xe",
+	"res://scenes/ch1_b/office_day.tscn": "L01 Ngày 1: làm việc ở văn phòng",
+	"res://scenes/ch1_b/evening_drive.tscn": "L04 Ngày 1: trên xe, ác mộng, đón Alice",
 }
 
 
 func _ready() -> void:
+	StoryFlow.stop()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var bg := ColorRect.new()
 	bg.color = Color(0.06, 0.06, 0.08)
@@ -20,6 +23,13 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(box)
+
+	var play := Button.new()
+	play.name = "Play"
+	play.text = "CHƠI CHƯƠNG 1, NGÀY 1"
+	play.pressed.connect(StoryFlow.start)
+	box.add_child(play)
+	play.grab_focus()
 
 	var title := Label.new()
 	title.text = "  CHỌN BỐI CẢNH  (F1 trong game = quay lại đây)"

@@ -1,0 +1,11 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời.",
+	"parts": {
+		"start": [
+			{"who": "Beatrice", "text": "Còn một chồng hóa đơn phải nhập. Bàn mình ở dãy cuối, sát cửa sổ.", "thought": true}
+		],
+		"end": [
+			{"who": "Beatrice", "text": "Trời tối rồi. Anh đang đợi dưới xe.", "thought": true}
+		]
+	}
+}

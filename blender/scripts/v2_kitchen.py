@@ -7,12 +7,13 @@ from mathutils import Matrix, Vector
 import common as C
 import furniture as OLD
 import props as P
+import props_v2 as V2
 import shapes as S
 from props import F
 from props_v2 import (DOOR_ZONE, DRAWER_ZONE, EDGE, FACE, LOW, N, PI, TINT, UP, Quads, _base, _block, _board, _body, _darken, _frame, _front, _mix, _mul, _noise,
                       _picture_uv, _plain, _planar, _px, _tube, _uv_cells, _wrap, sheet, tint)
 
-ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "stalls", "hand_dryer", "coffee_machine", "tap", "soap", "hob", "griddle", "duct", "shake_mixer", "pie_case", "ledge")
+ITEMS = ("counter", "fridge", "stove", "wall_cabinet", "hood", "sink", "toilet", "bathtub", "shower", "towel_rail", "paper_roll", "stalls", "hand_dryer", "coffee_machine", "tap", "soap", "hob", "griddle", "duct", "shake_mixer", "pie_case", "ledge")
 TALL_ZONE = (0, 64, 64, 128)
 
 
@@ -165,9 +166,9 @@ def _steel_bar(f, n, p, length, vertical=False, thick=0.018, out=0.040, mat="met
     f.add(n, q.done(), p, sheet(mat), smooth=0, ao=False)
 
 
-def _basin(f, n, cx, cy, h, rx, ry, power, rim):
-    """Bowl hanging on the ring of points `rim` (hole of the worktop)."""
-    rings = [rim] + [S.ring(cx, cy, h - dz, rx * k, ry * k, len(rim), power) for dz, k in ((0.10, 0.84), (0.14, 0.50))]
+def _basin(f, n, cx, cy, h, rx, ry, power, rim, steps=((0.10, 0.84), (0.14, 0.50))):
+    """Bowl hanging on the ring of points `rim` (hole of the worktop). steps: (depth, scale) of the rings below it."""
+    rings = [rim] + [S.ring(cx, cy, h - dz, rx * k, ry * k, len(rim), power) for dz, k in steps]
     bowl = S.loft(rings, cap=False)
     bm = S.join(bowl)
     fc = bm.faces.new([next(v for v in bm.verts if (v.co - Vector(p)).length < 1e-4) for p in rings[-1]])
@@ -345,6 +346,76 @@ def toilet(x, y, yaw=0.0):
     f.add("tl", S.move(_board(0.43, 0.205, 0.036, 0.2, 0, 0.012), (0, 0, 0.772), (0, 0, 0.012)), (0, 0.272, 0), sheet("ceramic"), smooth=0)
     f.add("fl", _block(0.050, 0.030, 0.012), (0.03, 0.262, 0.789), sheet("chrome"), smooth=0)
     f.hit("c", (0.40, 0.66, 0.42), (0, 0.05, 0.21))
+
+
+def bathtub(x, y, yaw=0.0, length=1.7, d=0.75, h=0.56, curtain_mat="fabric_beige"):
+    """Built-in tub, back (+Y) and right end (+X) against a wall: taps and shower pipe at +X, a curtain pushed to the other end."""
+    f = F((x, y, 0), yaw, "tub")
+    china = P.M("v2_ceramic")
+    body, lid = S.split_faces(_body(length - 0.03, d - 0.03, 0, h - 0.02, 0.12), lambda q: q.normal.z > 0.9)
+    lid.free()
+    f.add("body", body, (0, 0, 0), china, smooth=0)
+    rx, ry = length / 2 - 0.075, d / 2 - 0.075
+    rim = S.ring(0, 0, h, rx, ry, 16, 4.0)
+    f.add("top", _planar(OLD._worktop(length, d, h, 0.045, [rim]), (4, 60)), (0, 0, 0), china, smooth=0)
+    _basin(f, "in", 0, 0, h, rx, ry, 4.0, rim, ((0.12, 0.95), (0.34, 0.86), (0.40, 0.74)))
+    steel, wall_x = sheet("chrome"), length / 2
+    f.add("mix", _tube([(wall_x - 0.01, 0, h + 0.20), (wall_x - 0.09, 0, h + 0.20), (wall_x - 0.15, 0, h + 0.15)], 0.022, 6), (0, 0, 0), steel, smooth=0, ao=False)
+    for sy in (-1, 1):
+        f.add("kn%d" % sy, _block(0.05, 0.045, 0.045), (wall_x - 0.03, sy * 0.10, h + 0.18), steel, smooth=0, ao=False)
+    f.add("pipe", _tube([(wall_x - 0.03, 0, h + 0.22), (wall_x - 0.03, 0, 1.98), (wall_x - 0.16, 0, 2.03), (wall_x - 0.22, 0, 1.97)], 0.011, 5), (0, 0, 0), steel, smooth=0, ao=False)
+    f.add("head", _wrap(S.lathe([(0.058, 0), (0.054, 0.018), (0.016, 0.045)], 8), (0, 0, 128, 64)), (wall_x - 0.225, 0, 1.925), steel, rot=(0, 0.35, 0), smooth=0, ao=False)
+    w, yf = 0.62, -d / 2 - 0.075
+    cx, cy, _ = f.w((-length / 2 + w / 2 + 0.06, yf, 0))
+    V2.curtain(cx, cy, yaw, w, 0.22, 1.95, curtain_mat)
+    f.add("rail", _tube([(-length / 2 + w + 0.11, yf, 1.98), (length / 2, yf, 1.98)], 0.018, 5), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    f.add("rail2", _tube([(-length / 2 + 0.01, yf, 1.98), (-length / 2 + 0.01, d / 2, 1.98)], 0.018, 5), (0, 0, 0), sheet("metal"), smooth=0, ao=False)
+    f.hit("c", (length, d, h), (0, 0, h / 2))
+
+
+def shower(x, y, yaw=0.0, w=0.9, d=0.9, h=1.95):
+    """Shower corner: walls behind (+Y) and on the left (-X), frosted glass on the other two sides, the sliding door half open."""
+    f = F((x, y, 0), yaw, "shower")
+    china, steel, dark = P.M("v2_ceramic"), sheet("chrome"), sheet("metal_dark")
+    rim = S.ring(0, 0, 0.12, w / 2 - 0.07, d / 2 - 0.07, 12, 5.0)
+    f.add("top", _planar(OLD._worktop(w, d, 0.12, 0.12, [rim]), (4, 60)), (0, 0, 0), china, smooth=0)
+    _basin(f, "in", 0, 0, 0.12, w / 2 - 0.07, d / 2 - 0.07, 5.0, rim, ((0.04, 0.96), (0.05, 0.50)))
+
+    def pane(n, width, p, turned):
+        bm = _uv_cells(S.move(S.box((width, 0.014, h - 0.12)), (0, 0, h / 2 + 0.06)), [(-width / 2, 0.12, width / 2, h, (0, 0, 64, 128))])
+        f.add(n, bm, p, P.M("glass_wall"), rot=(0, 0, PI / 2 if turned else 0), smooth=0, ao=False)
+    half = w / 2
+    pane("g1", d - 0.03, (half - 0.02, 0, 0), True)
+    pane("g2", half, (half / 2 - 0.02, -d / 2 + 0.018, 0), False)
+    pane("g3", half, (half / 2 - 0.09, -d / 2 + 0.048, 0), False)
+    f.add("bar", _block(w, 0.055, 0.040), (0, -d / 2 + 0.032, h), dark, smooth=0, ao=False)
+    f.add("bar2", _block(0.045, d - 0.06, 0.040), (half - 0.022, 0.03, h), dark, smooth=0, ao=False)
+    f.add("post", _block(0.045, 0.055, h - 0.12), (half - 0.022, -d / 2 + 0.032, 0.12), dark, smooth=0, ao=False)
+    f.add("post2", _block(0.030, 0.055, h - 0.12), (-half + 0.015, -d / 2 + 0.032, 0.12), dark, smooth=0, ao=False)
+    _steel_bar(f, "h", (-0.055, -d / 2 + 0.010, 1.05), 0.22, True)
+    yb = d / 2
+    f.add("mix", _block(0.16, 0.06, 0.05), (-0.10, yb - 0.03, 1.05), steel, smooth=0, ao=False)
+    f.add("pipe", _tube([(-0.10, yb - 0.03, 1.10), (-0.10, yb - 0.03, 1.98), (-0.10, yb - 0.16, 2.03), (-0.10, yb - 0.24, 1.97)], 0.011, 5), (0, 0, 0), steel, smooth=0, ao=False)
+    f.add("head", _wrap(S.lathe([(0.075, 0), (0.070, 0.018), (0.016, 0.045)], 8), (0, 0, 128, 64)), (-0.10, yb - 0.245, 1.925), steel, rot=(0.35, 0, 0), smooth=0, ao=False)
+    f.hit("c", (w, d, h), (0, 0, h / 2))
+
+
+def towel_rail(x, y, z, yaw=0.0, mat="fabric_blue", w=0.60, drop=0.52):
+    """Rail on the wall with one towel, pulled down further on the left. (x, y) on the wall, front = -Y."""
+    f = F((x, y, z), yaw, "towel")
+    f.add("r", _tube([(-w / 2, 0, 0), (-w / 2, -0.075, 0), (w / 2, -0.075, 0), (w / 2, 0, 0)], 0.011, 5), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    prof = [(-0.098, -drop), (-0.098, 0.006), (-0.075, 0.024), (-0.052, 0.006), (-0.052, -drop * 0.7), (-0.064, -drop * 0.7), (-0.064, -0.012), (-0.086, -0.012), (-0.086, -drop)]
+    f.add("t", _planar(S.prism(prof, w * 0.66), FACE), (-0.04, 0, 0), sheet(mat), rot=(0, 0.02, 0), smooth=0, ao=False)
+
+
+def paper_roll(x, y, z, yaw=0.0):
+    """Toilet paper on a hook, one sheet hanging. (x, y) on the wall, front = -Y."""
+    f = F((x, y, z), yaw, "roll")
+    f.add("h", _tube([(0.085, 0, 0.05), (0.085, -0.07, 0), (-0.07, -0.07, 0)], 0.008, 4), (0, 0, 0), sheet("chrome"), smooth=0, ao=False)
+    roll = S.lathe([(0.052, -0.05), (0.052, 0.05)], 8)
+    roll.transform(Matrix.Rotation(PI / 2, 4, "Y"))
+    f.add("r", _planar(roll, FACE), (0, -0.07, 0), sheet("plastic_white"), smooth=0, ao=False)
+    f.add("s", _block(0.095, 0.004, 0.13), (0, -0.120, -0.13), sheet("plastic_white"), smooth=0, ao=False)
 
 
 def _panel(w, h, t, at=7.0):

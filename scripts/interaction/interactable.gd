@@ -8,6 +8,8 @@ signal interacted(by: Node)
 @export var prompt: String = "[E] Interact"
 @export var one_shot: bool = false
 @export var blocks_movement: bool = true
+## Not usable through a wall or a closed door. Off by default: many markers sit inside the furniture they stand for.
+@export var needs_sight: bool = false
 
 var _used: bool = false
 

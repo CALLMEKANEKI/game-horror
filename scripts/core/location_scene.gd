@@ -10,6 +10,9 @@ const AMBIENT_SCALE := 0.7
 const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
 
 var _cfg: Dictionary = {}
+var _player: Player
+var _hud: Ps1Hud
+var _bathroom: Bathroom
 
 
 func _ready() -> void:
@@ -41,22 +44,26 @@ func _ready() -> void:
 		elif _cfg["prompts"].has(n):
 			_add_interactable(n, pos)
 
-	var player := Player.new()
-	add_child(player)
-	player.global_position = spawn
+	_player = Player.new()
+	add_child(_player)
+	_player.global_position = spawn
 	var yaw := float(_cfg.get("spawn_yaw", 0.0))
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--yaw="):
 			yaw = float(a.substr(6))
-	player.rotation.y = deg_to_rad(yaw)
+	_player.rotation.y = deg_to_rad(yaw)
 
-	var hud := Ps1Hud.new()
-	hud.enable_post = not _arg("--no-post")
-	add_child(hud)
-	player.prompt_changed.connect(hud.set_prompt)
+	_hud = Ps1Hud.new()
+	_hud.enable_post = not _arg("--no-post")
+	add_child(_hud)
+	_player.prompt_changed.connect(_hud.set_prompt)
+
+	if _cfg["prompts"].has("interact_bath_sink"):
+		_bathroom = Bathroom.new(_player, _hud, config_path.get_file().get_basename())
+		add_child(_bathroom)
 
 	if _cfg.get("rain", false):
-		_add_rain(player)
+		_add_rain(_player)
 
 
 func _load_config() -> Dictionary:
@@ -117,6 +124,8 @@ func _add_light(id: String, pos: Vector3) -> void:
 	light.light_energy = float(cfg.get("energy", 1.0))
 	light.omni_range = float(cfg.get("range", 6.0))
 	light.position = pos
+	if cfg.get("side_room", false):
+		light.light_cull_mask &= ~Ps1Material.CEILING_LAYER
 	add_child(light)
 
 
@@ -125,6 +134,7 @@ func _add_interactable(id: String, pos: Vector3) -> void:
 	item.name = id
 	item.prompt = _cfg["prompts"][id]
 	item.blocks_movement = false
+	item.needs_sight = id.begins_with("interact_bath_")
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(0.6, 1.0, 0.6)
@@ -153,6 +163,8 @@ func _add_door(id: String, marker: Node3D) -> void:
 func _on_interacted(_by: Node, id: String) -> void:
 	GameState.set_flag(id)
 	print("Interacted: ", id)
+	if id.begins_with("interact_bath_"):
+		_bathroom.use(id, (get_node(id) as Node3D).global_position)
 
 
 func _add_rain(player: Node3D) -> void:
