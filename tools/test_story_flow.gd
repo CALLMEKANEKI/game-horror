@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless test for the order of the scenes in Chapter 1, day 1 (scripts/core/story_flow.gd).
+## Headless test for day 1 of Chapter 1, played with real keys. Days 2 and 3: tools/test_chapter1.gd (scripts/core/story_flow.gd).
 ##
 ## godot_console --headless --path . --fixed-fps 60 -s res://tools/test_story_flow.gd
 ##
@@ -11,6 +11,7 @@ const CAR := "res://scenes/shared/car_interior.tscn"
 const OFFICE := "res://scenes/ch1_b/office_day.tscn"
 const DRIVE := "res://scenes/ch1_b/evening_drive.tscn"
 const DINNER := "res://scenes/ch1_b/family_dinner.tscn"
+const FLASHBACK_1 := "res://scenes/ch1_b/flashback_1.tscn"
 const HOME := "res://scenes/ch1_b/drive_home.tscn"
 
 var _flow: Node
@@ -28,11 +29,12 @@ func _run() -> void:
 	await process_frame
 	_flow = root.get_node("StoryFlow")
 	_state = root.get_node("GameState")
+	_state.save_path = "user://save_test_day1.json"      # never the save of the player
 	scene_changed.connect(func() -> void: _seen.append(current_scene.scene_file_path))
 
 	_check(ProjectSettings.get_setting("application/run/main_scene") == MENU, "canh chinh la menu")
 	for step: Dictionary in _flow.STEPS:
-		_check(ResourceLoader.exists(step["scene"]), "%s: co file canh" % step["id"])
+		_check(step.has("card") or ResourceLoader.exists(step["scene"]), "%s: co file canh" % step["id"])
 	await _open(MENU)
 	_check(not _flow.is_active(), "menu: chua vao truyen")
 
@@ -67,12 +69,14 @@ func _run() -> void:
 	await _settle()
 	_check(_at(HOME, "l04_home"), "L05 -> L04 (dua ve)")
 	await _test_home()
-	await _until(func() -> bool: return _flow._black.modulate.a > 0.99)
-	await _frames(5)
-	_check((_flow._label as Label).text == "Hết ngày 1" and _flow._black.modulate.a > 0.99, "het truyen: hien '%s'" % _flow._label.text)
-	await _frames(180)
-	_check(current_scene.scene_file_path == MENU and not _flow.is_active() and not paused and _flow._black.modulate.a == 0.0, "het truyen: ve menu, man hinh sang lai")
-	_check(_seen.slice(-6) == ([ROOM, OFFICE, DRIVE, DINNER, HOME, MENU] as Array[String]), "khong qua menu giua chung")
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == FLASHBACK_1)
+	await _settle()
+	_check(_at(FLASHBACK_1, "flashback_1"), "L04 -> flashback 1")
+	_state.set_flag("flashback_1_done")      # played through in test_chapter1
+	await _until(func() -> bool: return _flow.step_id() == "day2_morning")
+	await _settle()
+	_check(_at(ROOM, "day2_morning") and _state.current_day == 2, "het ngay 1: qua flashback 1 roi sang ngay 2, khong ve menu")
+	_check(_seen.slice(-7) == ([ROOM, OFFICE, DRIVE, DINNER, HOME, FLASHBACK_1, ROOM] as Array[String]), "khong qua menu giua chung")
 
 	await _open(CAR)
 	var wheel := current_scene.get_node("interact_wheel") as Node3D
@@ -302,6 +306,15 @@ func _do_task(task: OfficeTask) -> void:
 ## The whole drive: every line with E, the look back in the nightmare, Alice, the answer to Kaine.
 func _test_drive() -> void:
 	var s := current_scene
+	for i in 2:
+		([s._him, s._her][i] as Actor).blend(1.0, s._apart[i], s._kissing[i])
+		([s._him, s._her][i] as Node3D).position = s._kissing[i][0]
+	for bone: String in ["shin", "foot"]:          # his right leg is the one next to her left leg
+		var gap: float = s._her.joint(bone + "_l").x - s._him.joint(bone + "_r").x
+		_check(gap > 0.14, "L04 giac mo: %s cua hai nguoi khong dinh nhau (%.2f m)" % [bone, gap])
+	for i in 2:
+		([s._him, s._her][i] as Actor).blend(0.0, s._apart[i], s._kissing[i])
+		([s._him, s._her][i] as Node3D).position = s._apart[i][0]
 	var view: SeatedView = s._view
 	var box: Node = s._box
 	await _until(func() -> bool: return box.is_playing())
@@ -388,6 +401,8 @@ func _test_dinner() -> void:
 	var camera := root.get_camera_3d()
 	var size := camera.get_viewport().get_visible_rect().size
 	_check(camera == s._view._camera and not s._view.controls_enabled, "L05: ngoi ban an, camera khoa")
+	_check(people["Kaine"].position.z > s.TABLE.z and s.EYE.z > s.TABLE.z, "L05: Kaine va Beatrice ngoi cung mot ben")
+	_check(people["Alice"].position.z < s.TABLE.z and absf(people["Alice"].position.z - people["Mẹ"].position.z) < 0.1, "L05: Alice ngoi canh me, ben kia ban")
 	for who: String in people:
 		var at := camera.unproject_position(people[who].head_position())
 		_check(at.x > size.x * 0.08 and at.x < size.x * 0.92 and at.y > size.y * 0.05 and at.y < size.y * 0.7, "L05: thay %s trong goc rong" % who)

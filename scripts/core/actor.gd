@@ -8,9 +8,12 @@ extends Node3D
 const SIT_LEAN := 8.0
 ## m/s of the walk loop at normal speed, see blender/scripts/characters.py.
 const WALK_SPEED := 1.15
+## The same of the run loop, which only alice_diner has.
+const RUN_SPEED := 4.4
 ## From the head joint to the lips, and from the wrist to the crease of the palm (along the hand, out of the palm).
 const MOUTH := Vector3(0.0, 0.012, 0.100)
 const PALM := Vector2(0.085, 0.034)
+const ELBOW := Vector3(0.5, -1.0, -0.3)
 ## People without a model of their own yet: the sample body in this colour. A file assets/models/<name>.glb replaces it.
 const PLACEHOLDER := "body_sample"
 const PLACEHOLDER_COLORS: Dictionary[String, Color] = {
@@ -53,9 +56,9 @@ static func create(model: String) -> Actor:
 	return actor
 
 
-## Two steps in every round of the walk loop.
+## Two steps in every round of the walk and the run loop.
 func _process(_delta: float) -> void:
-	if animation == null or not animation.is_playing() or animation.current_animation != "walk":
+	if animation == null or not animation.is_playing() or not animation.current_animation in ["walk", "run"]:
 		_half_round = -1
 		return
 	var half := int(animation.current_animation_position / animation.current_animation_length * 2.0)
@@ -64,7 +67,7 @@ func _process(_delta: float) -> void:
 	_half_round = half
 
 
-## "idle" or "walk".
+## "idle", "walk" or (alice_diner) "run".
 func play(loop: String) -> void:
 	animation.play(loop)
 
@@ -143,11 +146,11 @@ func look_toward(point: Vector3, seconds: float) -> void:
 
 
 ## Closes a hand ("l" or "r") around something thin. All in the space of this node: point = the middle of the thing,
-## along = where the back of the hand runs to, palm = where the palm looks. curl: fingers, degrees.
-func grip(side: String, point: Vector3, along: Vector3, palm: Vector3, curl: float) -> void:
+## along = where the back of the hand runs to, palm = where the palm looks. curl: fingers, degrees. elbow: see reach().
+func grip(side: String, point: Vector3, along: Vector3, palm: Vector3, curl: float, elbow: Vector3 = ELBOW) -> void:
 	along = along.normalized()
 	palm = (palm - along * palm.dot(along)).normalized()
-	reach(side, point - along * PALM.x - palm * PALM.y)
+	reach(side, point - along * PALM.x - palm * PALM.y, elbow)
 	var index := skeleton.find_bone("hand_" + side)
 	var rest := skeleton.get_bone_global_rest(index)
 	var was_along := (skeleton.get_bone_global_rest(skeleton.find_bone("fingers_" + side)).origin - rest.origin).normalized()
@@ -157,9 +160,9 @@ func grip(side: String, point: Vector3, along: Vector3, palm: Vector3, curl: flo
 	_turn("fingers_" + side, along.cross(palm), curl)
 
 
-## Wrist to a point, in the space of this node.
-func reach(side: String, point: Vector3) -> void:
-	_reach("upper_arm_" + side, "forearm_" + side, "hand_" + side, point, Vector3(0.5 if side == "l" else -0.5, -1.0, -0.3))
+## Wrist to a point, in the space of this node. elbow: where it points to, x away from the body.
+func reach(side: String, point: Vector3, elbow: Vector3 = ELBOW) -> void:
+	_reach("upper_arm_" + side, "forearm_" + side, "hand_" + side, point, Vector3(elbow.x if side == "l" else -elbow.x, elbow.y, elbow.z))
 
 
 ## Turns the upper body: spine aside (positive = to the right of the character), chest round and forward. Degrees.

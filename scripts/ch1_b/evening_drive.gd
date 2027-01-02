@@ -387,12 +387,15 @@ func _build_people() -> void:
 func _embrace(gap: float, roll: float) -> void:
 	var feet: Array[Vector3] = [Vector3(0.12, -0.33, 0.45), Vector3(-0.12, -0.33, 0.45)]
 	var lap: Array[Vector3] = [Vector3(0.15, 0.10, 0.35), Vector3(-0.15, 0.10, 0.35)]
-	_him.rotation.y = PI - 0.95
-	_her.rotation.y = PI + 0.95
+	# the legs stay side by side in front of the bench, only the upper bodies turn to each other
+	_him.rotation.y = PI - 0.08
+	_her.rotation.y = PI + 0.08
 	_him.sit(Vector3(0.02, 0.45, 1.10), feet, lap, -7.0)
 	_her.sit(Vector3(0.48, 0.49, 1.07), feet, lap, -7.0)
-	_him.bend(0.0, 20.0, 4.0)
-	_her.bend(0.0, -20.0, 4.0)
+	_him._turn("spine", Vector3.UP, -14.0)
+	_her._turn("spine", Vector3.UP, 14.0)
+	_him.bend(13.0, -18.0, 4.0)          # and lean over, so that the hips keep their distance
+	_her.bend(-13.0, 18.0, 4.0)
 	var his_face := _him.head_position()
 	_him.look_toward(_her.head_position(), 0.0)
 	_her.look_toward(his_face, 0.0)

@@ -1,0 +1,140 @@
+{
+  "note": "Ác mộng đêm ngày 2, sau flashback 2. Lời của K (docs/script/CH1-DAY2-3.md). turns: chữ trên tường ở 9 ngã rẽ, đúng thứ tự. Hướng rẽ nằm ở CHASE_TURNS trong blender/scripts/locs_ch1.py.",
+  "parts": {
+    "warning": [
+      {
+        "choice": {
+          "id": "ch1_nightmare",
+          "title": "CẢNH BÁO NỘI DUNG\n\nCơn ác mộng sắp tới có cảnh tự làm hại bản thân, tự sát, máu, bạo lực và hù dọa bất ngờ. Bỏ qua thì truyện vẫn tiếp tục bình thường.",
+          "options": [
+            {
+              "id": "watch",
+              "label": "Tiếp tục"
+            },
+            {
+              "id": "skip",
+              "label": "Bỏ qua, sang sáng ngày 3"
+            }
+          ]
+        }
+      }
+    ],
+    "window": [
+      {
+        "who": "Beatrice",
+        "text": "Không phải thế. Đừng làm thế với chị ấy."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tôi là một kẻ ích kỷ."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tôi là một con quái vật."
+      }
+    ],
+    "threat": [
+      {
+        "who": "???",
+        "text": "Tao ghét mày."
+      },
+      {
+        "who": "???",
+        "text": "Mày đã lấy đi tất cả mọi thứ."
+      },
+      {
+        "who": "???",
+        "text": "Tao chỉ muốn sống yên ổn thôi không được sao."
+      },
+      {
+        "who": "???",
+        "text": "Kể cả tia sáng cuối cùng của tao."
+      },
+      {
+        "who": "???",
+        "text": "MÀY CŨNG ĐÒI LẤY ĐI.",
+        "shake": true
+      },
+      {
+        "who": "???",
+        "text": "TAO KHÔNG CHO PHÉP.",
+        "shake": true
+      }
+    ],
+    "turns": [
+      {
+        "who": "Beatrice",
+        "text": "Mình không đáng được tha thứ",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mình không thể đối mặt với chị ấy",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mình không xứng đáng làm người",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tại sao họ lại cứu mình. Mình không xứng.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mình cần trả ơn. Mình phải dành cả cuộc đời này để xin lỗi chị ấy",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tại sao khi gặp lại, chị lại không oán trách em?",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Chị phải trừng phạt em cơ chứ!",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Đừng tha thứ!",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tôi muốn chết!",
+        "thought": true
+      }
+    ],
+    "voice": [
+      {
+        "who": "???",
+        "text": "Trước giờ tôi là con người của công việc thôi."
+      }
+    ],
+    "shadow": [
+      {
+        "who": "Beatrice",
+        "text": "..."
+      },
+      {
+        "who": "???",
+        "text": "Không ngờ tôi với cô có nhiều điểm chung thật đấy."
+      },
+      {
+        "who": "Beatrice",
+        "text": "..."
+      },
+      {
+        "who": "???",
+        "text": "Beatrice. Anh thích nụ cười của em."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Kaine?"
+      }
+    ]
+  }
+}

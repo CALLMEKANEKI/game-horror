@@ -1,0 +1,129 @@
+{
+  "note": "[NHÁP] Chờ K chỉnh lời. Flashback 1, sau ngày 1. Các phần photos và fridge chỉ hiện khi người chơi bấm E.",
+  "parts": {
+    "wake": [
+      {
+        "who": "Beatrice",
+        "text": "Khát quá. Xuống bếp lấy cốc nước vậy.",
+        "thought": true
+      }
+    ],
+    "voices": [
+      {
+        "who": "Beatrice",
+        "text": "Khuya thế này mà dưới bếp vẫn sáng đèn.",
+        "thought": true
+      }
+    ],
+    "photos": [
+      {
+        "who": "Beatrice",
+        "text": "Ảnh cả nhà. Chị Alice đứng sát mép, bị khung cắt mất một nửa.",
+        "thought": true
+      }
+    ],
+    "fridge": [
+      {
+        "who": "Beatrice",
+        "text": "Phần cơm của mình mẹ để riêng. Mình chỉ muốn uống nước thôi.",
+        "thought": true
+      }
+    ],
+    "listen": [
+      {
+        "who": "Mẹ",
+        "text": "Con ăn thêm đi, Alice. Đứng quán cả ngày rồi."
+      },
+      {
+        "who": "Alice",
+        "text": "Con no rồi ạ."
+      },
+      {
+        "who": "Bố",
+        "text": "Tháng này con đưa được từng này, bố mẹ mừng lắm."
+      },
+      {
+        "who": "Alice",
+        "text": "Con chỉ giữ lại một ít tiền đi xe thôi."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Ừ. Mẹ cất cho con cả. Nhà này có ai thương con bằng mẹ đâu."
+      },
+      {
+        "who": "Alice",
+        "text": "Thế còn chuyện đi học của con..."
+      },
+      {
+        "who": "Bố",
+        "text": "Sang năm. Quán đang khó, con ráng thêm một năm nữa."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Tiền vẫn là của con, mất đi đâu mà sợ. Đủ là con đi học ngay."
+      },
+      {
+        "who": "Alice",
+        "text": "Vâng. Con tin bố mẹ."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tiền đó đâu phải để dành cho chị.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Tiền đó là để mình đi du học.",
+        "thought": true
+      }
+    ],
+    "water": [
+      {
+        "who": "Beatrice",
+        "text": "Bố mẹ về phòng rồi. Lấy nước rồi lên thôi.",
+        "thought": true
+      }
+    ],
+    "alone": [
+      {
+        "who": "Alice",
+        "text": "Beatrice? Em chưa ngủ à?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Em khát nước."
+      },
+      {
+        "who": "Alice",
+        "text": "Uống rồi ngủ sớm đi, mai em còn đi học."
+      },
+      {
+        "who": "Alice",
+        "text": "Bố mẹ bảo sang năm chị được đi học lại đấy."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Vậy à. Mừng cho chị."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Ngu thật. Người ta nói gì cũng tin.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mày hy sinh vì tao là đúng rồi.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Nhà này chỉ cần một đứa được đi thôi. Và đứa đó không phải mày.",
+        "thought": true
+      },
+      {
+        "who": "Beatrice",
+        "text": "Chị ngủ ngon."
+      }
+    ]
+  }
+}

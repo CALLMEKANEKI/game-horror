@@ -1,5 +1,5 @@
 extends Control
-## Plays Chapter 1, day 1 from the start, or opens any location scene on its own. F1 inside any scene comes back here.
+## Plays Chapter 1 from the start or from the save, or opens any location scene on its own. F1 inside any scene comes back here.
 
 const EXTRA := {
 	"res://scenes/ch1_b/beatrice_room.tscn": "L02 Căn hộ Beatrice",
@@ -8,6 +8,10 @@ const EXTRA := {
 	"res://scenes/ch1_b/evening_drive.tscn": "L04 Ngày 1: trên xe, ác mộng, đón Alice",
 	"res://scenes/ch1_b/family_dinner.tscn": "L05 Ngày 1: bữa tối ở nhà bố mẹ",
 	"res://scenes/ch1_b/drive_home.tscn": "L04 Ngày 1: đưa Alice và Beatrice về",
+	"res://scenes/ch1_b/flashback_1.tscn": "L05 Flashback 1: nghe lén dưới bếp",
+	"res://scenes/ch1_b/flashback_2.tscn": "L05 Flashback 2: cái tát",
+	"res://scenes/ch1_b/nightmare.tscn": "L26 Ác mộng đêm ngày 2",
+	"res://scenes/ch1_b/kai_drinks.tscn": "L03 Ngày 3: uống rượu với Kai",
 }
 
 
@@ -28,10 +32,18 @@ func _ready() -> void:
 
 	var play := Button.new()
 	play.name = "Play"
-	play.text = "CHƠI CHƯƠNG 1, NGÀY 1"
+	play.text = "CHƠI MỚI: CHƯƠNG 1"
 	play.pressed.connect(StoryFlow.start)
 	box.add_child(play)
 	play.grab_focus()
+	var saved := StoryFlow.saved_step()
+	if saved >= 0:
+		var resume := Button.new()
+		resume.name = "Continue"
+		resume.text = "CHƠI TIẾP (ngày %d)" % StoryFlow.STEPS[saved]["day"]
+		resume.pressed.connect(StoryFlow.resume)
+		box.add_child(resume)
+		resume.grab_focus()
 
 	var title := Label.new()
 	title.text = "  CHỌN BỐI CẢNH  (F1 trong game = quay lại đây)"

@@ -5,6 +5,7 @@ extends CharacterBody3D
 signal prompt_changed(text: String)
 
 const NORMAL_FOV := 75.0
+const EYE_HEIGHT := 1.6
 ## Metres from one footstep to the next.
 const STRIDE := 1.25
 const SPRINT_STRIDE := 1.7
@@ -38,7 +39,7 @@ func _ready() -> void:
 	add_child(shape)
 
 	_camera = Camera3D.new()
-	_camera.position.y = 1.6
+	_camera.position.y = EYE_HEIGHT
 	_camera.current = true
 	add_child(_camera)
 
@@ -96,13 +97,34 @@ func _physics_process(delta: float) -> void:
 
 ## Slides onto a chair. at: floor below the eyes. The chair has collision, so the body has none from here on.
 func sit_down(at: Vector3, eye_height: float, seconds: float) -> void:
-	seated = true
-	velocity = Vector3.ZERO
-	(find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D).disabled = true
+	_leave_floor(true)
+	await rise(at, eye_height, seconds)
+
+
+## In bed, without a way there. at: floor below the eyes.
+func lie_down(at: Vector3, eye_height: float) -> void:
+	_leave_floor(true)
+	global_position = at
+	_camera.position.y = eye_height
+
+
+## Moves the eyes of somebody who sits or lies.
+func rise(at: Vector3, eye_height: float, seconds: float) -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "global_position", at, seconds).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(_camera, "position:y", eye_height, seconds).set_trans(Tween.TRANS_SINE)
 	await tween.finished
+
+
+## Back on her feet where she is now: walks and collides again.
+func get_up() -> void:
+	_leave_floor(false)
+
+
+func _leave_floor(away: bool) -> void:
+	seated = away
+	velocity = Vector3.ZERO
+	(find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D).disabled = away
 
 
 func make_current() -> void:

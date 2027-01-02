@@ -1,0 +1,113 @@
+{
+  "note": "[NHÁP] Chờ K chỉnh lời. Flashback 2, sau ngày 2. comfort và smile là góc nhìn của Alice.",
+  "parts": {
+    "before": [
+      {
+        "who": "Beatrice",
+        "text": "Tuần sau mình đi rồi. Cuối cùng cũng ra khỏi cái nhà này.",
+        "thought": true
+      }
+    ],
+    "argue": [
+      {
+        "who": "Alice",
+        "text": "Em biết từ bao giờ?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Biết gì cơ?"
+      },
+      {
+        "who": "Alice",
+        "text": "Tiền của chị. Bố mẹ không để dành đồng nào. Đóng học cho em hết rồi."
+      },
+      {
+        "who": "Beatrice",
+        "text": "À. Chuyện đó."
+      },
+      {
+        "who": "Alice",
+        "text": "Chị hỏi em biết từ bao giờ."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Từ cái đêm chị ngồi dưới bếp ấy."
+      },
+      {
+        "who": "Alice",
+        "text": "Em biết, mà em không nói với chị một câu?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Nói làm gì? Chị tự đưa đấy chứ, có ai ép chị đâu."
+      }
+    ],
+    "rage": [
+      {
+        "who": "Beatrice",
+        "text": "Mày dám đánh tao à?"
+      },
+      {
+        "who": "Alice",
+        "text": "Chị..."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mày tưởng mày là ai? Cả đời mày chỉ biết bưng bê cho người ta."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Mày hy sinh vì tao là đúng rồi. Không kiếm ra tiền thì nhà này nuôi mày làm gì?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Khóc đi. Khóc xong thì ra quán mà làm tiếp."
+      }
+    ],
+    "caught": [
+      {
+        "who": "Bố",
+        "text": "Hai đứa làm cái gì đấy?"
+      },
+      {
+        "who": "Beatrice",
+        "text": "Bố ơi, chị ấy đánh con!"
+      }
+    ],
+    "floor": [
+      {
+        "who": "Mẹ",
+        "text": "Mày đánh em mày à? Nuôi mày từng ấy năm để mày trả ơn thế này à?"
+      },
+      {
+        "who": "Alice",
+        "text": "Tiền đó... là của con..."
+      },
+      {
+        "who": "Bố",
+        "text": "Tiền nào của mày? Ăn cơm nhà này thì phải làm cho nhà này."
+      },
+      {
+        "who": "Mẹ",
+        "text": "Em nó sắp đi rồi mà mày còn muốn phá. Đồ ích kỷ."
+      }
+    ],
+    "comfort": [
+      {
+        "who": "Mẹ",
+        "text": "Beatrice, có đau không con? Đưa mẹ xem nào."
+      },
+      {
+        "who": "Beatrice",
+        "text": "Con không sao. Mẹ đừng mắng chị ấy nữa."
+      }
+    ],
+    "smile": [
+      {
+        "who": "Alice",
+        "text": "Nó đang cười.",
+        "thought": true
+      }
+    ]
+  }
+}

@@ -9,10 +9,13 @@ signal chosen(id: String)
 signal closed
 
 const TEXT_COLOR := Color(0.62, 0.62, 0.66)
+const LOCKED_COLOR := Color(0.45, 0.45, 0.48)
+const REFUSED_COLOR := Color(0.88, 0.55, 0.55)
 
 var can_cancel: bool = true
 
 var _options: Array = []
+var _texts: Dictionary[int, Label] = {}
 var _root: Control
 
 
@@ -24,11 +27,12 @@ func is_open() -> bool:
 	return _root != null
 
 
-## options: dictionaries with "id", "label" and, if wanted, "text".
+## options: dictionaries with "id", "label" and, if wanted, "text". "locked": words that answer a click, it cannot be chosen.
 func open(title: String, options: Array) -> void:
 	if is_open():
 		return
 	_options = options
+	_texts.clear()
 	_root = ColorRect.new()
 	(_root as ColorRect).color = Color(0.0, 0.0, 0.0, 0.72)
 	add_child(_root)
@@ -46,8 +50,11 @@ func open(title: String, options: Array) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_choose.bind(i))
 		box.add_child(button)
-		if options[i].has("text"):
-			box.add_child(_label(options[i]["text"], TEXT_COLOR))
+		if options[i].has("locked"):
+			button.add_theme_color_override("font_color", LOCKED_COLOR)
+		if options[i].has("text") or options[i].has("locked"):
+			_texts[i] = _label(options[i].get("text", ""), TEXT_COLOR)
+			box.add_child(_texts[i])
 		if i == 0:
 			button.grab_focus()
 	box.add_child(_label("Chuột, mũi tên + Enter hoặc phím số" + ("  ·  Esc: để sau" if can_cancel else ""), TEXT_COLOR))
@@ -70,6 +77,11 @@ func _input(event: InputEvent) -> void:
 
 func _choose(index: int) -> void:
 	if not is_open():  # second click in the same frame
+		return
+	if _options[index].has("locked"):
+		Sfx.play(self, "task_wrong", -8.0)
+		_texts[index].text = _options[index]["locked"]
+		_texts[index].add_theme_color_override("font_color", REFUSED_COLOR)
 		return
 	Sfx.play(self, "ui_select", 2.0)
 	var id: String = _options[index]["id"]

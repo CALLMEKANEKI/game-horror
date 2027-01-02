@@ -1,0 +1,17 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời. start_speak_up và start_stay_silent: theo lựa chọn ch1_day1_anger.",
+	"parts": {
+		"start": [
+			{"who": "Beatrice", "text": "Lại tới giờ đi làm rồi.", "thought": true}
+		],
+		"start_speak_up": [
+			{"who": "Beatrice", "text": "Hôm qua mình bảo anh đừng nói vậy. Anh chẳng trả lời.", "thought": true}
+		],
+		"start_stay_silent": [
+			{"who": "Beatrice", "text": "Hôm qua mình chỉ biết im lặng. Chắc anh cũng không để ý.", "thought": true}
+		],
+		"wardrobe": [
+			{"who": "Beatrice", "text": "Mặc gì để anh khỏi phiền lòng đây?", "thought": true}
+		]
+	}
+}

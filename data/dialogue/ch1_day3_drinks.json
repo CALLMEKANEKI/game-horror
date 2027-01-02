@@ -1,0 +1,29 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời. Cuối ngày 3, góc nhìn Kaine. Trước các vụ án: Kai không được nhắc tới vụ án nào. Giữa hai phần, Kai uống một ngụm.",
+	"parts": {
+		"arrive": [
+			{"who": "Kai", "text": "Nhà mày vẫn lạnh như cũ. Được cái có rượu."},
+			{"who": "Kaine", "text": "Mày tới vì rượu chứ có tới vì tao đâu."},
+			{"who": "Kai", "text": "Thì cũng như nhau cả."}
+		],
+		"beatrice": [
+			{"who": "Kai", "text": "Hôm trước tao gặp Beatrice ngoài phố. Suýt nữa không nhận ra."},
+			{"who": "Kaine", "text": "Sao?"},
+			{"who": "Kai", "text": "Khác hẳn hồi mày mới dẫn ra mắt. Hồi đó váy ngắn, cười to, nói không ai chen vào được câu nào."},
+			{"who": "Kai", "text": "Giờ thì kín cổng cao tường. Chào tao một câu rồi cúi mặt đi thẳng."},
+			{"who": "Kaine", "text": "Người ta lớn lên thì khác đi thôi."}
+		],
+		"ideal": [
+			{"who": "Kai", "text": "Mày nhớ hồi trước mày say, mày tả cho tao nghe mẫu vợ lý tưởng của mày không?"},
+			{"who": "Kaine", "text": "Không nhớ."},
+			{"who": "Kai", "text": "Dịu dàng, ít nói, ăn mặc kín đáo, nấu ăn ngon. Tao còn cười, bảo thời này kiếm đâu ra."},
+			{"who": "Kai", "text": "Giờ nhìn Beatrice, tao thấy giống y như mày tả. Từng chút một."},
+			{"who": "Kaine", "text": "...", "zoom": "Kai"},
+			{"who": "Kai", "text": "Mày may mắn đấy. Mà cũng lạ. Có ai tự dưng biến thành người khác đâu."}
+		],
+		"end": [
+			{"who": "Kaine", "text": "Uống đi. Muộn rồi."},
+			{"who": "Kaine", "text": "Người tôi tả hôm đó không phải là một mẫu người. Là một người có thật.", "thought": true}
+		]
+	}
+}

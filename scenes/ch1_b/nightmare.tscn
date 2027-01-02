@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ch1_b/nightmare.gd" id="1"]
+
+[node name="Nightmare" type="Node3D"]
+script = ExtResource("1")
+config_path = "res://data/locations/l26_nightmare_corridor.json"

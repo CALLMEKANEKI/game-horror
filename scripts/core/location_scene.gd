@@ -3,6 +3,8 @@ extends Node3D
 ## The GLB provides geometry plus marker empties: spawn_player, light_*, interact_*, door_* (on the hinge).
 
 @export_file("*.json") var config_path: String = ""
+## Which marker spawn_<id> the player starts on. Command line for a look at one of them: -- --spawn=<id>
+@export var spawn_id: String = "player"
 
 ## Ambient is scaled down so lamps and windows read as light sources (more contrast).
 const AMBIENT_SCALE := 0.7
@@ -24,19 +26,24 @@ func _ready() -> void:
 	add_child(model)
 	if not _arg("--no-ps1-mat"):
 		Ps1Material.apply_to_tree(model)
+	if _cfg.has("storey"):
+		_split_storeys(model, float(_cfg["storey"]))
 	_build_environment()
 
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--spawn="):
+			spawn_id = a.substr(8)
 	var spawn := Vector3(0.0, 0.05, 0.0)
 	var markers: Array[Node3D] = []
 	for node in model.find_children("*", "Node3D", true, false):
 		var n := String(node.name)
-		if n == "spawn_player" or n.begins_with("light_") or n.begins_with("interact_") or n.begins_with("door_"):
+		if n == "spawn_" + spawn_id or n.begins_with("light_") or n.begins_with("interact_") or n.begins_with("door_"):
 			markers.append(node as Node3D)
 	for marker in markers:
 		var n := String(marker.name)
 		var pos := marker.global_position
-		if n == "spawn_player":
-			spawn = Vector3(pos.x, 0.05, pos.z)
+		if n == "spawn_" + spawn_id:
+			spawn = Vector3(pos.x, pos.y + 0.05, pos.z)
 		elif n.begins_with("light_"):
 			_add_light(n, pos)
 		elif n.begins_with("door_"):
@@ -47,7 +54,7 @@ func _ready() -> void:
 	_player = Player.new()
 	add_child(_player)
 	_player.global_position = spawn
-	var yaw := float(_cfg.get("spawn_yaw", 0.0))
+	var yaw := float(_cfg.get("spawns", {}).get(spawn_id, _cfg.get("spawn_yaw", 0.0)))
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--yaw="):
 			yaw = float(a.substr(6))
@@ -64,6 +71,16 @@ func _ready() -> void:
 
 	if _cfg.get("rain", false):
 		_add_rain(_player)
+
+
+## Each floor is lit by its own lamps only. What reaches through both (walls of the stairs) gets both.
+func _split_storeys(model: Node, height: float) -> void:
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var box := mesh.global_transform * mesh.get_aabb()
+		if box.position.y > height - 0.1:
+			mesh.layers = Ps1Material.UPPER_LAYER
+		elif box.end.y > height + 0.5:
+			mesh.layers |= Ps1Material.UPPER_LAYER
 
 
 func _load_config() -> Dictionary:
@@ -124,9 +141,25 @@ func _add_light(id: String, pos: Vector3) -> void:
 	light.light_energy = float(cfg.get("energy", 1.0))
 	light.omni_range = float(cfg.get("range", 6.0))
 	light.position = pos
+	light.name = id
+	if _cfg.has("storey") and not cfg.get("both_storeys", false):
+		light.light_cull_mask &= ~(1 | Ps1Material.CEILING_LAYER) if pos.y > float(_cfg["storey"]) else ~Ps1Material.UPPER_LAYER
 	if cfg.get("side_room", false):
 		light.light_cull_mask &= ~Ps1Material.CEILING_LAYER
 	add_child(light)
+
+
+## Lamp of a room in a house with named lamps (_lamp() in locs_ch1.py). share: 0 = off, 1 = as built.
+func set_lamp(room: String, share: float) -> void:
+	var light := get_node_or_null("light_" + room) as OmniLight3D
+	if light != null:
+		light.light_energy = float(_cfg["lights"]["light_" + room]["energy"]) * share
+	for mesh: MeshInstance3D in find_children("Lamp_%s*" % room, "MeshInstance3D", true, false):
+		for i in mesh.get_surface_override_material_count():
+			var material := mesh.get_surface_override_material(i) as ShaderMaterial
+			if material != null and share < 0.5:
+				material.set_shader_parameter("emission_strength", 0.0)
+				material.set_shader_parameter("tint", Color(0.35, 0.35, 0.38))
 
 
 func _add_interactable(id: String, pos: Vector3) -> void:

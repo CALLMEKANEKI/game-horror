@@ -1,0 +1,12 @@
+{
+	"note": "[NHÁP] Ngày 2 và 3. locked_line là câu K chốt 02/01/2027. Ba bộ bị khóa lấy từ outfits.json. Chờ K chỉnh label và text.",
+	"title": "Hôm nay mặc gì?",
+	"locked_line": "anh ấy bảo không thích mình mang như thế này",
+	"options": [
+		{
+			"id": "modest",
+			"label": "Blazer xám rộng, áo đen, quần jeans ống rộng",
+			"text": "Bộ này thì chắc anh không chê."
+		}
+	]
+}

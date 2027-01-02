@@ -6,7 +6,11 @@ extends Node3D
 const ROOM_SCENE: PackedScene = preload("res://assets/models/beatrice_room.glb")
 const DOOR_SCENE: PackedScene = preload("res://scenes/shared/door.tscn")
 const OUTFITS_PATH := "res://data/ch1/outfits.json"
-const LINES_PATH := "res://data/dialogue/ch1_day1_morning.json"
+## Days 2 and 3: the outfits of day 1 are still there but locked, only the one of this file can be worn.
+const LATER_OUTFITS_PATH := "res://data/ch1/outfits_later.json"
+const LINES_PATH := "res://data/dialogue/ch1_day%d_morning.json"
+## What she told Kaine on the evening of day 1, "speak_up" or "stay_silent".
+const ANGER_CHOICE := "ch1_day1_anger"
 const GOALS: Array[String] = ["Thay đồ và soi gương", "Đi làm"]
 const NOT_DRESSED_PROMPT := "Chưa thay đồ"
 
@@ -29,6 +33,12 @@ const PROMPTS := {
 	"interact_bath_mirror": "[E] Soi gương",
 	"interact_bath_toilet": "[E] Xả nước",
 }
+
+## Day 3 begins in bed, after the nightmare. Floor below the pillow, floor beside the bed, and the height of the eyes on the pillow and sitting up.
+const PILLOW := Vector3(-3.0, 0.05, 2.95)
+const BESIDE_BED := Vector3(-1.70, 0.05, 1.75)
+const LYING_EYES := 0.82
+const SITTING_EYES := 1.22
 
 ## marker name -> Door.setup() settings. Sizes are printed by build_beatrice_room.py ("DOORS:").
 const DOORS := {
@@ -57,9 +67,12 @@ var _bathroom: Bathroom
 var _box: DialogueBox
 var _lines: Dictionary = {}
 var _mirror: MirrorView
+var _day: int = 1
 
 
 func _ready() -> void:
+	if StoryFlow.is_active():
+		_day = GameState.current_day
 	var room := ROOM_SCENE.instantiate()
 	add_child(room)
 	if not _arg("--no-ps1-mat"):
@@ -87,7 +100,7 @@ func _ready() -> void:
 
 	_box = DialogueBox.new()
 	add_child(_box)
-	_lines = DialogueBox.load_parts(LINES_PATH)
+	_lines = DialogueBox.load_parts(LINES_PATH % _day)
 	# she stands in front of the mirror and looks into it, the camera is at the mirror
 	_mirror = MirrorView.new()
 	add_child(_mirror)
@@ -102,18 +115,55 @@ func _ready() -> void:
 	# In the story she does not leave before she is dressed. Opened from the menu, the room stays free.
 	if StoryFlow.is_active() and not _outfits.is_empty():
 		_set_front_door(true, NOT_DRESSED_PROMPT)
+		if _day == 3:
+			await _wake_up()
 		_hud.set_goals(GOALS)
-		_say("start")
+		await _say("start")
+		_say("start_%s" % GameState.choices.get(ANGER_CHOICE, ""))
+
+
+## Out of the nightmare with a start, two thoughts at the ceiling, then she gets up.
+func _wake_up() -> void:
+	_player.controls_enabled = false
+	_player.lie_down(PILLOW, LYING_EYES)
+	_player.look_at_point(PILLOW + Vector3(0.0, 2.6, -1.3), 0.0)
+	await get_tree().create_timer(0.5, false).timeout
+	Sfx.play(self, "gasp", -4.0)
+	_player.look_at_point(PILLOW + Vector3(0.5, 1.5, -2.4), 0.25)
+	await get_tree().create_timer(1.3, false).timeout
+	_player.look_at_point(PILLOW + Vector3(0.0, 2.6, -1.6), 1.4)
+	await _say("wake")
+	Sfx.play(self, "clothes", -12.0)
+	_player.look_at_point(PILLOW + Vector3(0.6, 1.1, -3.0), 1.0)
+	await _player.rise(PILLOW + Vector3(0.0, 0.0, -0.35), SITTING_EYES, 1.0)
+	await get_tree().create_timer(0.5, false).timeout
+	await _player.rise(BESIDE_BED, Player.EYE_HEIGHT, 1.3)
+	_player.get_up()
+	_player.controls_enabled = true
 
 
 func _load_outfits() -> Dictionary:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(OUTFITS_PATH))
-	var ok: bool = typeof(data) == TYPE_DICTIONARY and data.has_all(["choice_id", "title", "options"]) and data["options"] is Array and not data["options"].is_empty()
+	var data := _read_outfits(OUTFITS_PATH)
+	if _day == 1 or data.is_empty():
+		return data
+	var later := _read_outfits(LATER_OUTFITS_PATH)
+	if later.is_empty():
+		return {}
+	var locked: Array = data["options"].map(func(option: Dictionary) -> Dictionary:
+		return {"id": option["id"], "label": option["label"], "text": option["text"], "locked": later["locked_line"]})
+	later["options"] = locked + later["options"]
+	later["choice_id"] = "ch1_day%d_outfit" % _day
+	return later
+
+
+func _read_outfits(path: String) -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var ok: bool = typeof(data) == TYPE_DICTIONARY and data.has_all(["title", "options"]) and (data.has("choice_id") or data.has("locked_line")) and data["options"] is Array and not data["options"].is_empty()
 	if ok:
 		for option: Variant in data["options"]:
 			ok = ok and option is Dictionary and option.has_all(["id", "label", "text"])
 	if not ok:
-		push_error("BeatriceRoom: bad file %s" % OUTFITS_PATH)
+		push_error("BeatriceRoom: bad file %s" % path)
 		return {}
 	return data
 

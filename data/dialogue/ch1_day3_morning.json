@@ -1,0 +1,15 @@
+{
+	"note": "[NHÁP] Chờ K chỉnh lời.",
+	"parts": {
+		"wake": [
+			{"who": "Beatrice", "text": "Lại là cơn ác mộng này.", "thought": true},
+			{"who": "Beatrice", "text": "Mình đã ổn rồi. Chỉ cần có Kaine thì mọi chuyện với mình sẽ ổn.", "thought": true}
+		],
+		"start": [
+			{"who": "Beatrice", "text": "Ngày nào cũng như ngày nào.", "thought": true}
+		],
+		"wardrobe": [
+			{"who": "Beatrice", "text": "Cứ mặc như hôm qua là được.", "thought": true}
+		]
+	}
+}

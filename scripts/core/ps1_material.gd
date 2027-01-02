@@ -13,6 +13,8 @@ const CUTOUT_SUFFIX := "_cut"
 
 ## Meshes called Ceiling* are on this layer, so that the lamp of a side room can leave them out.
 const CEILING_LAYER := 2
+## Everything on the upper floor of a house with "storey" in its JSON: lamps shine through floors otherwise. See LocationScene.
+const UPPER_LAYER := 4
 
 
 static func apply_to_tree(root: Node) -> void:

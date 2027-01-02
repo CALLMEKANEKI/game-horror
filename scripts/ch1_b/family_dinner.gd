@@ -1,24 +1,24 @@
 extends "res://scripts/core/location_scene.gd"
-## Chapter 1, day 1, dinner at the parents' house (L05). Beatrice (the player) sits at the table and sees the other four.
+## Chapter 1, day 1, dinner at the parents' house (L05). Beatrice (the player) sits beside Kaine, across from her mother and Alice.
 ## Flag "dinner_done" ends it.
 
 const LINES_PATH := "res://data/dialogue/ch1_day1_dinner.json"
 const DONE_FLAG := "dinner_done"
 const DISHES: PackedScene = preload("res://assets/models/dinner_set.glb")
 
-## The round table of L05, Godot coordinates. Chairs: DINNER_SEATS in blender/scripts/locs_ch1.py.
-const TABLE := Vector3(9.6, 0.75, -2.5)
-const CHAIR_RADIUS := 0.85
+## The dining table of L05, Godot coordinates. Chairs: DINING and DINNER_SEATS in blender/scripts/locs_ch1.py.
+const TABLE := Vector3(12.0, 0.75, -2.1)
 const HIPS := 0.57
-## Name in the dialogue file -> model, angle round the table in degrees (0 = east, 90 = north). Beatrice sits at -90.
+## Name in the dialogue file -> model, chair from the middle of the table, side of the table in degrees (0 = east, 90 = north).
+## Beatrice has the chair (-0.48, 0.77): Kaine is next to her, her mother across from her, Alice next to the mother and across from Kaine.
 const GUESTS: Dictionary[String, Array] = {
-	"Kaine": ["kaine_out", 170.0],
-	"Bố": ["father", 117.0],
-	"Mẹ": ["mother", 63.0],
-	"Alice": ["alice_now", 10.0],
+	"Kaine": ["kaine_out", Vector3(0.48, 0.0, 0.77), -90.0],
+	"Bố": ["father", Vector3(1.25, 0.0, 0.0), 0.0],
+	"Mẹ": ["mother", Vector3(-0.48, 0.0, -0.77), 90.0],
+	"Alice": ["alice_now", Vector3(0.48, 0.0, -0.77), 90.0],
 }
 ## A little behind her chair, so that all four are in the picture.
-const EYE := Vector3(9.6, 1.26, -1.42)
+const EYE := Vector3(11.30, 1.28, -1.13)
 
 var _view: SeatedView
 var _box: DialogueBox
@@ -37,15 +37,15 @@ func _ready() -> void:
 	lamp.light_color = Color(1.0, 0.86, 0.64)
 	lamp.light_energy = 1.1
 	lamp.omni_range = 3.2
-	lamp.position = TABLE + Vector3(0.0, 1.15, 0.35)
+	lamp.position = TABLE + Vector3(-0.10, 1.15, 0.1)
 	add_child(lamp)
 	_view = SeatedView.new()
 	_view.yaw_limit_deg = 80.0
 	add_child(_view)
 	_view.position = EYE
-	_view.set_look(0.0, 0.0, -10.0)
+	_view.set_look(-45.0, 0.0, -10.0)
 	for who: String in GUESTS:
-		_people[who] = _seat(GUESTS[who][0], deg_to_rad(GUESTS[who][1]))
+		_people[who] = _seat(GUESTS[who][0], GUESTS[who][1], deg_to_rad(GUESTS[who][2]))
 	_box = DialogueBox.new()
 	add_child(_box)
 	_talk = TalkCamera.new(_box, _view)
@@ -65,12 +65,12 @@ func _play_story() -> void:
 	GameState.set_flag(DONE_FLAG)
 
 
-func _seat(model: String, angle: float) -> Actor:
+func _seat(model: String, chair: Vector3, angle: float) -> Actor:
 	var who := Actor.create(model)
 	add_child(who)
 	var out := Vector3(cos(angle), 0.0, -sin(angle))
 	who.rotation.y = atan2(-out.x, -out.z)
-	who.sit(Vector3(TABLE.x, HIPS, TABLE.z) + out * CHAIR_RADIUS, [Vector3(0.10, -0.50, 0.36), Vector3(-0.10, -0.50, 0.36)],
-			[Vector3(0.17, 0.25, 0.31), Vector3(-0.17, 0.25, 0.31)], 1.0)
+	who.sit(Vector3(TABLE.x, HIPS, TABLE.z) + chair, [Vector3(0.10, -0.50, 0.36), Vector3(-0.10, -0.50, 0.36)],
+			[Vector3(0.17, 0.215, 0.31), Vector3(-0.17, 0.215, 0.31)], 1.0)
 	return who
 

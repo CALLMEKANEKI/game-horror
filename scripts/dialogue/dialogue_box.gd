@@ -6,6 +6,7 @@ extends CanvasLayer
 ##
 ## "zoom": "Kaine" is optional too, see TalkCamera.
 ## A line: {"who": "Kaine", "text": "...", "thought": true}. "thought" is optional and puts the text in brackets.
+## "shake": true is optional too: the letters tremble with anger.
 ## A choice: {"choice": {"id", "title", "options": [{"id", "label", "text", "lines"}]}}, saved with GameState.record_choice().
 
 const DIR := "res://data/dialogue/"
@@ -22,6 +23,8 @@ const COLORS := {
 const OTHER_COLOR := Color(0.72, 0.72, 0.72)
 const THOUGHT_COLOR := Color(0.74, 0.74, 0.80)
 const LETTERS_PER_SECOND := 45.0
+const TEXT_AT := Vector2(40.0, 32.0)
+const SHAKE := 2.0                   # pixels
 
 signal started(lines: Array)
 signal line_shown(line: Dictionary)
@@ -33,6 +36,7 @@ var _name_label: Label
 var _text_label: Label
 var _panel: ChoicePanel
 var _shown: float = 0.0
+var _shaking: bool = false
 var _depth: int = 0                 # play() calls itself for the lines after a choice
 
 
@@ -117,6 +121,8 @@ func play(lines: Array, words: Dictionary = {}) -> void:
 		_text_label.add_theme_color_override("font_color", THOUGHT_COLOR if thought else Color.WHITE)
 		_text_label.visible_characters = 0
 		_shown = 0.0
+		_shaking = line.get("shake", false)
+		_text_label.position = TEXT_AT
 		_box.visible = true
 		line_shown.emit(line)
 		await _advanced
@@ -137,6 +143,8 @@ func _ask(choice: Dictionary, words: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	if _box.visible and _shaking:
+		_text_label.position = TEXT_AT + Vector2(randf_range(-SHAKE, SHAKE), randf_range(-SHAKE, SHAKE)).round()
 	if _box.visible and not _is_line_complete():
 		_shown += delta * LETTERS_PER_SECOND
 		_text_label.visible_characters = mini(int(_shown), _text_label.get_total_character_count())
